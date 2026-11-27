@@ -63,6 +63,7 @@ class Item:
     neili: int = 0
     skill: str = ""    # book: the skill it teaches
     cap: int = 0       # book: highest level it can teach
+    unique: bool = False  # one per playthrough: drops only once, cannot be dropped or sold
 
 
 @dataclass
@@ -164,6 +165,7 @@ class Player(Actor):
     sect: str = ""
     master: str = ""
     meditating: bool = False
+    obtained: list[str] = field(default_factory=list)       # unique items ever picked up
 
 
 @dataclass(kw_only=True)

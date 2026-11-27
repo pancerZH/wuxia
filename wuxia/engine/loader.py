@@ -108,6 +108,9 @@ def check_world(w: World) -> list[str]:
         for iid in [n.weapon, n.armor, n.requires_item, n.gift, *n.sells, *(x for x, _ in n.loot)]:
             need(w.items, iid, where, "item")
         need(w.sects, n.sect, where, "sect")
+        for iid in n.sells:
+            if iid in w.items and w.items[iid].unique:
+                p.append(f"{where}: sells unique item '{iid}'")
     for r in w.rooms.values():
         where = f"room {r.id}"
         for d, dest in r.exits.items():

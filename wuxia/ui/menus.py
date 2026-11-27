@@ -83,7 +83,7 @@ def shop_menu(g: Game, iid: str) -> Menu | None:
         it = w.items[item_id]
         lines.append(f"  {pad(escape(it.name), 10)}{it.value:>4} 两  "
                      f"{run(f'buy {item_id}', '买 1')} {run(f'buy {item_id} 5', '买 5')}")
-    sellable = [(w.items[i], n) for i, n in p.inventory.items() if w.items[i].value]
+    sellable = [(w.items[i], n) for i, n in p.inventory.items() if w.items[i].value and not w.items[i].unique]
     lines += ["", "[b]卖[/b]"] + (
         [f"  {pad(escape(it.name) + f' ×{n}', 12)}{max(1, it.value // 2):>4} 两  "
          f"{run(f'sell {it.id}', '卖 1')} {run(f'sell {it.id} {n}', '全卖')}"
@@ -129,7 +129,8 @@ def item_menu(g: Game, item_id: str) -> Menu | None:
     if it.kind == "book":
         opts += [Option("研读 1 遍", f"read {item_id} 1", stay=True),
                  Option("研读 10 遍", f"read {item_id} 10", stay=True)]
-    opts.append(Option("丢掉", f"drop {item_id}", variant="error"))
+    if not it.unique:
+        opts.append(Option("丢掉", f"drop {item_id}", variant="error"))
     body = escape(g.describe_item(it)) + f"\n\n你有 {p.inventory[item_id]} 件。"
     return Menu(it.name, body, opts)
 

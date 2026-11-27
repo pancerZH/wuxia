@@ -54,6 +54,9 @@ class Game:
                 self.mobs[iid] = spawn(world, nid, iid, room.id)
         self.ground: dict[str, dict[str, int]] = {
             rid: dict(Counter(r.items)) for rid, r in world.rooms.items()}
+        for iid in player.inventory:        # saves from before unique items were tracked
+            if world.items[iid].unique and iid not in player.obtained:
+                player.obtained.append(iid)
         self.fighting: list[str] = []      # iids of mobs fighting the player
         self.last_room = player.room       # where fleeing runs back to
         self.med_gain = 0
@@ -135,8 +138,14 @@ class Game:
         return None
 
     def add_item(self, item_id: str, n: int = 1) -> None:
-        inv = self.player.inventory
-        inv[item_id] = inv.get(item_id, 0) + n
+        p = self.player
+        p.inventory[item_id] = p.inventory.get(item_id, 0) + n
+        if self.world.items[item_id].unique and item_id not in p.obtained:
+            p.obtained.append(item_id)
+
+    def unique_taken(self, item_id: str) -> bool:
+        """A unique item already exists: the player has (had) it, or it lies on some ground."""
+        return item_id in self.player.obtained or any(item_id in c for c in self.ground.values())
 
     def remove_item(self, item_id: str, n: int = 1) -> None:
         p = self.player
@@ -188,7 +197,9 @@ class Game:
         elif it.kind == "book":
             sk = w.skills[it.skill]
             lines.append(f"秘籍 · 可研读「{sk.name}」至 {it.cap} 级")
-        if it.value:
+        if it.unique:
+            lines.append("要紧之物，世间仅此一件，不能丢弃或出售")
+        elif it.value:
             lines.append(f"价值 {it.value} 两银子")
         return "\n".join(x for x in lines if x)
 
@@ -301,6 +312,9 @@ def drop(g: Game, args: list[str]) -> None:
     if it is None:
         g.say("你身上没有这样东西。", "warn")
         return
+    if it.unique:
+        g.say(f"{it.name}是要紧的东西，可不能随手丢掉。", "warn")
+        return
     g.remove_item(it.id)
     here = g.ground_here()
     here[it.id] = here.get(it.id, 0) + 1
@@ -401,7 +415,7 @@ def sell(g: Game, args: list[str]) -> None:
     if it is None:
         g.say("你身上没有这样东西。", "warn")
         return
-    if not it.value:
+    if it.unique or not it.value:
         g.say(f"{v.name}摆摆手：「这东西小店可不敢收。」", "say")
         return
     n = min(n, g.player.inventory[it.id])

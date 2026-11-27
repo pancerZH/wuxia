@@ -67,6 +67,58 @@ class FightTest(unittest.TestCase):
         self.assertEqual(g.fighting, [])
 
 
+class UniqueItemTest(unittest.TestCase):
+    def strong(self, seed=0, **kw):
+        return make_game(seed=seed, room="bandit_camp", weapon="iron_sword",
+                         skills={k: 90 for k in STRONG}, **kw)   # wins every time, so kills can repeat
+
+    def kill_chief(self, g):
+        """Fight the chief once; wait for him to come back first if he is dead."""
+        chief = next(m for m in g.mobs.values() if m.npc.id == "bandit_chief")
+        for _ in range(chief.npc.respawn + 1):
+            if g.mobs[chief.iid].alive:
+                break
+            g.tick()
+        combat.on_enter(g, g.mobs_here())
+        fight_out(g)
+        self.assertFalse(g.mobs[chief.iid].alive)
+        g.player.hp = g.player.max_hp
+
+    def test_drops_only_once(self):
+        g = self.strong(inventory={"iron_sword": 1})
+        while "tuxue_scroll" not in g.ground_here():       # the scroll drops half the time
+            self.kill_chief(g)
+        g.do("捡 all")
+        self.assertEqual(sorted(g.player.obtained), ["token", "tuxue_scroll"])
+        for _ in range(5):
+            self.kill_chief(g)
+            self.assertNotIn("token", g.ground_here())
+            self.assertNotIn("tuxue_scroll", g.ground_here())
+
+    def test_no_second_copy_while_one_lies_on_the_ground(self):
+        g = self.strong(inventory={"iron_sword": 1})
+        for _ in range(5):
+            self.kill_chief(g)
+        self.assertEqual(g.ground_here()["token"], 1)
+
+    def test_handing_the_token_in_does_not_bring_it_back(self):
+        g = self.strong(inventory={"iron_sword": 1, "token": 1})
+        g.player.room = "main_hall"
+        g.do("拜师 顾远山")
+        self.assertNotIn("token", g.player.inventory)
+        g.player.room = "bandit_camp"
+        for _ in range(3):
+            self.kill_chief(g)
+        self.assertNotIn("token", g.ground_here())
+
+    def test_cannot_drop_or_sell(self):
+        g = make_game(room="smithy", inventory={"token": 1, "tuxue_scroll": 1})
+        self.assertIn("可不能随手丢掉", texts(g.do("丢 云岫令")))
+        self.assertIn("不敢收", texts(g.do("卖 踏雪步残卷")))
+        self.assertEqual(g.player.inventory, {"token": 1, "tuxue_scroll": 1})
+        self.assertIn("不能丢弃或出售", texts(g.do("看 云岫令")))
+
+
 class PerformTest(unittest.TestCase):
     def sect_player(self, **kw):
         return make_game(room="wild_road", sect="yunxiu", weapon="qingfeng_sword",

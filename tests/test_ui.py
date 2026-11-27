@@ -212,6 +212,21 @@ class UITest(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(load_player(self.save).hp, app.game.player.hp)
             self.assertGreater(app.game.player.hp, 20)
 
+    async def test_unique_item_menus_offer_no_drop_or_sale(self):
+        app = self.app(room="smithy", inventory={"token": 1, "wolf_pelt": 1})
+        async with app.run_test(size=SIZE) as pilot:
+            app.action_item("token")
+            await pilot.pause()
+            self.assertNotIn("丢掉", [str(b.label) for b in app.screen.query(Button)])
+            await pilot.press("escape")
+            app.action_npc("smith#1")
+            await pilot.pause()
+            await pilot.click(button(app.screen, "买卖…"))
+            await pilot.pause()
+            body = str(app.screen.query_one("#menu-body").content)
+            self.assertIn("狼皮", body)
+            self.assertNotIn("云岫令", body)
+
     async def test_quit_saves(self):
         app = self.app()
         async with app.run_test(size=SIZE) as pilot:

@@ -81,6 +81,7 @@ value = 10
 name = "云岫令"
 kind = "misc"
 desc = "一面青玉令牌，正面刻着「云岫」二字，背面是一朵祥云。看来是云岫剑派的信物。"
+unique = true
 
 [blade_manual]
 name = "刀谱"
@@ -96,3 +97,4 @@ kind = "book"
 desc = "一卷残破的绢帛，记载着云岫剑派的轻功「踏雪步」，只剩前面几页。"
 skill = "tuxue_step"
 cap = 20
+unique = true

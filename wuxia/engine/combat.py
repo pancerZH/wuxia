@@ -163,6 +163,8 @@ def _check_dead(g: Game) -> None:
             g.say(f"你从{m.name}身上搜出 {silver} 两银子。", "gain")
         here = g.ground.setdefault(m.room, {})
         for item, chance in n.loot:
+            if w.items[item].unique and g.unique_taken(item):
+                continue
             if g.rng.random() < chance:
                 here[item] = here.get(item, 0) + 1
                 g.say(f"{m.name}身上掉出了{w.items[item].name}。", "gain")
