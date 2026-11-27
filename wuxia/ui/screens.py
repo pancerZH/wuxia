@@ -8,7 +8,7 @@ from typing import Callable
 from rich.text import Text
 from textual import on
 from textual.app import ComposeResult
-from textual.containers import Grid, Horizontal, Vertical
+from textual.containers import Grid, Horizontal, Vertical, VerticalScroll
 from textual.markup import escape
 from textual.screen import ModalScreen, Screen
 from textual.widgets import Button, Input, Static
@@ -19,6 +19,7 @@ from .menus import Menu
 from .widgets import STYLES
 
 FEEDBACK_LINES = 6
+MENU_HEIGHT = 0.9          # share of the screen a menu may use; keep in step with app.tcss
 ATTR_HINTS = {"str": "伤害", "con": "气血", "dex": "闪避", "int": "学武"}
 
 
@@ -32,19 +33,24 @@ class MenuScreen(ModalScreen):
         self.build = build
         self.menu: Menu | None = None
         self.feedback: list[Msg] = []
+        self.restore_y: float | None = None
 
     def compose(self) -> ComposeResult:
         self.menu = self.build()
         if self.menu is None:
             self.call_later(self.dismiss)
             return
+        # Only the body scrolls, so in a short window the replies and the buttons
+        # (关闭 included) always stay on screen.
         with Vertical(id="menu"):
             yield Static(f"[b]{escape(self.menu.title)}[/b]", id="menu-title")
             if self.menu.body:
-                yield Static(self.menu.body, id="menu-body")
+                with VerticalScroll(id="menu-scroll"):
+                    yield Static(self.menu.body, id="menu-body")
             if self.feedback:
-                yield Static(Text("\n").join(Text(m.text, style=STYLES.get(m.kind, "")) for m in self.feedback),
-                             id="menu-feedback")
+                with VerticalScroll(id="menu-feedback-box"):
+                    yield Static(Text("\n").join(Text(m.text, style=STYLES.get(m.kind, ""))
+                                                 for m in self.feedback), id="menu-feedback")
             with Grid(id="menu-options"):
                 for i, opt in enumerate(self.menu.options):
                     yield Button(opt.label, id=f"opt-{i}", variant=opt.variant)
@@ -70,7 +76,50 @@ class MenuScreen(ModalScreen):
         self.feedback = (self.feedback + self.app.run_command(command))[-FEEDBACK_LINES:]
         # Redraw later: awaiting recompose here would deadlock when a link inside this
         # screen triggered the action, since recompose waits to remove that very widget.
-        self.call_later(self.recompose)
+        self.call_later(self._redraw)
+
+    async def _redraw(self) -> None:
+        # Stay where the player had scrolled the body to. Quick repeated clicks redraw again
+        # before the restore has happened, so keep the pending value until it is applied.
+        if self.restore_y is None:
+            self.restore_y = next((m.scroll_y for m in self.query("#menu-scroll")), 0)
+        await self.recompose()
+        for box in self.query("#menu-feedback-box"):
+            box.scroll_end(animate=False)      # newest reply in view
+        self.call_after_refresh(self._fit)
+
+    def on_mount(self) -> None:
+        self.call_after_refresh(self._fit)
+
+    def on_resize(self) -> None:
+        self.call_after_refresh(self._fit)
+
+    def _fit(self) -> None:
+        """Let the body take what is left of the menu's maximum height, then scroll.
+
+        CSS cannot say "shrink to the content, but give way to the buttons", so the
+        body's max-height is set from the measured heights of everything else.
+        """
+        menus, bodies = self.query("#menu"), self.query("#menu-scroll")
+        if not menus or not bodies:
+            return
+        menu, body = menus.first(), bodies.first()
+        frame = menu.region.height - menu.content_region.height
+        others = sum(w.region.height + w.styles.margin.top + w.styles.margin.bottom
+                     for w in menu.children if w is not body)
+        room = int(self.size.height * MENU_HEIGHT) - frame - others - body.styles.margin.top
+        body.styles.max_height = max(3, room)
+        body.call_after_refresh(self._restore_scroll, body)   # once the body can scroll again
+
+    def _restore_scroll(self, body: VerticalScroll, tries: int = 10) -> None:
+        if not body.is_attached or self.restore_y is None:
+            return
+        if body.max_scroll_y < self.restore_y and tries > 0:
+            # The new max-height may not be laid out yet; scrolling now would clamp to the top.
+            body.call_after_refresh(self._restore_scroll, body, tries - 1)
+            return
+        body.scroll_to(y=self.restore_y, animate=False, immediate=True)
+        self.restore_y = None
 
     def action_close(self) -> None:
         self.dismiss()

@@ -26,6 +26,15 @@ def find_link(app, action: str) -> tuple[int, int] | None:
     return None
 
 
+async def until(pilot, condition, tries: int = 50) -> bool:
+    """Let the app run until `condition()` holds (menus redraw through several callbacks)."""
+    for _ in range(tries):
+        if condition():
+            return True
+        await pilot.pause()
+    return condition()
+
+
 def button(screen, label: str) -> Button:
     return next(b for b in screen.query(Button) if str(b.label) == label)
 
@@ -109,6 +118,35 @@ class UITest(unittest.IsolatedAsyncioTestCase):
             await pilot.click(button(app.screen, "学艺…"))
             await pilot.pause()
             self.assertIsNotNone(find_link(app, "screen.run('learn basic_sword 1')"))
+
+    async def test_close_button_stays_visible_in_a_small_window(self):
+        app = self.app(room="wuguan", exp=100000, pot=10000, money=10000)
+        async with app.run_test(size=(80, 20)) as pilot:
+            app.action_npc("coach#1")
+            await pilot.pause()
+            await pilot.click(button(app.screen, "学艺…"))
+            await pilot.pause()
+            learn_screen = app.screen
+
+            def body():
+                return learn_screen.query_one("#menu-scroll")
+
+            learn_screen.action_run("learn basic_parry 10")
+            # once the reply crowds the body it scrolls; scroll it to the bottom like a player would
+            self.assertTrue(await until(pilot, lambda: body().max_scroll_y > 0 and learn_screen.restore_y is None))
+            body().scroll_end(animate=False)
+            self.assertTrue(await until(pilot, lambda: body().scroll_y > 0))
+            for skill in ["basic_blade", "basic_unarmed"] * 4:
+                learn_screen.action_run(f"learn {skill} 10")
+                await pilot.pause()
+            self.assertTrue(await until(pilot, lambda: learn_screen.restore_y is None))
+            self.assertGreater(body().scroll_y, 0)              # kept, not reset to the top
+            close = button(app.screen, "关闭")
+            x, y = close.region.center
+            self.assertIs(app.screen.get_widget_at(x, y)[0], close)
+            await pilot.click(close)
+            await pilot.pause()
+            self.assertIsNot(app.screen, learn_screen)
 
     async def test_pick_up_and_equip(self):
         app = self.app(room="wuguan")

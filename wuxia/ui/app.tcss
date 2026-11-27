@@ -73,27 +73,33 @@ MenuScreen {
     max-height: 90%;
     border: thick $primary;
     background: $surface;
-    padding: 1 2;
+    padding: 1 2 0 2;
 }
 
 #menu-title {
-    margin-bottom: 1;
+    height: 1;
 }
 
-#menu-body {
-    margin-bottom: 1;
+#menu-scroll {
+    height: auto;
+    margin-top: 1;
+    scrollbar-size-vertical: 1;
 }
 
-#menu-feedback {
-    margin-bottom: 1;
-    padding: 0 1;
+#menu-feedback-box {
+    height: auto;
+    max-height: 4;
+    margin-top: 1;
     border-left: thick $accent;
+    padding: 0 1;
+    scrollbar-size-vertical: 1;
 }
 
 #menu-options {
     grid-size: 3;
     grid-gutter: 0 1;
     height: auto;
+    margin-top: 1;
 }
 
 #menu-options Button {
