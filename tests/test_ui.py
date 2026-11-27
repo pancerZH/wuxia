@@ -1,0 +1,136 @@
+import asyncio
+import tempfile
+import unittest
+from pathlib import Path
+
+from textual.widgets import Button, Input
+
+from wuxia.engine import new_player
+from wuxia.engine.save import save_player
+from wuxia.ui.app import WuxiaApp
+from wuxia.ui.screens import CreateScreen, MenuScreen
+from wuxia.ui.widgets import RoomView
+
+from .helpers import ATTRS, WORLD
+
+SIZE = (120, 36)
+
+
+def find_link(app, action: str) -> tuple[int, int] | None:
+    """Screen coordinates of the first cell whose click action is `action`."""
+    width, height = app.size
+    for y in range(height):
+        for x in range(width):
+            if app.screen.get_style_at(x, y).meta.get("@click") == action:
+                return x, y
+    return None
+
+
+def button(screen, label: str) -> Button:
+    return next(b for b in screen.query(Button) if str(b.label) == label)
+
+
+class UITest(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        asyncio.get_running_loop().set_debug(False)   # debug mode makes pilot tests ~6x slower
+        self.tmp = tempfile.TemporaryDirectory()
+        self.save = Path(self.tmp.name) / "test.save.json"
+
+    async def asyncTearDown(self):
+        self.tmp.cleanup()
+
+    def app(self, room: str = "inn", **player) -> WuxiaApp:
+        p = new_player(WORLD, "测试", ATTRS)
+        p.room = room
+        for k, v in player.items():
+            setattr(p, k, v)
+        save_player(p, self.save)
+        return WuxiaApp(WORLD, self.save, tick=None)
+
+    async def test_create_character(self):
+        app = WuxiaApp(WORLD, self.save, new=True, tick=None)
+        async with app.run_test(size=SIZE) as pilot:
+            self.assertIsInstance(app.screen, CreateScreen)
+            app.screen.query_one("#name", Input).value = "萧逸"
+            await pilot.click("#start")
+            await pilot.pause()
+            self.assertEqual(app.game.player.name, "萧逸")
+            self.assertEqual(app.query_one(RoomView).border_title, "醉月客栈 · 青石镇")
+
+    async def test_click_exit_moves(self):
+        app = self.app()
+        async with app.run_test(size=SIZE) as pilot:
+            pos = find_link(app, "app.cmd('go east')")
+            self.assertIsNotNone(pos)
+            await pilot.click(offset=pos)
+            await pilot.pause()
+            self.assertEqual(app.game.player.room, "street_w")
+            self.assertIn("青石街", str(app.query_one(RoomView).border_title))
+
+    async def test_typed_command(self):
+        app = self.app()
+        async with app.run_test(size=SIZE) as pilot:
+            app.query_one("#cmd", Input).value = "东"
+            await pilot.press("enter")
+            self.assertEqual(app.game.player.room, "street_w")
+            self.assertEqual(app.query_one("#cmd", Input).value, "")
+
+    async def test_npc_menu_learn_by_clicking(self):
+        app = self.app(room="wuguan")
+        async with app.run_test(size=SIZE) as pilot:
+            await pilot.click(offset=find_link(app, "app.npc('coach#1')"))
+            await pilot.pause()
+            self.assertIsInstance(app.screen, MenuScreen)
+            await pilot.click(button(app.screen, "学艺…"))
+            await pilot.pause()
+            pos = find_link(app, "screen.run('learn basic_sword 10')")
+            self.assertIsNotNone(pos)
+            await pilot.click(offset=pos)
+            await pilot.pause()
+            self.assertGreater(app.game.player.skills["basic_sword"], 0)
+            self.assertIn("请教", str(app.screen.query_one("#menu-feedback").content))
+            await pilot.press("escape", "escape")
+            self.assertNotIsInstance(app.screen, MenuScreen)
+
+    async def test_pick_up_and_equip(self):
+        app = self.app(room="wuguan")
+        async with app.run_test(size=SIZE) as pilot:
+            await pilot.click(offset=find_link(app, "app.ground('bamboo_sword')"))
+            await pilot.pause()
+            await pilot.click(button(app.screen, "捡起来"))
+            await pilot.pause()
+            self.assertIn("bamboo_sword", app.game.player.inventory)
+            await pilot.click(offset=find_link(app, "app.item('bamboo_sword')"))
+            await pilot.pause()
+            await pilot.click(button(app.screen, "装备"))
+            await pilot.pause()
+            self.assertEqual(app.game.player.weapon, "bamboo_sword")
+
+    async def test_combat_buttons_and_pause(self):
+        app = self.app(room="wild_road")
+        async with app.run_test(size=SIZE) as pilot:
+            app.action_cmd("go west")
+            await pilot.pause()
+            self.assertTrue(app.game.fighting)
+            self.assertTrue(app.query_one("#war").display)
+            self.assertFalse(app.query_one("#peace").display)
+            await pilot.click("#act-drug")
+            await pilot.pause()
+            self.assertIsInstance(app.screen, MenuScreen)
+            hp = app.game.player.hp
+            app._tick()                      # the world waits while a menu is open
+            self.assertEqual(app.game.player.hp, hp)
+            await pilot.click(button(app.screen, "肉包子 ×3"))
+            await pilot.pause()
+            self.assertEqual(app.game.player.inventory["baozi"], 2)
+
+    async def test_quit_saves(self):
+        app = self.app()
+        async with app.run_test(size=SIZE) as pilot:
+            app.action_cmd("go east")
+            await pilot.press("ctrl+q")
+        self.assertIn('"room": "street_w"', self.save.read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()

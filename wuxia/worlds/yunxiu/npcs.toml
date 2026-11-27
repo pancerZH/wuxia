@@ -1,0 +1,167 @@
+# 青石镇
+
+[xiaoer]
+name = "店小二"
+desc = "一个机灵的年轻伙计，肩上搭着一条白毛巾，脚下一刻也不停。"
+talk = [
+  "客官里边请！小店的肉包子可是一绝。",
+  "听说镇远武馆的王教头年轻时也是走过镖的。",
+  "最近南边不太平，客官出镇可要当心。",
+]
+ask = { "云岫剑派" = "云岫剑派就在镇子东南的云岫山上，出了镇口往南，再往东走就到山脚了。听说他们掌门收徒规矩严得很。", "山贼" = "这事您得问那边的老镖头，他走了一辈子镖，什么都知道。" }
+sells = ["baozi"]
+
+[old_escort]
+name = "老镖头"
+title = "退隐的镖师"
+desc = "一位须发花白的老人，独自坐在角落里喝酒。他的右手少了两根手指，眼神却依然锐利。"
+talk = [
+  "年轻人，江湖险恶啊。",
+  "想闯江湖？先去武馆把基本功打扎实了。",
+]
+ask = { "山贼" = "官道往南是乱石坡，那里常有山贼拦路；再往里就是虎头寨。寨主外号「过山虎」，刀法凶得很，前些日子还劫了云岫剑派的一面令牌。", "云岫令" = "那令牌是云岫剑派掌门的信物。谁要是能从过山虎手里夺回来、送上山去，掌门多半肯收他为徒。", "武功" = "先在武馆学些基本功夫，再去城外找野兔、野狼练练手，攒些经验和潜能。打不过就跑，没什么丢人的。" }
+
+[coach]
+name = "王教头"
+title = "镇远武馆教头"
+desc = "一条精壮的汉子，两条胳膊上青筋盘结，正背着手看弟子们练功。"
+teaches = ["basic_unarmed", "basic_sword", "basic_blade", "basic_force", "basic_dodge", "basic_parry"]
+skills = { basic_unarmed = 25, basic_sword = 25, basic_blade = 25, basic_force = 25, basic_dodge = 25, basic_parry = 25 }
+price = 1
+talk = [
+  "练武没有捷径，一招一式都得下苦功夫。",
+  "学一次一两银子，童叟无欺。",
+]
+ask = { "学武" = "拳脚、刀剑、内功、轻功、招架，我这里的基本功夫都能教你。内功尤其要紧，学了才能打坐练内力。" }
+
+[doctor]
+name = "孙大夫"
+title = "回春堂掌柜"
+desc = "一位清瘦的老大夫，正眯着眼睛称药。"
+sells = ["jinchuang", "huiqi"]
+talk = ["受了伤别硬撑，金创药常备身边。", "内力耗尽的时候，回气丹最管用。"]
+
+[smith]
+name = "张铁匠"
+title = "铁匠"
+desc = "一个膀大腰圆的汉子，赤着上身抡锤打铁，浑身是汗。"
+sells = ["iron_sword", "steel_blade", "leather_armor"]
+talk = ["好铁要千锤百炼，人也一样！", "要兵器？我这里的刀剑可都结实得很。"]
+
+[guard]
+name = "守门官兵"
+desc = "一个懒洋洋的官兵，靠在槐树下打着哈欠。"
+talk = ["城外不太平，没本事就别往南边去。", "告示上写着呢，虎头寨的贼人，谁拿住了重重有赏……不过我看悬。"]
+
+# 野外
+
+[rabbit]
+name = "野兔"
+desc = "一只灰褐色的野兔，竖着耳朵东张西望。"
+attrs = { str = 6, con = 6, dex = 18, int = 2 }
+hp = 35
+can_fight = true
+exp = 6
+pot = 4
+respawn = 15
+moves = [{ name = "撞", text = "$N惊慌失措，一头撞向$n的$l", power = 5 }]
+
+[wolf]
+name = "野狼"
+desc = "一头灰毛野狼，龇着白森森的牙，喉咙里发出呜呜的低吼。"
+attrs = { str = 14, con = 14, dex = 16, int = 4 }
+hp = 80
+skills = { basic_dodge = 10 }
+can_fight = true
+aggressive = true
+greet = "$N低吼一声，龇着牙向$n扑了过来！"
+exp = 25
+pot = 12
+respawn = 30
+loot = [{ item = "wolf_pelt", chance = 0.5 }]
+moves = [
+  { name = "扑", text = "$N猛地扑向$n的$l", power = 14 },
+  { name = "咬", text = "$N张开血盆大口，往$n的$l咬去", power = 16 },
+]
+
+[monkey]
+name = "灵猴"
+desc = "一只金毛灵猴，蹲在石阶旁的树枝上，手里还攥着一个野果。"
+attrs = { str = 12, con = 12, dex = 26, int = 10 }
+hp = 100
+skills = { basic_dodge = 24 }
+can_fight = true
+exp = 35
+pot = 18
+respawn = 30
+loot = [{ item = "wild_fruit", chance = 0.8 }]
+moves = [{ name = "抓", text = "$N吱吱怪叫，伸爪往$n的$l抓去", power = 14 }]
+
+[bandit]
+name = "山贼"
+desc = "一个满脸横肉的山贼，敞着怀，手里提着一把钢刀。"
+attrs = { str = 18, con = 16, dex = 14, int = 8 }
+hp = 140
+weapon = "steel_blade"
+skills = { basic_blade = 20, basic_dodge = 12, basic_parry = 16 }
+can_fight = true
+aggressive = true
+greet = "$N把$w一横，喝道：「此路是我开！留下买路钱来！」"
+exp = 60
+pot = 25
+money = 30
+respawn = 40
+loot = [{ item = "steel_blade", chance = 0.15 }, { item = "blade_manual", chance = 0.15 }]
+
+[bandit_chief]
+name = "过山虎"
+title = "虎头寨寨主"
+desc = "一条铁塔般的大汉，左脸上一道刀疤从眉角直拉到嘴边，腰间系着一面青玉令牌。"
+attrs = { str = 18, con = 20, dex = 15, int = 10 }
+hp = 200
+neili = 100
+weapon = "steel_blade"
+armor = "tiger_vest"
+skills = { basic_blade = 24, huxiao_blade = 6, basic_dodge = 20, basic_parry = 20, basic_force = 20 }
+enabled = { blade = "huxiao_blade" }
+can_fight = true
+aggressive = true
+greet = "$N哈哈大笑：「又来一个送死的！」抄起$w就砍了过来。"
+exp = 300
+pot = 120
+money = 80
+respawn = 120
+loot = [{ item = "token", chance = 1.0 }, { item = "tiger_vest", chance = 0.3 }, { item = "tuxue_scroll", chance = 0.5 }]
+
+# 云岫山
+
+[gate_disciple]
+name = "守山弟子"
+desc = "一个青衣少年，腰悬长剑，站得笔直。"
+talk = ["来者何人？山上是云岫剑派的地方。", "掌门在云岫殿里，进去说话要恭敬些。"]
+ask = { "拜师" = "掌门近年收徒极严。前些日子本派的云岫令被虎头寨的贼人抢了去，掌门正为此事发愁……", "云岫令" = "那是本派的信物。若有人能夺回来，掌门一定另眼相看。" }
+
+[senior]
+name = "林砚"
+title = "云岫剑派大弟子"
+desc = "一位二十多岁的青年剑客，眉目清朗，正在指点师弟们练剑。"
+sect = "yunxiu"
+teaches = ["basic_unarmed", "basic_sword", "basic_force", "basic_dodge", "basic_parry"]
+skills = { basic_unarmed = 45, basic_sword = 50, basic_force = 45, basic_dodge = 45, basic_parry = 45 }
+talk = ["本门武功讲究根基，基本功夫越扎实，门派武功才能练得越高。", "师弟有什么不会的，尽管来问我。"]
+ask = { "练功" = "门派武功向师父学，学到一定程度就要自己练习。不过练习的等级不能超过对应的基本功夫，所以基本功夫也要常来找我请教。" }
+
+[master]
+name = "顾远山"
+title = "云岫剑派掌门"
+desc = "一位五十来岁的清癯老者，青袍长须，双目开阖间精光隐现。"
+sect = "yunxiu"
+master = true
+requires_item = "token"
+gift = "qingfeng_sword"
+accept_text = "好！你能从过山虎手里夺回本门信物，足见胆识与侠义。从今往后，你便是我云岫剑派的弟子了。"
+refuse_text = "本派收徒，向来讲究缘法。你若能为本门做一件大事，再来找我不迟。"
+teaches = ["yunxiu_sword", "liuyun_palm", "guiyuan", "tuxue_step"]
+skills = { yunxiu_sword = 60, liuyun_palm = 60, guiyuan = 60, tuxue_step = 60, basic_sword = 60, basic_force = 60 }
+talk = ["习武之人，先修心，再修身。", "剑法如云，变化无穷，却始终离不开一个「稳」字。"]
+ask = { "云岫令" = "那面令牌是本派历代掌门相传的信物，被过山虎那厮夺了去，实在是本派之耻。", "绝招" = "本门武功各有一式绝招：云岫剑法有「云岫三叠」，流云掌有「回风掌」，归元心法可以运功疗伤。先把武功激发了，内力足够自然使得出来。", "武功" = "云岫剑法、流云掌、归元心法、踏雪步，是本门四门根本武功。学了之后记得「激发」，否则用不出来。" }

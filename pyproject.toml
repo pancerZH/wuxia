@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wuxia"
+version = "0.1.0"
+description = "A single-player MUD framework with a clickable Textual UI, shipped with a small original wuxia world."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["textual>=8.2"]
+
+[project.scripts]
+wuxia = "wuxia.cli:main"
+
+[tool.setuptools]
+packages = ["wuxia", "wuxia.engine", "wuxia.ui"]
+
+[tool.setuptools.package-data]
+wuxia = ["ui/*.tcss", "worlds/*/*.toml"]

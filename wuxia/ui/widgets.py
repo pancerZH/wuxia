@@ -1,0 +1,131 @@
+"""Main-screen widgets. Each one redraws itself from the game state."""
+
+from __future__ import annotations
+
+from rich.text import Text
+from textual.app import ComposeResult
+from textual.containers import Horizontal, VerticalScroll
+from textual.markup import escape
+from textual.widgets import Button, Static
+
+from ..engine import Game, Msg
+from ..engine.model import DIRECTIONS
+from .menus import link, type_summary
+
+STYLES = {"info": "", "room": "bold", "say": "cyan", "combat": "", "gain": "bold yellow",
+          "warn": "red", "dim": "dim"}
+LOG_LIMIT = 400
+
+
+def bar(value: int, maximum: int, color: str, width: int = 12) -> str:
+    filled = round(width * max(0, value) / maximum) if maximum > 0 else 0
+    return f"[{color}]{'█' * filled}[/][dim]{'░' * (width - filled)}[/] {max(0, value)}/{maximum}"
+
+
+def room_markup(g: Game) -> str:
+    r, w = g.room, g.world
+    exits = "  ".join(link(f"app.cmd('go {d}')", f"{DIRECTIONS[d]}·{w.rooms[dest].name}")
+                      for d, dest in r.exits.items())
+    lines = [escape(r.desc), "", f"[b]出口[/b]  {exits or '无'}"]
+    if (people := g.mobs_here()):
+        names = []
+        for m in people:
+            name = link(f"app.npc('{m.iid}')", m.name)
+            names.append(f"[red]{name}[/]" if m.iid in g.fighting else
+                         f"[$warning]{name}[/]" if m.npc.aggressive else name)
+        lines.append("[b]人物[/b]  " + "  ".join(names))
+    if (things := g.ground_here()):
+        lines.append("[b]地上[/b]  " + "  ".join(
+            link(f"app.ground('{i}')", w.items[i].name + (f"×{n}" if n > 1 else ""))
+            for i, n in things.items()))
+    return "\n".join(lines)
+
+
+class RoomView(Static):
+    def show(self, g: Game) -> None:
+        self.border_title = f"{g.room.name} · {g.room.area}" if g.room.area else g.room.name
+        self.update(room_markup(g))
+
+
+class LogView(VerticalScroll):
+    def add(self, msgs: list[Msg]) -> None:
+        if not msgs:
+            return
+        self.mount(*(Static(Text(m.text, style=STYLES.get(m.kind, "")), classes="msg") for m in msgs))
+        extra = len(self.children) - LOG_LIMIT
+        if extra > 0:
+            for child in list(self.children)[:extra]:
+                child.remove()
+        self.call_after_refresh(self.scroll_end, animate=False)
+
+
+class StatusPanel(Static):
+    def show(self, g: Game) -> None:
+        p, w = g.player, g.world
+        self.border_title = p.name
+        sect = w.sects.get(p.sect, "无门无派")
+        master = f" · 师父 {escape(w.npcs[p.master].name)}" if p.master else ""
+        weapon = w.items[p.weapon].name if p.weapon else "空手"
+        armor = w.items[p.armor].name if p.armor else "无"
+        lines = [
+            f"[b]{escape(sect)}[/b]{master}",
+            "气血 " + bar(p.hp, p.max_hp, "red"),
+            "内力 " + bar(p.neili, p.max_neili, "dodgerblue"),
+            "精神 " + bar(p.jing, p.max_jing, "green"),
+            f"经验 [b]{p.exp}[/b]  潜能 [b]{p.pot}[/b]  银两 [b]{p.money}[/b]",
+            f"兵器 {escape(weapon)}  护具 {escape(armor)}",
+        ]
+        if p.meditating:
+            lines.append("[dodgerblue]正在打坐运功……[/]")
+        for iid in g.fighting:
+            m = g.mobs[iid]
+            lines += ["", f"[b red]对手[/] {escape(m.name)}", "气血 " + bar(m.hp, m.max_hp, "red")]
+        self.update("\n".join(lines))
+
+
+class InventoryView(Static):
+    def show(self, g: Game) -> None:
+        p, w = g.player, g.world
+        if not p.inventory:
+            self.update("[dim]身上空空如也。[/]")
+            return
+        lines = []
+        for iid, n in p.inventory.items():
+            it = w.items[iid]
+            mark = " [green]（已装备）[/]" if iid in (p.weapon, p.armor) else ""
+            count = f" ×{n}" if n > 1 else ""
+            lines.append(link(f"app.item('{iid}')", it.name + count) + mark)
+        self.update("\n".join(lines))
+
+
+class SkillsView(Static):
+    def show(self, g: Game) -> None:
+        p, w = g.player, g.world
+        lines = [f"[dim]有效等级：{type_summary(g)}[/]", ""]
+        if not p.skills:
+            lines.append("[dim]还什么武功都不会。去镇远武馆找王教头学点基本功吧。[/]")
+        for sid, lv in p.skills.items():
+            used = [w.skill_types[t] for t, x in p.enabled.items() if x == sid]
+            mark = f" [green]→{'、'.join(used)}[/]" if used else ""
+            lines.append(link(f"app.skill('{sid}')", w.skills[sid].name) + f" {lv} 级{mark}")
+        self.update("\n".join(lines))
+
+
+class ActionBar(Horizontal):
+    """Shortcut buttons; the combat set replaces the normal set during a fight."""
+
+    def compose(self) -> ComposeResult:
+        with Horizontal(id="peace"):
+            yield Button("观察", id="act-look", compact=True)
+            yield Button("打坐", id="act-meditate", compact=True)
+            yield Button("存档", id="act-save", compact=True)
+            yield Button("帮助", id="act-help", compact=True)
+        with Horizontal(id="war"):
+            yield Button("绝招", id="act-perform", compact=True, variant="warning")
+            yield Button("服药", id="act-drug", compact=True, variant="success")
+            yield Button("逃跑", id="act-flee", compact=True, variant="error")
+
+    def show(self, g: Game) -> None:
+        fighting = bool(g.fighting)
+        self.query_one("#peace").display = not fighting
+        self.query_one("#war").display = fighting

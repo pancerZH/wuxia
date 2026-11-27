@@ -1,0 +1,126 @@
+#main {
+    height: 1fr;
+}
+
+#left {
+    width: 2fr;
+}
+
+#right {
+    width: 1fr;
+    min-width: 36;
+}
+
+#room-box {
+    height: auto;
+    max-height: 45%;
+}
+
+#room {
+    border: round $primary;
+    padding: 0 1;
+}
+
+#log {
+    height: 1fr;
+    border: round $panel-lighten-2;
+    padding: 0 1;
+    scrollbar-size-vertical: 1;
+}
+
+.msg {
+    width: 1fr;
+}
+
+#status {
+    border: round $secondary;
+    padding: 0 1;
+}
+
+#tabs {
+    height: 1fr;
+}
+
+#tabs TabPane {
+    padding: 0 1;
+}
+
+#actions {
+    height: 1;
+    padding: 0 1;
+}
+
+#actions Horizontal {
+    height: 1;
+    width: auto;
+}
+
+#actions Button {
+    margin-right: 2;
+    min-width: 6;
+}
+
+/* pop-up menus */
+
+MenuScreen {
+    align: center middle;
+}
+
+#menu {
+    width: 70;
+    max-width: 95%;
+    height: auto;
+    max-height: 90%;
+    border: thick $primary;
+    background: $surface;
+    padding: 1 2;
+}
+
+#menu-title {
+    margin-bottom: 1;
+}
+
+#menu-body {
+    margin-bottom: 1;
+}
+
+#menu-feedback {
+    margin-bottom: 1;
+    padding: 0 1;
+    border-left: thick $accent;
+}
+
+#menu-options {
+    grid-size: 3;
+    grid-gutter: 0 1;
+    height: auto;
+}
+
+#menu-options Button {
+    width: 100%;
+}
+
+/* character creation */
+
+CreateScreen {
+    align: center middle;
+}
+
+#create {
+    width: 50;
+    height: auto;
+    border: thick $primary;
+    padding: 1 2;
+}
+
+#create-title, #attrs, #name {
+    margin-bottom: 1;
+}
+
+#create-buttons {
+    height: auto;
+}
+
+#create-buttons Button {
+    margin-right: 2;
+}

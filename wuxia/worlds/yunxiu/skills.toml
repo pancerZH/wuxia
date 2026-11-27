@@ -1,0 +1,103 @@
+# 基本功夫：每种类型恰好一门，向教头请教。
+
+[basic_unarmed]
+name = "基本拳脚"
+basic = true
+types = ["unarmed"]
+desc = "拳打脚踢的入门功夫。"
+moves = [
+  { name = "冲拳", text = "$N握紧拳头，一记冲拳打向$n的$l", power = 12 },
+  { name = "劈掌", text = "$N抡起手掌，一掌劈向$n的$l", power = 14 },
+  { name = "扫堂腿", text = "$N身子一矮，一记扫堂腿扫向$n的$l", power = 16 },
+]
+
+[basic_sword]
+name = "基本剑法"
+basic = true
+types = ["sword"]
+desc = "刺、劈、挑、抹，一切剑法的根基。"
+moves = [
+  { name = "直刺", text = "$N手中$w平平刺出，直取$n的$l", power = 14 },
+  { name = "斜劈", text = "$N举起$w斜劈而下，砍向$n的$l", power = 16 },
+  { name = "上挑", text = "$N手腕一翻，$w由下而上挑向$n的$l", power = 15 },
+]
+
+[basic_blade]
+name = "基本刀法"
+basic = true
+types = ["blade"]
+desc = "劈、砍、撩、扫，大开大合的刀法根基。"
+moves = [
+  { name = "劈刀", text = "$N抡起$w，呼的一刀劈向$n的$l", power = 16 },
+  { name = "横扫", text = "$N横过$w，拦腰扫向$n的$l", power = 15 },
+  { name = "斜撩", text = "$N手中$w斜斜一撩，削向$n的$l", power = 14 },
+]
+
+[basic_force]
+name = "基本内功"
+basic = true
+types = ["force"]
+desc = "吐纳调息的法门。学了内功才能打坐积蓄内力。"
+
+[basic_dodge]
+name = "基本轻功"
+basic = true
+types = ["dodge"]
+desc = "闪转腾挪的步法。"
+
+[basic_parry]
+name = "基本招架"
+basic = true
+types = ["parry"]
+desc = "格挡卸力的法门。"
+
+# 门派武功：拜师后学，激发到基本功夫上使用。
+
+[yunxiu_sword]
+name = "云岫剑法"
+types = ["sword", "parry"]
+desc = "云岫剑派的镇派剑法，剑势如山间云气，绵绵不绝。"
+parry_text = "$N剑意一转，以「云岫剑法」封住了来势"
+moves = [
+  { name = "白云出岫", text = "$N剑尖轻颤，一招「白云出岫」，$w如一缕白云飘向$n的$l", power = 24 },
+  { name = "岚生翠谷", text = "$N身随剑走，一招「岚生翠谷」，剑光层层叠叠罩住$n的$l", power = 28 },
+  { name = "孤峰横云", text = "$N横剑当胸，一招「孤峰横云」，$w平平削向$n的$l", power = 26 },
+  { name = "雨过青崖", text = "$N长剑疾点，一招「雨过青崖」，点点剑光洒向$n的$l", power = 30 },
+]
+perform = { name = "云岫三叠", text = "$N清啸一声，$w化作三道青光，正是绝招「云岫三叠」！", cost = 40, cooldown = 5, hits = 3, mult = 0.9 }
+
+[liuyun_palm]
+name = "流云掌"
+types = ["unarmed", "parry"]
+desc = "云岫剑派的掌法，以柔克刚，掌势如行云流水。"
+parry_text = "$N掌势如云，轻轻一引，将来势带偏"
+moves = [
+  { name = "流云拂面", text = "$N双掌一错，一招「流云拂面」，掌风轻柔地拂向$n的$l", power = 22 },
+  { name = "回风送雪", text = "$N身形一转，一招「回风送雪」，左掌虚引，右掌直拍$n的$l", power = 26 },
+  { name = "云卷云舒", text = "$N双掌忽开忽合，一招「云卷云舒」，掌影翻飞罩向$n的$l", power = 28 },
+]
+perform = { name = "回风掌", text = "$N深吸一口气，双掌回旋，一记「回风掌」挟着劲风拍出！", cost = 30, cooldown = 4, mult = 2.0, stun = 1 }
+
+[guiyuan]
+name = "归元心法"
+types = ["force"]
+desc = "云岫剑派的内功心法，讲究万气归元，内力绵长。"
+perform = { name = "归元疗伤", text = "$N默运归元心法中的「归元疗伤」之法，一股暖流游走全身。", cost = 40, cooldown = 6, heal = 40 }
+
+[tuxue_step]
+name = "踏雪步"
+types = ["dodge"]
+desc = "云岫剑派的轻功，身法飘逸，踏雪无痕。"
+dodge_text = "$N足尖轻点，身形如踏雪无痕，轻飘飘地避了开去。"
+
+# 敌人的武功（玩家学不到）
+
+[huxiao_blade]
+name = "虎啸刀法"
+types = ["blade"]
+desc = "过山虎自创的刀法，刀势凶猛，有如猛虎扑食。"
+moves = [
+  { name = "饿虎扑食", text = "$N大吼一声，一招「饿虎扑食」，$w照着$n的$l猛劈下来", power = 20 },
+  { name = "虎尾横扫", text = "$N身子一拧，一招「虎尾横扫」，$w横扫$n的$l", power = 18 },
+]
+perform = { name = "猛虎下山", text = "$N双手握刀，纵身跃起，一招「猛虎下山」当头劈落！", cost = 50, cooldown = 5, mult = 1.6 }

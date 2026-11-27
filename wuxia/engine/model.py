@@ -1,0 +1,175 @@
+"""World templates (loaded from TOML) and runtime state (player, NPC instances)."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from functools import cached_property
+
+# Direction id -> label shown to the player.
+DIRECTIONS = {
+    "north": "北", "south": "南", "east": "东", "west": "西",
+    "northeast": "东北", "northwest": "西北", "southeast": "东南", "southwest": "西南",
+    "up": "上", "down": "下", "enter": "里", "out": "外",
+}
+
+ATTRS = {"str": "膂力", "con": "根骨", "dex": "身法", "int": "悟性"}
+
+
+# ---------- templates ----------
+
+@dataclass
+class Move:
+    name: str
+    text: str          # template: $N attacker, $n defender, $w weapon, $l body part
+    power: int
+
+
+@dataclass
+class Perform:
+    name: str
+    text: str
+    cost: int          # neili
+    cooldown: int      # rounds
+    hits: int = 1
+    mult: float = 1.0
+    stun: int = 0
+    heal: int = 0      # > 0 makes it a healing perform
+
+
+@dataclass
+class Skill:
+    id: str
+    name: str
+    types: list[str]
+    basic: bool = False
+    desc: str = ""
+    moves: list[Move] = field(default_factory=list)
+    perform: Perform | None = None
+    dodge_text: str = ""
+    parry_text: str = ""
+
+
+@dataclass
+class Item:
+    id: str
+    name: str
+    kind: str          # weapon / armor / drug / book / misc
+    desc: str = ""
+    value: int = 0     # price in silver; 0 = cannot be sold
+    damage: int = 0
+    skill_type: str = ""
+    defense: int = 0
+    hp: int = 0
+    neili: int = 0
+    skill: str = ""    # book: the skill it teaches
+    cap: int = 0       # book: highest level it can teach
+
+
+@dataclass
+class NPC:
+    id: str
+    name: str
+    title: str = ""
+    desc: str = ""
+    attrs: dict[str, int] = field(default_factory=lambda: {"str": 15, "con": 15, "dex": 15, "int": 15})
+    hp: int = 100
+    neili: int = 0
+    skills: dict[str, int] = field(default_factory=dict)
+    enabled: dict[str, str] = field(default_factory=dict)
+    weapon: str = ""
+    armor: str = ""
+    moves: list[Move] = field(default_factory=list)   # natural attacks (beasts)
+    talk: list[str] = field(default_factory=list)
+    ask: dict[str, str] = field(default_factory=dict)
+    teaches: list[str] = field(default_factory=list)
+    price: int = 0                                    # silver per lesson
+    sells: list[str] = field(default_factory=list)
+    sect: str = ""                                    # teaches only members of this sect
+    master: bool = False                              # accepts apprentices
+    requires_item: str = ""
+    gift: str = ""
+    accept_text: str = ""
+    refuse_text: str = ""
+    can_fight: bool = False
+    aggressive: bool = False
+    greet: str = ""
+    exp: int = 0
+    pot: int = 0
+    money: int = 0
+    loot: list[tuple[str, float]] = field(default_factory=list)
+    respawn: int = 30                                 # ticks
+
+
+@dataclass
+class Room:
+    id: str
+    name: str
+    area: str = ""
+    desc: str = ""
+    exits: dict[str, str] = field(default_factory=dict)
+    npcs: list[str] = field(default_factory=list)
+    items: list[str] = field(default_factory=list)
+
+
+@dataclass
+class World:
+    name: str
+    intro: str
+    start: str
+    respawn: str
+    skill_types: dict[str, str]          # type id -> name
+    sects: dict[str, str]                # sect id -> name
+    rooms: dict[str, Room]
+    items: dict[str, Item]
+    npcs: dict[str, NPC]
+    skills: dict[str, Skill]
+    start_money: int = 0
+    start_pot: int = 0
+    start_items: list[str] = field(default_factory=list)
+
+    @cached_property
+    def basics(self) -> dict[str, str]:
+        """Skill type -> id of its basic skill."""
+        return {t: s.id for s in self.skills.values() if s.basic for t in s.types}
+
+
+# ---------- runtime ----------
+
+@dataclass(kw_only=True)
+class Actor:
+    name: str
+    attrs: dict[str, int]
+    hp: int
+    max_hp: int
+    neili: int = 0
+    max_neili: int = 0
+    skills: dict[str, int] = field(default_factory=dict)    # skill id -> level
+    enabled: dict[str, str] = field(default_factory=dict)   # skill type -> skill id
+    weapon: str = ""
+    armor: str = ""
+    cooldowns: dict[str, int] = field(default_factory=dict)  # skill id -> rounds left
+    stun: int = 0
+
+
+@dataclass(kw_only=True)
+class Player(Actor):
+    room: str
+    jing: int = 0
+    max_jing: int = 0
+    exp: int = 0
+    pot: int = 0
+    money: int = 0
+    inventory: dict[str, int] = field(default_factory=dict)  # item id -> count
+    points: dict[str, int] = field(default_factory=dict)     # skill id -> progress
+    sect: str = ""
+    master: str = ""
+    meditating: bool = False
+
+
+@dataclass(kw_only=True)
+class Mob(Actor):
+    iid: str           # instance id, e.g. "wolf#1"
+    npc: NPC
+    room: str
+    alive: bool = True
+    respawn_in: int = 0

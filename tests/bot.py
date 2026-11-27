@@ -1,0 +1,179 @@
+"""A scripted player that plays the main line with ordinary commands and ticks only."""
+
+from __future__ import annotations
+
+from collections import deque
+
+from wuxia.engine import Game
+from wuxia.engine.skills import exp_cap
+
+BASICS = ["basic_sword", "basic_dodge", "basic_parry", "basic_force"]
+SECT = ["yunxiu_sword", "guiyuan", "tuxue_step"]
+
+
+class Bot:
+    def __init__(self, game: Game, max_ticks: int = 20000):
+        self.g, self.p = game, game.player
+        self.ticks, self.max_ticks = 0, max_ticks
+        self.texts: list[str] = []
+        self.deaths = 0
+        self.actions = 0
+
+    # ---------- basics ----------
+
+    def do(self, line: str) -> list[str]:
+        self.actions += 1
+        if self.actions > self.max_ticks * 5:
+            raise RuntimeError(f"stuck at {self.p.room}: exp {self.p.exp}, last command {line!r}")
+        out = [m.text for m in self.g.do(line)]
+        self.texts += out
+        self._fight()
+        return out
+
+    def tick(self) -> None:
+        if self.ticks >= self.max_ticks:
+            raise RuntimeError(f"ran out of time at {self.p.room}: exp {self.p.exp}")
+        self.ticks += 1
+        exp_before = self.p.exp
+        before = self.p.room
+        self.texts += [m.text for m in self.g.tick()]
+        if self.p.room != before and self.p.room == self.g.world.respawn and self.p.exp < exp_before:
+            self.deaths += 1
+
+    def _fight(self) -> None:
+        p = self.p
+        while self.g.fighting:
+            if p.hp < p.max_hp * 0.35:
+                drug = next((i for i in ("jinchuang", "wild_fruit", "baozi") if i in p.inventory), None)
+                if drug:
+                    self.g.do(f"eat {drug}")
+                elif p.hp < p.max_hp * 0.2:
+                    self.texts += [m.text for m in self.g.do("flee")]
+            if p.neili >= 40:
+                self.texts += [m.text for m in self.g.do("perform")]
+            self.tick()
+
+    def rest(self, hp: float = 0.95) -> None:
+        p = self.p
+        while p.hp < p.max_hp * hp or p.jing < p.max_jing * 0.95:
+            self.tick()
+            self._fight()
+
+    def goto(self, dest: str) -> None:
+        for d in self.path(dest):
+            before = self.p.room
+            self.do(f"go {d}")
+            if self.p.room not in (before, self.g.world.rooms[before].exits[d]):
+                return               # knocked out or fled on the way
+
+    def path(self, dest: str) -> list[str]:
+        rooms = self.g.world.rooms
+        prev: dict[str, tuple[str, str] | None] = {self.p.room: None}
+        queue = deque([self.p.room])
+        while queue:
+            r = queue.popleft()
+            for d, nxt in rooms[r].exits.items():
+                if nxt not in prev:
+                    prev[nxt] = (r, d)
+                    queue.append(nxt)
+        steps = []
+        while prev.get(dest):
+            dest, d = prev[dest]
+            steps.append(d)
+        return steps[::-1]
+
+    def learn(self, skill: str, times: int = 50) -> None:
+        """Learn until the teacher, experience, potential or money says stop."""
+        while True:
+            out = self.do(f"learn {skill} {times}")
+            if not any("精神不济" in t for t in out):
+                return
+            self.rest()
+
+    def buy(self, room: str, item: str, n: int = 1) -> None:
+        self.goto(room)
+        self.do(f"buy {item} {n}")
+
+    def hunt(self, room: str, npc: str) -> None:
+        """Go to a room and fight one of its mobs (aggressive ones attack on arrival)."""
+        self.goto(room)
+        self.rest(0.8)
+        target = next((m for m in self.g.mobs_here() if m.npc.id == npc), None)
+        if target:
+            self.do(f"kill {target.iid}")
+        else:
+            self.tick()      # wait for it to respawn
+        self.do("get all")
+
+    # ---------- the main line ----------
+
+    def train_basics(self) -> None:
+        self.goto("wuguan")
+        for s in BASICS:
+            self.learn(s)
+
+    def stock_up(self) -> None:
+        p = self.p
+        if "wolf_pelt" in p.inventory:
+            self.goto("smithy")
+            self.do(f"sell wolf_pelt {p.inventory['wolf_pelt']}")
+        if not p.weapon and p.money >= 30:
+            self.buy("smithy", "iron_sword")
+            self.do("wield iron_sword")
+        if not p.armor and p.money >= 60:
+            self.buy("smithy", "leather_armor")
+            self.do("wear leather_armor")
+        need = min(4 - p.inventory.get("jinchuang", 0), p.money // 12)
+        if need > 0:
+            self.buy("pharmacy", "jinchuang", need)
+
+    def grind(self, level: int) -> None:
+        """Fight and train until the basic skills reach `level`."""
+        p = self.p
+        stuck_at = -1    # exp at which training last made no progress (out of potential or money)
+        while min(p.skills.get(s, 0) for s in BASICS) < level:
+            if exp_cap(p.exp) > min(p.skills.get(s, 0) for s in BASICS) and p.exp != stuck_at:
+                before = sum(p.skills.values())
+                self.stock_up()
+                self.train_basics()
+                if sum(p.skills.values()) == before:
+                    stuck_at = p.exp
+            elif p.exp < 150:
+                self.hunt("pine_forest", "wolf")
+            else:
+                self.hunt("rock_slope", "bandit")
+
+    def get_token(self) -> None:
+        p = self.p
+        while "token" not in p.inventory:
+            while p.money + 12 * p.inventory.get("jinchuang", 0) < 60:
+                self.hunt("rock_slope", "bandit")      # earn silver for medicine
+            self.stock_up()
+            self.goto("inn")
+            self.rest(1.0)
+            self.goto("bandit_camp")
+            self.do("get all")
+
+    def join_sect(self) -> None:
+        self.goto("main_hall")
+        self.do("apprentice master")
+        self.do("wield qingfeng_sword")
+        for s in SECT:
+            self.learn(s)
+        self.do("enable sword yunxiu_sword")
+        self.do("enable parry yunxiu_sword")
+        self.do("enable force guiyuan")
+        self.do("enable dodge tuxue_step")
+
+    def meditate(self) -> None:
+        self.do("meditate")
+        while self.p.meditating:
+            self.tick()
+
+    def play(self) -> None:
+        self.train_basics()
+        self.grind(18)
+        self.get_token()
+        self.join_sect()
+        self.meditate()
+        self.hunt("rock_slope", "bandit")

@@ -1,0 +1,444 @@
+"""Game state and the general commands (moving, looking, items, talking, trading, saving)."""
+
+from __future__ import annotations
+
+import random
+from collections import Counter
+from dataclasses import dataclass
+from pathlib import Path
+
+from .commands import COMMANDS, DIR_ALIASES, HELP, PASSIVE, command, parse, split_count
+from .model import ATTRS, DIRECTIONS, Item, Mob, Player, Skill, World
+from .save import save_player
+
+
+@dataclass
+class Msg:
+    text: str
+    kind: str = "info"   # info / room / say / combat / gain / warn / dim
+
+
+def roll_attrs(rng: random.Random) -> dict[str, int]:
+    return {a: rng.randint(12, 22) for a in ATTRS}
+
+
+def new_player(world: World, name: str, attrs: dict[str, int]) -> Player:
+    p = Player(name=name, attrs=dict(attrs), hp=1, max_hp=1, room=world.start,
+               money=world.start_money, pot=world.start_pot,
+               inventory=dict(Counter(world.start_items)))
+    skills.refresh(world, p)
+    p.hp, p.jing = p.max_hp, p.max_jing
+    return p
+
+
+def spawn(world: World, npc_id: str, iid: str, room: str) -> Mob:
+    n = world.npcs[npc_id]
+    return Mob(name=n.name, attrs=dict(n.attrs), hp=n.hp, max_hp=n.hp,
+               neili=n.neili, max_neili=n.neili, skills=dict(n.skills),
+               enabled=dict(n.enabled), weapon=n.weapon, armor=n.armor,
+               iid=iid, npc=n, room=room)
+
+
+class Game:
+    def __init__(self, world: World, player: Player, rng: random.Random | None = None,
+                 save_path: Path | None = None):
+        self.world, self.player = world, player
+        self.rng = rng or random.Random()
+        self.save_path = save_path
+        self.mobs: dict[str, Mob] = {}
+        seen: Counter[str] = Counter()
+        for room in world.rooms.values():
+            for nid in room.npcs:
+                seen[nid] += 1
+                iid = f"{nid}#{seen[nid]}"
+                self.mobs[iid] = spawn(world, nid, iid, room.id)
+        self.ground: dict[str, dict[str, int]] = {
+            rid: dict(Counter(r.items)) for rid, r in world.rooms.items()}
+        self.fighting: list[str] = []      # iids of mobs fighting the player
+        self.last_room = player.room       # where fleeing runs back to
+        self.med_gain = 0
+        self.out: list[Msg] = []
+
+    # ---------- entry points ----------
+
+    def do(self, line: str) -> list[Msg]:
+        """Run one command line and return what the player sees."""
+        self.out = []
+        verb, args = parse(line)
+        if verb is None:
+            self.say("什么？输入「帮助」查看可用的命令。", "warn")
+        else:
+            if self.player.meditating and verb not in PASSIVE:
+                skills.stop_meditation(self)
+            COMMANDS[verb](self, args)
+        return self._flush()
+
+    def tick(self) -> list[Msg]:
+        """Advance the world by one beat (one second in the UI)."""
+        self.out = []
+        p = self.player
+        if self.fighting:
+            combat.run_round(self)
+        else:
+            p.hp = min(p.max_hp, p.hp + max(1, p.max_hp // 25))
+            p.jing = min(p.max_jing, p.jing + max(1, p.max_jing // 15))
+        if p.meditating:
+            skills.meditate_tick(self)
+        for actor in [p, *self.mobs.values()]:
+            actor.cooldowns = {k: v - 1 for k, v in actor.cooldowns.items() if v > 1}
+        for m in self.mobs.values():
+            if not m.alive:
+                m.respawn_in -= 1
+                if m.respawn_in <= 0:
+                    self._respawn(m)
+            elif m.iid not in self.fighting:
+                m.hp, m.neili, m.stun = m.max_hp, m.max_neili, 0
+        return self._flush()
+
+    # ---------- helpers ----------
+
+    def say(self, text: str, kind: str = "info") -> None:
+        self.out.append(Msg(text, kind))
+
+    def _flush(self) -> list[Msg]:
+        out, self.out = self.out, []
+        return out
+
+    @property
+    def room(self):
+        return self.world.rooms[self.player.room]
+
+    def mobs_here(self) -> list[Mob]:
+        return [m for m in self.mobs.values() if m.alive and m.room == self.player.room]
+
+    def ground_here(self) -> dict[str, int]:
+        return self.ground.setdefault(self.player.room, {})
+
+    def find_mob(self, token: str) -> Mob | None:
+        here = self.mobs_here()
+        for m in here:
+            if token in (m.iid, m.npc.id, m.name):
+                return m
+        return next((m for m in here if token and token in m.name), None)
+
+    def find_item(self, counts: dict[str, int], token: str) -> Item | None:
+        items = [self.world.items[i] for i, n in counts.items() if n > 0]
+        for it in items:
+            if token in (it.id, it.name):
+                return it
+        return next((it for it in items if token and token in it.name), None)
+
+    def find_skill(self, token: str) -> Skill | None:
+        for s in self.world.skills.values():
+            if token in (s.id, s.name):
+                return s
+        return None
+
+    def add_item(self, item_id: str, n: int = 1) -> None:
+        inv = self.player.inventory
+        inv[item_id] = inv.get(item_id, 0) + n
+
+    def remove_item(self, item_id: str, n: int = 1) -> None:
+        p = self.player
+        p.inventory[item_id] -= n
+        if p.inventory[item_id] <= 0:
+            del p.inventory[item_id]
+            if p.weapon == item_id:
+                p.weapon = ""
+            if p.armor == item_id:
+                p.armor = ""
+
+    def need_target(self, args: list[str], verb: str) -> Mob | None:
+        if not args:
+            self.say(f"你要{verb}谁？", "warn")
+            return None
+        m = self.find_mob(" ".join(args))
+        if m is None:
+            self.say("这里没有这个人。", "warn")
+        return m
+
+    def condition(self, a) -> str:
+        r = a.hp / max(1, a.max_hp)
+        if r > 0.9:
+            return "看起来气血充盈，并没有受伤。"
+        if r > 0.6:
+            return "似乎受了点轻伤，不过并不碍事。"
+        if r > 0.3:
+            return "受伤不轻，脚步有些踉跄。"
+        return "已经奄奄一息，命在旦夕了！"
+
+    def describe_mob(self, m: Mob) -> str:
+        n = m.npc
+        title = f"{n.title}「{m.name}」" if n.title else m.name
+        lines = [title, n.desc, m.name + self.condition(m)]
+        if n.can_fight:
+            lines.append(combat.compare(self, m))
+        return "\n".join(x for x in lines if x)
+
+    def describe_item(self, it: Item) -> str:
+        w = self.world
+        lines = [it.name, it.desc]
+        if it.kind == "weapon":
+            lines.append(f"兵器 · {w.skill_types.get(it.skill_type, '')} · 伤害 +{it.damage}")
+        elif it.kind == "armor":
+            lines.append(f"护具 · 防御 +{it.defense}")
+        elif it.kind == "drug":
+            effects = [f"气血 +{it.hp}" if it.hp else "", f"内力 +{it.neili}" if it.neili else ""]
+            lines.append("药品 · " + "，".join(e for e in effects if e))
+        elif it.kind == "book":
+            sk = w.skills[it.skill]
+            lines.append(f"秘籍 · 可研读「{sk.name}」至 {it.cap} 级")
+        if it.value:
+            lines.append(f"价值 {it.value} 两银子")
+        return "\n".join(x for x in lines if x)
+
+    def _respawn(self, m: Mob) -> None:
+        fresh = spawn(self.world, m.npc.id, m.iid, m.room)
+        self.mobs[m.iid] = fresh
+        if fresh.room == self.player.room:
+            self.say(f"{fresh.name}走了过来。", "dim")
+            combat.on_enter(self, [fresh])
+
+
+# ---------- moving and looking ----------
+
+@command("go", "走", help="朝某个方向走，例如「北」「n」「go north」")
+def go(g: Game, args: list[str]) -> None:
+    d = DIR_ALIASES.get(args[0].lower()) if args else None
+    if g.fighting:
+        g.say("你正在战斗中，脱不开身！想走就先「逃跑」。", "warn")
+        return
+    if d is None or d not in g.room.exits:
+        g.say("这个方向没有路。", "warn")
+        return
+    g.last_room, g.player.room = g.player.room, g.room.exits[d]
+    g.say(f"你往{DIRECTIONS[d]}走去，来到了「{g.room.name}」。", "room")
+    combat.on_enter(g, g.mobs_here())
+
+
+@command("look", "l", "看", "观察", "查看", help="观察四周，或「看 某人/某物」", passive=True)
+def look(g: Game, args: list[str]) -> None:
+    if not args:
+        r = g.room
+        g.say(f"【{r.name}】{r.area and ' · ' + r.area}", "room")
+        g.say(r.desc)
+        exits = "、".join(f"{DIRECTIONS[d]}（{g.world.rooms[dest].name}）" for d, dest in r.exits.items())
+        g.say(f"出口：{exits or '无'}", "dim")
+        if (people := g.mobs_here()):
+            g.say("这里有：" + "、".join(m.name for m in people), "dim")
+        if (things := g.ground_here()):
+            g.say("地上有：" + "、".join(_with_count(g.world.items[i].name, n) for i, n in things.items()), "dim")
+        return
+    token = " ".join(args)
+    if (m := g.find_mob(token)):
+        g.say(g.describe_mob(m))
+    elif (it := g.find_item(g.player.inventory, token) or g.find_item(g.ground_here(), token)):
+        g.say(g.describe_item(it))
+    else:
+        g.say("你要看什么？", "warn")
+
+
+def _with_count(name: str, n: int) -> str:
+    return name if n == 1 else f"{name}×{n}"
+
+
+@command("score", "hp", "状态", help="查看自己的状态", passive=True)
+def score(g: Game, args: list[str]) -> None:
+    p, w = g.player, g.world
+    sect = w.sects.get(p.sect, "无门无派")
+    g.say(f"{p.name}  {sect}" + (f"  师父：{w.npcs[p.master].name}" if p.master else ""), "room")
+    g.say("  ".join(f"{label} {p.attrs[a]}" for a, label in ATTRS.items()))
+    g.say(f"气血 {p.hp}/{p.max_hp}  内力 {p.neili}/{p.max_neili}  精神 {p.jing}/{p.max_jing}")
+    g.say(f"经验 {p.exp}  潜能 {p.pot}  银两 {p.money}")
+
+
+@command("help", "帮助", "?", help="显示这份命令列表", passive=True)
+def help_(g: Game, args: list[str]) -> None:
+    g.say("可用的命令（也可以直接用鼠标点击房间里的出口、人物和物品）：", "room")
+    for names, text in HELP:
+        g.say(f"  {names} — {text}", "dim")
+
+
+@command("save", "存档", help="保存进度", passive=True)
+def save(g: Game, args: list[str]) -> None:
+    if g.save_path is None:
+        g.say("没有设置存档位置。", "warn")
+        return
+    save_player(g.player, g.save_path)
+    g.say("进度已保存。", "gain")
+
+
+# ---------- items ----------
+
+@command("inventory", "i", "背包", help="查看随身物品", passive=True)
+def inventory(g: Game, args: list[str]) -> None:
+    p = g.player
+    g.say(f"你身上带着 {p.money} 两银子，以及：", "room")
+    if not p.inventory:
+        g.say("  什么都没有。", "dim")
+    for iid, n in p.inventory.items():
+        mark = "（已装备）" if iid in (p.weapon, p.armor) else ""
+        g.say(f"  {_with_count(g.world.items[iid].name, n)}{mark}")
+
+
+@command("get", "take", "拿", "捡", "拾取", help="捡起地上的东西，「捡 all」全部捡起")
+def get(g: Game, args: list[str]) -> None:
+    here = g.ground_here()
+    targets = [g.world.items[i] for i in here] if args == ["all"] else \
+        [it] if args and (it := g.find_item(here, " ".join(args))) else []
+    if not targets:
+        g.say("地上没有这样东西。", "warn")
+        return
+    for it in targets:
+        n = here.pop(it.id)
+        g.add_item(it.id, n)
+        g.say(f"你捡起了{_with_count(it.name, n)}。")
+
+
+@command("drop", "丢", "丢弃", help="丢下身上的东西")
+def drop(g: Game, args: list[str]) -> None:
+    it = g.find_item(g.player.inventory, " ".join(args)) if args else None
+    if it is None:
+        g.say("你身上没有这样东西。", "warn")
+        return
+    g.remove_item(it.id)
+    here = g.ground_here()
+    here[it.id] = here.get(it.id, 0) + 1
+    g.say(f"你丢下了{it.name}。")
+
+
+@command("wield", "equip", "wear", "装备", "穿", help="装备兵器或护具")
+def wield(g: Game, args: list[str]) -> None:
+    p = g.player
+    it = g.find_item(p.inventory, " ".join(args)) if args else None
+    if it is None or it.kind not in ("weapon", "armor"):
+        g.say("你身上没有可以装备的这样东西。", "warn")
+        return
+    if it.kind == "weapon":
+        p.weapon = it.id
+        g.say(f"你把{it.name}握在手中。")
+    else:
+        p.armor = it.id
+        g.say(f"你穿上了{it.name}。")
+
+
+@command("unwield", "unequip", "卸下", "脱", help="卸下兵器或护具")
+def unwield(g: Game, args: list[str]) -> None:
+    p = g.player
+    it = g.find_item(p.inventory, " ".join(args)) if args else None
+    if it is None or it.id not in (p.weapon, p.armor):
+        g.say("你并没有装备这样东西。", "warn")
+        return
+    if p.weapon == it.id:
+        p.weapon = ""
+    else:
+        p.armor = ""
+    g.say(f"你卸下了{it.name}。")
+
+
+@command("eat", "use", "服用", "吃", "喝", "用", help="服用药品或食物")
+def eat(g: Game, args: list[str]) -> None:
+    p = g.player
+    it = g.find_item(p.inventory, " ".join(args)) if args else None
+    if it is None or it.kind != "drug":
+        g.say("你身上没有能吃的这样东西。", "warn")
+        return
+    g.remove_item(it.id)
+    hp, neili = min(it.hp, p.max_hp - p.hp), min(it.neili, max(0, p.max_neili - p.neili))
+    p.hp += hp
+    p.neili += neili
+    gains = [f"气血 +{hp}" if hp else "", f"内力 +{neili}" if neili else ""]
+    g.say(f"你服下{it.name}，" + ("，".join(x for x in gains if x) or "可惜没什么效果") + "。", "gain")
+
+
+# ---------- trading ----------
+
+def _vendor(g: Game, args: list[str]):
+    sellers = [m for m in g.mobs_here() if m.npc.sells]
+    return sellers[0] if sellers else None
+
+
+@command("list", "货物", "买什么", help="看看店里卖什么", passive=True)
+def list_(g: Game, args: list[str]) -> None:
+    v = _vendor(g, args)
+    if v is None:
+        g.say("这里没有人做买卖。", "warn")
+        return
+    g.say(f"{v.name}的货物：", "room")
+    for iid in v.npc.sells:
+        it = g.world.items[iid]
+        g.say(f"  {it.name}  {it.value} 两")
+
+
+@command("buy", "买", help="买东西，例如「买 金创药 3」")
+def buy(g: Game, args: list[str]) -> None:
+    v = _vendor(g, args)
+    if v is None:
+        g.say("这里没有人做买卖。", "warn")
+        return
+    n, args = split_count(args)
+    it = g.find_item({i: 1 for i in v.npc.sells}, " ".join(args)) if args else None
+    if it is None:
+        g.say(f"{v.name}说道：「小店没有这样东西。」", "say")
+        return
+    cost = it.value * n
+    if g.player.money < cost:
+        g.say(f"{v.name}说道：「客官，您的银子不够啊。」", "say")
+        return
+    g.player.money -= cost
+    g.add_item(it.id, n)
+    g.say(f"你花 {cost} 两银子买下了{_with_count(it.name, n)}。")
+
+
+@command("sell", "卖", help="把东西卖给店家")
+def sell(g: Game, args: list[str]) -> None:
+    v = _vendor(g, args)
+    if v is None:
+        g.say("这里没有人做买卖。", "warn")
+        return
+    n, args = split_count(args)
+    it = g.find_item(g.player.inventory, " ".join(args)) if args else None
+    if it is None:
+        g.say("你身上没有这样东西。", "warn")
+        return
+    if not it.value:
+        g.say(f"{v.name}摆摆手：「这东西小店可不敢收。」", "say")
+        return
+    n = min(n, g.player.inventory[it.id])
+    price = max(1, it.value // 2) * n
+    g.remove_item(it.id, n)
+    g.player.money += price
+    g.say(f"你把{_with_count(it.name, n)}卖了 {price} 两银子。")
+
+
+# ---------- talking ----------
+
+@command("talk", "交谈", "聊", help="和某人聊聊")
+def talk(g: Game, args: list[str]) -> None:
+    if not (m := g.need_target(args, "和谁聊")):
+        return
+    if not m.npc.talk:
+        g.say(f"{m.name}没有理你。", "dim")
+        return
+    g.say(f"{m.name}说道：「{g.rng.choice(m.npc.talk)}」", "say")
+
+
+@command("ask", "问", "询问", help="向某人打听，例如「问 店小二 山贼」")
+def ask(g: Game, args: list[str]) -> None:
+    if len(args) >= 3 and args[1] == "about":
+        args = [args[0], *args[2:]]
+    if len(args) < 2:
+        g.say("你要问谁什么事？例如：问 店小二 山贼", "warn")
+        return
+    m = g.find_mob(args[0])
+    if m is None:
+        g.say("这里没有这个人。", "warn")
+        return
+    topic = " ".join(args[1:])
+    answer = m.npc.ask.get(topic)
+    g.say(f"你向{m.name}打听「{topic}」的消息。", "dim")
+    g.say(f"{m.name}说道：「{answer}」" if answer else f"{m.name}摇摇头：「这个我可不清楚。」", "say")
+
+
+# Imported last so the general commands come first in the help list.
+from . import combat, skills  # noqa: E402

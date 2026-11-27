@@ -1,0 +1,331 @@
+"""Martial arts: effective levels, learning, practice, enabling, apprenticeship, meditation.
+
+All tuning numbers are at the top of this file.
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from .commands import command, split_count
+from .model import Actor, Player, Skill, World
+
+if TYPE_CHECKING:
+    from .game import Game
+
+UNARMED = "unarmed"
+LEARN_JING = 5          # 精神 per lesson / per reading
+LEARN_POT = 1           # 潜能 per lesson / per reading
+PRACTICE_JING = 5
+PRACTICE_NEILI = 5
+MAX_REPEAT = 50
+
+
+def need_points(level: int) -> int:
+    """Progress needed to go from `level` to `level + 1`."""
+    return 5 + level * level // 4
+
+
+def exp_cap(exp: int) -> int:
+    """Highest skill level the player's experience can support (integer cube root of exp*10)."""
+    v = exp * 10
+    n = round(v ** (1 / 3))
+    while n ** 3 > v:
+        n -= 1
+    while (n + 1) ** 3 <= v:
+        n += 1
+    return max(10, n)
+
+
+def learn_gain(p: Player, rng) -> int:
+    return 6 + p.attrs["int"] // 2 + rng.randint(0, 4)
+
+
+def eff(world: World, a: Actor, type_: str) -> int:
+    """Effective level for a skill type: enabled special skill + half the basic skill."""
+    basic = a.skills.get(world.basics.get(type_, ""), 0)
+    special = a.enabled.get(type_)
+    return a.skills.get(special, 0) + basic // 2 if special else basic // 2
+
+
+def neili_cap(world: World, a: Actor) -> int:
+    return eff(world, a, "force") * 10
+
+
+def attack_type(world: World, a: Actor) -> str:
+    return world.items[a.weapon].skill_type if a.weapon else UNARMED
+
+
+def active_skill(world: World, a: Actor, type_: str) -> Skill:
+    return world.skills[a.enabled.get(type_) or world.basics[type_]]
+
+
+def refresh(world: World, p: Player) -> None:
+    """Recompute the derived maxima after attributes or skills change."""
+    p.max_hp = 60 + p.attrs["con"] * 6 + eff(world, p, "force") * 6
+    p.max_jing = 40 + p.attrs["int"] * 3
+    p.hp, p.jing = min(p.hp, p.max_hp), min(p.jing, p.max_jing)
+
+
+def improve(g: Game, skill: Skill, points: int) -> bool:
+    """Add progress to a skill; return True if it gained a level."""
+    p = g.player
+    lv = p.skills.get(skill.id, 0)
+    total = p.points.get(skill.id, 0) + points
+    up = False
+    while total >= need_points(lv):
+        total -= need_points(lv)
+        lv += 1
+        up = True
+    p.skills[skill.id], p.points[skill.id] = lv, total
+    if up:
+        refresh(g.world, p)
+    return up
+
+
+def _count(args: list[str]) -> tuple[int, str]:
+    n, rest = split_count(args, MAX_REPEAT)
+    return n, " ".join(rest)
+
+
+def _study(g: Game, skill: Skill, times: int, limit: int, limit_text: str, money: int = 0) -> tuple[int, str]:
+    """Shared loop for learning from a teacher and reading a manual."""
+    p = g.player
+    done = 0
+    for _ in range(times):
+        lv = p.skills.get(skill.id, 0)
+        if lv >= limit:
+            reason = limit_text
+        elif lv >= exp_cap(p.exp):
+            reason = "你的实战经验不足，再学下去也领悟不了，先去江湖上历练历练吧。"
+        elif p.jing < LEARN_JING:
+            reason = "你精神不济，先歇一歇再学吧。"
+        elif p.pot < LEARN_POT:
+            reason = "你的潜能已经用完了，去江湖上多打几架，自然会有新的体会。"
+        elif p.money < money:
+            reason = "你身上的银两不够付学费了。"
+        else:
+            reason = ""
+        if reason:
+            return done, reason
+        p.jing -= LEARN_JING
+        p.pot -= LEARN_POT
+        p.money -= money
+        improve(g, skill, learn_gain(p, g.rng))
+        done += 1
+    return done, ""
+
+
+def _level_text(p: Player, skill: Skill) -> str:
+    return f"「{skill.name}」现在是 {p.skills.get(skill.id, 0)} 级。"
+
+
+@command("learn", "学", "学习", "请教", help="向师父或教头学武功，例如「学 基本剑法 10」")
+def learn(g: Game, args: list[str]) -> None:
+    p = g.player
+    times, name = _count(args)
+    skill = g.find_skill(name)
+    if skill is None:
+        g.say("学什么？例如：学 基本剑法 10", "warn")
+        return
+    teachers = [m for m in g.mobs_here() if skill.id in m.npc.teaches]
+    if not teachers:
+        g.say(f"这里没有人能教你「{skill.name}」。", "warn")
+        return
+    t = teachers[0]
+    if t.npc.sect and p.sect != t.npc.sect:
+        g.say(f"{t.name}摇头道：「你并非本门弟子，本门功夫不能外传。」", "say")
+        return
+    before = p.skills.get(skill.id, 0)
+    done, reason = _study(g, skill, times, t.skills.get(skill.id, 0),
+                          f"{t.name}的「{skill.name}」你已学得差不多了，往后要靠自己领悟。", t.npc.price)
+    if done:
+        fee = f"付了 {done * t.npc.price} 两学费，" if t.npc.price else ""
+        g.say(f"你向{t.name}请教了 {done} 次「{skill.name}」，{fee}" + _level_text(p, skill),
+              "gain" if p.skills[skill.id] > before else "info")
+    if reason:
+        g.say(reason, "warn")
+
+
+@command("read", "study", "研读", "读", help="研读秘籍，例如「研读 刀谱 10」")
+def read(g: Game, args: list[str]) -> None:
+    p = g.player
+    times, name = _count(args)
+    book = g.find_item(p.inventory, name) if name else None
+    if book is None or book.kind != "book":
+        g.say("你身上没有这样的秘籍。", "warn")
+        return
+    skill = g.world.skills[book.skill]
+    before = p.skills.get(skill.id, 0)
+    done, reason = _study(g, skill, times, book.cap, f"《{book.name}》上的东西你都已经领会了。")
+    if done:
+        g.say(f"你翻开{book.name}研读了 {done} 遍。" + _level_text(p, skill),
+              "gain" if p.skills[skill.id] > before else "info")
+    if reason:
+        g.say(reason, "warn")
+
+
+def resolve_skill(g: Game, token: str) -> Skill | None:
+    """A skill by id/name, or the skill enabled for a type given by id/name."""
+    w, p = g.world, g.player
+    for t, label in w.skill_types.items():
+        if token in (t, label) and t in p.enabled:
+            return w.skills[p.enabled[t]]
+    return g.find_skill(token)
+
+
+@command("practice", "练", "练习", help="练习已激发的门派武功，例如「练 云岫剑法 10」")
+def practice(g: Game, args: list[str]) -> None:
+    p, w = g.player, g.world
+    times, name = _count(args)
+    skill = resolve_skill(g, name)
+    if skill is None or skill.id not in p.skills:
+        g.say("你不会这门武功。", "warn")
+        return
+    if skill.basic:
+        g.say("基本功夫只能向人请教，自己埋头苦练是练不出来的。", "warn")
+        return
+    types = [t for t, s in p.enabled.items() if s == skill.id]
+    if not types:
+        g.say(f"你得先把「{skill.name}」激发了才能练习。", "warn")
+        return
+    basic = w.skills[w.basics[types[0]]]
+    basic_lv = p.skills.get(basic.id, 0)
+    before, done, reason = p.skills[skill.id], 0, ""
+    for _ in range(times):
+        lv = p.skills[skill.id]
+        if lv >= basic_lv:
+            reason = f"你的「{basic.name}」火候不够，再练「{skill.name}」也难有进境。"
+        elif lv >= exp_cap(p.exp):
+            reason = "你的实战经验不足，练来练去总是不得要领。"
+        elif p.jing < PRACTICE_JING:
+            reason = "你精神不济，练不下去了。"
+        elif p.neili < PRACTICE_NEILI:
+            reason = "你的内力不够，练不下去了。打坐可以恢复内力。"
+        if reason:
+            break
+        p.jing -= PRACTICE_JING
+        p.neili -= PRACTICE_NEILI
+        improve(g, skill, 2 + basic_lv // 4 + g.rng.randint(0, 2))
+        done += 1
+    if done:
+        g.say(f"你把「{skill.name}」练了 {done} 遍。" + _level_text(p, skill),
+              "gain" if p.skills[skill.id] > before else "info")
+    if reason:
+        g.say(reason, "warn")
+
+
+@command("enable", "激发", "jifa", help="把门派武功激发到基本功夫上，例如「激发 剑法 云岫剑法」；「激发」查看当前")
+def enable(g: Game, args: list[str]) -> None:
+    p, w = g.player, g.world
+    if not args:
+        g.say("你目前激发的武功：", "room")
+        for t, label in w.skill_types.items():
+            name = w.skills[p.enabled[t]].name if t in p.enabled else "（无）"
+            g.say(f"  {label}：{name}  有效 {eff(w, p, t)} 级")
+        return
+    type_ = next((t for t, label in w.skill_types.items() if args[0] in (t, label)), None)
+    rest = " ".join(args[1:]) if type_ else " ".join(args)
+    if type_ and rest in ("none", "无", "取消"):
+        p.enabled.pop(type_, None)
+        refresh(w, p)
+        g.say(f"你不再激发任何{w.skill_types[type_]}。")
+        return
+    skill = g.find_skill(rest)
+    if skill is None or skill.id not in p.skills:
+        g.say("你不会这门武功。", "warn")
+        return
+    if skill.basic:
+        g.say("基本功夫不需要激发。", "warn")
+        return
+    types = [type_] if type_ else skill.types
+    if type_ and type_ not in skill.types:
+        g.say(f"「{skill.name}」不能当作{w.skill_types[type_]}使用。", "warn")
+        return
+    for t in types:
+        p.enabled[t] = skill.id
+    refresh(w, p)
+    g.say(f"你以「{skill.name}」作为" + "、".join(w.skill_types[t] for t in types) + "。")
+
+
+@command("skills", "sk", "武功", help="查看自己会的武功", passive=True)
+def skills_(g: Game, args: list[str]) -> None:
+    p, w = g.player, g.world
+    if not p.skills:
+        g.say("你还什么武功都不会。", "dim")
+        return
+    g.say("你会的武功：", "room")
+    for sid, lv in p.skills.items():
+        s = w.skills[sid]
+        used = [w.skill_types[t] for t, x in p.enabled.items() if x == sid]
+        mark = f"（激发为{'、'.join(used)}）" if used else ""
+        g.say(f"  {s.name} {lv} 级  进度 {p.points.get(sid, 0)}/{need_points(lv)}{mark}")
+
+
+@command("apprentice", "拜师", "bai", help="拜某人为师")
+def apprentice(g: Game, args: list[str]) -> None:
+    p, w = g.player, g.world
+    if not (m := g.need_target(args, "拜")):
+        return
+    n = m.npc
+    if not n.master:
+        g.say(f"{m.name}连连摆手：「不敢当，不敢当。」", "say")
+        return
+    if p.sect == n.sect:
+        g.say(f"你已经是{w.sects[n.sect]}的弟子了。", "warn")
+        return
+    if p.sect:
+        g.say(f"你已是{w.sects[p.sect]}弟子，岂可另投他门？", "warn")
+        return
+    if n.requires_item and n.requires_item not in p.inventory:
+        g.say(f"{m.name}说道：「{n.refuse_text or '你与本门无缘，请回吧。'}」", "say")
+        return
+    if n.requires_item:
+        g.remove_item(n.requires_item)
+        g.say(f"你恭恭敬敬地把{w.items[n.requires_item].name}呈给{m.name}。")
+    p.sect, p.master = n.sect, n.id
+    if n.accept_text:
+        g.say(f"{m.name}说道：「{n.accept_text}」", "say")
+    g.say(f"恭喜你成为{w.sects[n.sect]}弟子，师父是{m.name}！", "gain")
+    if n.gift:
+        g.add_item(n.gift)
+        g.say(f"{m.name}送给你一件{w.items[n.gift].name}。", "gain")
+
+
+@command("meditate", "打坐", "dazuo", help="打坐运功，恢复内力并慢慢提高内力上限")
+def meditate(g: Game, args: list[str]) -> None:
+    p, w = g.player, g.world
+    if g.fighting:
+        g.say("战斗中怎能打坐！", "warn")
+        return
+    cap = neili_cap(w, p)
+    if cap <= 0:
+        g.say("你还不会内功，打坐也只是枯坐而已。先去学点「基本内功」吧。", "warn")
+        return
+    if p.neili >= p.max_neili >= cap:
+        g.say("你的内力已满，内功修为也到了瓶颈。", "warn")
+        return
+    p.meditating = True
+    g.med_gain = 0
+    g.say("你盘膝坐下，闭目调息，运起内功……", "dim")
+
+
+def meditate_tick(g: Game) -> None:
+    p = g.player
+    cap = neili_cap(g.world, p)
+    p.neili += 3 + eff(g.world, p, "force") // 4
+    if p.neili > p.max_neili:
+        if p.max_neili < cap:
+            gain = min(cap - p.max_neili, 1 + eff(g.world, p, "force") // 10)
+            p.max_neili += gain
+            g.med_gain += gain
+        p.neili = p.max_neili
+        if p.max_neili >= cap:
+            stop_meditation(g, "你的内功修为已到瓶颈，再坐下去也没有长进了。")
+
+
+def stop_meditation(g: Game, reason: str = "") -> None:
+    g.player.meditating = False
+    gain = f"内力上限增加了 {g.med_gain} 点。" if g.med_gain else ""
+    g.say(f"{reason}你缓缓收功，站了起来。{gain}", "gain" if gain else "dim")
+    g.med_gain = 0

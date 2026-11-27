@@ -1,0 +1,98 @@
+[bamboo_sword]
+name = "竹剑"
+kind = "weapon"
+desc = "一柄削得光溜溜的竹剑，武馆里练招用的。"
+skill_type = "sword"
+damage = 3
+value = 4
+
+[iron_sword]
+name = "铁剑"
+kind = "weapon"
+desc = "张铁匠打的长剑，剑身厚重，胜在结实。"
+skill_type = "sword"
+damage = 8
+value = 30
+
+[steel_blade]
+name = "钢刀"
+kind = "weapon"
+desc = "一把背厚刃薄的钢刀，刀口有几处缺口。"
+skill_type = "blade"
+damage = 9
+value = 30
+
+[qingfeng_sword]
+name = "青锋剑"
+kind = "weapon"
+desc = "云岫剑派弟子的佩剑，剑身如一泓秋水，剑柄上缠着青色丝绦。"
+skill_type = "sword"
+damage = 16
+
+[leather_armor]
+name = "皮甲"
+kind = "armor"
+desc = "用牛皮缝制的护甲，能挡住寻常的拳脚和刀剑。"
+defense = 4
+value = 40
+
+[tiger_vest]
+name = "虎皮背心"
+kind = "armor"
+desc = "一件用整张虎皮做成的背心，坚韧异常。"
+defense = 8
+value = 60
+
+[baozi]
+name = "肉包子"
+kind = "drug"
+desc = "醉月客栈的招牌肉包子，皮薄馅大，还冒着热气。"
+hp = 25
+value = 1
+
+[jinchuang]
+name = "金创药"
+kind = "drug"
+desc = "回春堂配的金创药，治刀剑外伤最是灵验。"
+hp = 70
+value = 12
+
+[huiqi]
+name = "回气丹"
+kind = "drug"
+desc = "一粒褐色的药丸，服下后能补充内力。"
+neili = 60
+value = 25
+
+[wild_fruit]
+name = "野果"
+kind = "drug"
+desc = "山上长的野果，又酸又甜，吃了能解乏。"
+hp = 30
+value = 2
+
+[wolf_pelt]
+name = "狼皮"
+kind = "misc"
+desc = "一张灰色的狼皮，毛色还算完整，能卖几个钱。"
+value = 10
+
+[token]
+name = "云岫令"
+kind = "misc"
+desc = "一面青玉令牌，正面刻着「云岫」二字，背面是一朵祥云。看来是云岫剑派的信物。"
+
+[blade_manual]
+name = "刀谱"
+kind = "book"
+desc = "一本卷了边的刀谱，画着些劈砍的姿势，旁边还有歪歪扭扭的批注。"
+skill = "basic_blade"
+cap = 25
+value = 20
+
+[tuxue_scroll]
+name = "踏雪步残卷"
+kind = "book"
+desc = "一卷残破的绢帛，记载着云岫剑派的轻功「踏雪步」，只剩前面几页。"
+skill = "tuxue_step"
+cap = 20

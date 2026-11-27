@@ -1,0 +1,115 @@
+# 青石镇
+
+[inn]
+name = "醉月客栈"
+area = "青石镇"
+desc = "镇上唯一的客栈，楼下是饭堂，几张方桌坐满了天南地北的客人。柜台后挂着一块乌木招牌，墨迹已有些斑驳。空气里飘着酒香和肉包子的热气。"
+exits = { east = "street_w" }
+npcs = ["xiaoer", "old_escort"]
+
+[street_w]
+name = "青石街"
+area = "青石镇"
+desc = "一条青石板铺成的长街，被往来的车马磨得发亮。西边是醉月客栈，北边传来阵阵呼喝声，那是镇远武馆。往南便是镇口。"
+exits = { west = "inn", north = "wuguan", east = "street_e", south = "town_gate" }
+
+[wuguan]
+name = "镇远武馆"
+area = "青石镇"
+desc = "宽敞的院子里立着几根木桩，墙边的兵器架上插着刀枪棍棒。几个年轻人正扎着马步，汗水顺着脸颊往下淌。"
+exits = { south = "street_w" }
+npcs = ["coach"]
+items = ["bamboo_sword"]
+
+[street_e]
+name = "青石街东"
+area = "青石镇"
+desc = "长街的东段，比西段清静些。北边一家药铺挂着「回春堂」的匾额，南边叮叮当当响个不停，是一家铁匠铺。"
+exits = { west = "street_w", north = "pharmacy", south = "smithy" }
+
+[pharmacy]
+name = "回春堂"
+area = "青石镇"
+desc = "一排排药柜直顶到房梁，每个小抽屉上都贴着药名。屋里弥漫着一股苦涩的药香。"
+exits = { south = "street_e" }
+npcs = ["doctor"]
+
+[smithy]
+name = "张记铁匠铺"
+area = "青石镇"
+desc = "炉火烧得正旺，铁砧上火星四溅。墙上挂着新打好的刀剑和几件皮甲。"
+exits = { north = "street_e" }
+npcs = ["smith"]
+
+[town_gate]
+name = "青石镇口"
+area = "青石镇"
+desc = "镇口立着一棵老槐树，树下贴着几张褪了色的告示，其中一张写着：「虎头寨贼人出没，过往客商结伴而行」。往南出镇就是官道。"
+exits = { north = "street_w", south = "wild_road" }
+npcs = ["guard"]
+
+# 野外
+
+[wild_road]
+name = "官道"
+area = "野外"
+desc = "黄土官道向远方延伸，路边野草丛生，不时有野兔窜过。西边是一片松林，南边乱石嶙峋，东边隐约可见云岫山的青影。"
+exits = { north = "town_gate", west = "pine_forest", south = "rock_slope", east = "mountain_foot" }
+npcs = ["rabbit", "rabbit"]
+
+[pine_forest]
+name = "松林"
+area = "野外"
+desc = "高大的松树遮天蔽日，林中光线昏暗，脚下松针厚厚一层。远处传来几声狼嚎，让人心里发毛。"
+exits = { east = "wild_road" }
+npcs = ["wolf", "wolf"]
+
+[rock_slope]
+name = "乱石坡"
+area = "野外"
+desc = "坡上到处是大大小小的乱石，正是藏人设伏的好地方。石缝里插着一面破旧的小旗，上面画着一个虎头。"
+exits = { north = "wild_road", south = "bandit_camp" }
+npcs = ["bandit"]
+
+[bandit_camp]
+name = "虎头寨"
+area = "野外"
+desc = "几间草草搭成的木屋围成一圈，正中一座聚义厅，门口两根木柱上各绑着一张虎皮。地上散落着酒坛和啃剩的骨头。"
+exits = { north = "rock_slope" }
+npcs = ["bandit_chief"]
+
+# 云岫山
+
+[mountain_foot]
+name = "云岫山脚"
+area = "云岫山"
+desc = "抬头望去，云岫山峰峦叠翠，山腰以上终年云雾缭绕。一条石阶蜿蜒而上，消失在云雾之中。"
+exits = { west = "wild_road", up = "stone_steps" }
+
+[stone_steps]
+name = "十八盘"
+area = "云岫山"
+desc = "石阶陡峭，一盘接着一盘。两旁古木参天，几只灵猴在树间跳来跳去，好奇地打量着你。"
+exits = { down = "mountain_foot", up = "mountain_gate" }
+npcs = ["monkey"]
+
+[mountain_gate]
+name = "云岫山门"
+area = "云岫山"
+desc = "一座青石牌坊横跨山道，上书「云岫」两个大字，笔力遒劲。牌坊后是一片开阔的平台。"
+exits = { down = "stone_steps", north = "sword_yard" }
+npcs = ["gate_disciple"]
+
+[sword_yard]
+name = "练剑坪"
+area = "云岫山"
+desc = "青石铺就的平台，四周云海翻涌。十几名弟子正在练剑，剑光闪动，衣袂飘飘。"
+exits = { south = "mountain_gate", north = "main_hall" }
+npcs = ["senior"]
+
+[main_hall]
+name = "云岫殿"
+area = "云岫山"
+desc = "大殿古朴庄严，正中挂着一幅山水长卷，画的正是云岫山。殿内香烟袅袅，一片静谧。"
+exits = { south = "sword_yard" }
+npcs = ["master"]
