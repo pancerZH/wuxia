@@ -37,8 +37,15 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     from .ui.app import WuxiaApp
-    WuxiaApp(world, args.save or default_save(args.world), new=args.new).run()
-    return 0
+    save = args.save or default_save(args.world)
+    app = WuxiaApp(world, save, new=args.new)
+    try:
+        app.run()
+    finally:
+        app.autosave()          # also when the app stopped on an error
+    if app.return_code:
+        print(f"游戏出错退出了。进度已自动保存在 {save}，重新运行 wuxia 即可接着玩。", file=sys.stderr)
+    return app.return_code or 0
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@ uv run wuxia --new      # 重新创建角色
 uv run wuxia check      # 校验世界数据包
 ```
 
-存档默认在 `~/.local/share/wuxia/<世界名>.save.json`，`--save PATH` 可以改。`Ctrl+Q` 存档并退出。
+存档默认在 `~/.local/share/wuxia/<世界名>.save.json`，`--save PATH` 可以改。进度会自动保存：每个操作之后、每 10 秒、退出时，以及程序出错退出时都会存一次。存档只记角色本身，世界（怪物、地上的东西）每次重新开始。
 
 ## 怎么玩
 

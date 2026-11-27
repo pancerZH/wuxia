@@ -6,8 +6,8 @@ from pathlib import Path
 from textual.widgets import Button, Input
 
 from wuxia.engine import new_player
-from wuxia.engine.save import save_player
-from wuxia.ui.app import WuxiaApp
+from wuxia.engine.save import load_player, save_player
+from wuxia.ui.app import AUTOSAVE_TICKS, WuxiaApp
 from wuxia.ui.screens import CreateScreen, MenuScreen
 from wuxia.ui.widgets import RoomView
 
@@ -65,6 +65,7 @@ class UITest(unittest.IsolatedAsyncioTestCase):
             await pilot.pause()
             self.assertEqual(app.game.player.name, "萧逸")
             self.assertEqual(app.query_one(RoomView).border_title, "醉月客栈 · 青石镇")
+            self.assertEqual(load_player(self.save).name, "萧逸")      # saved right away
 
     async def test_click_exit_moves(self):
         app = self.app()
@@ -192,6 +193,24 @@ class UITest(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(await until(pilot, lambda: not isinstance(app.screen, MenuScreen)))
             self.assertNotIn("jinchuang", app.game.player.inventory)
             self.assertEqual(app.game.player.hp, 110)
+
+    async def test_autosave_after_each_command(self):
+        app = self.app()
+        async with app.run_test(size=SIZE):
+            app.action_cmd("go east")
+            self.assertEqual(load_player(self.save).room, "street_w")
+            app.action_cmd("go north")
+            self.assertEqual(load_player(self.save).room, "wuguan")
+
+    async def test_autosave_every_few_ticks(self):
+        app = self.app(hp=20)
+        async with app.run_test(size=SIZE):
+            for _ in range(AUTOSAVE_TICKS - 1):
+                app._tick()
+            self.assertEqual(load_player(self.save).hp, 20)     # not yet
+            app._tick()
+            self.assertEqual(load_player(self.save).hp, app.game.player.hp)
+            self.assertGreater(app.game.player.hp, 20)
 
     async def test_quit_saves(self):
         app = self.app()

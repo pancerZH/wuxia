@@ -20,6 +20,9 @@ from .screens import CreateScreen, MenuScreen
 from .widgets import ActionBar, InventoryView, LogView, RoomView, SkillsView, StatusPanel
 
 
+AUTOSAVE_TICKS = 10      # also save every 10 ticks, for what changes without commands
+
+
 class WuxiaApp(App):
     CSS_PATH = "app.tcss"
     BINDINGS = [
@@ -35,6 +38,8 @@ class WuxiaApp(App):
         self.tick_interval, self.rng = tick, rng or random.Random()
         self.game: Game | None = None
         self.title = world.name
+        self._ticks_since_save = 0
+        self._save_failed = False
 
     def compose(self) -> ComposeResult:
         with Horizontal(id="main"):
@@ -59,7 +64,7 @@ class WuxiaApp(App):
     def on_mount(self) -> None:
         self.query_one("#log").border_title = "消息"
         if not self.new and self.save_path.exists():
-            self.start_game(load_player(self.save_path), [Msg("欢迎回来！", "gain")])
+            self.start_game(load_player(self.save_path), [Msg("欢迎回来！进度会自动保存。", "gain")])
         else:
             self.push_screen(CreateScreen(self.world.name, self.rng), self._created)
         if self.tick_interval:
@@ -69,10 +74,11 @@ class WuxiaApp(App):
         name, attrs = result
         paragraphs = self.world.intro.strip().split("\n\n")
         intro = [Msg("".join(line.strip() for line in para.splitlines())) for para in paragraphs]
-        self.start_game(new_player(self.world, name, attrs), intro)
+        self.start_game(new_player(self.world, name, attrs), intro + [Msg("进度会自动保存。", "dim")])
 
     def start_game(self, player, greeting: list[Msg]) -> None:
         self.game = Game(self.world, player, self.rng, self.save_path)
+        self.autosave()
         self.query_one(LogView).add(greeting)
         self.refresh_all()
         self.query_one("#cmd", Input).focus()
@@ -83,6 +89,7 @@ class WuxiaApp(App):
         if self.game is None:
             return []
         msgs = self.game.do(line)
+        self.autosave()
         self.query_one(LogView).add(([Msg(f"› {line}", "dim")] if echo else []) + msgs)
         self.refresh_all()
         return msgs
@@ -90,8 +97,26 @@ class WuxiaApp(App):
     def _tick(self) -> None:
         if self.game is None or isinstance(self.screen, ModalScreen):
             return   # the world waits while a menu is open
-        self.query_one(LogView).add(self.game.tick())
+        msgs = self.game.tick()
+        self._ticks_since_save += 1
+        if self._ticks_since_save >= AUTOSAVE_TICKS:
+            self.autosave()
+        self.query_one(LogView).add(msgs)
         self.refresh_all()
+
+    def autosave(self) -> None:
+        """Save the player after every command, every few ticks, on quit and after a crash."""
+        if self.game is None:
+            return
+        self._ticks_since_save = 0
+        try:
+            save_player(self.game.player, self.save_path)
+        except OSError as e:
+            if not self._save_failed and self.is_running:
+                self.notify(f"自动保存失败：{e}", severity="error", timeout=10)
+            self._save_failed = True
+        else:
+            self._save_failed = False
 
     def refresh_all(self) -> None:
         g = self.game
@@ -146,6 +171,5 @@ class WuxiaApp(App):
         self.push_screen(MenuScreen(lambda: menus.skill_menu(self.game, skill_id)))
 
     async def action_quit(self) -> None:
-        if self.game is not None:
-            save_player(self.game.player, self.save_path)
+        self.autosave()
         self.exit()
