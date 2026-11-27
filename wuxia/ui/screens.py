@@ -18,6 +18,7 @@ from ..engine.model import ATTRS
 from .menus import Menu
 from .widgets import STYLES
 
+FEEDBACK_LINES = 6
 ATTR_HINTS = {"str": "伤害", "con": "气血", "dex": "闪避", "int": "学武"}
 
 
@@ -65,7 +66,8 @@ class MenuScreen(ModalScreen):
             self.app.run_command(opt.command)
 
     def action_run(self, command: str) -> None:
-        self.feedback = self.app.run_command(command)
+        # Keep the last few lines, so pressing the same button again still visibly adds a reply.
+        self.feedback = (self.feedback + self.app.run_command(command))[-FEEDBACK_LINES:]
         # Redraw later: awaiting recompose here would deadlock when a link inside this
         # screen triggered the action, since recompose waits to remove that very widget.
         self.call_later(self.recompose)

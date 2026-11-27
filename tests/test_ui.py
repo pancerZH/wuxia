@@ -92,6 +92,24 @@ class UITest(unittest.IsolatedAsyncioTestCase):
             await pilot.press("escape", "escape")
             self.assertNotIsInstance(app.screen, MenuScreen)
 
+    async def test_ask_topic_answers_in_the_menu(self):
+        app = self.app(room="wuguan")
+        async with app.run_test(size=SIZE) as pilot:
+            await pilot.click(offset=find_link(app, "app.npc('coach#1')"))
+            await pilot.pause()
+            await pilot.click(button(app.screen, "打听…"))
+            await pilot.pause()
+            await pilot.click(button(app.screen, "问「学武」"))
+            await pilot.pause()
+            feedback = str(app.screen.query_one("#menu-feedback").content)
+            self.assertIn("王教头说道", feedback)
+            await pilot.click(button(app.screen, "问「学武」"))   # asking again adds another reply
+            await pilot.pause()
+            self.assertEqual(str(app.screen.query_one("#menu-feedback").content).count("王教头说道"), 2)
+            await pilot.click(button(app.screen, "学艺…"))
+            await pilot.pause()
+            self.assertIsNotNone(find_link(app, "screen.run('learn basic_sword 1')"))
+
     async def test_pick_up_and_equip(self):
         app = self.app(room="wuguan")
         async with app.run_test(size=SIZE) as pilot:

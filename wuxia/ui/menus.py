@@ -67,8 +67,10 @@ def ask_menu(g: Game, iid: str) -> Menu | None:
     m = g.mobs.get(iid)
     if m is None or not m.alive:
         return None
-    return Menu(f"向{m.name}打听", "想打听些什么？",
-                [Option(topic, f"ask {iid} {topic}", stay=True) for topic in m.npc.ask])
+    opts = [Option(f"问「{topic}」", f"ask {iid} {topic}", stay=True) for topic in m.npc.ask]
+    if m.npc.teaches:
+        opts.append(Option("学艺…", submenu=lambda: learn_menu(g, iid), variant="primary"))
+    return Menu(f"向{m.name}打听", "想打听些什么？回答会显示在下面。", opts)
 
 
 def shop_menu(g: Game, iid: str) -> Menu | None:
