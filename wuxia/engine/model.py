@@ -30,6 +30,30 @@ class Move:
 
 
 @dataclass
+class Effect:
+    """A stackable state (层数状态) that hits and performs lay on someone. Each stack adds
+    `traits` (see loader.TRAITS) and costs `dot` qi-xue per round; the state fades `rounds`
+    rounds after a stack was last added and ends with the fight."""
+    id: str
+    name: str
+    max: int = 5
+    rounds: int = 3
+    dot: int = 0
+    traits: dict[str, float] = field(default_factory=dict)
+    buff: bool = False
+    tick_text: str = ""  # shown each round it hurts; $N is the sufferer
+
+
+@dataclass
+class Apply:
+    """Lay `stacks` of an effect on the opponent (or on oneself), with some chance."""
+    effect: str
+    stacks: int = 1
+    chance: float = 1.0
+    on_self: bool = False
+
+
+@dataclass
 class Perform:
     name: str
     text: str
@@ -41,7 +65,8 @@ class Perform:
     heal: int = 0      # self perform: flat qi-xue healing ...
     heal_pct: int = 0  # ... and/or a share of max hp
     neili_pct: int = 0  # self perform: restore a share of max neili
-    cleanse: bool = False  # self perform: shake off being stunned
+    cleanse: bool = False  # self perform: shake off being stunned and every harmful state
+    apply: list[Apply] = field(default_factory=list)  # states laid on after the perform
 
     @property
     def self_only(self) -> bool:
@@ -55,6 +80,7 @@ class Stage:
     name: str
     desc: str
     traits: dict[str, float] = field(default_factory=dict)
+    on_hit: list[Apply] = field(default_factory=list)
 
 
 @dataclass
@@ -71,6 +97,7 @@ class Skill:
     grade: int = 0                                        # index into World.grades
     traits: dict[str, float] = field(default_factory=dict)  # passive effects, see loader.TRAITS
     stages: list[Stage] = field(default_factory=list)
+    on_hit: list[Apply] = field(default_factory=list)     # states laid on by a landed hit
     growth: dict[str, int] = field(default_factory=dict)    # inner arts: hp / neili per level
 
 
@@ -78,6 +105,7 @@ class Skill:
 class Grade:
     name: str
     cost: float = 1.0  # multiplies the progress needed per level
+    color: str = ""    # how the grade's name is shown
 
 
 @dataclass
@@ -124,6 +152,7 @@ class Item:
     neili: int = 0
     skill: str = ""    # book: the skill it teaches
     cap: int = 0       # book: highest level it can teach
+    cures: list[str] = field(default_factory=list)  # drug: states (effect ids) it removes
     unique: bool = False  # one per playthrough: drops only once, cannot be dropped or sold
 
 
@@ -141,6 +170,7 @@ class NPC:
     weapon: str = ""
     armor: str = ""
     moves: list[Move] = field(default_factory=list)   # natural attacks (beasts)
+    on_hit: list[Apply] = field(default_factory=list)  # ... and the states they lay on
     talk: list[str] = field(default_factory=list)
     verb: str = "说道"                                # how its words are introduced
     ask: dict[str, list[Topic]] = field(default_factory=dict)
@@ -195,6 +225,7 @@ class World:
     start_items: list[str] = field(default_factory=list)
     grades: list[Grade] = field(default_factory=lambda: [Grade("入门")])
     quests: list[Quest] = field(default_factory=list)
+    effects: dict[str, Effect] = field(default_factory=dict)
 
     @cached_property
     def basics(self) -> dict[str, str]:
@@ -218,6 +249,8 @@ class Actor:
     armor: str = ""
     cooldowns: dict[str, int] = field(default_factory=dict)  # skill id -> rounds left
     stun: int = 0
+    effects: dict[str, list[int]] = field(default_factory=dict)  # effect id -> [stacks, rounds left]
+    revived: bool = False                                        # used up "revive" this fight
 
 
 @dataclass(kw_only=True)

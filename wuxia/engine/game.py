@@ -87,6 +87,7 @@ class Game:
         if self.fighting:
             combat.run_round(self)
         else:
+            combat.clear_effects(p)
             p.hp = min(p.max_hp, p.hp + max(1, p.max_hp // 25))
             p.jing = min(p.max_jing, p.jing + max(1, p.max_jing // 15))
         if p.meditating:
@@ -94,7 +95,7 @@ class Game:
         for actor in [p, *self.mobs.values()]:
             actor.cooldowns = {k: v - 1 for k, v in actor.cooldowns.items() if v > 1}
         if (regen := skills.neili_regen(self.world, p)):
-            p.neili = min(p.max_neili, p.neili + regen)
+            p.neili = max(0, min(p.max_neili, p.neili + regen))
         for m in self.mobs.values():
             if not m.alive and not m.npc.once:
                 m.respawn_in -= 1
@@ -102,6 +103,7 @@ class Game:
                     self._respawn(m)
             elif m.iid not in self.fighting:
                 m.hp, m.neili, m.stun = m.max_hp, m.max_neili, 0
+                combat.clear_effects(m)
         self._quest_news()
         return self._flush()
 
@@ -263,7 +265,8 @@ class Game:
         elif it.kind == "armor":
             lines.append(f"护具 · 防御 +{it.defense}")
         elif it.kind == "drug":
-            effects = [f"气血 +{it.hp}" if it.hp else "", f"内力 +{it.neili}" if it.neili else ""]
+            effects = [f"气血 +{it.hp}" if it.hp else "", f"内力 +{it.neili}" if it.neili else "",
+                       *(f"可除{w.effects[e].name}" for e in it.cures)]
             lines.append("药品 · " + "，".join(e for e in effects if e))
         elif it.kind == "book":
             sk = w.skills[it.skill]
@@ -436,7 +439,9 @@ def eat(g: Game, args: list[str]) -> None:
     hp, neili = min(it.hp, p.max_hp - p.hp), min(it.neili, max(0, p.max_neili - p.neili))
     p.hp += hp
     p.neili += neili
-    gains = [f"气血 +{hp}" if hp else "", f"内力 +{neili}" if neili else ""]
+    cured = [g.world.effects[e].name for e in it.cures if p.effects.pop(e, None)]
+    gains = [f"气血 +{hp}" if hp else "", f"内力 +{neili}" if neili else "",
+             f"{'、'.join(cured)}已除" if cured else ""]
     g.say(f"你服下{it.name}，" + ("，".join(x for x in gains if x) or "可惜没什么效果") + "。", "gain")
 
 

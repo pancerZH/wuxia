@@ -18,10 +18,10 @@ start_items = ["baozi", "baozi", "baozi"]
 # 云岫派只是小门派，最高不过二流；一流、绝世的武学散落在更大的江湖里。
 grades = [
   { name = "入门" },
-  { name = "三流" },
-  { name = "二流", cost = 1.5 },
-  { name = "一流", cost = 2.0 },
-  { name = "绝世", cost = 3.0 },
+  { name = "三流", color = "green" },
+  { name = "二流", cost = 1.5, color = "dodgerblue" },
+  { name = "一流", cost = 2.0, color = "gold" },
+  { name = "绝世", cost = 3.0, color = "red" },
 ]
 
 [skill_types]
@@ -34,6 +34,28 @@ parry = "招架"
 
 [sects]
 yunxiu = "云岫剑派"
+
+# 状态：招式命中、绝招和境界会给对手或自己叠上几层，每层的效果相加。
+# 最后一次叠层后还持续 rounds 回合（默认 3），最多叠 max 层（默认 5），战斗一结束就消散。
+# dot 是每层每回合损失的气血；traits 是每层带来的特效，写法同武功特效，负数表示削减。
+
+[effects.bleed]
+name = "流血"
+dot = 6
+tick_text = "$N身上的伤口血流不止"
+
+[effects.frost]
+name = "寒霜"
+traits = { evade = -0.04 }
+
+[effects.flaw]
+name = "破绽"
+traits = { guard = -0.05 }
+
+[effects.nimble]
+name = "灵动"
+buff = true
+traits = { evade = 0.04 }
 
 [[quests]]
 id = "join"

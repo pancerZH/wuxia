@@ -5,19 +5,21 @@ from __future__ import annotations
 import tomllib
 from pathlib import Path
 
-from .model import (DIRECTIONS, NPC, Grade, Item, Lock, Move, Perform, Quest, Room, Skill, Stage,
-                    Step, Topic, World)
+from .model import (DIRECTIONS, NPC, Apply, Effect, Grade, Item, Lock, Move, Perform, Quest, Room,
+                    Skill, Stage, Step, Topic, World)
 
 WORLDS_DIR = Path(__file__).resolve().parent.parent / "worlds"
 ITEM_KINDS = {"weapon", "armor", "drug", "book", "misc"}
-TRAITS = {   # passive effects of enabled skills; values add up across skills and stages
-    "hp_bonus": "气血上限 +{:g}%",
-    "neili_bonus": "内力上限 +{:g}%",
-    "neili_regen": "每回合回复内力 {:g} 点",
-    "crit": "出招有 {:.0%} 的机会正中破绽，伤害加五成",
-    "evade": "闪避几率 +{:.0%}",
-    "guard": "所受伤害减免 {:.0%}",
-    "absorb": "所受伤害的 {:.0%} 由内力抵挡",
+TRAITS = {   # passive effects of enabled skills, their stages and states; values add up
+    "hp_bonus": lambda v: f"气血上限 {v:+g}%",
+    "neili_bonus": lambda v: f"内力上限 {v:+g}%",
+    "neili_regen": lambda v: f"每回合内力 {v:+g}",
+    "power": lambda v: f"招式伤害 {v:+.0%}",
+    "crit": lambda v: f"出招有 {v:.0%} 的机会正中要害，伤害加五成",
+    "evade": lambda v: f"闪避几率 {v:+.0%}",
+    "guard": lambda v: f"所受伤害 {-v:+.0%}",
+    "absorb": lambda v: f"所受伤害的 {v:.0%} 由内力抵挡",
+    "revive": lambda v: f"每场战斗一次，气血将尽时回复 {v:.0%} 气血",
 }
 
 
@@ -52,6 +54,10 @@ def _topics(answer) -> list[Topic]:
     return [Topic(**v) for v in (answer if isinstance(answer, list) else [answer])]
 
 
+def _applies(d: dict, key: str) -> list[Apply]:
+    return [Apply(**x) for x in d.pop(key, [])]
+
+
 def load_world(name_or_path: str = "yunxiu") -> World:
     folder = world_path(name_or_path)
     problems: list[str] = []
@@ -60,9 +66,17 @@ def load_world(name_or_path: str = "yunxiu") -> World:
     skills = {}
     for sid, d in _read(folder, "skills.toml").items():
         moves = [Move(**m) for m in d.pop("moves", [])]
-        perform = Perform(**d.pop("perform")) if "perform" in d else None
-        stages = sorted((Stage(**x) for x in d.pop("stages", [])), key=lambda x: x.level)
-        if (s := _build(Skill, sid, d, problems, moves=moves, perform=perform, stages=stages)):
+        perform = None
+        if (pf := d.pop("perform", None)):
+            apply = _applies(pf, "apply")
+            perform = Perform(**pf, apply=apply)
+        stages = []
+        for x in d.pop("stages", []):
+            on_hit = _applies(x, "on_hit")
+            stages.append(Stage(**x, on_hit=on_hit))
+        stages.sort(key=lambda x: x.level)
+        if (s := _build(Skill, sid, d, problems, moves=moves, perform=perform, stages=stages,
+                        on_hit=_applies(d, "on_hit"))):
             skills[sid] = s
 
     items = {iid: i for iid, d in _read(folder, "items.toml").items()
@@ -73,7 +87,7 @@ def load_world(name_or_path: str = "yunxiu") -> World:
         moves = [Move(**m) for m in d.pop("moves", [])]
         loot = [(x["item"], float(x.get("chance", 1.0))) for x in d.pop("loot", [])]
         ask = {topic: _topics(a) for topic, a in d.pop("ask", {}).items()}
-        if (n := _build(NPC, nid, d, problems, moves=moves, loot=loot, ask=ask)):
+        if (n := _build(NPC, nid, d, problems, moves=moves, loot=loot, ask=ask, on_hit=_applies(d, "on_hit"))):
             npcs[nid] = n
 
     rooms = {}
@@ -96,6 +110,7 @@ def load_world(name_or_path: str = "yunxiu") -> World:
         start_items=meta.get("start_items", []),
         grades=[Grade(**g) for g in meta.get("grades", [{"name": "入门"}])],
         quests=quests,
+        effects={eid: e for eid, d in meta.get("effects", {}).items() if (e := _build(Effect, eid, d, problems))},
     )
     problems += check_world(world)
     if problems:
@@ -125,6 +140,8 @@ def check_world(w: World) -> list[str]:
             need(w.skill_types, i.skill_type, f"item {i.id}", "skill type")
         if i.kind == "book":
             need(w.skills, i.skill, f"item {i.id}", "skill")
+        for e in i.cures:
+            need(w.effects, e, f"item {i.id}", "effect")
     for n in w.npcs.values():
         where = f"npc {n.id}"
         for sid in list(n.skills) + n.teaches:
@@ -180,12 +197,25 @@ def check_world(w: World) -> list[str]:
         conds(f"quest {q.id}", q.start)
         for s in q.steps:
             conds(f"quest {q.id}", s.done)
+    def traits(where: str, names):
+        for t in names:
+            if t not in TRAITS:
+                p.append(f"{where}: unknown trait '{t}'")
+
+    def applies(where: str, items: list[Apply]):
+        for ap in items:
+            need(w.effects, ap.effect, where, "effect")
+
     for s in w.skills.values():
         if not 0 <= s.grade < len(w.grades):
             p.append(f"skill {s.id}: grade {s.grade} out of range")
-        for t in [*s.traits, *(t for st in s.stages for t in st.traits)]:
-            if t not in TRAITS:
-                p.append(f"skill {s.id}: unknown trait '{t}'")
+        traits(f"skill {s.id}", [*s.traits, *(t for st in s.stages for t in st.traits)])
+        applies(f"skill {s.id}", [*s.on_hit, *(ap for st in s.stages for ap in st.on_hit),
+                                  *(s.perform.apply if s.perform else [])])
+    for n in w.npcs.values():
+        applies(f"npc {n.id}", n.on_hit)
+    for e in w.effects.values():
+        traits(f"effect {e.id}", e.traits)
 
     need(w.rooms, w.start, "world", "start room")
     need(w.rooms, w.respawn, "world", "respawn room")

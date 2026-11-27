@@ -86,15 +86,15 @@ moves = [
 ]
 perform = { name = "回风掌", text = "$N深吸一口气，双掌回旋，一记「回风掌」挟着劲风拍出！", cost = 30, cooldown = 4, mult = 2.0, stun = 1 }
 
-[guiyuan]
-name = "归元心法"
+[guiyuan]   # id 沿用旧名，老存档才读得出来
+name = "栖岚心法"
 grade = 1
 types = ["force"]
 stages = [
-  { level = 30, name = "万气归元", desc = "周身之气归于丹田，根基愈发扎实。", traits = { hp_bonus = 5 } },
+  { level = 30, name = "云根", desc = "气沉丹田，如山间云气生于石根，根基愈发扎实。", traits = { hp_bonus = 5 } },
 ]
-desc = "云岫剑派的内功心法，讲究万气归元，内力绵长。"
-perform = { name = "归元疗伤", text = "$N默运归元心法中的「归元疗伤」之法，一股暖流游走全身。", cost = 40, cooldown = 6, heal = 40 }
+desc = "云岫剑派的内功心法。吐纳之间如山岚栖于峰谷，聚而不散，内力绵长。"
+perform = { name = "吐岚纳翠", text = "$N默运栖岚心法，一式「吐岚纳翠」，吐尽胸中浊气，一股暖流游走全身。", cost = 40, cooldown = 6, heal = 40 }
 
 [tuxue_step]
 name = "踏雪步"
@@ -134,10 +134,10 @@ moves = [
   { name = "孤鸿掠水", text = "$N身形一掠，一招「孤鸿掠水」，$w贴着地面斜削$n的$l", power = 40 },
   { name = "万壑松风", text = "$N长剑一振，一招「万壑松风」，剑气如松涛滚滚，卷向$n的$l", power = 42 },
 ]
-perform = { name = "出岫无痕", text = "$N心无挂碍，剑随意走，一招「出岫无痕」，四道剑光如流云出岫，不见来处！", cost = 60, cooldown = 6, hits = 4, mult = 0.85 }
+perform = { name = "出岫无痕", text = "$N心无挂碍，剑随意走，一招「出岫无痕」，四道剑光如流云出岫，不见来处！", cost = 60, cooldown = 6, hits = 4, mult = 0.85, apply = [{ effect = "nimble", stacks = 2, on_self = true }] }
 stages = [
   { level = 20, name = "云无心", desc = "剑出无心，敌人看不出你下一剑从何处来。", traits = { crit = 0.08 } },
-  { level = 40, name = "岫藏锋", desc = "锋芒内敛，招架之间借力卸力。", traits = { guard = 0.08 } },
+  { level = 40, name = "岫藏锋", desc = "锋芒藏在云气里：招架时借力卸力，出剑却专找对手的破绽。", traits = { guard = 0.06 }, on_hit = [{ effect = "flaw", chance = 0.35 }] },
   { level = 60, name = "万壑松风", desc = "剑意如万壑松风，连绵不绝，进退皆有余裕。", traits = { crit = 0.08, evade = 0.05 } },
 ]
 
@@ -151,7 +151,7 @@ perform = { name = "倦鸟知还", text = "$N缓缓吐纳，一式「倦鸟知�
 stages = [
   { level = 20, name = "倦飞", desc = "护体真气自生，所受伤害有一部分由内力抵挡。", traits = { absorb = 0.2 } },
   { level = 40, name = "知还", desc = "内息耗而复还，每回合自行回复内力。", traits = { neili_regen = 4 } },
-  { level = 60, name = "归去来", desc = "返璞归真，气血与内力的根基更为深厚。", traits = { hp_bonus = 15, neili_bonus = 15 } },
+  { level = 60, name = "归去来", desc = "返璞归真，气血与内力的根基更为深厚；纵到力竭之时，也能一念归来。", traits = { hp_bonus = 15, neili_bonus = 15, revive = 0.3 } },
 ]
 
 # 夜枭堂的武功（玩家学不到）
@@ -160,7 +160,8 @@ stages = [
 name = "月落乌啼手"
 grade = 1
 types = ["unarmed"]
-desc = "夜枭堂探子的爪功，出手阴狠，专拿人筋骨。"
+desc = "夜枭堂探子的爪功，出手阴狠，专拿人筋骨。中招的人如坠霜天，身法也迟滞下来。"
+on_hit = [{ effect = "frost", chance = 0.3 }]
 moves = [
   { name = "月落乌啼", text = "$N身形一沉，一招「月落乌啼」，五指如钩抓向$n的$l", power = 26 },
   { name = "霜天裂帛", text = "$N十指箕张，一招「霜天裂帛」，指风嘶嘶地撕向$n的$l", power = 28 },
@@ -171,8 +172,9 @@ perform = { name = "夜半钟声", text = "$N口中发出一声怪啸，双掌�
 name = "孤城残月刀"
 grade = 1
 types = ["blade"]
-desc = "夜枭堂刺客的刀法，刀势孤冷，如残月悬在孤城之上。"
+desc = "夜枭堂刺客的刀法，刀势孤冷，如残月悬在孤城之上，刀刀见血。"
 traits = { crit = 0.1 }
+on_hit = [{ effect = "bleed", chance = 0.35 }]
 moves = [
   { name = "孤城遥望", text = "$N刀尖斜指，一招「孤城遥望」，$w带着一道寒光劈向$n的$l", power = 30 },
   { name = "残月如钩", text = "$N手腕一抖，一招「残月如钩」，$w画出一道弧线钩向$n的$l", power = 32 },

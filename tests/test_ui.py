@@ -249,6 +249,24 @@ class UITest(unittest.IsolatedAsyncioTestCase):
             self.assertIn("20 级「云无心」（已领悟）", body)
             self.assertIn("40 级「岫藏锋」", body)
             self.assertIn("出岫无痕", body)
+            self.assertIn("命中时 35% 几率令对手「破绽」+1 层", body)
+            self.assertIn("施展后令自身「灵动」+2 层", body)
+            self.assertIn("「破绽」每层所受伤害 +5%", body)
+
+    async def test_status_panel_shows_states_on_both_sides(self):
+        app = self.app(room="pine_valley")
+        async with app.run_test(size=SIZE) as pilot:
+            g = app.game
+            m = next(m for m in g.mobs_here() if m.npc.id == "leopard")
+            g.fighting = [m.iid]
+            g.player.effects["bleed"] = [2, 3]
+            m.effects["flaw"] = [1, 3]
+            app.refresh_all()
+            await pilot.pause()
+            text = str(app.query_one("StatusPanel").content)
+            self.assertIn("状态 [red]流血×2[/]", text)
+            self.assertIn("花斑豹\n气血", text)
+            self.assertTrue(text.endswith("状态 [red]破绽×1[/]"))
 
     async def test_quit_saves(self):
         app = self.app()

@@ -13,7 +13,7 @@ VERSION = 1
 
 def save_player(p: Player, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    data = asdict(p) | {"meditating": False, "version": VERSION}
+    data = asdict(p) | {"meditating": False, "effects": {}, "revived": False, "version": VERSION}
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     tmp.replace(path)

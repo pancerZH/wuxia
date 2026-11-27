@@ -139,8 +139,8 @@ class PerformTest(unittest.TestCase):
 
     def test_heal_perform_works_out_of_combat(self):
         g = self.sect_player(hp=20)
-        out = texts(g.do("绝招 归元心法"))
-        self.assertIn("归元疗伤", out)
+        out = texts(g.do("绝招 栖岚心法"))
+        self.assertIn("吐岚纳翠", out)
         self.assertEqual(g.player.hp, 20 + 40 + 2 * 45)
 
     def test_palm_perform_needs_empty_hands(self):

@@ -11,7 +11,7 @@ from textual.widgets import Button, Static
 from ..engine import Game, Msg
 from ..engine.game import quest_log
 from ..engine.model import DIRECTIONS
-from .menus import link, type_summary
+from .menus import grade_label, link, type_summary
 
 STYLES = {"info": "", "room": "bold", "say": "cyan", "combat": "", "gain": "bold yellow",
           "warn": "red", "dim": "dim"}
@@ -64,6 +64,14 @@ class LogView(VerticalScroll):
         self.call_after_refresh(self.scroll_end, animate=False)
 
 
+def effects_line(g: Game, a) -> str | None:
+    """States on someone, buffs in green and harmful ones in red, e.g. 流血×2 灵动×1."""
+    w = g.world
+    parts = [f"[{'green' if w.effects[e].buff else 'red'}]{escape(w.effects[e].name)}×{n}[/]"
+             for e, (n, _) in a.effects.items()]
+    return "状态 " + " ".join(parts) if parts else None
+
+
 class StatusPanel(Static):
     def show(self, g: Game) -> None:
         p, w = g.player, g.world
@@ -82,10 +90,11 @@ class StatusPanel(Static):
         ]
         if p.meditating:
             lines.append("[dodgerblue]正在打坐运功……[/]")
+        lines.append(effects_line(g, p))
         for iid in g.fighting:
             m = g.mobs[iid]
-            lines += ["", f"[b red]对手[/] {escape(m.name)}", "气血 " + bar(m.hp, m.max_hp, "red")]
-        self.update("\n".join(lines))
+            lines += ["", f"[b red]对手[/] {escape(m.name)}", "气血 " + bar(m.hp, m.max_hp, "red"), effects_line(g, m)]
+        self.update("\n".join(x for x in lines if x is not None))
 
 
 class InventoryView(Static):
@@ -112,8 +121,8 @@ class SkillsView(Static):
         for sid, lv in p.skills.items():
             used = [w.skill_types[t] for t, x in p.enabled.items() if x == sid]
             mark = f" [green]→{'、'.join(used)}[/]" if used else ""
-            grade = w.grades[w.skills[sid].grade].name
-            lines.append(link(f"app.skill('{sid}')", w.skills[sid].name) + f" [dim]{grade}[/] {lv} 级{mark}")
+            grade = grade_label(w, w.skills[sid].grade)
+            lines.append(link(f"app.skill('{sid}')", w.skills[sid].name) + f" {grade} {lv} 级{mark}")
         self.update("\n".join(lines))
 
 

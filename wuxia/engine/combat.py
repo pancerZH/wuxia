@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from .commands import command
-from .model import Actor, Mob, Skill
-from .skills import active_skill, attack_type, eff, stop_meditation, trait
+from .model import Actor, Apply, Mob, Skill
+from .skills import active_skill, attack_type, eff, stop_meditation, trait, unlocked
 
 if TYPE_CHECKING:
     from .game import Game
@@ -51,6 +51,39 @@ def compare(g: Game, m: Mob) -> str:
     return m.name + "看起来武功比你高出许多，最好别去招惹。"
 
 
+def add_effect(g: Game, a: Actor, d: Actor, ap: Apply) -> str:
+    """Roll for one Apply from a against d; return a note like "（鬼面：流血×2）" or ""."""
+    if g.rng.random() >= ap.chance:
+        return ""
+    target, e = (a if ap.on_self else d), g.world.effects[ap.effect]
+    stacks = min(e.max, target.effects.get(e.id, [0])[0] + ap.stacks)
+    target.effects[e.id] = [stacks, e.rounds]
+    return f"（{_name(g, target)}：{e.name}×{stacks}）"
+
+
+def clear_effects(a: Actor) -> None:
+    """States and the once-per-fight revive last only as long as the fight."""
+    a.effects, a.revived = {}, False
+
+
+def _revive(g: Game, a: Actor) -> None:
+    if a.hp <= 0 and not a.revived and (share := trait(g.world, a, "revive")):
+        a.revived, a.hp = True, int(a.max_hp * share)
+        g.say(fmt(g, "$N眼看就要倒下，丹田中忽有一股真气涌起，竟又稳住了身形！", a, a)
+              + f"（气血回复到 {a.hp}）", "gain")
+
+
+def _effects_round(g: Game, a: Actor) -> None:
+    """Harmful states bite at the start of each round, then every state wears off a little."""
+    w = g.world
+    if (dmg := sum(w.effects[e].dot * n for e, (n, _) in a.effects.items())):
+        a.hp -= dmg
+        text = next((w.effects[e].tick_text for e in a.effects if w.effects[e].tick_text), "$N伤势发作")
+        g.say(fmt(g, text, a, a) + f"。（气血 -{dmg}）", "combat")
+        _revive(g, a)
+    a.effects = {e: [n, r - 1] for e, (n, r) in a.effects.items() if r > 1}
+
+
 def strike(g: Game, a: Actor, d: Actor, mult: float = 1.0, skill: Skill | None = None) -> None:
     """One attack from a to d, reported as one combat line."""
     w, rng = g.world, g.rng
@@ -62,7 +95,7 @@ def strike(g: Game, a: Actor, d: Actor, mult: float = 1.0, skill: Skill | None =
     ap = eff(w, a, t) * 2 + a.attrs["str"]
     dp = eff(w, d, "dodge") * 2 + d.attrs["dex"]
     hit = min(0.9, max(0.15, ap / (ap + dp))) - trait(w, d, "evade")
-    if rng.random() > max(0.05, hit):
+    if rng.random() > min(0.95, max(0.05, hit)):
         dodge = active_skill(w, d, "dodge").dodge_text
         g.say(text + "，" + fmt(g, dodge if dodge and rng.random() < 0.7 else rng.choice(DODGES), d, a), "combat")
         return
@@ -78,16 +111,19 @@ def strike(g: Game, a: Actor, d: Actor, mult: float = 1.0, skill: Skill | None =
         text += "，"
     if rng.random() < trait(w, a, "crit"):
         dmg = dmg * 3 // 2
-        text += "这一招正中破绽，"
-    dmg = max(1, int(dmg * mult) - (w.items[d.armor].defense if d.armor else 0))
-    dmg = max(1, int(dmg * (1 - min(0.5, trait(w, d, "guard")))))
+        text += "这一招正中要害，"
+    dmg = max(1, int(dmg * mult * (1 + trait(w, a, "power"))) - (w.items[d.armor].defense if d.armor else 0))
+    dmg = max(1, int(dmg * (1 - max(-0.5, min(0.5, trait(w, d, "guard"))))))
     if (absorbed := min(d.neili, int(dmg * min(0.8, trait(w, d, "absorb"))))) > 0:
         d.neili -= absorbed
         dmg = max(1, dmg - absorbed)
         text += fmt(g, "$N护体真气一震，化去了几分力道，", d, a)
     d.hp -= dmg
     wound = next(text for f, text in WOUNDS if dmg <= f * d.max_hp)
-    g.say(text + fmt(g, wound, a, d), "combat")
+    on_hit = [*skill.on_hit, *(x for st in unlocked(a, skill) for x in st.on_hit),
+              *(a.npc.on_hit if isinstance(a, Mob) else [])]
+    g.say(text + fmt(g, wound, a, d) + "".join(add_effect(g, a, d, x) for x in on_hit), "combat")
+    _revive(g, d)
 
 
 def _performs(g: Game, a: Actor) -> list[Skill]:
@@ -114,11 +150,14 @@ def do_perform(g: Game, a: Actor, d: Actor | None, skill: Skill) -> None:
         a.hp = min(a.max_hp, a.hp + heal + a.max_hp * pf.heal_pct // 100)
         a.neili = min(a.max_neili, a.neili + a.max_neili * pf.neili_pct // 100)
         gains = [f"气血 +{a.hp - hp}" if a.hp > hp else "", f"内力 +{a.neili - neili}" if a.neili > neili else ""]
-        if pf.cleanse and a.stun:
+        harmful = [e for e in a.effects if not w.effects[e].buff]
+        if pf.cleanse and (a.stun or harmful):
             a.stun = 0
-            gains.append("神志一清")
+            a.effects = {e: v for e, v in a.effects.items() if e not in harmful}
+            gains.append("伤势尽去" if harmful else "神志一清")
         if any(gains):
             g.say(f"{_name(g, a)}的气色好了许多。（{'，'.join(x for x in gains if x)}）", "gain")
+        _perform_applies(g, a, a, pf.apply)
         return
     for _ in range(pf.hits):
         strike(g, a, d, pf.mult, skill)
@@ -127,6 +166,12 @@ def do_perform(g: Game, a: Actor, d: Actor | None, skill: Skill) -> None:
     if pf.stun:
         d.stun = pf.stun
         g.say(f"{_name(g, d)}被打得晕头转向！", "combat")
+    _perform_applies(g, a, d, pf.apply)
+
+
+def _perform_applies(g: Game, a: Actor, d: Actor, applies: list[Apply]) -> None:
+    if (notes := "".join(add_effect(g, a, d, x) for x in applies)):
+        g.say(notes, "combat")
 
 
 def run_round(g: Game) -> None:
@@ -134,6 +179,14 @@ def run_round(g: Game) -> None:
     enemies = [g.mobs[i] for i in g.fighting if g.mobs[i].alive and g.mobs[i].room == p.room]
     g.fighting = [m.iid for m in enemies]
     if not enemies:
+        return
+    for x in [p, *enemies]:
+        _effects_round(g, x)
+    if p.hp <= 0:
+        _player_down(g)
+        return
+    _check_dead(g)
+    if not (enemies := [m for m in enemies if m.alive]):
         return
     target = enemies[0]
     if p.stun:
@@ -192,6 +245,7 @@ def _check_dead(g: Game) -> None:
 def _player_down(g: Game) -> None:
     p, w = g.player, g.world
     g.fighting = []
+    clear_effects(p)
     lost = p.exp // 20
     p.exp -= lost
     p.room = w.respawn

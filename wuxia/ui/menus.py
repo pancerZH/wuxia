@@ -11,7 +11,7 @@ from textual.markup import escape
 from ..engine import Game
 from ..engine.combat import usable_performs
 from ..engine.loader import TRAITS
-from ..engine.model import Perform
+from ..engine.model import Apply, Effect, Perform, World
 from ..engine.skills import eff, need_for
 
 
@@ -45,19 +45,37 @@ def pad(text: str, width: int) -> str:
 
 
 def traits_text(traits: dict[str, float]) -> str:
-    return "；".join(TRAITS[k].format(v) for k, v in traits.items())
+    return "；".join(TRAITS[k](v) for k, v in traits.items())
 
 
-def perform_text(pf: Perform) -> str:
+def grade_label(w: World, grade: int) -> str:
+    g = w.grades[grade]
+    return f"[{g.color}]{escape(g.name)}[/]" if g.color else escape(g.name)
+
+
+def apply_text(w: World, applies: list[Apply], when: str) -> str:
+    """e.g. 命中时 35% 几率令对手「破绽」+1 层"""
+    return "；".join(f"{when}{f' {x.chance:.0%} 几率' if x.chance < 1 else ''}令{'自身' if x.on_self else '对手'}"
+                    f"「{w.effects[x.effect].name}」+{x.stacks} 层" for x in applies)
+
+
+def effect_text(e: Effect) -> str:
+    per = ([f"每回合气血 -{e.dot}"] if e.dot else []) + [traits_text({k: v}) for k, v in e.traits.items()]
+    return f"「{e.name}」每层{'，'.join(per)}；最多 {e.max} 层，叠上后持续 {e.rounds} 回合"
+
+
+def perform_text(w: World, pf: Perform) -> str:
     parts = [f"内力 {pf.cost}" if pf.cost else "不耗内力", f"冷却 {pf.cooldown} 回合"]
     if pf.self_only:
         effects = [f"气血 +{pf.heal_pct}%" if pf.heal_pct else "", f"内力 +{pf.neili_pct}%" if pf.neili_pct else "",
-                   "疗伤" if pf.heal else "", "解除晕眩" if pf.cleanse else ""]
+                   "疗伤" if pf.heal else "", "解除晕眩和一切负面状态" if pf.cleanse else ""]
         parts.append("对自己使用：" + "、".join(e for e in effects if e))
     else:
         parts.append(f"连击 {pf.hits} 次" if pf.hits > 1 else f"威力 {pf.mult:g} 倍")
         if pf.stun:
             parts.append(f"令对手晕眩 {pf.stun} 回合")
+    if pf.apply:
+        parts.append(apply_text(w, pf.apply, "施展后"))
     return "，".join(parts)
 
 
@@ -160,23 +178,27 @@ def skill_menu(g: Game, skill_id: str) -> Menu | None:
         return None
     s = w.skills[skill_id]
     lv = p.skills[skill_id]
-    lines = [f"[b]{w.grades[s.grade].name}[/b]　{lv} 级　进度 {p.points.get(skill_id, 0)}/{need_for(w, s, lv)}　"
+    lines = [f"[b]{grade_label(w, s.grade)}[/b]　{lv} 级　进度 {p.points.get(skill_id, 0)}/{need_for(w, s, lv)}　"
              f"类型：{'、'.join(w.skill_types[t] for t in s.types)}", escape(s.desc)]
     if s.growth:
         lines.append(f"激发为内功后，每级气血上限 +{s.growth.get('hp', 6)}，内力上限 +{s.growth.get('neili', 10)}")
-    if s.traits:
-        lines.append("特效：" + traits_text(s.traits) + "。")
+    if s.traits or s.on_hit:
+        lines.append("特效：" + "；".join(x for x in [traits_text(s.traits), apply_text(w, s.on_hit, "命中时")] if x) + "。")
     if s.moves:
         lines += ["", "招式：" + "、".join(f"「{escape(mv.name)}」" for mv in s.moves)]
     if s.perform:
-        lines.append(f"绝招：「{escape(s.perform.name)}」 {perform_text(s.perform)}")
+        lines.append(f"绝招：「{escape(s.perform.name)}」 {perform_text(w, s.perform)}")
     if s.stages:
         lines.append("")
         for st in s.stages:
             got = lv >= st.level
             head = f"{st.level} 级「{escape(st.name)}」{'（已领悟）' if got else ''}"
-            body = f"{escape(st.desc)}（{traits_text(st.traits)}）" if st.traits else escape(st.desc)
+            extra = "；".join(x for x in [traits_text(st.traits), apply_text(w, st.on_hit, "命中时")] if x)
+            body = escape(st.desc) + (f"（{extra}）" if extra else "")
             lines.append(f"[b]{head}[/b]　{body}" if got else f"[dim]{head}　{body}[/]")
+    applies = [*s.on_hit, *(x for st in s.stages for x in st.on_hit), *(s.perform.apply if s.perform else [])]
+    if (effects := dict.fromkeys(x.effect for x in applies)):
+        lines += ["", *(f"[dim]{escape(effect_text(w.effects[e]))}[/]" for e in effects)]
     opts = []
     if not s.basic:
         for t in s.types:

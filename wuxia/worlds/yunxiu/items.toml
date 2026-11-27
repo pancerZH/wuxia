@@ -54,8 +54,9 @@ value = 1
 [jinchuang]
 name = "金创药"
 kind = "drug"
-desc = "回春堂配的金创药，治刀剑外伤最是灵验。"
+desc = "回春堂配的金创药，治刀剑外伤最是灵验，敷上便能止血。"
 hp = 70
+cures = ["bleed"]
 value = 12
 
 [huiqi]

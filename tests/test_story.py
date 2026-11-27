@@ -155,18 +155,19 @@ class GradeAndTraitTest(unittest.TestCase):
         self.assertEqual(g.player.neili, 4)
 
     def test_crit_and_absorb_in_combat(self):
-        g = make_game(seed=2, room="pine_valley", weapon="qingfeng_sword", inventory={"qingfeng_sword": 1},
-                      skills={"basic_sword": 60, "wuxin_sword": 60, "basic_force": 60, "zhihuan": 30},
-                      enabled={"sword": "wuxin_sword", "force": "zhihuan"}, neili=500, max_neili=500)
         log = []
-        combat.on_enter(g, g.mobs_here())
-        for _ in range(100):
-            log += g.tick()
-            if not g.fighting:
-                break
-        self.assertIn("正中破绽", texts(log))
+        for seed in range(5):                                    # a few fights, so both show up
+            g = make_game(seed=seed, room="pine_valley", weapon="qingfeng_sword", inventory={"qingfeng_sword": 1},
+                          skills={"basic_sword": 60, "wuxin_sword": 60, "basic_force": 60, "zhihuan": 30},
+                          enabled={"sword": "wuxin_sword", "force": "zhihuan"}, neili=500, max_neili=500)
+            combat.on_enter(g, g.mobs_here())
+            for _ in range(100):
+                log += g.tick()
+                if not g.fighting:
+                    break
+            self.assertLess(g.player.neili, 500 + 100)
+        self.assertIn("正中要害", texts(log))
         self.assertIn("护体真气", texts(log))
-        self.assertLess(g.player.neili, 500 + 100)
 
     def test_self_perform_heals_restores_and_cleanses(self):
         g = make_game(skills={"zhihuan": 30}, enabled={"force": "zhihuan"}, neili=0, max_neili=200)

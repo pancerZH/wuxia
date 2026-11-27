@@ -40,9 +40,11 @@ def unlocked(a: Actor, skill: Skill) -> list:
 
 
 def trait(world: World, a: Actor, name: str) -> float:
-    """Sum of a passive trait over the enabled skills and the stages reached in them."""
-    return sum(s.traits.get(name, 0) + sum(st.traits.get(name, 0) for st in unlocked(a, s))
-               for s in enabled_skills(world, a))
+    """Sum of a passive trait over the enabled skills, the stages reached in them and the
+    states (effects) on the actor, stack by stack."""
+    return (sum(s.traits.get(name, 0) + sum(st.traits.get(name, 0) for st in unlocked(a, s))
+                for s in enabled_skills(world, a))
+            + sum(world.effects[e].traits.get(name, 0) * n for e, (n, _) in a.effects.items()))
 
 
 def force_growth(world: World, a: Actor) -> tuple[int, int]:
