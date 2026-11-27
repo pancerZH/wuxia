@@ -37,8 +37,8 @@ class MenuScreen(ModalScreen):
 
     def compose(self) -> ComposeResult:
         self.menu = self.build()
-        if self.menu is None:
-            self.call_later(self.dismiss)
+        if self.menu is None:          # e.g. the last potion was just used up
+            self.call_later(self.action_close)
             return
         # Only the body scrolls, so in a short window the replies and the buttons
         # (关闭 included) always stay on screen.
@@ -122,6 +122,8 @@ class MenuScreen(ModalScreen):
         self.restore_y = None
 
     def action_close(self) -> None:
+        # Not `return self.dismiss()`: call_later awaits what its callback returns, and
+        # awaiting dismiss from this screen's own message loop raises ScreenError.
         self.dismiss()
 
 

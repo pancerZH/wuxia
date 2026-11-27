@@ -180,6 +180,19 @@ class UITest(unittest.IsolatedAsyncioTestCase):
             await pilot.pause()
             self.assertEqual(app.game.player.inventory["baozi"], 2)
 
+    async def test_using_the_last_potion_closes_its_menu(self):
+        app = self.app(room="wild_road", inventory={"jinchuang": 1}, hp=40)
+        async with app.run_test(size=SIZE) as pilot:
+            app.action_cmd("go west")                 # wolves attack: in combat
+            await pilot.pause()
+            self.assertTrue(app.game.fighting)
+            await pilot.click(offset=find_link(app, "app.item('jinchuang')"))
+            await pilot.pause()
+            await pilot.click(button(app.screen, "服用"))
+            self.assertTrue(await until(pilot, lambda: not isinstance(app.screen, MenuScreen)))
+            self.assertNotIn("jinchuang", app.game.player.inventory)
+            self.assertEqual(app.game.player.hp, 110)
+
     async def test_quit_saves(self):
         app = self.app()
         async with app.run_test(size=SIZE) as pilot:
