@@ -28,6 +28,7 @@ kind = "weapon"
 desc = "云岫剑派弟子的佩剑，剑身如一泓秋水，剑柄上缠着青色丝绦。"
 skill_type = "sword"
 damage = 16
+unique = true
 
 [leather_armor]
 name = "皮甲"
