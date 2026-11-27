@@ -14,6 +14,16 @@ start_money = 80
 start_pot = 150
 start_items = ["baozi", "baozi", "baozi"]
 
+# 武学品阶：越往上越难练（cost 是每级所需修为的倍数），威力和特效也越强。
+# 云岫派只是小门派，最高不过二流；一流、绝世的武学散落在更大的江湖里。
+grades = [
+  { name = "入门" },
+  { name = "三流" },
+  { name = "二流", cost = 1.5 },
+  { name = "一流", cost = 2.0 },
+  { name = "绝世", cost = 3.0 },
+]
+
 [skill_types]
 unarmed = "拳脚"
 sword = "剑法"
@@ -24,3 +34,35 @@ parry = "招架"
 
 [sects]
 yunxiu = "云岫剑派"
+
+[[quests]]
+id = "join"
+title = "拜入云岫"
+steps = [
+  { text = "客栈里的老镖头消息灵通，向他打听打听山贼的事。", done = ["ask:old_escort:山贼"] },
+  { text = "去镇南的虎头寨，从寨主过山虎手里夺回云岫令。", done = ["item:token"] },
+  { text = "带着云岫令上云岫山，到云岫殿拜见掌门顾远山。", done = ["sect:yunxiu"] },
+]
+
+[[quests]]
+id = "yunxiu_past"
+title = "云岫旧事"
+start = ["sect:yunxiu"]
+steps = [
+  { text = "向师父顾远山打听「云岫令」被夺一事。", done = ["ch2_start"] },
+  { text = "回虎头寨，到聚义厅后堂搜一搜。", done = ["item:yexiao_letter"] },
+  { text = "把找到的密信拿给师父过目（向师父打听「密信」）。", done = ["ch2_letter"] },
+  { text = "去青石镇口东边的破庙，查探夜枭堂的眼线。", done = ["kill:yexiao_spy"] },
+  { text = "夜枭堂的人上了云岫后山！从练剑坪往西，经松涛谷赶去洗心崖。", done = ["kill:guimian"] },
+  { text = "进听松洞，参悟祖师刻在石壁上的「无心出岫剑」。", done = ["skill:wuxin_sword"] },
+  { text = "把夜枭令交给师父，禀报后山之事（向师父打听「夜枭堂」）。", done = ["ch2_done"] },
+]
+
+[[quests]]
+id = "road_ahead"
+title = "江湖路远"
+start = ["ch2_done"]
+steps = [
+  { text = "去青石街东边的青石渡，打听去江陵的船。", done = ["ch3_ferry"] },
+]
+end = "江湖很大，名门大派、神功秘籍不计其数。后面的路，下回再走。（未完待续）"

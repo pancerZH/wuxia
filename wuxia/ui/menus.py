@@ -10,7 +10,9 @@ from textual.markup import escape
 
 from ..engine import Game
 from ..engine.combat import usable_performs
-from ..engine.skills import eff, need_points
+from ..engine.loader import TRAITS
+from ..engine.model import Perform
+from ..engine.skills import eff, need_for
 
 
 @dataclass
@@ -42,6 +44,23 @@ def pad(text: str, width: int) -> str:
     return text + " " * max(0, width - cell_len(text))
 
 
+def traits_text(traits: dict[str, float]) -> str:
+    return "；".join(TRAITS[k].format(v) for k, v in traits.items())
+
+
+def perform_text(pf: Perform) -> str:
+    parts = [f"内力 {pf.cost}" if pf.cost else "不耗内力", f"冷却 {pf.cooldown} 回合"]
+    if pf.self_only:
+        effects = [f"气血 +{pf.heal_pct}%" if pf.heal_pct else "", f"内力 +{pf.neili_pct}%" if pf.neili_pct else "",
+                   "疗伤" if pf.heal else "", "解除晕眩" if pf.cleanse else ""]
+        parts.append("对自己使用：" + "、".join(e for e in effects if e))
+    else:
+        parts.append(f"连击 {pf.hits} 次" if pf.hits > 1 else f"威力 {pf.mult:g} 倍")
+        if pf.stun:
+            parts.append(f"令对手晕眩 {pf.stun} 回合")
+    return "，".join(parts)
+
+
 def npc_menu(g: Game, iid: str) -> Menu | None:
     m = g.mobs.get(iid)
     if m is None or not m.alive or m.room != g.player.room:
@@ -50,7 +69,7 @@ def npc_menu(g: Game, iid: str) -> Menu | None:
     opts = []
     if n.talk:
         opts.append(Option("交谈", f"talk {iid}", stay=True))
-    if n.ask:
+    if g.topics(m):
         opts.append(Option("打听…", submenu=lambda: ask_menu(g, iid)))
     if n.sells:
         opts.append(Option("买卖…", submenu=lambda: shop_menu(g, iid)))
@@ -67,7 +86,7 @@ def ask_menu(g: Game, iid: str) -> Menu | None:
     m = g.mobs.get(iid)
     if m is None or not m.alive:
         return None
-    opts = [Option(f"问「{topic}」", f"ask {iid} {topic}", stay=True) for topic in m.npc.ask]
+    opts = [Option(f"问「{topic}」", f"ask {iid} {topic}", stay=True) for topic in g.topics(m)]
     if m.npc.teaches:
         opts.append(Option("学艺…", submenu=lambda: learn_menu(g, iid), variant="primary"))
     return Menu(f"向{m.name}打听", "想打听些什么？回答会显示在下面。", opts)
@@ -141,13 +160,23 @@ def skill_menu(g: Game, skill_id: str) -> Menu | None:
         return None
     s = w.skills[skill_id]
     lv = p.skills[skill_id]
-    lines = [f"{lv} 级　进度 {p.points.get(skill_id, 0)}/{need_points(lv)}　"
+    lines = [f"[b]{w.grades[s.grade].name}[/b]　{lv} 级　进度 {p.points.get(skill_id, 0)}/{need_for(w, s, lv)}　"
              f"类型：{'、'.join(w.skill_types[t] for t in s.types)}", escape(s.desc)]
+    if s.growth:
+        lines.append(f"激发为内功后，每级气血上限 +{s.growth.get('hp', 6)}，内力上限 +{s.growth.get('neili', 10)}")
+    if s.traits:
+        lines.append("特效：" + traits_text(s.traits) + "。")
     if s.moves:
         lines += ["", "招式：" + "、".join(f"「{escape(mv.name)}」" for mv in s.moves)]
     if s.perform:
-        pf = s.perform
-        lines.append(f"绝招：「{escape(pf.name)}」 内力 {pf.cost}，冷却 {pf.cooldown} 回合")
+        lines.append(f"绝招：「{escape(s.perform.name)}」 {perform_text(s.perform)}")
+    if s.stages:
+        lines.append("")
+        for st in s.stages:
+            got = lv >= st.level
+            head = f"{st.level} 级「{escape(st.name)}」{'（已领悟）' if got else ''}"
+            body = f"{escape(st.desc)}（{traits_text(st.traits)}）" if st.traits else escape(st.desc)
+            lines.append(f"[b]{head}[/b]　{body}" if got else f"[dim]{head}　{body}[/]")
     opts = []
     if not s.basic:
         for t in s.types:
@@ -158,7 +187,7 @@ def skill_menu(g: Game, skill_id: str) -> Menu | None:
         if skill_id in p.enabled.values():
             opts += [Option("练习 1 遍", f"practice {skill_id} 1", stay=True),
                      Option("练习 10 遍", f"practice {skill_id} 10", stay=True)]
-        if s.perform and s.perform.heal and skill_id in p.enabled.values():
+        if s.perform and s.perform.self_only and skill_id in p.enabled.values():
             opts.append(Option(f"施展「{s.perform.name}」", f"perform {skill_id}", stay=True, variant="success"))
     return Menu(s.name, "\n".join(lines), opts)
 

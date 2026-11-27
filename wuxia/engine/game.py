@@ -10,6 +10,7 @@ from pathlib import Path
 from .commands import COMMANDS, DIR_ALIASES, HELP, PASSIVE, command, parse, split_count
 from .model import ATTRS, DIRECTIONS, Item, Mob, Player, Skill, World
 from .save import save_player
+from .text import said
 
 
 @dataclass
@@ -52,15 +53,17 @@ class Game:
                 seen[nid] += 1
                 iid = f"{nid}#{seen[nid]}"
                 self.mobs[iid] = spawn(world, nid, iid, room.id)
-        self.ground: dict[str, dict[str, int]] = {
-            rid: dict(Counter(r.items)) for rid, r in world.rooms.items()}
         for iid in player.inventory:        # saves from before unique items were tracked
             if world.items[iid].unique and iid not in player.obtained:
                 player.obtained.append(iid)
+        self.ground: dict[str, dict[str, int]] = {   # a unique item already found is not put back
+            rid: dict(Counter(i for i in r.items if i not in player.obtained))
+            for rid, r in world.rooms.items()}
         self.fighting: list[str] = []      # iids of mobs fighting the player
         self.last_room = player.room       # where fleeing runs back to
         self.med_gain = 0
         self.out: list[Msg] = []
+        self.progress = self.quest_progress()
 
     # ---------- entry points ----------
 
@@ -74,6 +77,7 @@ class Game:
             if self.player.meditating and verb not in PASSIVE:
                 skills.stop_meditation(self)
             COMMANDS[verb](self, args)
+        self._quest_news()
         return self._flush()
 
     def tick(self) -> list[Msg]:
@@ -89,13 +93,16 @@ class Game:
             skills.meditate_tick(self)
         for actor in [p, *self.mobs.values()]:
             actor.cooldowns = {k: v - 1 for k, v in actor.cooldowns.items() if v > 1}
+        if (regen := skills.neili_regen(self.world, p)):
+            p.neili = min(p.max_neili, p.neili + regen)
         for m in self.mobs.values():
-            if not m.alive:
+            if not m.alive and not m.npc.once:
                 m.respawn_in -= 1
                 if m.respawn_in <= 0:
                     self._respawn(m)
             elif m.iid not in self.fighting:
                 m.hp, m.neili, m.stun = m.max_hp, m.max_neili, 0
+        self._quest_news()
         return self._flush()
 
     # ---------- helpers ----------
@@ -112,7 +119,71 @@ class Game:
         return self.world.rooms[self.player.room]
 
     def mobs_here(self) -> list[Mob]:
-        return [m for m in self.mobs.values() if m.alive and m.room == self.player.room]
+        return [m for m in self.mobs.values() if m.room == self.player.room and self.present(m)]
+
+    def open(self, direction: str) -> bool:
+        lock = self.room.locks.get(direction)
+        return lock is None or self.check(lock.need)
+
+    def present(self, m: Mob) -> bool:
+        n = m.npc
+        return m.alive and self.check(n.need) and not (n.once and f"kill:{n.id}" in self.player.flags)
+
+    # ---------- story: conditions, flags, quests ----------
+
+    def met(self, cond: str) -> bool:
+        if cond.startswith("!"):
+            return not self.met(cond[1:])
+        p = self.player
+        kind, _, arg = cond.partition(":")
+        if kind == "item":
+            return arg in p.obtained or arg in p.inventory
+        if kind == "sect":
+            return p.sect == arg
+        if kind == "skill":
+            return p.skills.get(arg, 0) > 0
+        return cond in p.flags
+
+    def check(self, conds: list[str]) -> bool:
+        return all(self.met(c) for c in conds)
+
+    def set_flag(self, flag: str) -> None:
+        if flag not in self.player.flags:
+            self.player.flags.append(flag)
+
+    def topic(self, m: Mob, name: str):
+        """The answer m gives about `name` right now, or None."""
+        return next((v for v in m.npc.ask.get(name, []) if self.check(v.need)), None)
+
+    def topics(self, m: Mob) -> list[str]:
+        return [t for t in m.npc.ask if self.topic(m, t)]
+
+    def quest_progress(self) -> dict[str, int]:
+        """Quest id -> number of steps done, for the quests that have started.
+
+        A step counts as done when it or any later step is done, so a player who got
+        ahead some other way does not see an old step as the current one.
+        """
+        out = {}
+        for q in self.world.quests:
+            if self.check(q.start):
+                done = [i for i, s in enumerate(q.steps) if self.check(s.done)]
+                out[q.id] = max(done) + 1 if done else 0
+        return out
+
+    def _quest_news(self) -> None:
+        now = self.quest_progress()
+        for q in self.world.quests:
+            if q.id not in now or now[q.id] == self.progress.get(q.id, -1):
+                continue
+            n = now[q.id]
+            if q.id not in self.progress:
+                self.say(f"【记事】新的事情：「{q.title}」", "gain")
+            if n == len(q.steps):
+                self.say(f"【记事】「{q.title}」完成。" + q.end, "gain")
+            else:
+                self.say(f"【记事】{q.steps[n].text}", "gain")
+        self.progress = now
 
     def ground_here(self) -> dict[str, int]:
         return self.ground.setdefault(self.player.room, {})
@@ -222,6 +293,9 @@ def go(g: Game, args: list[str]) -> None:
     if d is None or d not in g.room.exits:
         g.say("这个方向没有路。", "warn")
         return
+    if (lock := g.room.locks.get(d)) and not g.check(lock.need):
+        g.say(lock.text, "warn")
+        return
     g.last_room, g.player.room = g.player.room, g.room.exits[d]
     g.say(f"你往{DIRECTIONS[d]}走去，来到了「{g.room.name}」。", "room")
     combat.on_enter(g, g.mobs_here())
@@ -233,7 +307,8 @@ def look(g: Game, args: list[str]) -> None:
         r = g.room
         g.say(f"【{r.name}】{r.area and ' · ' + r.area}", "room")
         g.say(r.desc)
-        exits = "、".join(f"{DIRECTIONS[d]}（{g.world.rooms[dest].name}）" for d, dest in r.exits.items())
+        exits = "、".join(f"{DIRECTIONS[d]}（{g.world.rooms[dest].name}{'，不通' if not g.open(d) else ''}）"
+                         for d, dest in r.exits.items())
         g.say(f"出口：{exits or '无'}", "dim")
         if (people := g.mobs_here()):
             g.say("这里有：" + "、".join(m.name for m in people), "dim")
@@ -434,7 +509,7 @@ def talk(g: Game, args: list[str]) -> None:
     if not m.npc.talk:
         g.say(f"{m.name}没有理你。", "dim")
         return
-    g.say(f"{m.name}说道：「{g.rng.choice(m.npc.talk)}」", "say")
+    g.say(said(m.name, m.npc.verb, g.rng.choice(m.npc.talk)), "say")
 
 
 @command("ask", "问", "询问", help="向某人打听，例如「问 店小二 山贼」")
@@ -449,9 +524,41 @@ def ask(g: Game, args: list[str]) -> None:
         g.say("这里没有这个人。", "warn")
         return
     topic = " ".join(args[1:])
-    answer = m.npc.ask.get(topic)
+    answer = g.topic(m, topic)
     g.say(f"你向{m.name}打听「{topic}」的消息。", "dim")
-    g.say(f"{m.name}说道：「{answer}」" if answer else f"{m.name}摇摇头：「这个我可不清楚。」", "say")
+    if answer is None:
+        g.say(f"{m.name}摇摇头：「这个我可不清楚。」", "say")
+        return
+    g.say(said(m.name, m.npc.verb, answer.text), "say")
+    for flag in [f"ask:{m.npc.id}:{topic}", *answer.sets]:
+        g.set_flag(flag)
+    if answer.note:
+        g.say(answer.note, "gain")
+
+
+@command("quests", "quest", "记事", "任务", help="查看江湖记事（当前要做的事）", passive=True)
+def quests(g: Game, args: list[str]) -> None:
+    lines = quest_log(g)
+    g.say("江湖记事：", "room")
+    for text in lines or ["  暂时没有什么要紧的事。"]:
+        g.say(text)
+
+
+def quest_log(g: Game) -> list[str]:
+    """Started quests, newest first: finished steps, then the current one."""
+    lines = []
+    for q in reversed(g.world.quests):
+        if q.id not in g.progress:
+            continue
+        n = g.progress[q.id]
+        if n == len(q.steps):
+            lines.append(f"【{q.title}】已完成" + (f"　{q.end}" if q.end else ""))
+            continue
+        lines.append(f"【{q.title}】")
+        # no space after the mark: Rich wraps CJK only at spaces and would strand the mark
+        lines += [f"✓{s.text}" for s in q.steps[:n]]
+        lines.append(f"→{q.steps[n].text}")
+    return lines
 
 
 # Imported last so the general commands come first in the help list.

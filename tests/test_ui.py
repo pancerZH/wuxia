@@ -227,6 +227,29 @@ class UITest(unittest.IsolatedAsyncioTestCase):
             self.assertIn("狼皮", body)
             self.assertNotIn("云岫令", body)
 
+    async def test_story_shows_in_the_quest_tab_and_room(self):
+        app = self.app(room="bandit_camp", sect="yunxiu")
+        async with app.run_test(size=SIZE) as pilot:
+            quests = str(app.query_one("#quests").content)
+            self.assertIn("【云岫旧事】", quests)
+            self.assertIn("→向师父顾远山打听「云岫令」", quests)
+            room = str(app.query_one("#room").content)
+            self.assertIn("聚义厅后堂", room)
+            await pilot.click(offset=find_link(app, "app.cmd('go south')"))   # locked: says why
+            await pilot.pause()
+            self.assertEqual(app.game.player.room, "bandit_camp")
+
+    async def test_skill_menu_lists_grade_and_stages(self):
+        app = self.app(skills={"wuxin_sword": 25}, sect="yunxiu")
+        async with app.run_test(size=SIZE) as pilot:
+            app.action_skill("wuxin_sword")
+            await pilot.pause()
+            body = str(app.screen.query_one("#menu-body").content)
+            self.assertIn("二流", body)
+            self.assertIn("20 级「云无心」（已领悟）", body)
+            self.assertIn("40 级「岫藏锋」", body)
+            self.assertIn("出岫无痕", body)
+
     async def test_quit_saves(self):
         app = self.app()
         async with app.run_test(size=SIZE) as pilot:

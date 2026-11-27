@@ -5,10 +5,20 @@ from __future__ import annotations
 import tomllib
 from pathlib import Path
 
-from .model import DIRECTIONS, NPC, Item, Move, Perform, Room, Skill, World
+from .model import (DIRECTIONS, NPC, Grade, Item, Lock, Move, Perform, Quest, Room, Skill, Stage,
+                    Step, Topic, World)
 
 WORLDS_DIR = Path(__file__).resolve().parent.parent / "worlds"
 ITEM_KINDS = {"weapon", "armor", "drug", "book", "misc"}
+TRAITS = {   # passive effects of enabled skills; values add up across skills and stages
+    "hp_bonus": "气血上限 +{:g}%",
+    "neili_bonus": "内力上限 +{:g}%",
+    "neili_regen": "每回合回复内力 {:g} 点",
+    "crit": "出招有 {:.0%} 的机会正中破绽，伤害加五成",
+    "evade": "闪避几率 +{:.0%}",
+    "guard": "所受伤害减免 {:.0%}",
+    "absorb": "所受伤害的 {:.0%} 由内力抵挡",
+}
 
 
 class WorldError(Exception):
@@ -35,6 +45,13 @@ def _build(cls, id_: str, data: dict, problems: list[str], **extra):
         return None
 
 
+def _topics(answer) -> list[Topic]:
+    """An ask answer is a string, one table, or a list of tables (variants, first match wins)."""
+    if isinstance(answer, str):
+        return [Topic(answer)]
+    return [Topic(**v) for v in (answer if isinstance(answer, list) else [answer])]
+
+
 def load_world(name_or_path: str = "yunxiu") -> World:
     folder = world_path(name_or_path)
     problems: list[str] = []
@@ -44,7 +61,8 @@ def load_world(name_or_path: str = "yunxiu") -> World:
     for sid, d in _read(folder, "skills.toml").items():
         moves = [Move(**m) for m in d.pop("moves", [])]
         perform = Perform(**d.pop("perform")) if "perform" in d else None
-        if (s := _build(Skill, sid, d, problems, moves=moves, perform=perform)):
+        stages = sorted((Stage(**x) for x in d.pop("stages", [])), key=lambda x: x.level)
+        if (s := _build(Skill, sid, d, problems, moves=moves, perform=perform, stages=stages)):
             skills[sid] = s
 
     items = {iid: i for iid, d in _read(folder, "items.toml").items()
@@ -54,11 +72,20 @@ def load_world(name_or_path: str = "yunxiu") -> World:
     for nid, d in _read(folder, "npcs.toml").items():
         moves = [Move(**m) for m in d.pop("moves", [])]
         loot = [(x["item"], float(x.get("chance", 1.0))) for x in d.pop("loot", [])]
-        if (n := _build(NPC, nid, d, problems, moves=moves, loot=loot)):
+        ask = {topic: _topics(a) for topic, a in d.pop("ask", {}).items()}
+        if (n := _build(NPC, nid, d, problems, moves=moves, loot=loot, ask=ask)):
             npcs[nid] = n
 
-    rooms = {rid: r for rid, d in _read(folder, "rooms.toml").items()
-             if (r := _build(Room, rid, d, problems))}
+    rooms = {}
+    for rid, d in _read(folder, "rooms.toml").items():
+        locks = {k: Lock(**v) for k, v in d.pop("locks", {}).items()}
+        if (r := _build(Room, rid, d, problems, locks=locks)):
+            rooms[rid] = r
+
+    quests = []
+    for q in meta.get("quests", []):
+        steps = [Step(**s) for s in q.pop("steps")]
+        quests.append(Quest(**q, steps=steps))
 
     world = World(
         name=meta["name"], intro=meta.get("intro", ""),
@@ -67,6 +94,8 @@ def load_world(name_or_path: str = "yunxiu") -> World:
         rooms=rooms, items=items, npcs=npcs, skills=skills,
         start_money=meta.get("start_money", 0), start_pot=meta.get("start_pot", 0),
         start_items=meta.get("start_items", []),
+        grades=[Grade(**g) for g in meta.get("grades", [{"name": "入门"}])],
+        quests=quests,
     )
     problems += check_world(world)
     if problems:
@@ -121,6 +150,43 @@ def check_world(w: World) -> list[str]:
             need(w.npcs, nid, where, "npc")
         for iid in r.items:
             need(w.items, iid, where, "item")
+    # conditions: every referenced thing exists, and every plain flag is set by some topic
+    set_flags = {f for n in w.npcs.values() for vs in n.ask.values() for v in vs for f in v.sets}
+    kinds = {"item": w.items, "sect": w.sects, "skill": w.skills, "kill": w.npcs}
+
+    def conds(where: str, items: list[str]):
+        for c in items:
+            kind, _, arg = c.lstrip("!").partition(":")
+            if kind in kinds:
+                need(kinds[kind], arg, where, f"{kind} in condition")
+            elif kind == "ask":
+                npc, _, topic = arg.partition(":")
+                if npc not in w.npcs or topic not in w.npcs[npc].ask:
+                    p.append(f"{where}: condition asks about unknown topic '{arg}'")
+            elif c.lstrip("!") not in set_flags:
+                p.append(f"{where}: flag '{c}' is never set")
+
+    for n in w.npcs.values():
+        conds(f"npc {n.id}", n.need)
+        for topic, variants in n.ask.items():
+            for v in variants:
+                conds(f"npc {n.id} topic {topic}", v.need)
+    for r in w.rooms.values():
+        for d, lock in r.locks.items():
+            if d not in r.exits:
+                p.append(f"room {r.id}: lock on missing exit '{d}'")
+            conds(f"room {r.id} lock {d}", lock.need)
+    for q in w.quests:
+        conds(f"quest {q.id}", q.start)
+        for s in q.steps:
+            conds(f"quest {q.id}", s.done)
+    for s in w.skills.values():
+        if not 0 <= s.grade < len(w.grades):
+            p.append(f"skill {s.id}: grade {s.grade} out of range")
+        for t in [*s.traits, *(t for st in s.stages for t in st.traits)]:
+            if t not in TRAITS:
+                p.append(f"skill {s.id}: unknown trait '{t}'")
+
     need(w.rooms, w.start, "world", "start room")
     need(w.rooms, w.respawn, "world", "respawn room")
     for iid in w.start_items:

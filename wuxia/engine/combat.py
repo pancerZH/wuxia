@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 from .commands import command
 from .model import Actor, Mob, Skill
-from .skills import active_skill, attack_type, eff, stop_meditation
+from .skills import active_skill, attack_type, eff, stop_meditation, trait
 
 if TYPE_CHECKING:
     from .game import Game
@@ -61,7 +61,8 @@ def strike(g: Game, a: Actor, d: Actor, mult: float = 1.0, skill: Skill | None =
     text = fmt(g, move.text, a, d)
     ap = eff(w, a, t) * 2 + a.attrs["str"]
     dp = eff(w, d, "dodge") * 2 + d.attrs["dex"]
-    if rng.random() > min(0.9, max(0.15, ap / (ap + dp))):
+    hit = min(0.9, max(0.15, ap / (ap + dp))) - trait(w, d, "evade")
+    if rng.random() > max(0.05, hit):
         dodge = active_skill(w, d, "dodge").dodge_text
         g.say(text + "，" + fmt(g, dodge if dodge and rng.random() < 0.7 else rng.choice(DODGES), d, a), "combat")
         return
@@ -75,7 +76,15 @@ def strike(g: Game, a: Actor, d: Actor, mult: float = 1.0, skill: Skill | None =
         text += "，" + fmt(g, parry + "，" if parry else PARRY, d, a)
     else:
         text += "，"
+    if rng.random() < trait(w, a, "crit"):
+        dmg = dmg * 3 // 2
+        text += "这一招正中破绽，"
     dmg = max(1, int(dmg * mult) - (w.items[d.armor].defense if d.armor else 0))
+    dmg = max(1, int(dmg * (1 - min(0.5, trait(w, d, "guard")))))
+    if (absorbed := min(d.neili, int(dmg * min(0.8, trait(w, d, "absorb"))))) > 0:
+        d.neili -= absorbed
+        dmg = max(1, dmg - absorbed)
+        text += fmt(g, "$N护体真气一震，化去了几分力道，", d, a)
     d.hp -= dmg
     wound = next(text for f, text in WOUNDS if dmg <= f * d.max_hp)
     g.say(text + fmt(g, wound, a, d), "combat")
@@ -91,7 +100,7 @@ def usable_performs(g: Game) -> list[Skill]:
     p, w = g.player, g.world
     t = attack_type(w, p)
     return [s for s in _performs(g, p)
-            if s.perform.heal or (g.fighting and p.enabled.get(t) == s.id)]
+            if s.perform.self_only or (g.fighting and p.enabled.get(t) == s.id)]
 
 
 def do_perform(g: Game, a: Actor, d: Actor | None, skill: Skill) -> None:
@@ -99,10 +108,17 @@ def do_perform(g: Game, a: Actor, d: Actor | None, skill: Skill) -> None:
     a.neili -= pf.cost
     a.cooldowns[skill.id] = pf.cooldown
     g.say(fmt(g, pf.text, a, d or a), "combat")
-    if pf.heal:
-        before = a.hp
-        a.hp = min(a.max_hp, a.hp + pf.heal + eff(w, a, "force") * 2)
-        g.say(f"{_name(g, a)}的气色好了许多。（气血 +{a.hp - before}）", "gain")
+    if pf.self_only:
+        hp, neili = a.hp, a.neili
+        heal = pf.heal + eff(w, a, "force") * 2 if pf.heal else 0
+        a.hp = min(a.max_hp, a.hp + heal + a.max_hp * pf.heal_pct // 100)
+        a.neili = min(a.max_neili, a.neili + a.max_neili * pf.neili_pct // 100)
+        gains = [f"气血 +{a.hp - hp}" if a.hp > hp else "", f"内力 +{a.neili - neili}" if a.neili > neili else ""]
+        if pf.cleanse and a.stun:
+            a.stun = 0
+            gains.append("神志一清")
+        if any(gains):
+            g.say(f"{_name(g, a)}的气色好了许多。（{'，'.join(x for x in gains if x)}）", "gain")
         return
     for _ in range(pf.hits):
         strike(g, a, d, pf.mult, skill)
@@ -134,7 +150,7 @@ def run_round(g: Game) -> None:
             g.say(f"{m.name}眼冒金星，一时回不过神来。", "combat")
             continue
         ready = [s for s in _performs(g, m) if not m.cooldowns.get(s.id) and m.neili >= s.perform.cost
-                 and (s.perform.heal == 0 or m.hp < m.max_hp // 2)]
+                 and (not s.perform.self_only or m.hp < m.max_hp // 2)]
         if ready and g.rng.random() < NPC_PERFORM_CHANCE:
             do_perform(g, m, p, g.rng.choice(ready))
         else:
@@ -153,6 +169,9 @@ def _check_dead(g: Game) -> None:
         n = m.npc
         m.alive, m.respawn_in = False, n.respawn
         g.fighting.remove(iid)
+        g.set_flag(f"kill:{n.id}")
+        if n.last_words:
+            g.say(fmt(g, n.last_words, m, p), "say")
         g.say(f"{m.name}晃了两晃，扑通一声倒在地上，再也起不来了。", "combat")
         p.exp += n.exp
         p.pot += n.pot

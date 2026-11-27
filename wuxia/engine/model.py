@@ -14,6 +14,11 @@ DIRECTIONS = {
 
 ATTRS = {"str": "膂力", "con": "根骨", "dex": "身法", "int": "悟性"}
 
+# Conditions (used by quests, ask topics, locked exits and NPCs that only appear later) are
+# strings: "item:<id>" (has or once had it), "sect:<id>", "skill:<id>" (knows it),
+# "kill:<npc>" and "ask:<npc>:<topic>" (set automatically), or any flag set by a topic.
+# A leading "!" negates. A list of conditions means all of them.
+
 
 # ---------- templates ----------
 
@@ -33,7 +38,23 @@ class Perform:
     hits: int = 1
     mult: float = 1.0
     stun: int = 0
-    heal: int = 0      # > 0 makes it a healing perform
+    heal: int = 0      # self perform: flat qi-xue healing ...
+    heal_pct: int = 0  # ... and/or a share of max hp
+    neili_pct: int = 0  # self perform: restore a share of max neili
+    cleanse: bool = False  # self perform: shake off being stunned
+
+    @property
+    def self_only(self) -> bool:
+        return bool(self.heal or self.heal_pct or self.neili_pct or self.cleanse)
+
+
+@dataclass
+class Stage:
+    """A named insight unlocked when the skill reaches `level` (like 境界 in wuxia games)."""
+    level: int
+    name: str
+    desc: str
+    traits: dict[str, float] = field(default_factory=dict)
 
 
 @dataclass
@@ -47,6 +68,46 @@ class Skill:
     perform: Perform | None = None
     dodge_text: str = ""
     parry_text: str = ""
+    grade: int = 0                                        # index into World.grades
+    traits: dict[str, float] = field(default_factory=dict)  # passive effects, see loader.TRAITS
+    stages: list[Stage] = field(default_factory=list)
+    growth: dict[str, int] = field(default_factory=dict)    # inner arts: hp / neili per level
+
+
+@dataclass
+class Grade:
+    name: str
+    cost: float = 1.0  # multiplies the progress needed per level
+
+
+@dataclass
+class Topic:
+    """One answer to an ask topic; a topic may have several, the first available is used."""
+    text: str
+    need: list[str] = field(default_factory=list)
+    sets: list[str] = field(default_factory=list)       # flags set when asked
+    note: str = ""                                       # shown as a highlighted line
+
+
+@dataclass
+class Lock:
+    need: list[str]
+    text: str = "这个方向的路走不通。"
+
+
+@dataclass
+class Step:
+    text: str
+    done: list[str]
+
+
+@dataclass
+class Quest:
+    id: str
+    title: str
+    steps: list[Step]
+    start: list[str] = field(default_factory=list)
+    end: str = ""                                        # shown when every step is done
 
 
 @dataclass
@@ -81,7 +142,8 @@ class NPC:
     armor: str = ""
     moves: list[Move] = field(default_factory=list)   # natural attacks (beasts)
     talk: list[str] = field(default_factory=list)
-    ask: dict[str, str] = field(default_factory=dict)
+    verb: str = "说道"                                # how its words are introduced
+    ask: dict[str, list[Topic]] = field(default_factory=dict)
     teaches: list[str] = field(default_factory=list)
     price: int = 0                                    # silver per lesson
     sells: list[str] = field(default_factory=list)
@@ -99,6 +161,9 @@ class NPC:
     money: int = 0
     loot: list[tuple[str, float]] = field(default_factory=list)
     respawn: int = 30                                 # ticks
+    need: list[str] = field(default_factory=list)     # only present while these hold
+    once: bool = False                                # never comes back after being killed
+    last_words: str = ""                              # said when killed
 
 
 @dataclass
@@ -110,6 +175,7 @@ class Room:
     exits: dict[str, str] = field(default_factory=dict)
     npcs: list[str] = field(default_factory=list)
     items: list[str] = field(default_factory=list)
+    locks: dict[str, Lock] = field(default_factory=dict)   # direction -> what it takes to pass
 
 
 @dataclass
@@ -127,6 +193,8 @@ class World:
     start_money: int = 0
     start_pot: int = 0
     start_items: list[str] = field(default_factory=list)
+    grades: list[Grade] = field(default_factory=lambda: [Grade("入门")])
+    quests: list[Quest] = field(default_factory=list)
 
     @cached_property
     def basics(self) -> dict[str, str]:
@@ -166,6 +234,7 @@ class Player(Actor):
     master: str = ""
     meditating: bool = False
     obtained: list[str] = field(default_factory=list)       # unique items ever picked up
+    flags: list[str] = field(default_factory=list)          # story progress, see conditions above
 
 
 @dataclass(kw_only=True)

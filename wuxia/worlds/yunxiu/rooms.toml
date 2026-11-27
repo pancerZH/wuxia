@@ -25,7 +25,7 @@ items = ["bamboo_sword"]
 name = "青石街东"
 area = "青石镇"
 desc = "长街的东段，比西段清静些。北边一家药铺挂着「回春堂」的匾额，南边叮叮当当响个不停，是一家铁匠铺。"
-exits = { west = "street_w", north = "pharmacy", south = "smithy" }
+exits = { west = "street_w", north = "pharmacy", south = "smithy", east = "ferry" }
 
 [pharmacy]
 name = "回春堂"
@@ -45,7 +45,7 @@ npcs = ["smith"]
 name = "青石镇口"
 area = "青石镇"
 desc = "镇口立着一棵老槐树，树下贴着几张褪了色的告示，其中一张写着：「虎头寨贼人出没，过往客商结伴而行」。往南出镇就是官道。"
-exits = { north = "street_w", south = "wild_road" }
+exits = { north = "street_w", south = "wild_road", east = "ruined_temple" }
 npcs = ["guard"]
 
 # 野外
@@ -75,8 +75,9 @@ npcs = ["bandit"]
 name = "虎头寨"
 area = "野外"
 desc = "几间草草搭成的木屋围成一圈，正中一座聚义厅，门口两根木柱上各绑着一张虎皮。地上散落着酒坛和啃剩的骨头。"
-exits = { north = "rock_slope" }
+exits = { north = "rock_slope", south = "bandit_back" }
 npcs = ["bandit_chief"]
+locks = { south = { need = ["ch2_start"], text = "聚义厅后面有一扇小门，黑洞洞的，看不清里面有什么。你在这里没什么要找的。" } }
 
 # 云岫山
 
@@ -104,8 +105,9 @@ npcs = ["gate_disciple"]
 name = "练剑坪"
 area = "云岫山"
 desc = "青石铺就的平台，四周云海翻涌。十几名弟子正在练剑，剑光闪动，衣袂飘飘。"
-exits = { south = "mountain_gate", north = "main_hall" }
+exits = { south = "mountain_gate", north = "main_hall", west = "back_path" }
 npcs = ["senior"]
+locks = { west = { need = ["sect:yunxiu"], text = "一名云岫弟子横剑拦住你：「后山是本派禁地，外人不得擅入。」" } }
 
 [main_hall]
 name = "云岫殿"
@@ -113,3 +115,54 @@ area = "云岫山"
 desc = "大殿古朴庄严，正中挂着一幅山水长卷，画的正是云岫山。殿内香烟袅袅，一片静谧。"
 exits = { south = "sword_yard" }
 npcs = ["master"]
+
+# 第二章：云岫旧事
+
+[ferry]
+name = "青石渡"
+area = "青石镇"
+desc = "镇东的渡口，一条大江从这里流过，江面宽阔，雾气蒙蒙。几条乌篷船拴在岸边的木桩上，随着江水轻轻摇晃。顺江而下，便是江陵。"
+exits = { west = "street_e" }
+npcs = ["ferryman"]
+
+[ruined_temple]
+name = "破庙"
+area = "青石镇"
+desc = "镇外一座荒废的城隍庙，神像缺了半边脸，供桌上落满了灰。墙角铺着一堆干草，像是有人在这里过夜。"
+exits = { west = "town_gate" }
+npcs = ["beggar", "yexiao_spy"]
+
+[bandit_back]
+name = "聚义厅后堂"
+area = "野外"
+desc = "一间狭小的屋子，墙角堆着几口箱子，大多已被翻空。炭盆里还有没烧尽的纸灰，桌上压着一封烧掉了一角的信。"
+exits = { north = "bandit_camp" }
+items = ["yexiao_letter"]
+
+[back_path]
+name = "后山小径"
+area = "云岫山"
+desc = "一条青石小径绕到云岫山背后，少有人迹，石缝里长满了青苔。山风穿过松林，呜呜作响。"
+exits = { east = "sword_yard", west = "pine_valley" }
+
+[pine_valley]
+name = "松涛谷"
+area = "云岫山"
+desc = "两山夹着一道深谷，满谷都是百年老松，风一过便松涛滚滚，如潮水一般。林间不时有野兽的低吼。北边一条陡峭的小路通往洗心崖。"
+exits = { east = "back_path", north = "xixin_cliff" }
+npcs = ["leopard", "shanxiao"]
+
+[xixin_cliff]
+name = "洗心崖"
+area = "云岫山"
+desc = "云岫山最高处的一片悬崖，脚下就是翻涌的云海。崖壁上有一扇石门，门上刻着一朵祥云，纹样和云岫令背面的一模一样。"
+exits = { south = "pine_valley", enter = "tingsong_cave" }
+npcs = ["guimian"]
+locks = { enter = { need = ["kill:guimian"], text = "石门紧闭，严丝合缝，任你怎么推都纹丝不动。" } }
+
+[tingsong_cave]
+name = "听松洞"
+area = "云岫山"
+desc = "石门被人撬开了一道缝，你侧身挤了进去。洞中清凉幽静，隐隐听得见洞外的松涛。四壁刻满了字迹和剑痕，正中一块石壁上，刻着十四个大字：「云无心以出岫，鸟倦飞而知还」。"
+exits = { out = "xixin_cliff" }
+npcs = ["stone_wall"]

@@ -8,6 +8,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from .commands import command, split_count
+from .text import speech
 from .model import Actor, Player, Skill, World
 
 if TYPE_CHECKING:
@@ -21,9 +22,43 @@ PRACTICE_NEILI = 5
 MAX_REPEAT = 50
 
 
-def need_points(level: int) -> int:
-    """Progress needed to go from `level` to `level + 1`."""
-    return 5 + level * level // 4
+def need_points(level: int, cost: float = 1.0) -> int:
+    """Progress needed to go from `level` to `level + 1`; higher grades cost more."""
+    return int((5 + level * level // 4) * cost)
+
+
+def need_for(world: World, skill: Skill, level: int) -> int:
+    return need_points(level, world.grades[skill.grade].cost)
+
+
+def enabled_skills(world: World, a: Actor) -> list[Skill]:
+    return [world.skills[s] for s in dict.fromkeys(a.enabled.values())]
+
+
+def unlocked(a: Actor, skill: Skill) -> list:
+    return [st for st in skill.stages if a.skills.get(skill.id, 0) >= st.level]
+
+
+def trait(world: World, a: Actor, name: str) -> float:
+    """Sum of a passive trait over the enabled skills and the stages reached in them."""
+    return sum(s.traits.get(name, 0) + sum(st.traits.get(name, 0) for st in unlocked(a, s))
+               for s in enabled_skills(world, a))
+
+
+def force_growth(world: World, a: Actor) -> tuple[int, int]:
+    """(qi-xue, neili cap) that come from internal arts: half the basic level counts with
+    the default growth, the enabled inner art with its own growth per level."""
+    half_basic = a.skills.get(world.basics["force"], 0) // 2
+    hp, neili = half_basic * 6, half_basic * 10
+    if (special := a.enabled.get("force")):
+        growth, lv = world.skills[special].growth, a.skills.get(special, 0)
+        hp += lv * growth.get("hp", 6)
+        neili += lv * growth.get("neili", 10)
+    return hp, neili
+
+
+def neili_regen(world: World, a: Actor) -> int:
+    return int(trait(world, a, "neili_regen"))
 
 
 def exp_cap(exp: int) -> int:
@@ -49,7 +84,7 @@ def eff(world: World, a: Actor, type_: str) -> int:
 
 
 def neili_cap(world: World, a: Actor) -> int:
-    return eff(world, a, "force") * 10
+    return int(force_growth(world, a)[1] * (1 + trait(world, a, "neili_bonus") / 100))
 
 
 def attack_type(world: World, a: Actor) -> str:
@@ -62,7 +97,8 @@ def active_skill(world: World, a: Actor, type_: str) -> Skill:
 
 def refresh(world: World, p: Player) -> None:
     """Recompute the derived maxima after attributes or skills change."""
-    p.max_hp = 60 + p.attrs["con"] * 6 + eff(world, p, "force") * 6
+    base = 60 + p.attrs["con"] * 6 + force_growth(world, p)[0]
+    p.max_hp = int(base * (1 + trait(world, p, "hp_bonus") / 100))
     p.max_jing = 40 + p.attrs["int"] * 3
     p.hp, p.jing = min(p.hp, p.max_hp), min(p.jing, p.max_jing)
 
@@ -73,8 +109,8 @@ def improve(g: Game, skill: Skill, points: int) -> bool:
     lv = p.skills.get(skill.id, 0)
     total = p.points.get(skill.id, 0) + points
     up = False
-    while total >= need_points(lv):
-        total -= need_points(lv)
+    while total >= need_for(g.world, skill, lv):
+        total -= need_for(g.world, skill, lv)
         lv += 1
         up = True
     p.skills[skill.id], p.points[skill.id] = lv, total
@@ -259,7 +295,8 @@ def skills_(g: Game, args: list[str]) -> None:
         s = w.skills[sid]
         used = [w.skill_types[t] for t, x in p.enabled.items() if x == sid]
         mark = f"（激发为{'、'.join(used)}）" if used else ""
-        g.say(f"  {s.name} {lv} 级  进度 {p.points.get(sid, 0)}/{need_points(lv)}{mark}")
+        grade = w.grades[s.grade].name
+        g.say(f"  {s.name}（{grade}）{lv} 级  进度 {p.points.get(sid, 0)}/{need_for(w, s, lv)}{mark}")
 
 
 @command("apprentice", "拜师", "bai", help="拜某人为师")
@@ -278,14 +315,14 @@ def apprentice(g: Game, args: list[str]) -> None:
         g.say(f"你已是{w.sects[p.sect]}弟子，岂可另投他门？", "warn")
         return
     if n.requires_item and n.requires_item not in p.inventory:
-        g.say(f"{m.name}说道：「{n.refuse_text or '你与本门无缘，请回吧。'}」", "say")
+        g.say(f"{m.name}说道：{speech(n.refuse_text or '你与本门无缘，请回吧。')}", "say")
         return
     if n.requires_item:
         g.remove_item(n.requires_item)
         g.say(f"你恭恭敬敬地把{w.items[n.requires_item].name}呈给{m.name}。")
     p.sect, p.master = n.sect, n.id
     if n.accept_text:
-        g.say(f"{m.name}说道：「{n.accept_text}」", "say")
+        g.say(f"{m.name}说道：{speech(n.accept_text)}", "say")
     g.say(f"恭喜你成为{w.sects[n.sect]}弟子，师父是{m.name}！", "gain")
     if n.gift:
         g.add_item(n.gift)

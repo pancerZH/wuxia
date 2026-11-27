@@ -55,7 +55,11 @@ desc = "格挡卸力的法门。"
 
 [yunxiu_sword]
 name = "云岫剑法"
+grade = 1
 types = ["sword", "parry"]
+stages = [
+  { level = 30, name = "山岚聚散", desc = "剑势如山间云气，聚散无常，偶尔露出一道杀机。", traits = { crit = 0.05 } },
+]
 desc = "云岫剑派的镇派剑法，剑势如山间云气，绵绵不绝。"
 parry_text = "$N剑意一转，以「云岫剑法」封住了来势"
 moves = [
@@ -68,7 +72,11 @@ perform = { name = "云岫三叠", text = "$N清啸一声，$w化作三道青光
 
 [liuyun_palm]
 name = "流云掌"
+grade = 1
 types = ["unarmed", "parry"]
+stages = [
+  { level = 30, name = "行云过隙", desc = "身随掌走，如行云过隙，叫人难以捉摸。", traits = { evade = 0.05 } },
+]
 desc = "云岫剑派的掌法，以柔克刚，掌势如行云流水。"
 parry_text = "$N掌势如云，轻轻一引，将来势带偏"
 moves = [
@@ -80,13 +88,21 @@ perform = { name = "回风掌", text = "$N深吸一口气，双掌回旋，一�
 
 [guiyuan]
 name = "归元心法"
+grade = 1
 types = ["force"]
+stages = [
+  { level = 30, name = "万气归元", desc = "周身之气归于丹田，根基愈发扎实。", traits = { hp_bonus = 5 } },
+]
 desc = "云岫剑派的内功心法，讲究万气归元，内力绵长。"
 perform = { name = "归元疗伤", text = "$N默运归元心法中的「归元疗伤」之法，一股暖流游走全身。", cost = 40, cooldown = 6, heal = 40 }
 
 [tuxue_step]
 name = "踏雪步"
+grade = 1
 types = ["dodge"]
+stages = [
+  { level = 30, name = "踏雪无痕", desc = "足下轻灵，踏雪不留痕迹。", traits = { evade = 0.06 } },
+]
 desc = "云岫剑派的轻功，身法飘逸，踏雪无痕。"
 dodge_text = "$N足尖轻点，身形如踏雪无痕，轻飘飘地避了开去。"
 
@@ -94,6 +110,7 @@ dodge_text = "$N足尖轻点，身形如踏雪无痕，轻飘飘地避了开去�
 
 [huxiao_blade]
 name = "虎啸刀法"
+grade = 1
 types = ["blade"]
 desc = "过山虎自创的刀法，刀势凶猛，有如猛虎扑食。"
 moves = [
@@ -101,3 +118,64 @@ moves = [
   { name = "虎尾横扫", text = "$N身子一拧，一招「虎尾横扫」，$w横扫$n的$l", power = 18 },
 ]
 perform = { name = "猛虎下山", text = "$N双手握刀，纵身跃起，一招「猛虎下山」当头劈落！", cost = 50, cooldown = 5, mult = 1.6 }
+
+# 云岫派的不传之秘（二流）：开派祖师沈归云刻在听松洞石壁上，只传有护派之功的弟子。
+# 两门武功都取自陶潜《归去来兮辞》：「云无心以出岫，鸟倦飞而知还。」
+
+[wuxin_sword]
+name = "无心出岫剑"
+grade = 2
+types = ["sword", "parry"]
+desc = "开派祖师沈归云晚年所创。取「云无心以出岫」之意：剑出无心，不着痕迹，敌人便无从揣度。"
+parry_text = "$N剑意无心，随手一引，便将来势化于无形"
+moves = [
+  { name = "云出无心", text = "$N手中$w似是随手一挥，一招「云出无心」，剑尖却已到了$n的$l", power = 36 },
+  { name = "岫藏锋影", text = "$N剑势忽收忽放，一招「岫藏锋影」，剑光藏在云气里点向$n的$l", power = 38 },
+  { name = "孤鸿掠水", text = "$N身形一掠，一招「孤鸿掠水」，$w贴着地面斜削$n的$l", power = 40 },
+  { name = "万壑松风", text = "$N长剑一振，一招「万壑松风」，剑气如松涛滚滚，卷向$n的$l", power = 42 },
+]
+perform = { name = "出岫无痕", text = "$N心无挂碍，剑随意走，一招「出岫无痕」，四道剑光如流云出岫，不见来处！", cost = 60, cooldown = 6, hits = 4, mult = 0.85 }
+stages = [
+  { level = 20, name = "云无心", desc = "剑出无心，敌人看不出你下一剑从何处来。", traits = { crit = 0.08 } },
+  { level = 40, name = "岫藏锋", desc = "锋芒内敛，招架之间借力卸力。", traits = { guard = 0.08 } },
+  { level = 60, name = "万壑松风", desc = "剑意如万壑松风，连绵不绝，进退皆有余裕。", traits = { crit = 0.08, evade = 0.05 } },
+]
+
+[zhihuan]
+name = "倦飞知还诀"
+grade = 2
+types = ["force"]
+desc = "祖师沈归云所传内功。取「鸟倦飞而知还」之意：内息周流往复，耗而复还，生生不息。"
+growth = { hp = 9, neili = 14 }
+perform = { name = "倦鸟知还", text = "$N缓缓吐纳，一式「倦鸟知还」，内息如倦鸟归林，周身经脉为之一清。", cost = 0, cooldown = 7, heal_pct = 20, neili_pct = 20, cleanse = true }
+stages = [
+  { level = 20, name = "倦飞", desc = "护体真气自生，所受伤害有一部分由内力抵挡。", traits = { absorb = 0.2 } },
+  { level = 40, name = "知还", desc = "内息耗而复还，每回合自行回复内力。", traits = { neili_regen = 4 } },
+  { level = 60, name = "归去来", desc = "返璞归真，气血与内力的根基更为深厚。", traits = { hp_bonus = 15, neili_bonus = 15 } },
+]
+
+# 夜枭堂的武功（玩家学不到）
+
+[wuti_hand]
+name = "月落乌啼手"
+grade = 1
+types = ["unarmed"]
+desc = "夜枭堂探子的爪功，出手阴狠，专拿人筋骨。"
+moves = [
+  { name = "月落乌啼", text = "$N身形一沉，一招「月落乌啼」，五指如钩抓向$n的$l", power = 26 },
+  { name = "霜天裂帛", text = "$N十指箕张，一招「霜天裂帛」，指风嘶嘶地撕向$n的$l", power = 28 },
+]
+perform = { name = "夜半钟声", text = "$N口中发出一声怪啸，双掌齐出，一招「夜半钟声」震得$n耳中嗡嗡作响！", cost = 40, cooldown = 5, mult = 1.4, stun = 1 }
+
+[gucheng_blade]
+name = "孤城残月刀"
+grade = 1
+types = ["blade"]
+desc = "夜枭堂刺客的刀法，刀势孤冷，如残月悬在孤城之上。"
+traits = { crit = 0.1 }
+moves = [
+  { name = "孤城遥望", text = "$N刀尖斜指，一招「孤城遥望」，$w带着一道寒光劈向$n的$l", power = 30 },
+  { name = "残月如钩", text = "$N手腕一抖，一招「残月如钩」，$w画出一道弧线钩向$n的$l", power = 32 },
+  { name = "关山难越", text = "$N刀势陡然一沉，一招「关山难越」，$w自下而上撩向$n的$l", power = 34 },
+]
+perform = { name = "月下孤城", text = "$N一声长啸，刀光如残月高悬，一招「月下孤城」连环劈出！", cost = 60, cooldown = 4, hits = 2, mult = 1.3 }

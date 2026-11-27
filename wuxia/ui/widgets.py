@@ -9,6 +9,7 @@ from textual.markup import escape
 from textual.widgets import Button, Static
 
 from ..engine import Game, Msg
+from ..engine.game import quest_log
 from ..engine.model import DIRECTIONS
 from .menus import link, type_summary
 
@@ -22,10 +23,14 @@ def bar(value: int, maximum: int, color: str, width: int = 12) -> str:
     return f"[{color}]{'█' * filled}[/][dim]{'░' * (width - filled)}[/] {max(0, value)}/{maximum}"
 
 
+def exit_link(g: Game, d: str, dest: str) -> str:
+    text = link(f"app.cmd('go {d}')", f"{DIRECTIONS[d]}·{g.world.rooms[dest].name}")
+    return text if g.open(d) else f"[dim]{text}[/]"     # locked: clicking tells why
+
+
 def room_markup(g: Game) -> str:
     r, w = g.room, g.world
-    exits = "  ".join(link(f"app.cmd('go {d}')", f"{DIRECTIONS[d]}·{w.rooms[dest].name}")
-                      for d, dest in r.exits.items())
+    exits = "  ".join(exit_link(g, d, dest) for d, dest in r.exits.items())
     lines = [escape(r.desc), "", f"[b]出口[/b]  {exits or '无'}"]
     if (people := g.mobs_here()):
         names = []
@@ -107,8 +112,20 @@ class SkillsView(Static):
         for sid, lv in p.skills.items():
             used = [w.skill_types[t] for t, x in p.enabled.items() if x == sid]
             mark = f" [green]→{'、'.join(used)}[/]" if used else ""
-            lines.append(link(f"app.skill('{sid}')", w.skills[sid].name) + f" {lv} 级{mark}")
+            grade = w.grades[w.skills[sid].grade].name
+            lines.append(link(f"app.skill('{sid}')", w.skills[sid].name) + f" [dim]{grade}[/] {lv} 级{mark}")
         self.update("\n".join(lines))
+
+
+class QuestView(Static):
+    STYLES = {"【": "bold", "✓": "dim", "→": "bold yellow"}
+
+    def show(self, g: Game) -> None:
+        lines = quest_log(g)
+        if not lines:
+            self.update("[dim]暂时没有什么要紧的事。[/]")
+            return
+        self.update(Text("\n").join(Text(line, style=self.STYLES.get(line[0], "")) for line in lines))
 
 
 class ActionBar(Horizontal):

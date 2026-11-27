@@ -9,6 +9,7 @@ from wuxia.engine.skills import exp_cap
 
 BASICS = ["basic_sword", "basic_dodge", "basic_parry", "basic_force"]
 SECT = ["yunxiu_sword", "guiyuan", "tuxue_step"]
+SECRET = ["wuxin_sword", "zhihuan"]
 
 
 class Bot:
@@ -171,9 +172,81 @@ class Bot:
             self.tick()
 
     def play(self) -> None:
+        self.chapter1()
+
+    def chapter1(self) -> None:
+        self.goto("inn")
+        self.do("ask old_escort 山贼")
         self.train_basics()
         self.grind(18)
         self.get_token()
         self.join_sect()
         self.meditate()
         self.hunt("rock_slope", "bandit")
+
+    # ---------- chapter 2: 云岫旧事 ----------
+
+    def has(self, flag: str) -> bool:
+        return self.g.met(flag)
+
+    def ready(self) -> None:
+        """Medicine in the bag, full health and neili."""
+        self.stock_up()
+        self.goto("inn")
+        self.rest(1.0)
+        self.meditate()
+
+    def train_sect(self) -> None:
+        """Learn the basics from 林砚 and the sect arts from the master, as far as allowed."""
+        self.goto("sword_yard")
+        for s in BASICS:
+            self.learn(s)
+        self.goto("main_hall")
+        for s in SECT:
+            self.learn(s)
+
+    def grow(self, level: int) -> None:
+        """Fight in 松涛谷 and train until the sect arts reach `level`."""
+        p = self.p
+        stuck_at = -1
+        while min(p.skills.get(s, 0) for s in SECT) < level:
+            low = min(p.skills.get(s, 0) for s in BASICS + SECT)
+            if exp_cap(p.exp) > low and p.exp != stuck_at:
+                before = sum(p.skills.values())
+                self.train_sect()
+                if sum(p.skills.values()) == before:
+                    stuck_at = p.exp
+            else:
+                prey = "leopard" if any(m.npc.id == "leopard" for m in self.g.mobs.values()
+                                        if m.room == "pine_valley" and m.alive) else "shanxiao"
+                self.hunt("pine_valley", prey)
+                self.do("eat shanshen") if p.hp < p.max_hp // 2 and "shanshen" in p.inventory else None
+
+    def chapter2(self) -> None:
+        self.goto("main_hall")
+        self.do("ask master 云岫令")
+        self.goto("bandit_back")
+        self.do("get all")
+        self.goto("main_hall")
+        self.do("ask master 密信")
+        while not self.has("kill:yexiao_spy"):
+            self.ready()
+            self.goto("ruined_temple")
+        self.grow(34)
+        while not self.has("kill:guimian"):
+            self.ready()
+            self.goto("xixin_cliff")
+            if not self.has("kill:guimian"):
+                self.grow(min(self.p.skills[s] for s in SECT) + 3)
+        self.goto("xixin_cliff")
+        self.do("get all")
+        self.goto("tingsong_cave")
+        for s in SECRET:
+            self.learn(s)
+        self.do("enable sword wuxin_sword")
+        self.do("enable parry wuxin_sword")
+        self.do("enable force zhihuan")
+        self.goto("main_hall")
+        self.do("ask master 夜枭堂")
+        self.goto("ferry")
+        self.do("ask ferryman 江陵")

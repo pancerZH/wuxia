@@ -99,3 +99,39 @@ desc = "一卷残破的绢帛，记载着云岫剑派的轻功「踏雪步」，
 skill = "tuxue_step"
 cap = 20
 unique = true
+
+# 第二章
+
+[yexiao_letter]
+name = "密信"
+kind = "misc"
+desc = "一封烧掉了一角的信，字迹潦草：「……令牌到手之后，携令至青石镇外破庙，自有人接应……」落款处没有名字，只画着一只夜枭。"
+unique = true
+
+[yexiao_token]
+name = "夜枭令"
+kind = "misc"
+desc = "一面乌木令牌，正面刻着一只展翅的夜枭，背面密密麻麻刻着几行小字：天枢剑宫、大觉禅寺、临川谢家……后面还有许多名字，被刀痕划去了。"
+unique = true
+
+[crescent_blade]
+name = "残月弯刀"
+kind = "weapon"
+desc = "鬼面用的弯刀，刀身弯如残月，刃口泛着幽幽的青光。"
+skill_type = "blade"
+damage = 15
+value = 80
+
+[leopard_pelt]
+name = "豹皮"
+kind = "misc"
+desc = "一张花斑豹皮，毛色油亮，能卖个好价钱。"
+value = 24
+
+[shanshen]
+name = "山参"
+kind = "drug"
+desc = "松涛谷里长的野山参，须根齐全，补气养神。"
+hp = 120
+neili = 40
+value = 30

@@ -23,6 +23,20 @@ class WalkthroughTest(unittest.TestCase):
                 self.assertTrue(any("云岫三叠" in t for t in bot.texts))
                 self.assertLess(bot.ticks, 4000)   # about an hour of play at one tick per second
 
+    def test_chapter_two_can_be_finished(self):
+        for seed in range(2):
+            with self.subTest(seed=seed):
+                g = Game(WORLD, new_player(WORLD, "测试", ATTRS), rng=random.Random(seed))
+                bot = Bot(g, max_ticks=8000)
+                bot.chapter1()
+                bot.chapter2()
+                p = g.player
+                self.assertTrue(g.met("ch3_ferry"))
+                self.assertGreater(p.skills["wuxin_sword"], 0)
+                self.assertEqual(p.enabled["force"], "zhihuan")
+                self.assertEqual(g.progress, {"join": 3, "yunxiu_past": 7, "road_ahead": 1})
+                self.assertIn("鬼面", "".join(bot.texts))
+
 
 if __name__ == "__main__":
     unittest.main()

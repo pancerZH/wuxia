@@ -17,7 +17,7 @@ from ..engine.combat import usable_performs
 from ..engine.save import load_player, save_player
 from . import menus
 from .screens import CreateScreen, MenuScreen
-from .widgets import ActionBar, InventoryView, LogView, RoomView, SkillsView, StatusPanel
+from .widgets import ActionBar, InventoryView, LogView, QuestView, RoomView, SkillsView, StatusPanel
 
 
 AUTOSAVE_TICKS = 10      # also save every 10 ticks, for what changes without commands
@@ -56,6 +56,9 @@ class WuxiaApp(App):
                     with TabPane("武功", id="tab-skills"):
                         with VerticalScroll():
                             yield SkillsView(id="skills")
+                    with TabPane("记事", id="tab-quests"):
+                        with VerticalScroll():
+                            yield QuestView(id="quests")
         yield ActionBar(id="actions")
         yield Input(placeholder="输入命令，如：北、看 店小二、学 基本剑法 10（输入「帮助」查看全部）",
                     id="cmd", select_on_focus=False)
@@ -126,6 +129,7 @@ class WuxiaApp(App):
         self.query_one(StatusPanel).show(g)
         self.query_one(InventoryView).show(g)
         self.query_one(SkillsView).show(g)
+        self.query_one(QuestView).show(g)
         self.query_one(ActionBar).show(g)
 
     @on(Input.Submitted, "#cmd")
