@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 from .commands import command
 from .model import Actor, Apply, Mob, Skill
-from .skills import active_skill, attack_type, eff, stop_meditation, trait, unlocked
+from .skills import active_skill, attack_type, eff, refresh, stop_meditation, trait, unlocked
 
 if TYPE_CHECKING:
     from .game import Game
@@ -229,6 +229,7 @@ def _check_dead(g: Game) -> None:
         g.say(f"{m.name}晃了两晃，扑通一声倒在地上，再也起不来了。", "combat")
         p.exp += n.exp
         p.pot += n.pot
+        refresh(w, p)                      # more experience, more 精神
         g.say(f"你获得了 {n.exp} 点经验、{n.pot} 点潜能。", "gain")
         if n.money:
             silver = g.rng.randint(n.money // 2, n.money)
@@ -250,6 +251,7 @@ def _player_down(g: Game) -> None:
     clear_effects(p)
     lost = p.exp // 20
     p.exp -= lost
+    refresh(w, p)
     p.room = w.respawn
     p.hp, p.stun = max(1, p.max_hp // 3), 0
     g.say("你只觉眼前一黑，什么都不知道了……", "warn")

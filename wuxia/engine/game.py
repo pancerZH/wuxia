@@ -89,7 +89,7 @@ class Game:
         else:
             combat.clear_effects(p)
             p.hp = min(p.max_hp, p.hp + max(1, p.max_hp // 25))
-            p.jing = min(p.max_jing, p.jing + max(1, p.max_jing // 15))
+            p.jing = min(p.max_jing, p.jing + max(1, p.max_jing // skills.JING_REGEN))
         if p.meditating:
             skills.meditate_tick(self)
         for actor in [p, *self.mobs.values()]:

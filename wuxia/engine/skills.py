@@ -18,6 +18,8 @@ UNARMED = "unarmed"
 LEARN_JING = 5          # 精神 per lesson / per reading
 LEARN_POT = 1           # 潜能 per lesson / per reading
 PRACTICE_JING = 5
+JING_PER_LEVEL = 2      # max 精神 grows with the level cap experience allows
+JING_REGEN = 5          # out of combat, 1/JING_REGEN of max 精神 comes back every tick
 PRACTICE_NEILI = 5
 MAX_REPEAT = 50
 
@@ -101,7 +103,7 @@ def refresh(world: World, p: Player) -> None:
     """Recompute the derived maxima after attributes or skills change."""
     base = 60 + p.attrs["con"] * 6 + force_growth(world, p)[0]
     p.max_hp = int(base * (1 + trait(world, p, "hp_bonus") / 100))
-    p.max_jing = 40 + p.attrs["int"] * 3
+    p.max_jing = 40 + p.attrs["int"] * 3 + exp_cap(p.exp) * JING_PER_LEVEL
     p.hp, p.jing = min(p.hp, p.max_hp), min(p.jing, p.max_jing)
 
 
