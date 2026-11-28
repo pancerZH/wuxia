@@ -113,16 +113,39 @@ class InventoryView(Static):
 
 
 class SkillsView(Static):
+    """基本功夫 apart from the other arts, which can be cut down to those enabled."""
+
+    only_enabled = False
+
     def show(self, g: Game) -> None:
         p, w = g.player, g.world
         lines = [f"[dim]有效等级：{type_summary(g)}[/]", ""]
         if not p.skills:
             lines.append("[dim]还什么武功都不会。去镇远武馆找王教头学点基本功吧。[/]")
-        for sid, lv in p.skills.items():
+            self.update("\n".join(lines))
+            return
+
+        def line(sid: str, lv: int) -> str:
             used = [w.skill_types[t] for t, x in p.enabled.items() if x == sid]
             mark = f" [green]→{'、'.join(used)}[/]" if used else ""
-            grade = grade_label(w, w.skills[sid].grade)
-            lines.append(link(f"app.skill('{sid}')", w.skills[sid].name) + f" {grade} {lv} 级{mark}")
+            grade = "" if w.skills[sid].basic else " " + grade_label(w, w.skills[sid].grade)
+            return link(f"app.skill('{sid}')", w.skills[sid].name) + f"{grade} {lv} 级{mark}"
+
+        basics = [sid for sid in p.skills if w.skills[sid].basic]
+        enabled = set(p.enabled.values())
+        arts = sorted((sid for sid in p.skills if not w.skills[sid].basic), key=lambda sid: sid not in enabled)
+        hidden = [sid for sid in arts if sid not in enabled] if self.only_enabled else []
+        toggle = "显示全部武学" if self.only_enabled else "隐藏未激发的武学"
+        lines.append(f"[@click=app.toggle_skills()][reverse] {toggle} [/][/]")
+        if basics:
+            lines += ["", "[b]基本功夫[/b]", *(line(sid, p.skills[sid]) for sid in basics)]
+        shown = [sid for sid in arts if sid not in hidden]
+        if arts:
+            lines += ["", "[b]武学[/b]", *(line(sid, p.skills[sid]) for sid in shown)]
+            if not shown:
+                lines.append("[dim]还没有激发任何武学。[/]")
+            if hidden:
+                lines.append(f"[dim]另有 {len(hidden)} 门未激发，已隐藏。[/]")
         self.update("\n".join(lines))
 
 

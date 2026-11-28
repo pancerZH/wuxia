@@ -356,6 +356,33 @@ class UITest(unittest.IsolatedAsyncioTestCase):
             self.assertIn("施展后令自身「灵动」+2 层", body)
             self.assertIn("「破绽」每层所受伤害 +5%", body)
 
+    async def test_skills_tab_keeps_the_basics_apart_and_can_hide_what_is_not_enabled(self):
+        app = self.app(skills={"basic_sword": 30, "yunxiu_sword": 20, "wuxin_sword": 25, "basic_dodge": 10},
+                       enabled={"sword": "wuxin_sword"}, sect="yunxiu")
+        async with app.run_test(size=SIZE) as pilot:
+            app.query_one("#tabs").active = "tab-skills"
+            await pilot.pause()
+            view = app.query_one("#skills")
+            text = str(view.content)
+            basics, arts = text.split("[b]武学[/b]")
+            self.assertIn("基本剑法[/] 30 级", basics)
+            self.assertIn("基本轻功", basics)
+            self.assertNotIn("云岫剑法", basics)
+            self.assertLess(arts.index("无心出岫剑"), arts.index("云岫剑法"))   # what is in use first
+            await pilot.click(offset=find_link(app, "app.toggle_skills()"))
+            await pilot.pause()
+            text = str(view.content)
+            self.assertIn("无心出岫剑", text)
+            self.assertNotIn("云岫剑法", text)
+            self.assertIn("基本轻功", text)                                  # the basics always show
+            self.assertIn("另有 1 门未激发，已隐藏", text)
+            self.assertIn("显示全部武学", text)
+            app.action_cmd("enable sword yunxiu_sword")                      # stays hidden-mode on redraw
+            await pilot.pause()
+            text = str(view.content)
+            self.assertIn("云岫剑法", text)
+            self.assertNotIn("无心出岫剑", text)
+
     async def test_status_panel_shows_states_on_both_sides(self):
         app = self.app(room="pine_valley")
         async with app.run_test(size=SIZE) as pilot:

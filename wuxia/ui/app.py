@@ -179,6 +179,12 @@ class WuxiaApp(App):
     def action_skill(self, skill_id: str) -> None:
         self.push_screen(MenuScreen(lambda: menus.skill_menu(self.game, skill_id)))
 
+    def action_toggle_skills(self) -> None:
+        view = self.query_one(SkillsView)
+        view.only_enabled = not view.only_enabled
+        if self.game:
+            view.show(self.game)
+
     async def action_quit(self) -> None:
         self.autosave()
         self.exit()
