@@ -365,7 +365,7 @@ class UITest(unittest.IsolatedAsyncioTestCase):
             view = app.query_one("#skills")
             text = str(view.content)
             basics, arts = text.split("[b]武学[/b]")
-            self.assertIn("基本剑法[/] 30 级", basics)
+            self.assertIn("基本剑法[/] 30 级 [dim]0/230[/]", basics)          # progress to the next level
             self.assertIn("基本轻功", basics)
             self.assertNotIn("云岫剑法", basics)
             self.assertLess(arts.index("无心出岫剑"), arts.index("云岫剑法"))   # what is in use first

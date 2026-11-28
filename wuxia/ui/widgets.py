@@ -11,6 +11,7 @@ from textual.widgets import Button, Static
 from ..engine import Game, Msg
 from ..engine.game import quest_log
 from ..engine.model import DIRECTIONS
+from ..engine.skills import need_for
 from .menus import grade_label, link, type_summary
 
 STYLES = {"info": "", "room": "bold", "say": "cyan", "combat": "", "gain": "bold yellow",
@@ -128,8 +129,10 @@ class SkillsView(Static):
         def line(sid: str, lv: int) -> str:
             used = [w.skill_types[t] for t, x in p.enabled.items() if x == sid]
             mark = f" [green]→{'、'.join(used)}[/]" if used else ""
-            grade = "" if w.skills[sid].basic else " " + grade_label(w, w.skills[sid].grade)
-            return link(f"app.skill('{sid}')", w.skills[sid].name) + f"{grade} {lv} 级{mark}"
+            s = w.skills[sid]
+            grade = "" if s.basic else " " + grade_label(w, s.grade)
+            progress = f" [dim]{p.points.get(sid, 0)}/{need_for(w, s, lv)}[/]"
+            return link(f"app.skill('{sid}')", s.name) + f"{grade} {lv} 级{progress}{mark}"
 
         basics = [sid for sid in p.skills if w.skills[sid].basic]
         enabled = set(p.enabled.values())
