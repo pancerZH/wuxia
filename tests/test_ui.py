@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from textual import events
 from textual.widgets import Button, Input
 
 from wuxia.engine import new_player
@@ -201,6 +202,36 @@ class UITest(unittest.IsolatedAsyncioTestCase):
             body = str(app.screen.query_one("#menu-body").content)
             self.assertIn(f"精神 [b]{p.jing}/{p.max_jing}[/b]", body)
             self.assertIs(app.screen.query_one("#opt-close"), button_before)   # not rebuilt
+
+    async def test_learning_updates_the_menu_in_place(self):
+        app = self.app(room="wuguan", money=100)
+        async with app.run_test(size=SIZE) as pilot:
+            coach = next(m for m in app.game.mobs_here() if m.npc.id == "coach")
+            app.push_screen(MenuScreen(lambda: menus.learn_menu(app.game, coach.iid)))
+            await pilot.pause()
+            app.screen.action_run("learn basic_sword 1")      # first reply adds the reply box
+            await pilot.pause()
+            body = app.screen.query_one("#menu-body")
+            app.screen.action_run("learn basic_sword 1")
+            await pilot.pause()
+            self.assertIs(app.screen.query_one("#menu-body"), body)
+            self.assertRegex(str(body.content), rf"基本剑法\s+{app.game.player.skills['basic_sword']} / 25")
+
+    async def test_pressing_the_mouse_while_a_menu_is_rebuilt(self):
+        app = self.app(skills={"basic_sword": 10, "yunxiu_sword": 10}, sect="yunxiu")
+        async with app.run_test(size=SIZE) as pilot:
+            app.action_skill("yunxiu_sword")
+            await pilot.pause()
+            body = app.screen.query_one("#menu-body")
+            x, y = body.region.x + 2, body.region.y + 1
+            for i in range(10):                                # the buttons change: a rebuild each time
+                app.screen.action_run("enable sword yunxiu_sword" if i % 2 == 0 else "enable sword none")
+                await asyncio.sleep(0)
+                for event in (events.MouseDown, events.MouseUp):
+                    app.post_message(event(None, x, y, 0, 0, 1, False, False, False, screen_x=x, screen_y=y))
+                await pilot.pause()
+            self.assertIsNone(app.return_code)
+            self.assertIsInstance(app.screen, MenuScreen)
 
     async def test_using_the_last_potion_closes_its_menu(self):
         app = self.app(room="wild_road", inventory={"jinchuang": 1}, hp=40)

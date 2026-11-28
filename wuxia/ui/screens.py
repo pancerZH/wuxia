@@ -27,6 +27,9 @@ class MenuScreen(ModalScreen):
     """A menu rebuilt from the game state each time it is drawn."""
 
     BINDINGS = [("escape", "close", "关闭")]
+    # No text selection in menus: a mouse press that lands on a widget a redraw has just
+    # removed made Textual's selection code crash (the widget has no parent any more).
+    ALLOW_SELECT = False
 
     def __init__(self, build: Callable[[], Menu | None]):
         super().__init__()
@@ -49,8 +52,7 @@ class MenuScreen(ModalScreen):
                     yield Static(self.menu.body, id="menu-body")
             if self.feedback:
                 with VerticalScroll(id="menu-feedback-box"):
-                    yield Static(Text("\n").join(Text(m.text, style=STYLES.get(m.kind, ""))
-                                                 for m in self.feedback), id="menu-feedback")
+                    yield Static(self._feedback_text(), id="menu-feedback")
             with Grid(id="menu-options"):
                 for i, opt in enumerate(self.menu.options):
                     yield Button(opt.label, id=f"opt-{i}", variant=opt.variant)
@@ -78,7 +80,33 @@ class MenuScreen(ModalScreen):
         # screen triggered the action, since recompose waits to remove that very widget.
         self.call_later(self._redraw)
 
+    def _feedback_text(self) -> Text:
+        return Text("\n").join(Text(m.text, style=STYLES.get(m.kind, "")) for m in self.feedback)
+
+    def _update(self, menu: Menu | None) -> bool:
+        """Change the texts in place if the layout (title, buttons) stays the same, so no
+        widget is removed under the mouse; False means the menu has to be rebuilt."""
+        old = self.menu
+
+        def layout(m: Menu):
+            return m.title, bool(m.body), [(o.label, o.command, o.variant, o.stay) for o in m.options]
+
+        if menu is None or old is None or layout(menu) != layout(old) \
+                or bool(self.feedback) != bool(self.query("#menu-feedback")):
+            return False
+        self.menu = menu
+        for body in self.query("#menu-body"):
+            body.update(menu.body)
+        for fb in self.query("#menu-feedback"):
+            fb.update(self._feedback_text())
+        for box in self.query("#menu-feedback-box"):
+            box.scroll_end(animate=False)
+        self.call_after_refresh(self._fit)
+        return True
+
     async def _redraw(self) -> None:
+        if self._update(self.build()):
+            return
         # Stay where the player had scrolled the body to. Quick repeated clicks redraw again
         # before the restore has happened, so keep the pending value until it is applied.
         if self.restore_y is None:
@@ -89,14 +117,9 @@ class MenuScreen(ModalScreen):
         self.call_after_refresh(self._fit)
 
     def refresh_body(self) -> None:
-        """Show changed numbers in the body without rebuilding the buttons, so a click
-        or the scroll position is never lost to a redraw."""
-        menu = self.build()
-        if menu is None or self.menu is None or menu.body == self.menu.body:
-            return
-        for body in self.query("#menu-body"):
-            body.update(menu.body)
-            self.menu.body = menu.body
+        """Show changed numbers (e.g. 精神 coming back); a change of buttons waits for the
+        player's next action, so a tick never rebuilds the menu under the mouse."""
+        self._update(self.build())
 
     def on_mount(self) -> None:
         self.call_after_refresh(self._fit)
