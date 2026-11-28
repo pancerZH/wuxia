@@ -7,6 +7,7 @@ name = "wuxia"
 version = "0.1.0"
 description = "A single-player MUD framework with a clickable Textual UI, shipped with a small original wuxia world."
 readme = "README.md"
+license = "Apache-2.0"
 requires-python = ">=3.12"
 dependencies = ["textual>=8.2"]
 

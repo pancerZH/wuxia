@@ -50,3 +50,7 @@ uv run python -m unittest discover -s tests -t .
 `tests/test_walkthrough.py` 让一个脚本玩家（`tests/bot.py`）只用命令和 tick 从建角色一路打完第二章，用来确认主线能打通、数值不卡死。
 
 代码结构：`wuxia/engine/` 是不依赖 Textual 的引擎（`game.do(命令)` / `game.tick()` 返回消息），`wuxia/ui/` 是界面，点击最后都拼成一条命令交给引擎。
+
+## License
+
+Apache-2.0, see [LICENSE](LICENSE).
