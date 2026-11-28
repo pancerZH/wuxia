@@ -215,8 +215,31 @@ name = "天枢长剑"
 kind = "weapon"
 desc = "天枢剑宫弟子的佩剑，剑身狭长，剑脊上錾着七颗小星。"
 skill_type = "sword"
-damage = 19
-value = 120
+damage = 21
+value = 600
+
+[fine_sword]
+name = "百炼钢剑"
+kind = "weapon"
+desc = "百炼坊打的长剑，钢口经过百十回折叠锻打，剑身上隐隐有水波似的花纹。"
+skill_type = "sword"
+damage = 18
+value = 400
+
+[yanling_blade]
+name = "雁翎刀"
+kind = "weapon"
+desc = "刀身狭长微弯，形如雁翎，走水路的镖师最爱用这种刀。"
+skill_type = "blade"
+damage = 17
+value = 350
+
+[chain_armor]
+name = "锁子甲"
+kind = "armor"
+desc = "用上千个铁环一环扣一环编成的甲衣，穿在外衣里头，寻常刀剑砍不透。"
+defense = 12
+value = 450
 
 [zijin_dan]
 name = "紫金丹"

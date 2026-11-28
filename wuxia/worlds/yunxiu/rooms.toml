@@ -214,8 +214,8 @@ npcs = ["bookseller"]
 [jl_north]
 name = "江陵北门"
 area = "江陵"
-desc = "江陵城的北门，城门洞里凉风习习。出了城，一条石阶蜿蜒着通往北边的天枢峰。东边是一家药铺。"
-exits = { south = "jl_street", north = "tianshu_path", east = "jl_pharmacy" }
+desc = "江陵城的北门，城门洞里凉风习习。出了城，一条石阶蜿蜒着通往北边的天枢峰。东边是一家药铺，西边传来叮叮当当的打铁声。"
+exits = { south = "jl_street", north = "tianshu_path", east = "jl_pharmacy", west = "jl_smithy" }
 
 [jl_pharmacy]
 name = "济世堂"
@@ -223,6 +223,13 @@ area = "江陵"
 desc = "江陵城里最大的药铺，满墙的药斗子，空气里尽是药香。柜上除了寻常的金创药，还摆着几瓶秘制的丹药。"
 exits = { west = "jl_north" }
 npcs = ["jl_doctor"]
+
+[jl_smithy]
+name = "百炼坊"
+area = "江陵"
+desc = "一间敞着门的铁匠铺，炉火烧得正旺，墙上挂满了刀剑和几副甲胄。来往天枢峰的江湖人路过，多半要进来看上两眼。"
+exits = { east = "jl_north" }
+npcs = ["jl_smith"]
 
 [tianshu_path]
 name = "天枢峰山道"

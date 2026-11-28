@@ -140,6 +140,20 @@ class ShopAndSparringTest(unittest.TestCase):
         g.do("学 沧浪掌 3")
         self.assertGreater(g.player.skills.get("canglang_palm", 0), 0)
 
+    def test_the_city_smithy_sells_better_gear_than_the_town(self):
+        g = ch3_game(room="jl_north", money=1000)
+        g.do("西")
+        self.assertEqual(g.player.room, "jl_smithy")
+        g.do("买 百炼钢剑")
+        g.do("买 锁子甲")
+        g.do("装备 百炼钢剑")
+        g.do("穿 锁子甲")
+        p, items = g.player, WORLD.items
+        self.assertEqual((p.weapon, p.armor, p.money), ("fine_sword", "chain_armor", 150))
+        self.assertGreater(items["fine_sword"].damage, items["qingfeng_sword"].damage)
+        self.assertGreater(items["chain_armor"].defense, items["tiger_vest"].defense)
+        self.assertGreater(items["jg_sword"].damage, items["fine_sword"].damage)   # the rare drop stays best
+
     def test_sparring_partners_come_back_and_can_drop_the_step_manual(self):
         g = ch3_game(room="jg_yard")
         g.rng = Lucky()
