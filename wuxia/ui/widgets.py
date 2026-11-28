@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from rich.cells import cell_len
 from rich.text import Text
 from textual.app import ComposeResult
 from textual.containers import Horizontal, VerticalScroll
@@ -17,6 +18,7 @@ from .menus import grade_label, link, type_summary
 STYLES = {"info": "", "room": "bold", "say": "cyan", "combat": "", "gain": "bold yellow",
           "warn": "red", "dim": "dim"}
 LOG_LIMIT = 400
+PROGRESS_GAP = 3       # 武功 tab: spaces between the longest name-and-level and the progress column
 
 
 def bar(value: int, maximum: int, color: str, width: int = 12) -> str:
@@ -126,13 +128,26 @@ class SkillsView(Static):
             self.update("\n".join(lines))
             return
 
-        def line(sid: str, lv: int) -> str:
-            used = [w.skill_types[t] for t, x in p.enabled.items() if x == sid]
-            mark = f" [green]→{'、'.join(used)}[/]" if used else ""
+        def head(sid: str) -> str:            # name, grade and level, as plain text
             s = w.skills[sid]
-            grade = "" if s.basic else " " + grade_label(w, s.grade)
-            progress = f" [dim]{p.points.get(sid, 0)}/{need_for(w, s, lv)}[/]"
-            return link(f"app.skill('{sid}')", s.name) + f"{grade} {lv} 级{progress}{mark}"
+            return s.name + ("" if s.basic else " " + w.grades[s.grade].name) + f" {p.skills[sid]} 级"
+
+        def progress(sid: str) -> str:
+            return f"{p.points.get(sid, 0)}/{need_for(w, w.skills[sid], p.skills[sid])}"
+
+        def section(title: str, sids: list[str]) -> list[str]:
+            """One line per art; the progress, and what it is enabled on, line up in columns."""
+            column = max((cell_len(head(sid)) for sid in sids), default=0) + PROGRESS_GAP
+            width = max((len(progress(sid)) for sid in sids), default=0)
+            out = ["", f"[b]{title}[/b]"]
+            for sid in sids:
+                s, lv = w.skills[sid], p.skills[sid]
+                used = [w.skill_types[t] for t, x in p.enabled.items() if x == sid]
+                mark = f"{' ' * (width - len(progress(sid)))}  [green]→{'、'.join(used)}[/]" if used else ""
+                grade = "" if s.basic else " " + grade_label(w, s.grade)
+                pad = " " * (column - cell_len(head(sid)))
+                out.append(link(f"app.skill('{sid}')", s.name) + f"{grade} {lv} 级{pad}[dim]{progress(sid)}[/]{mark}")
+            return out
 
         basics = [sid for sid in p.skills if w.skills[sid].basic]
         enabled = set(p.enabled.values())
@@ -141,10 +156,10 @@ class SkillsView(Static):
         toggle = "显示全部武学" if self.only_enabled else "隐藏未激发的武学"
         lines.append(f"[@click=app.toggle_skills()][reverse] {toggle} [/][/]")
         if basics:
-            lines += ["", "[b]基本功夫[/b]", *(line(sid, p.skills[sid]) for sid in basics)]
+            lines += section("基本功夫", basics)
         shown = [sid for sid in arts if sid not in hidden]
         if arts:
-            lines += ["", "[b]武学[/b]", *(line(sid, p.skills[sid]) for sid in shown)]
+            lines += section("武学", shown)
             if not shown:
                 lines.append("[dim]还没有激发任何武学。[/]")
             if hidden:
