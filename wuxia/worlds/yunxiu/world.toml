@@ -310,9 +310,29 @@ steps = [
 end = "夜泊先生走了。谢家祠堂神龛后那只刻着燕子的铁匣，至今没有人打开过。江湖还长，下回再走。（未完待续）"
 
 [[quests]]
+id = "casket"
+title = "祠堂铁匣"
+exp = 1500
+pot = 500
+start = ["ch5_told"]
+steps = [
+  { text = "谢家欠你一个人情。祠堂神龛后那只刻着燕子的铁匣，至今没人打开过。", done = ["ch5_casket"] },
+]
+
+[[quests]]
+id = "shouzhen_letter"
+title = "守真的信"
+exp = 1500
+pot = 500
+start = ["ch5_kept"]
+steps = [
+  { text = "师父托你打听谢守真的下落。如今信在你手里，回云岫山告诉他。", done = ["ch5_master_letter"] },
+]
+
+[[quests]]
 id = "xie_teach"
 title = "谢家传艺"
-start = ["ch5_done", "item:abbot_letter"]
+start = ["ch5_done", "ch5_guest"]
 steps = [
   { text = "家主答应把谢家的掌法传给你。去演武场找二爷谢守义。", done = ["skill:yuxia_palm"] },
 ]

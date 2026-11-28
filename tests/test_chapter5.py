@@ -208,6 +208,50 @@ class FeastTest(unittest.TestCase):
                 self.assertTrue(g.met(flag) and g.met("ch5_done"))
                 self.assertTrue(any("梅花宴】已完成" in line and "（未完待续）" in line for line in quest_log(g)))
 
+    def test_what_the_family_head_knows(self):
+        cases = (("zd", "ch5_told", "母亲的事"), ("zd", "ch5_kept", "祠堂那夜的事"),
+                 ("yx", "ch5_kept", "你是何人"))
+        for road, flag, line in cases:
+            with self.subTest(road=road, flag=flag):
+                flags = ["ch5_feast", "kill:smt", "kill:yebo", "ch5_done", flag] + (["ch5_guest"] if road == "zd" else [])
+                g = ch5_game(road, room="xie_hall", flags=flags)
+                said = {texts(g.do("聊 谢守礼")) for _ in range(30)}
+                self.assertTrue(all(line in x for x in said), said)
+
+    def test_telling_the_family_makes_the_owl_a_guest(self):
+        g = ch5_game("yx", room="xie_inner", flags=["ch5_feast", "kill:smt", "kill:yebo", "ch5_owl_task"], money=100)
+        g.do("问 老太君 守真")
+        self.assertIn("大门，给你开着", texts(g.do("答 1")))
+        g.player.room = "xie_gate"
+        g.do("北")
+        self.assertEqual(g.player.room, "xie_hall")              # in by the front door
+        self.assertNotIn("你是何人", texts(g.do("聊 谢守礼")))
+        g.do("东")
+        g.do("学 余霞掌 1")                                       # 谢守义 teaches the family's guest
+        self.assertIn("yuxia_palm", g.player.skills)
+        self.assertIn("谢家传艺", "".join(quest_log(g)))
+
+    def test_the_iron_casket(self):
+        g = ch5_game("zd", room="xie_hall", flags=["ch5_guest", "ch5_done", "ch5_told"])
+        self.assertIn("祠堂铁匣", "".join(quest_log(g)))
+        out = texts(g.do("问 谢守礼 铁匣"))
+        self.assertIn("守真若归，祠堂的门，不必再锁", out)
+        self.assertIn("「祠堂铁匣」完成", out)
+        self.assertIn("不锁了", texts(g.do("问 谢守礼 铁匣")))
+        self.assertIn("重新写进族谱", texts(g.do("问 谢守礼 大哥")))
+
+    def test_the_letter_goes_home_to_the_master(self):
+        g = ch5_game("zd", room="main_hall", flags=["ch5_done", "ch5_kept", "kill:yebo"],
+                     inventory={"shouzhen_letter": 1, "old_tassel": 1, "abbot_letter": 1})
+        self.assertIn("守真的信", "".join(quest_log(g)))
+        out = texts(g.do("问 顾远山 谢家"))
+        self.assertIn("他还活着", out)
+        self.assertIn("「守真的信」完成", out)
+        self.assertIn("shouzhen_letter", g.player.inventory)       # he gives it back
+        told = ch5_game("zd", room="main_hall", flags=["ch5_done", "ch5_told", "kill:yebo"],
+                        inventory={"old_tassel": 1, "abbot_letter": 1})
+        self.assertIn("他还记得我", texts(told.do("问 顾远山 谢家")))
+
     def test_the_boat_hold_after_the_feast(self):
         g = ch5_game("yx", room="lc_boat", flags=["ch5_boat", "ch5_feast"])
         self.assertNotIn("lc_hold", g.exits().values())
