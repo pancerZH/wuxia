@@ -88,6 +88,16 @@ class MenuScreen(ModalScreen):
             box.scroll_end(animate=False)      # newest reply in view
         self.call_after_refresh(self._fit)
 
+    def refresh_body(self) -> None:
+        """Show changed numbers in the body without rebuilding the buttons, so a click
+        or the scroll position is never lost to a redraw."""
+        menu = self.build()
+        if menu is None or self.menu is None or menu.body == self.menu.body:
+            return
+        for body in self.query("#menu-body"):
+            body.update(menu.body)
+            self.menu.body = menu.body
+
     def on_mount(self) -> None:
         self.call_after_refresh(self._fit)
 

@@ -7,6 +7,7 @@ from textual.widgets import Button, Input
 
 from wuxia.engine import new_player
 from wuxia.engine.save import load_player, save_player
+from wuxia.ui import menus
 from wuxia.ui.app import AUTOSAVE_TICKS, WuxiaApp
 from wuxia.ui.screens import CreateScreen, MenuScreen
 from wuxia.ui.widgets import RoomView
@@ -175,11 +176,31 @@ class UITest(unittest.IsolatedAsyncioTestCase):
             await pilot.pause()
             self.assertIsInstance(app.screen, MenuScreen)
             hp = app.game.player.hp
-            app._tick()                      # the world waits while a menu is open
+            app._tick()                      # a fight waits while a menu is open
             self.assertEqual(app.game.player.hp, hp)
             await pilot.click(button(app.screen, "肉包子 ×3"))
             await pilot.pause()
             self.assertEqual(app.game.player.inventory["baozi"], 2)
+
+    async def test_jing_comes_back_while_the_learning_menu_is_open(self):
+        app = self.app(room="wuguan", skills={"basic_sword": 1}, money=100)
+        async with app.run_test(size=SIZE) as pilot:
+            coach = next(m for m in app.game.mobs_here() if m.npc.id == "coach")
+            app.push_screen(MenuScreen(lambda: menus.learn_menu(app.game, coach.iid)))
+            await pilot.pause()
+            app.screen.action_run("learn basic_sword 10")
+            await pilot.pause()
+            p = app.game.player
+            low = p.jing
+            body = str(app.screen.query_one("#menu-body").content)
+            self.assertIn(f"精神 [b]{low}/{p.max_jing}[/b]", body)
+            button_before = app.screen.query_one("#opt-close")
+            app._tick()
+            await pilot.pause()
+            self.assertGreater(p.jing, low)
+            body = str(app.screen.query_one("#menu-body").content)
+            self.assertIn(f"精神 [b]{p.jing}/{p.max_jing}[/b]", body)
+            self.assertIs(app.screen.query_one("#opt-close"), button_before)   # not rebuilt
 
     async def test_using_the_last_potion_closes_its_menu(self):
         app = self.app(room="wild_road", inventory={"jinchuang": 1}, hp=40)

@@ -98,14 +98,17 @@ class WuxiaApp(App):
         return msgs
 
     def _tick(self) -> None:
-        if self.game is None or isinstance(self.screen, ModalScreen):
-            return   # the world waits while a menu is open
+        menu_open = isinstance(self.screen, ModalScreen)
+        if self.game is None or (menu_open and self.game.fighting):
+            return   # a fight waits while the player picks from a menu
         msgs = self.game.tick()
         self._ticks_since_save += 1
         if self._ticks_since_save >= AUTOSAVE_TICKS:
             self.autosave()
         self.query_one(LogView).add(msgs)
         self.refresh_all()
+        if isinstance(self.screen, MenuScreen):
+            self.screen.refresh_body()       # e.g. 精神 coming back while learning
 
     def autosave(self) -> None:
         """Save the player after every command, every few ticks, on quit and after a crash."""
