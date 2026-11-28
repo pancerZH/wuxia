@@ -50,7 +50,7 @@ class WalkthroughTest(unittest.TestCase):
                 self.assertEqual(p.sect, "yunxiu")                  # a guest of the palace, not a member
                 self.assertIn("ziyuan_book", p.inventory)
                 self.assertEqual(g.progress["tianshu"], 5)
-                self.assertEqual(g.progress["black_ship"], 3)
+                self.assertEqual(g.progress["black_ship"], 4)
                 self.assertLess(bot.ticks, 12000)
 
     def test_chapter_four_can_be_finished(self):

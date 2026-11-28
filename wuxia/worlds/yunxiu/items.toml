@@ -221,10 +221,11 @@ value = 900
 [jg_sword]
 name = "天枢长剑"
 kind = "weapon"
-desc = "天枢剑宫弟子的佩剑，剑身狭长，剑脊上錾着七颗小星。"
+desc = "剑宫首席弟子秦照的佩剑，剑身狭长，剑脊上錾着七颗小星。"
 skill_type = "sword"
 damage = 21
 value = 600
+unique = true
 
 [fine_sword]
 name = "百炼钢剑"
@@ -494,4 +495,25 @@ unique = true
 name = "守真的信"
 kind = "misc"
 desc = "谢守真这些年寄给母亲的唯一一封回信，信纸已经磨得起了毛边，末尾写着他落脚的地方。"
+unique = true
+
+# 前三章补的支线和转折
+
+[biaoqi]
+name = "镇远镖旗"
+kind = "misc"
+desc = "一面褪了色的三角镖旗，上面绣着「镇远」两个字，旗角缺了一块。虎头寨的人把它挂在聚义厅的梁上，当作战利品。"
+unique = true
+
+[huxin_jing]
+name = "护心镜"
+kind = "armor"
+desc = "一面磨得发亮的铜护心镜，用皮带系在胸前。镜面上有一道深深的刀痕，老镖头年轻时就穿着它走镖。"
+defense = 7
+unique = true
+
+[qin_tag]
+name = "剑宫腰牌"
+kind = "misc"
+desc = "一块天枢剑宫弟子随身的铜腰牌，正面刻着北斗七星，背面刻着一个「秦」字。是从黑船舵主身上搜出来的。"
 unique = true

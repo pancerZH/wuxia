@@ -327,6 +327,11 @@ class Bot:
         self.do("ask yufu 黑船")
         self.beat("black_ship", "yexiao_captain")
         self.do("get all")
+        self.goto("jg_yard")
+        while not self.has("ch3_qz_confess"):     # the waist token is his
+            self.do("ask qinzhao 腰牌")
+            if not self.has("ch3_qz_confess"):
+                self.tick()                       # beaten in sparring a while ago: wait for him
         self.goto("jg_hall")
         self.do("ask peiheng 龙光剑谱")
 

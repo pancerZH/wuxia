@@ -89,7 +89,7 @@ class UniqueItemTest(unittest.TestCase):
         while "tuxue_scroll" not in g.ground_here():       # the scroll drops half the time
             self.kill_chief(g)
         g.do("捡 all")
-        self.assertEqual(sorted(g.player.obtained), ["token", "tuxue_scroll"])
+        self.assertEqual(sorted(g.player.obtained), ["biaoqi", "token", "tuxue_scroll"])   # the banner lies there too
         for _ in range(5):
             self.kill_chief(g)
             self.assertNotIn("token", g.ground_here())

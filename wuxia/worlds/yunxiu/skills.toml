@@ -566,3 +566,17 @@ stages = [
   { level = 40, name = "渔火明灭", desc = "身形忽明忽暗，如江上渔火。", traits = { evade = 0.07 } },
   { level = 60, name = "夜半客船", desc = "来去无迹，挨了招也卸去几分力道。", traits = { evade = 0.07, guard = 0.06 } },
 ]
+
+# 第二章支线「云深不知处」：采药老人的步法，取贾岛《寻隐者不遇》。
+
+[yunshen_step]
+name = "云深步"
+grade = 2
+types = ["dodge"]
+desc = "一位采药老人在山里爬了四十年悟出的步法，取贾岛「只在此山中，云深不知处」之意：人明明就在眼前，却总也抓不住。"
+dodge_text = "$N脚下一错，身形像钻进了一团云雾里，叫人看不清在哪儿。"
+stages = [
+  { level = 20, name = "松下", desc = "脚下稳当，步子轻灵。", traits = { evade = 0.05 } },
+  { level = 40, name = "采药", desc = "山路走惯了，哪里都踩得稳，挨了招也卸去几分力道。", traits = { evade = 0.04, guard = 0.03 } },
+  { level = 60, name = "云深", desc = "人在眼前，却叫人捉摸不到。", traits = { evade = 0.06 } },
+]

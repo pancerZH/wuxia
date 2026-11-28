@@ -77,6 +77,7 @@ area = "野外"
 desc = "几间草草搭成的木屋围成一圈，正中一座聚义厅，门口两根木柱上各绑着一张虎皮。地上散落着酒坛和啃剩的骨头。"
 exits = { north = "rock_slope", south = "bandit_back" }
 npcs = ["bandit_chief"]
+items = ["biaoqi"]
 locks = { south = { need = ["ch2_start"], text = "聚义厅后面有一扇小门，黑洞洞的，看不清里面有什么。你在这里没什么要找的。" } }
 
 # 云岫山
@@ -295,6 +296,7 @@ name = "古渡头"
 area = "江陵"
 desc = "一处荒废多年的古渡口，石阶上长满青苔，半截木桩斜斜地插在江水里。传说很久以前，有人在这里看见过两条蛟龙。"
 exits = { north = "jl_bank" }
+npcs = ["qinzhao_night"]
 
 # 第四章：北上的官道、黄羊集、大觉山
 

@@ -89,9 +89,9 @@ exp = 350
 pot = 180
 money = 50
 steps = [
-  { text = "客栈里的老镖头消息灵通，向他打听打听山贼的事。", done = ["ask:old_escort:山贼"] },
-  { text = "去镇南的虎头寨，从寨主过山虎手里夺回云岫令。", done = ["item:token"] },
-  { text = "带着云岫令上云岫山，到云岫殿拜见掌门顾远山。", done = ["sect:yunxiu"] },
+  { text = "想拜进山上的云岫剑派，得先为人家做一件大事。客栈里南来北往的人多，去打听打听最近出了什么事。", done = ["ask:old_escort:山贼"] },
+  { text = "从虎头寨寨主手里夺回云岫派的令牌。", done = ["item:token"] },
+  { text = "带着令牌上云岫山，拜见掌门。", done = ["sect:yunxiu"] },
 ]
 
 [[quests]]
@@ -102,10 +102,10 @@ pot = 550
 money = 150
 start = ["sect:yunxiu"]
 steps = [
-  { text = "向师父顾远山打听「云岫令」被夺一事。", done = ["ch2_start"] },
-  { text = "回虎头寨，到聚义厅后堂搜一搜。", done = ["item:yexiao_letter"] },
-  { text = "把找到的密信拿给师父过目（向师父打听「密信」）。", done = ["ch2_letter"] },
-  { text = "去青石镇口东边的破庙，查探夜枭堂的眼线。", done = ["kill:yexiao_spy"] },
+  { text = "师父收下令牌时神色有些异样。问问他令牌被夺的事。", done = ["ch2_start"] },
+  { text = "过山虎一个山野草寇，要令牌何用？回虎头寨仔细搜一搜。", done = ["item:yexiao_letter"] },
+  { text = "把搜到的东西拿给师父看。", done = ["ch2_letter"] },
+  { text = "信上说的破庙里藏着夜枭堂的眼线。拿下他。", done = ["kill:yexiao_spy"] },
 ]
 
 [[quests]]
@@ -116,9 +116,9 @@ pot = 750
 money = 200
 start = ["kill:yexiao_spy"]
 steps = [
-  { text = "夜枭堂的人上了云岫后山！从练剑坪往西，经松涛谷赶去洗心崖。", done = ["kill:guimian"] },
-  { text = "进听松洞，参悟祖师刻在石壁上的「无心出岫剑」。", done = ["skill:wuxin_sword"] },
-  { text = "把夜枭令交给师父，禀报后山之事（向师父打听「夜枭堂」）。", done = ["ch2_done"] },
+  { text = "夜枭堂的人上了云岫后山！赶去祖师当年闭关的洗心崖。", done = ["kill:guimian"] },
+  { text = "石门开了。进去看看祖师留下了什么。", done = ["skill:wuxin_sword"] },
+  { text = "回云岫殿，把后山的事禀报师父。", done = ["ch2_done"] },
 ]
 
 [[quests]]
@@ -128,8 +128,8 @@ exp = 500
 pot = 150
 start = ["ch2_done"]
 steps = [
-  { text = "去青石街东边的青石渡，打听去江陵的船。", done = ["ch3_ferry"] },
-  { text = "从青石渡上船，顺江而下去江陵。", done = ["event:jiangling"] },
+  { text = "夜枭令背面的名字，都在山外。青石镇东边有个渡口，问问有没有去江陵的船。", done = ["ch3_ferry"] },
+  { text = "坐船顺江而下，去江陵。", done = ["event:jiangling"] },
 ]
 
 [[quests]]
@@ -140,11 +140,11 @@ pot = 1000
 money = 1200
 start = ["event:jiangling"]
 steps = [
-  { text = "江陵望江楼的说书先生消息灵通，向他打听「天枢剑宫」。", done = ["ask:storyteller:天枢剑宫"] },
-  { text = "出江陵北门上天枢峰，把夜枭令的事告诉剑宫的守山弟子（打听「夜枭令」）。", done = ["ch3_audience"] },
-  { text = "进天枢殿拜见宫主裴衡，禀报夜枭堂之事（打听「夜枭堂」）。", done = ["ch3_trial"] },
-  { text = "去试剑坪，胜过剑宫首席弟子秦照。", done = ["kill:qinzhao"] },
-  { text = "回天枢殿向宫主复命（打听「试剑」）。", done = ["jg_guest"] },
+  { text = "江陵是南北通衢，茶楼酒肆里什么消息都有。打听一下夜枭令上的天枢剑宫。", done = ["ask:storyteller:天枢剑宫"] },
+  { text = "上天枢峰，把夜枭令的事告诉剑宫的人。", done = ["ch3_audience"] },
+  { text = "拜见剑宫宫主。", done = ["ch3_trial"] },
+  { text = "宫主说，外人要插手剑宫的事，先过试剑这一关：胜过剑宫首席弟子。", done = ["kill:qinzhao"] },
+  { text = "回天枢殿向宫主复命。", done = ["jg_guest"] },
 ]
 
 [[quests]]
@@ -155,9 +155,10 @@ pot = 900
 money = 1500
 start = ["jg_guest"]
 steps = [
-  { text = "江陵城外的江堤上有个打鱼的渔父，向他打听「黑船」。", done = ["ch3_ship"] },
+  { text = "剑谱多半在江上那条黑船里，可芦苇荡的水道外人进去准迷路。找个熟悉水道的人。", done = ["ch3_ship"] },
   { text = "摸进芦苇荡深处的黑船，夺回剑宫失窃的《龙光剑谱》。", done = ["item:longguang_book"] },
-  { text = "回天枢殿，把剑谱的事禀报宫主（打听「龙光剑谱」）。", done = ["ch3_done"] },
+  { text = "舵主身上还搜出一块剑宫的腰牌，背面刻着「秦」字。问问腰牌的主人。", done = ["ch3_qz_confess"] },
+  { text = "回天枢殿，把剑谱的事禀报宫主。", done = ["ch3_done"] },
 ]
 end = "黑船舵主临死前的话，指向了大觉禅寺。"
 
@@ -215,6 +216,42 @@ steps = [
   { text = "回后山石室，把这件事禀报方丈。", done = ["ch4_done"] },
 ]
 end = "寺里这盏灯灭了，另一盏还亮在临川谢家的梅花底下。江湖还长，下回再走。（未完待续）"
+
+# 前三章的支线
+
+[[quests]]
+id = "escort_flag"
+title = "老镖头的镖旗"
+exp = 200
+pot = 100
+money = 50
+start = ["ask:old_escort:断指"]
+steps = [
+  { text = "老镖头当年押镖，镖旗叫虎头寨的人抢去挂在聚义厅里。把它拿回来。", done = ["item:biaoqi"] },
+  { text = "把镖旗交给老镖头。", done = ["ch1_flag_back"] },
+]
+
+[[quests]]
+id = "hermit"
+title = "云深不知处"
+exp = 800
+pot = 300
+start = ["ch2_hermit_hint"]
+steps = [
+  { text = "采药童子悄悄说，他师父常下山去，在镇口的破庙里歇脚。去找找看。", done = ["ch2_hermit"] },
+]
+end = "那个讨饭的老乞丐，就是采药童子的师父。他肯教你「云深步」。"
+
+[[quests]]
+id = "night_duel"
+title = "古渡夜战"
+exp = 1500
+pot = 500
+start = ["ch3_duel"]
+steps = [
+  { text = "秦照约你今夜在城东古渡头再比一场。", done = ["kill:qinzhao_night"] },
+  { text = "比完了。回试剑坪找秦照。", done = ["ch3_duel_done"] },
+]
 
 # 第五章：临川谢家。第四章的抉择决定走哪条路：方丈手书是正道，枭羽是夜枭。
 

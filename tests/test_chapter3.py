@@ -92,8 +92,20 @@ class BlackShipTest(unittest.TestCase):
         self.assertEqual(g.player.room, "black_ship")
         self.assertIn("黑船舵主", [m.name for m in g.mobs_here()])
 
+    def test_the_waist_token_is_qinzhaos(self):
+        g = ch3_game(room="jg_hall", flags=["jg_guest", "ch3_trial"], obtained=["longguang_book", "qin_tag"],
+                     inventory={"qin_tag": 1})
+        out = texts(g.do("问 裴衡 龙光剑谱"))
+        self.assertIn("你先去问问他吧", out)                       # not before 秦照 has owned up
+        self.assertNotIn("ch3_done", g.player.flags)
+        g.player.room = "jg_yard"
+        self.assertIn("是我在藏剑阁值夜", texts(g.do("问 秦照 腰牌")))
+        g.player.room = "jg_hall"
+        self.assertIn("在殿外跪了一夜", texts(g.do("问 裴衡 龙光剑谱")))
+        self.assertTrue(g.met("ch3_done"))
+
     def test_the_manual_comes_back_with_a_reward_once(self):
-        g = ch3_game(room="jg_hall", flags=["jg_guest"], obtained=["longguang_book"])
+        g = ch3_game(room="jg_hall", flags=["jg_guest", "ch3_qz_confess"], obtained=["longguang_book"])
         out = texts(g.do("问 裴衡 龙光剑谱"))
         self.assertIn("裴衡把紫垣心法交给了你", out)
         self.assertIn("【第三章 · 天枢剑宫 完】", out)

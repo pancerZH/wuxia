@@ -335,7 +335,7 @@ class UITest(unittest.IsolatedAsyncioTestCase):
         async with app.run_test(size=SIZE) as pilot:
             quests = str(app.query_one("#quests").content)
             self.assertIn("【云岫旧事】", quests)
-            self.assertIn("→向师父顾远山打听「云岫令」", quests)
+            self.assertIn("→师父收下令牌时神色有些异样", quests)
             room = str(app.query_one("#room").content)
             self.assertIn("聚义厅后堂", room)
             await pilot.click(offset=find_link(app, "app.cmd('go south')"))   # locked: says why

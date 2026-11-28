@@ -142,9 +142,9 @@ class QuestTest(unittest.TestCase):
         g = make_game(room="inn")
         self.assertEqual(g.progress, {"join": 0})
         out = texts(g.do("问 老镖头 山贼"))
-        self.assertIn("【记事】去镇南的虎头寨", out)
+        self.assertIn("【记事】从虎头寨寨主手里夺回云岫派的令牌。", out)
         self.assertEqual(g.progress["join"], 1)
-        self.assertIn("→去镇南的虎头寨，从寨主过山虎手里夺回云岫令。", quest_log(g))
+        self.assertIn("→从虎头寨寨主手里夺回云岫派的令牌。", quest_log(g))
 
     def test_a_later_step_counts_for_the_earlier_ones(self):
         g = make_game(sect="yunxiu")                             # joined without ever asking
