@@ -87,6 +87,24 @@ class StoryTest(unittest.TestCase):
                 self.assertIn(line, texts(g.do(f"问 谢守真 {topic}")))
                 self.assertIn("ch6_family", g.player.flags)
 
+    def test_the_master_leaves_yunxiu_while_in_fengqiao(self):
+        g = ch6(room="main_hall", flags=["ch6_met"])
+        self.assertIn("master", [m.npc.id for m in g.mobs_here()])
+        g.player.flags.append("ch6_truth")
+        self.assertNotIn("master", [m.npc.id for m in g.mobs_here()])
+        g.player.flags.append("ch6_done")
+        self.assertIn("master", [m.npc.id for m in g.mobs_here()])
+
+    def test_the_owl_ledger_exposes_zhong_in_shop_and_bell_tower(self):
+        g = ch6("yx", room="fq_shop", flags=["event:fengqiao"], inventory={"owl_ledger": 1})
+        out = texts(g.do("问 钟老板 账册"))
+        self.assertIn("寒钟寺", out)
+        self.assertIn("ch6_lead", g.player.flags)
+        g = ch6("yx", room="hz_hall", flags=BellTowerTest.ARRIVED, inventory={"owl_ledger": 1})
+        out = texts(g.do("北"))
+        self.assertIn("倒卖秘籍", out)
+        self.assertEqual(mob(g, "sizhong").effects["distracted"][0], 3)
+
 
 class BellTowerTest(unittest.TestCase):
     ARRIVED = ["event:fengqiao", "ch6_met", "ch6_truth", "ch6_art", "kill:hz_bellguard_a", "kill:hz_bellguard_b"]

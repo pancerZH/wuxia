@@ -193,7 +193,8 @@ class Game:
 
     def present(self, m: Mob) -> bool:
         n = m.npc
-        return m.alive and self.check(n.need) and not (n.once and f"kill:{n.id}" in self.player.flags)
+        return (m.alive and self.check(n.need) and not (n.away and self.check(n.away))
+                and not (n.once and f"kill:{n.id}" in self.player.flags))
 
     # ---------- story: conditions, flags, quests ----------
 

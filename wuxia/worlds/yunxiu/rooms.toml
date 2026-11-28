@@ -708,6 +708,6 @@ locks = { down = { need = ["kill:hz_bellguard_a", "kill:hz_bellguard_b"], hidden
 [hz_vault]
 name = "经阁"
 area = "寒钟寺"
-desc = "大钟底下一道石阶，通到一间宽敞的地窖。四壁都是书架，一格格码着各派的秘籍：天枢的剑谱、大觉的经卷、谢家的掌谱，连云岫后山石壁的拓本也在其中。几张长案旁，十来个穿粗布衣裳的人埋头抄书。"
+desc = "大钟底下一道石阶，通到一间宽敞的地窖。四壁都是书架，一格格码着各派的秘籍：天枢的剑谱、大觉的经卷、谢家《堂前燕》的手抄本，连云岫后山石壁的拓本也在其中。几张长案旁，十来个穿粗布衣裳的人埋头抄书。"
 exits = { up = "hz_tower" }
 npcs = ["shouzhen", "guyuan_fq", "ashui", "copyist"]

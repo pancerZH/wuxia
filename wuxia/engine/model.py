@@ -230,6 +230,7 @@ class NPC:
     loot: list[tuple[str, float]] = field(default_factory=list)
     respawn: int = 30                                 # ticks
     need: list[str] = field(default_factory=list)     # only present while these hold
+    away: list[str] = field(default_factory=list)     # absent while all of these hold (e.g. off on a chapter's errand)
     once: bool = False                                # never comes back after being killed
     chance: float = 1.0                               # odds of turning up each time it could (at start, on respawn)
     arrive: str = ""                                  # said when it turns up where the player is
