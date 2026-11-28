@@ -1,6 +1,6 @@
 import unittest
 
-from wuxia.engine.skills import eff, exp_cap, force_growth, need_points, neili_cap
+from wuxia.engine.skills import eff, exp_cap, force_growth, meditate_rate, need_points, neili_cap
 
 from .helpers import WORLD, make_game, mob, texts
 
@@ -137,11 +137,24 @@ class MeditateTest(unittest.TestCase):
         g = make_game(skills={"basic_force": 40, "zhihuan": 40}, enabled={"force": "zhihuan"})
         p = g.player
         p.max_neili = neili_cap(WORLD, p)
-        p.neili = p.max_neili - 21          # sitting adds 17, then 知还 tops it up by 4
+        p.neili = p.max_neili - meditate_rate(WORLD, p) - 2   # sitting leaves it 2 short, 知还 adds 4
         g.do("打坐")
         for _ in range(5):
             g.tick()
         self.assertFalse(p.meditating)
+
+    def test_a_better_inner_art_refills_faster(self):
+        g = make_game(skills={"basic_force": 40, "guiyuan": 40, "zhihuan": 40})
+        p = g.player
+        rates = []
+        for force in (None, "guiyuan", "zhihuan"):          # 入门, 三流, 二流
+            p.enabled["force"] = force
+            rates.append(meditate_rate(WORLD, p))
+        self.assertEqual(rates, [3 + 20 // 3, 3 + 60 * 2 // 3, 3 + 60 * 3 // 3])
+        p.max_neili, p.neili = 500, 0
+        g.do("打坐")
+        g.tick()
+        self.assertEqual(p.neili, rates[2] + 4)                # plus 知还 coming back on its own
 
     def test_idle_inner_arts_keep_half_their_growth(self):
         g = make_game(skills={"guiyuan": 30, "zhihuan": 10}, enabled={"force": "guiyuan"})

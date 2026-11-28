@@ -181,8 +181,8 @@ def skill_menu(g: Game, skill_id: str) -> Menu | None:
     lines = [f"[b]{grade_label(w, s.grade)}[/b]　{lv} 级　进度 {p.points.get(skill_id, 0)}/{need_for(w, s, lv)}　"
              f"类型：{'、'.join(w.skill_types[t] for t in s.types)}", escape(s.desc)]
     if "force" in s.types and not s.basic:
-        lines.append(f"每级气血上限 +{s.growth.get('hp', 6)}、内力上限 +{s.growth.get('neili', 10)}；"
-                     f"不激发时只算一半")
+        lines.append(f"每级气血上限 +{s.growth.get('hp', 6)}、内力上限 +{s.growth.get('neili', 10)}，"
+                     f"不激发时只算一半；激发后打坐回复内力是基本内功的 {1 + s.grade} 倍")
     if s.traits or s.on_hit:
         lines.append("特效：" + "；".join(x for x in [traits_text(s.traits), apply_text(w, s.on_hit, "命中时")] if x) + "。")
     if s.moves:

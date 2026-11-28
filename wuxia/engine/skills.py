@@ -92,6 +92,13 @@ def eff(world: World, a: Actor, type_: str) -> int:
     return a.skills.get(special, 0) + basic // 2 if special else basic // 2
 
 
+def meditate_rate(world: World, a: Actor) -> int:
+    """Neili one tick of meditation brings back: the higher the enabled inner art's grade,
+    the faster (入门 x1, 三流 x2, 二流 x3 ...)."""
+    grade = active_skill(world, a, "force").grade
+    return 3 + eff(world, a, "force") * (1 + grade) // 3
+
+
 def neili_cap(world: World, a: Actor) -> int:
     return int(force_growth(world, a)[1] * (1 + trait(world, a, "neili_bonus") / 100))
 
@@ -361,7 +368,7 @@ def meditate_tick(g: Game) -> None:
     p = g.player
     g.run_events("meditate")
     cap = neili_cap(g.world, p)
-    p.neili += 3 + eff(g.world, p, "force") // 4
+    p.neili += meditate_rate(g.world, p)
     if p.neili >= p.max_neili:
         gain = min(max(0, cap - p.max_neili), 1 + eff(g.world, p, "force") // 10)
         p.max_neili += gain
