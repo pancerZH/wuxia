@@ -489,7 +489,9 @@ def score(g: Game, args: list[str]) -> None:
     p, w = g.player, g.world
     sect = w.sects.get(p.sect, "无门无派")
     g.say(f"{p.name}  {sect}" + (f"  师父：{w.npcs[p.master].name}" if p.master else ""), "room")
-    g.say("  ".join(f"{label} {p.attrs[a]}" for a, label in ATTRS.items()))
+    bonus = skills.attr_bonus(w, p)
+    g.say("  ".join(f"{label} {p.attrs[a] + bonus[a]}" + (f"（先天 {p.attrs[a]}，武功 +{bonus[a]}）" if bonus[a] else "")
+                    for a, label in ATTRS.items()))
     g.say(f"气血 {p.hp}/{p.max_hp}  内力 {p.neili}/{p.max_neili}  精神 {p.jing}/{p.max_jing}")
     g.say(f"经验 {p.exp}  潜能 {p.pot}  银两 {p.money}")
 

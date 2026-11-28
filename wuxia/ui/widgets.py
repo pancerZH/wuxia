@@ -11,8 +11,8 @@ from textual.widgets import Button, Static
 
 from ..engine import Game, Msg
 from ..engine.game import quest_log
-from ..engine.model import DIRECTIONS
-from ..engine.skills import need_for
+from ..engine.model import ATTRS, DIRECTIONS
+from ..engine.skills import attr, need_for
 from .menus import grade_label, link, type_summary
 
 STYLES = {"info": "", "room": "bold", "say": "cyan", "combat": "", "gain": "bold yellow",
@@ -88,6 +88,7 @@ class StatusPanel(Static):
             "气血 " + bar(p.hp, p.max_hp, "red"),
             "内力 " + bar(p.neili, p.max_neili, "dodgerblue"),
             "精神 " + bar(p.jing, p.max_jing, "green"),
+            "  ".join(f"{label} [b]{attr(w, p, a)}[/b]" for a, label in ATTRS.items()),
             f"经验 [b]{p.exp}[/b]  潜能 [b]{p.pot}[/b]  银两 [b]{p.money}[/b]",
             f"兵器 {escape(weapon)}  护具 {escape(armor)}",
         ]

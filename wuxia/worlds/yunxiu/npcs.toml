@@ -1886,9 +1886,9 @@ desc = "一身素白的女子，鬓边别着一朵霜白的绒花，十根手指
 need = ["ch5_feast"]
 once = true
 attrs = { str = 52, con = 40, dex = 48, int = 30 }
-hp = 7000
+hp = 8000
 neili = 1500
-skills = { basic_unarmed = 140, wuti_hand = 130, basic_dodge = 105, yebo_step = 30, basic_parry = 100, basic_force = 100 }
+skills = { basic_unarmed = 150, wuti_hand = 140, basic_dodge = 115, yebo_step = 30, basic_parry = 110, basic_force = 110 }
 enabled = { unarmed = "wuti_hand", dodge = "yebo_step" }
 can_fight = true
 aggressive = true
@@ -1906,7 +1906,7 @@ text = "你没有跟着$n往香案那边去，而是一步跨到祠堂门口，�
 [[smt.weak]]
 need = ["item:abbot_letter"]
 text = "院子里火把通明，谢守义带着护院冲了进来，把夜枭堂的喽啰拦在了祠堂外：「这里交给我们！」"
-apply = [{ effect = "siege", stacks = 2 }]
+apply = [{ effect = "siege", stacks = 3 }]
 
 [[smt.weak]]
 need = ["item:abbot_letter"]
@@ -1961,7 +1961,7 @@ desc = "一个五十来岁的青衫人，背着手站在祖宗牌位前，眉眼
 need = ["kill:smt"]
 once = true
 attrs = { str = 42, con = 44, dex = 42, int = 40 }
-hp = 7000
+hp = 8500
 neili = 2500
 skills = { basic_unarmed = 90, tangqianyan_palm = 75, basic_dodge = 90, yebo_step = 35, basic_parry = 90, basic_force = 90, dongshan_force = 60 }
 enabled = { unarmed = "tangqianyan_palm", parry = "tangqianyan_palm", dodge = "yebo_step", force = "dongshan_force" }

@@ -160,7 +160,7 @@ class OwlRoadTest(unittest.TestCase):
 
 class FeastTest(unittest.TestCase):
     def test_the_righteous_road_brings_help(self):
-        for flags, stacks in (([], 4), (["ch4_healed"], 5)):
+        for flags, stacks in (([], 5), (["ch4_healed"], 6)):
             with self.subTest(flags=flags):
                 g = ch5_game("zd", room="xie_inner", flags=["ch5_feast"] + flags)
                 out = texts(g.do("北"))

@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 from .commands import command
 from .model import Actor, Apply, Mob, Skill
-from .skills import (FIGHT_SHARE, PERFORM_SHARE, active_skill, attack_type, eff, fight_gain, refresh,
+from .skills import (FIGHT_SHARE, PERFORM_SHARE, active_skill, attack_type, attr, eff, fight_gain, refresh,
                      stop_meditation, trait, unlocked)
 
 if TYPE_CHECKING:
@@ -41,7 +41,7 @@ def fmt(g: Game, text: str, a: Actor, d: Actor) -> str:
 def power(g: Game, a: Actor) -> int:
     w = g.world
     return (eff(w, a, attack_type(w, a)) + eff(w, a, "dodge") + eff(w, a, "parry")
-            + a.attrs["str"] + a.attrs["dex"] + a.max_hp // 10)
+            + attr(w, a, "str") + attr(w, a, "dex") + a.max_hp // 10)
 
 
 def compare(g: Game, m: Mob) -> str:
@@ -94,16 +94,16 @@ def strike(g: Game, a: Actor, d: Actor, mult: float = 1.0, skill: Skill | None =
     moves = a.npc.moves if isinstance(a, Mob) and a.npc.moves else skill.moves
     move = rng.choice(moves)
     text = fmt(g, move.text, a, d)
-    ap = eff(w, a, t) * 2 + a.attrs["str"]
-    dp = eff(w, d, "dodge") * 2 + d.attrs["dex"]
+    ap = eff(w, a, t) * 2 + attr(w, a, "str")
+    dp = eff(w, d, "dodge") * 2 + attr(w, d, "dex")
     hit = min(0.9, max(0.15, ap / (ap + dp))) - trait(w, d, "evade")
     if rng.random() > min(0.95, max(0.05, hit)):
         dodge = active_skill(w, d, "dodge").dodge_text
         g.say(text + "，" + fmt(g, dodge if dodge and rng.random() < 0.7 else rng.choice(DODGES), d, a), "combat")
         return
-    dmg = (rng.randint(move.power // 2, move.power) + a.attrs["str"] // 4 + eff(w, a, t) // 3
+    dmg = (rng.randint(move.power // 2, move.power) + attr(w, a, "str") // 4 + eff(w, a, t) // 3
            + eff(w, a, "force") // 4 + (w.items[a.weapon].damage if a.weapon else 0))
-    pp = eff(w, d, "parry") * 2 + d.attrs["dex"] // 2
+    pp = eff(w, d, "parry") * 2 + attr(w, d, "dex") // 2
     parried = rng.random() < max(0.0, min(0.5, pp / (pp + ap) - 0.2))
     if parried:
         dmg //= 2
@@ -331,8 +331,8 @@ def flee(g: Game, args: list[str]) -> None:
     if not g.fighting:
         g.say("你又没在打架，逃什么？", "warn")
         return
-    enemy = max((eff(w, g.mobs[i], "dodge") * 2 + g.mobs[i].attrs["dex"] for i in g.fighting))
-    mine = eff(w, p, "dodge") * 2 + p.attrs["dex"]
+    enemy = max((eff(w, g.mobs[i], "dodge") * 2 + attr(w, g.mobs[i], "dex") for i in g.fighting))
+    mine = eff(w, p, "dodge") * 2 + attr(w, p, "dex")
     if g.rng.random() > min(0.85, max(0.15, 0.4 + (mine - enemy) / 100)):
         g.say("你想要逃跑，却被缠住了，脱身不得！", "warn")
         return

@@ -1,6 +1,7 @@
 import unittest
 
-from wuxia.engine.skills import eff, exp_cap, force_growth, meditate_rate, need_points, neili_cap
+from wuxia.engine.skills import (attr, attr_bonus, eff, exp_cap, force_growth, improve, meditate_rate,
+                                 need_points, neili_cap)
 
 from .helpers import WORLD, make_game, mob, texts
 
@@ -187,3 +188,31 @@ class LevelCurveTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GrowthTest(unittest.TestCase):
+    """What the arts add to the attributes, and what a level-up tells."""
+
+    def test_attributes_grow_with_the_basic_skills_and_the_realms(self):
+        g = make_game(skills={"basic_sword": 95, "basic_blade": 40, "basic_force": 98, "basic_dodge": 31,
+                              "wuxin_sword": 100, "zhihuan": 60})
+        p = g.player
+        bonus = attr_bonus(WORLD, p)
+        self.assertEqual(bonus["str"], 9)                   # the best basic attack skill
+        self.assertEqual(bonus["con"], 9)
+        self.assertEqual(bonus["dex"], 3)
+        self.assertEqual(bonus["int"], (5 + 3) // 3)        # 境界 reached: five and three
+        self.assertEqual(attr(WORLD, p, "str"), p.attrs["str"] + 9)
+        self.assertIn(f"膂力 {p.attrs['str'] + 9}（先天 {p.attrs['str']}，武功 +9）", texts(g.do("状态")))
+        self.assertEqual(attr(WORLD, mob(make_game(room="wild_road"), "wolf"), "str"),
+                         WORLD.npcs["wolf"].attrs["str"])    # NPCs are written as they are
+
+    def test_a_level_up_tells_of_a_new_realm_and_a_stronger_body(self):
+        g = make_game(skills={"basic_sword": 100, "basic_force": 79, "wuxin_sword": 79}, exp=10 ** 7, neili=100)
+        p = g.player
+        p.points["wuxin_sword"] = need_points(79, WORLD.grades[WORLD.skills["wuxin_sword"].grade].cost) - 1
+        out = texts(g.do("enable sword wuxin_sword") + g.do("practice wuxin_sword 1"))
+        self.assertIn("【境界】你的「无心出岫剑」到了 80 级，领悟了「抚孤松」", out)
+        p.points["basic_force"] = need_points(79) - 1
+        improve(g, WORLD.skills["basic_force"], 1)
+        self.assertIn("你的根骨提升了！", texts(g._flush()))

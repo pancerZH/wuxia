@@ -150,6 +150,8 @@ stages = [
   { level = 20, name = "云无心", desc = "剑出无心，敌人看不出你下一剑从何处来。", traits = { crit = 0.08 } },
   { level = 40, name = "岫藏锋", desc = "锋芒藏在云气里：招架时借力卸力，出剑却专找对手的破绽。", traits = { guard = 0.06 }, on_hit = [{ effect = "flaw", chance = 0.35 }] },
   { level = 60, name = "万壑松风", desc = "剑意如万壑松风，连绵不绝，进退皆有余裕。", traits = { crit = 0.08, evade = 0.05 } },
+  { level = 80, name = "抚孤松", desc = "景翳翳以将入，抚孤松而盘桓。剑势盘桓，出手越发从容。", traits = { crit = 0.06, power = 0.08 } },
+  { level = 100, name = "乘化", desc = "聊乘化以归尽：剑随云去，无招无式。", traits = { power = 0.1, guard = 0.05 } },
 ]
 
 [zhihuan]
@@ -163,6 +165,8 @@ stages = [
   { level = 20, name = "倦飞", desc = "护体真气自生，所受伤害有一部分由内力抵挡。", traits = { absorb = 0.2 } },
   { level = 40, name = "知还", desc = "内息耗而复还，每回合自行回复内力。", traits = { neili_regen = 4 } },
   { level = 60, name = "归去来", desc = "返璞归真，气血与内力的根基更为深厚；纵到力竭之时，也能一念归来。", traits = { hp_bonus = 15, neili_bonus = 15, revive = 0.3 } },
+  { level = 80, name = "三径", desc = "三径就荒，松菊犹存。内息归于本源，绵绵不绝。", traits = { absorb = 0.1, neili_regen = 3 } },
+  { level = 100, name = "乐天命", desc = "乐夫天命复奚疑。心无所求，伤病来去都不放在心上。", traits = { hp_bonus = 10, revive = 0.1 } },
 ]
 
 # 夜枭堂的武功（玩家学不到）
@@ -230,6 +234,8 @@ stages = [
   { level = 20, name = "龙光", desc = "剑气外放，招架时也带着锋芒。", traits = { guard = 0.06 } },
   { level = 40, name = "射斗", desc = "剑气直冲斗牛，出剑更见威力。", traits = { power = 0.1 } },
   { level = 60, name = "牛斗之墟", desc = "剑光所至寒气森森，中剑的人身法迟滞。", on_hit = [{ effect = "frost", chance = 0.3 }] },
+  { level = 80, name = "紫电", desc = "紫电青霜，王将军之武库。剑光如电，快得叫人看不清。", traits = { crit = 0.08 } },
+  { level = 100, name = "青霜", desc = "剑气森寒如霜，剑锋所及，寒意直透骨髓。", traits = { power = 0.08 }, on_hit = [{ effect = "frost", chance = 0.3 }] },
 ]
 
 [ziyuan_force]
@@ -243,6 +249,8 @@ stages = [
   { level = 20, name = "众星拱极", desc = "内息有了中枢，受招时稳如磐石。", traits = { guard = 0.05 } },
   { level = 40, name = "周天", desc = "内息周流不息，每回合自行回复内力。", traits = { neili_regen = 5 } },
   { level = 60, name = "紫气", desc = "紫气充盈，出剑时内劲更足。", traits = { power = 0.08, neili_bonus = 10 } },
+  { level = 80, name = "北辰", desc = "居其所而众星共之。内息守中，护体真气愈发厚实。", traits = { guard = 0.05, neili_bonus = 10 } },
+  { level = 100, name = "紫微", desc = "紫微垣中，帝星独明。真气浑厚，气血也跟着壮大。", traits = { hp_bonus = 12, absorb = 0.12 } },
 ]
 
 [guwu_step]
@@ -272,6 +280,8 @@ stages = [
   { level = 20, name = "夜气", desc = "剑气含而不露，出手便是要害。", traits = { crit = 0.1 } },
   { level = 40, name = "冲斗", desc = "剑气冲霄，招招势大力沉。", traits = { power = 0.12 } },
   { level = 60, name = "化龙", desc = "剑如游龙，进退自如，敌人难以近身。", traits = { evade = 0.06, guard = 0.08 } },
+  { level = 80, name = "双龙", desc = "延津双剑入水化龙，剑意一分为二，一明一暗。", traits = { power = 0.1, crit = 0.06 } },
+  { level = 100, name = "龙吟", desc = "剑鸣如龙吟，出鞘便叫人心胆俱寒。", traits = { crit = 0.08, guard = 0.05 }, on_hit = [{ effect = "flaw", chance = 0.3 }] },
 ]
 
 # 江湖武学：不属于哪个门派，谁都学得到。
@@ -326,6 +336,8 @@ stages = [
   { level = 20, name = "浪淘尽", desc = "刀势连绵，一刀快过一刀。", traits = { power = 0.06 } },
   { level = 40, name = "惊涛", desc = "刀如惊涛，常能劈中要害。", traits = { crit = 0.08 } },
   { level = 60, name = "千堆雪", desc = "刀光过处，伤口血流不止。", on_hit = [{ effect = "bleed", chance = 0.3 }] },
+  { level = 80, name = "乱石穿空", desc = "刀势如乱石穿空，劈落时又沉又猛。", traits = { power = 0.08 } },
+  { level = 100, name = "大江东去", desc = "一刀接一刀，浪头一个高过一个。", traits = { crit = 0.08, power = 0.06 } },
 ]
 
 [shaou_step]
@@ -338,6 +350,8 @@ stages = [
   { level = 20, name = "细草微风", desc = "身随风动，脚下轻灵。", traits = { evade = 0.05 } },
   { level = 40, name = "星垂平野", desc = "进退开阔，闪避之间更从容。", traits = { evade = 0.05 } },
   { level = 60, name = "天地沙鸥", desc = "身法已入化境，飘飘然不着一物。", traits = { evade = 0.05, guard = 0.05 } },
+  { level = 80, name = "月涌大江", desc = "身法随江月起伏，进退之间卸去来势。", traits = { evade = 0.03, guard = 0.03 } },
+  { level = 100, name = "独夜舟", desc = "危樯独夜舟：孤舟夜行，风浪再大也翻不倒。", traits = { evade = 0.03, absorb = 0.08 } },
 ]
 
 # 大觉禅寺（第四章）：佛门大派，武学名字取自佛经和禅宗公案。
@@ -370,6 +384,8 @@ stages = [
   { level = 20, name = "安忍", desc = "挨打时心不动，筋骨自然沉稳。", traits = { guard = 0.06 } },
   { level = 40, name = "坚固", desc = "皮肉坚韧，护体之气自生。", traits = { absorb = 0.15 } },
   { level = 60, name = "无我", desc = "不见有我，自然也就无处可伤。", traits = { guard = 0.06, hp_bonus = 10 } },
+  { level = 80, name = "金刚", desc = "心如金刚，外力再猛也打不进来。", traits = { guard = 0.05, absorb = 0.1 } },
+  { level = 100, name = "不动", desc = "八风吹不动。受了再重的伤，一口气也不散。", traits = { hp_bonus = 12, revive = 0.15 } },
 ]
 
 [liuru_palm]
@@ -391,6 +407,8 @@ stages = [
   { level = 20, name = "梦幻", desc = "掌势虚实难辨，叫人捉摸不定。", traits = { evade = 0.05 } },
   { level = 40, name = "泡影", desc = "虚招里藏着实招，常能打中要害。", traits = { crit = 0.08 } },
   { level = 60, name = "露电", desc = "掌力如露如电，中掌的人门户大开。", on_hit = [{ effect = "flaw", chance = 0.3 }] },
+  { level = 80, name = "如是观", desc = "应作如是观：看破对手的来势，掌掌落在虚处。", traits = { crit = 0.06, power = 0.06 } },
+  { level = 100, name = "无所住", desc = "应无所住而生其心。掌法无迹可寻，对手越打越乱。", traits = { evade = 0.04 }, on_hit = [{ effect = "flaw", chance = 0.2 }] },
 ]
 
 [zhaokong_force]
@@ -404,6 +422,8 @@ stages = [
   { level = 20, name = "观自在", desc = "护体真气自生，所受伤害有一部分由内力抵挡。", traits = { absorb = 0.2 } },
   { level = 40, name = "无挂碍", desc = "心无挂碍，内息源源不绝。", traits = { neili_regen = 6 } },
   { level = 60, name = "五蕴皆空", desc = "根基深厚，又不着于伤痛。", traits = { hp_bonus = 20, neili_bonus = 20, guard = 0.05 } },
+  { level = 80, name = "远离颠倒", desc = "远离颠倒梦想。真气圆转，化去来力更多一分。", traits = { absorb = 0.1, neili_regen = 4 } },
+  { level = 100, name = "度厄", desc = "度一切苦厄。气血将尽之时真气自生，如枯木逢春。", traits = { hp_bonus = 15, revive = 0.25 } },
 ]
 
 [banghe_staff]
@@ -423,6 +443,8 @@ stages = [
   { level = 20, name = "参话头", desc = "心有疑情，出棍却直指要害。", traits = { crit = 0.1 } },
   { level = 40, name = "疑团", desc = "疑团越大，棍势越沉。", traits = { power = 0.12 } },
   { level = 60, name = "顿悟", desc = "一念顿悟，棍到之处，对手门户洞开。", traits = { evade = 0.05 }, on_hit = [{ effect = "flaw", chance = 0.3 }] },
+  { level = 80, name = "德山棒", desc = "德山见人便打。棍到之处，没有道理可讲。", traits = { power = 0.12 } },
+  { level = 100, name = "临济喝", desc = "临济一喝，如金刚王宝剑。棍棒未到，对手先自乱了。", traits = { crit = 0.1, guard = 0.05 } },
 ]
 
 # 黄羊集一带的江湖武学：北地的马市，名字直白，功夫也硬。
@@ -460,6 +482,8 @@ stages = [
   { level = 20, name = "狠", desc = "出刀不留余地，常能砍中要害。", traits = { crit = 0.06 } },
   { level = 40, name = "准", desc = "刀落之处，正是对手最痛的地方。", traits = { power = 0.1 } },
   { level = 60, name = "快", desc = "刀快到这个地步，中刀的人血流不止。", traits = { evade = 0.05 }, on_hit = [{ effect = "bleed", chance = 0.3 }] },
+  { level = 80, name = "稳", desc = "刀沉如山，下盘稳了，挨打也站得住。", traits = { guard = 0.05 } },
+  { level = 100, name = "绝", desc = "一刀既出，不留后路。", traits = { power = 0.12 }, on_hit = [{ effect = "bleed", chance = 0.2 }] },
 ]
 
 # 夜枭堂护法的剑法（玩家学不到），仍取《枫桥夜泊》。
@@ -517,6 +541,8 @@ stages = [
   { level = 20, name = "散绮", desc = "掌影散开，虚实难辨。", traits = { evade = 0.05 } },
   { level = 40, name = "如练", desc = "掌力凝练，招招势沉。", traits = { power = 0.1 } },
   { level = 60, name = "芳甸", desc = "掌势如落英满地，中掌的人门户大开。", traits = { guard = 0.04 }, on_hit = [{ effect = "flaw", chance = 0.3 }] },
+  { level = 80, name = "喧鸟", desc = "喧鸟覆春洲：掌影纷飞如群鸟扑落，招招都往要害上去。", traits = { crit = 0.08 } },
+  { level = 100, name = "春洲", desc = "掌力铺开如春水漫过沙洲，又宽又厚。", traits = { power = 0.1, guard = 0.04 } },
 ]
 
 [dongshan_force]
@@ -530,6 +556,8 @@ stages = [
   { level = 20, name = "高卧", desc = "内息从容，护体真气自生。", traits = { absorb = 0.15 } },
   { level = 40, name = "围棋", desc = "大敌当前，仍如对弈一般镇定。", traits = { guard = 0.06 } },
   { level = 60, name = "再起", desc = "根基深厚，每场战斗一次，气血将尽时内息自起。", traits = { hp_bonus = 12, revive = 0.2 } },
+  { level = 80, name = "淝水", desc = "淝水一战，谈笑间退敌。临阵越是从容，出手越重。", traits = { power = 0.06, neili_regen = 4 } },
+  { level = 100, name = "江左风流", desc = "从容到了极处，伤势也奈何不得。", traits = { hp_bonus = 10, absorb = 0.12 } },
 ]
 
 [tangqianyan_palm]
@@ -551,6 +579,8 @@ stages = [
   { level = 20, name = "乌衣", desc = "掌如燕翅，专找要害。", traits = { crit = 0.1 } },
   { level = 40, name = "王谢", desc = "掌力厚重，招招势大力沉。", traits = { power = 0.12 } },
   { level = 60, name = "寻常", desc = "身如燕影，进退无迹，中掌的人门户大开。", traits = { evade = 0.06 }, on_hit = [{ effect = "flaw", chance = 0.3 }] },
+  { level = 80, name = "朱雀桥", desc = "朱雀桥边野草花：掌法看似散漫，处处生机。", traits = { power = 0.1, crit = 0.06 } },
+  { level = 100, name = "夕阳斜", desc = "乌衣巷口夕阳斜：掌势如斜阳铺地，避无可避。", traits = { crit = 0.08, evade = 0.04 }, on_hit = [{ effect = "flaw", chance = 0.2 }] },
 ]
 
 # 夜枭堂堂主的独门身法，仍取《枫桥夜泊》：夜里泊船，无声无息。
@@ -565,6 +595,8 @@ stages = [
   { level = 20, name = "无声", desc = "脚下不带一点声响，叫人难以捉摸。", traits = { evade = 0.07 } },
   { level = 40, name = "渔火明灭", desc = "身形忽明忽暗，如江上渔火。", traits = { evade = 0.07 } },
   { level = 60, name = "夜半客船", desc = "来去无迹，挨了招也卸去几分力道。", traits = { evade = 0.07, guard = 0.06 } },
+  { level = 80, name = "对愁眠", desc = "江枫渔火对愁眠：似睡非睡，一动便到了别处。", traits = { evade = 0.03, guard = 0.04 } },
+  { level = 100, name = "钟声", desc = "夜半钟声到客船：钟声响时，人已不在原处。", traits = { evade = 0.04, absorb = 0.1 } },
 ]
 
 # 第二章支线「云深不知处」：采药老人的步法，取贾岛《寻隐者不遇》。
@@ -579,4 +611,6 @@ stages = [
   { level = 20, name = "松下", desc = "脚下稳当，步子轻灵。", traits = { evade = 0.05 } },
   { level = 40, name = "采药", desc = "山路走惯了，哪里都踩得稳，挨了招也卸去几分力道。", traits = { evade = 0.04, guard = 0.03 } },
   { level = 60, name = "云深", desc = "人在眼前，却叫人捉摸不到。", traits = { evade = 0.06 } },
+  { level = 80, name = "此山中", desc = "只在此山中：身形就在眼前，偏偏摸不着。", traits = { evade = 0.03, guard = 0.03 } },
+  { level = 100, name = "不知处", desc = "云深不知处。连自己也说不清落在哪里，对手更说不清。", traits = { evade = 0.04, absorb = 0.08 } },
 ]

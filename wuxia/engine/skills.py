@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 
 from .commands import command, split_count
 from .text import said, speech
-from .model import Actor, Player, Skill, World
+from .model import ATTRS, Actor, Player, Skill, World
 
 if TYPE_CHECKING:
     from .game import Game
@@ -25,6 +25,8 @@ PRACTICE_NEILI = 5
 FIGHT_SHARE = 1.0      # each round of a fight: one practice for every art in use and its basic skill
 PERFORM_SHARE = 5      # a perform used by hand in a fight: five practices for its art and basic skill
 MAX_REPEAT = 50
+ATTR_LEVELS = 10       # 膂力 / 根骨 / 身法 grow by one for every ten levels of the basic skill behind them
+REALMS_PER_INT = 3     # 悟性 grows by one for every three 境界 reached
 
 
 def need_points(level: int, cost: float = 1.0) -> int:
@@ -42,6 +44,22 @@ def enabled_skills(world: World, a: Actor) -> list[Skill]:
 
 def unlocked(a: Actor, skill: Skill) -> list:
     return [st for st in skill.stages if a.skills.get(skill.id, 0) >= st.level]
+
+
+def attr_bonus(world: World, p: Player) -> dict[str, int]:
+    """What the player's arts add to the attributes they were born with: 膂力 from the best
+    basic attack skill, 根骨 from 基本内功, 身法 from 基本轻功, 悟性 from the 境界 reached."""
+    def basic(t: str) -> int:
+        return p.skills.get(world.basics[t], 0)
+    attack = max((basic(t) for t in world.basics if t not in ("force", "dodge", "parry")), default=0)
+    realms = sum(len(unlocked(p, world.skills[s])) for s in p.skills)
+    return {"str": attack // ATTR_LEVELS, "con": basic("force") // ATTR_LEVELS,
+            "dex": basic("dodge") // ATTR_LEVELS, "int": realms // REALMS_PER_INT}
+
+
+def attr(world: World, a: Actor, name: str) -> int:
+    """An attribute as it stands now. NPCs are written with theirs as they are."""
+    return a.attrs[name] + (attr_bonus(world, a)[name] if isinstance(a, Player) else 0)
 
 
 def trait(world: World, a: Actor, name: str) -> float:
@@ -83,8 +101,8 @@ def exp_cap(exp: int) -> int:
     return max(10, n)
 
 
-def learn_gain(p: Player, rng) -> int:
-    return 6 + p.attrs["int"] // 2 + rng.randint(0, 4)
+def learn_gain(world: World, p: Player, rng) -> int:
+    return 6 + attr(world, p, "int") // 2 + rng.randint(0, 4)
 
 
 def eff(world: World, a: Actor, type_: str) -> int:
@@ -115,29 +133,36 @@ def active_skill(world: World, a: Actor, type_: str) -> Skill:
 
 def refresh(world: World, p: Player) -> None:
     """Recompute the derived maxima after attributes or skills change."""
-    base = 60 + p.attrs["con"] * 6 + force_growth(world, p)[0]
+    base = 60 + attr(world, p, "con") * 6 + force_growth(world, p)[0]
     p.max_hp = int(base * (1 + trait(world, p, "hp_bonus") / 100))
-    p.max_jing = 40 + p.attrs["int"] * 3 + exp_cap(p.exp) * JING_PER_LEVEL
+    p.max_jing = 40 + attr(world, p, "int") * 3 + exp_cap(p.exp) * JING_PER_LEVEL
     p.hp, p.jing = min(p.hp, p.max_hp), min(p.jing, p.max_jing)
 
 
 def improve(g: Game, skill: Skill, points: int, cap: int | None = None) -> bool:
     """Add progress to a skill; return True if it gained a level. At `cap` the progress
     stops just short of the next level, and the level comes once the cap rises."""
-    p = g.player
-    lv = p.skills.get(skill.id, 0)
+    p, w = g.player, g.world
+    before = lv = p.skills.get(skill.id, 0)
     total = p.points.get(skill.id, 0) + points
-    up = False
-    while total >= need_for(g.world, skill, lv) and (cap is None or lv < cap):
-        total -= need_for(g.world, skill, lv)
+    attrs = attr_bonus(w, p)
+    while total >= need_for(w, skill, lv) and (cap is None or lv < cap):
+        total -= need_for(w, skill, lv)
         lv += 1
-        up = True
     if cap is not None and lv >= cap:
-        total = min(total, need_for(g.world, skill, lv) - 1)
+        total = min(total, need_for(w, skill, lv) - 1)
     p.skills[skill.id], p.points[skill.id] = lv, total
-    if up:
-        refresh(g.world, p)
-    return up
+    if lv == before:
+        return False
+    refresh(w, p)
+    for st in skill.stages:
+        if before < st.level <= lv:
+            g.say(f"【境界】你的「{skill.name}」到了 {st.level} 级，领悟了「{st.name}」：{st.desc}", "gain")
+    now = attr_bonus(w, p)
+    for a, label in ATTRS.items():
+        if now[a] > attrs[a]:
+            g.say(f"你的{label}提升了！（{attr(w, p, a)}）", "gain")
+    return True
 
 
 def fight_gain(g: Game, types: list[str], share: float) -> None:
@@ -187,7 +212,7 @@ def _study(g: Game, skill: Skill, times: int, limit: int, limit_text: str, money
         p.jing -= LEARN_JING
         p.pot -= LEARN_POT
         p.money -= money
-        improve(g, skill, learn_gain(p, g.rng))
+        improve(g, skill, learn_gain(g.world, p, g.rng))
         done += 1
     return done, ""
 

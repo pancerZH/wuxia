@@ -395,6 +395,7 @@ class UITest(unittest.IsolatedAsyncioTestCase):
             app.refresh_all()
             await pilot.pause()
             text = str(app.query_one("StatusPanel").content)
+            self.assertIn("膂力 [b]17[/b]  根骨 [b]17[/b]  身法 [b]17[/b]  悟性 [b]17[/b]", text)
             self.assertIn("状态 [red]流血×2[/]", text)
             self.assertIn("花斑豹\n气血", text)
             self.assertTrue(text.endswith("状态 [red]破绽×1[/]"))
