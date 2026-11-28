@@ -535,3 +535,74 @@ class Bot:
         if self.has("item:xiao_feather"):
             self.goto("lc_hold")
             self.do("get all")
+
+    # ---------- chapter 6: 夜半钟声 ----------
+
+    def reach(self, dest: str) -> None:
+        """Walk to dest, fighting whoever stands in the way; when knocked out, grow and try again."""
+        while self.p.room != dest:
+            deaths = self.deaths
+            self.rest(1.0)
+            self.meditate()
+            self.goto(dest)
+            if self.deaths > deaths:
+                self.grow6(self.basic_level() + 3)
+
+    def basic_level(self) -> int:
+        return min(self.p.skills.get(s, 0) for s in BASICS)
+
+    def grow6(self, level: int) -> None:
+        """Fight 夜枭堂's boatmen on the shoal and train until the basic skills reach `level`
+        (the arts in use grow with them; 燕归云 may have taken the place of the secret arts)."""
+        p = self.p
+        stuck_at = -1
+        while self.basic_level() < level:
+            low = min(p.skills.get(s, 0) for s in BASICS + SECRET)
+            if exp_cap(p.exp) > low and p.exp != stuck_at and p.money >= 600:
+                before = sum(p.skills.values())
+                self.train_ch5()
+                if sum(p.skills.values()) == before:
+                    stuck_at = p.exp
+            else:
+                self.rest(0.9)
+                self.hunt("fq_shoal", "fq_diver")
+
+    def ready6(self) -> None:
+        p = self.p
+        need = min(2 - p.inventory.get("zijin_dan", 0), p.money // 100)
+        if need > 0:
+            self.buy("fq_inn", "zijin_dan", need)
+        need = 4 - p.inventory.get("zijin_dan", 0) - p.inventory.get("jinchuang", 0)
+        if need > 0:
+            self.buy("fq_inn", "jinchuang", need)
+        self.rest(1.0)
+        self.meditate()
+
+    def chapter6(self, ending: int = 1) -> None:
+        self.goto("lc_dock")
+        self.goto("fq_shop")
+        self.do("ask zhong_shop 谢守真")
+        self.goto("fq_bridge")
+        self.do("ask yuweng 渔火")                     # 渔火: the fisherman's son
+        self.reach("hz_tower")                         # the bell keepers
+        self.goto("hz_vault")
+        self.do("ask shouzhen 经阁")
+        self.do("ask ashui 爹")
+        self.reach("fq_backroom")                      # the letters in 钟晚舟's cabinet
+        self.goto("hz_vault")
+        self.do("ask shouzhen 信")
+        self.do("ask shouzhen 顾远山")                 # the old friends meet: 燕归云
+        self.do("enable sword yanguiyun")
+        self.do("enable parry yanguiyun")
+        while not self.has("kill:sizhong"):
+            self.ready6()
+            self.brave = True
+            self.hunt("hz_tower", "sizhong")
+            self.brave = False
+            if not self.has("kill:sizhong"):
+                self.grow6(self.basic_level() + 3)
+        self.goto("hz_vault")
+        self.do("ask shouzhen 经阁")
+        self.do(f"reply {ending}")
+        self.goto("fq_bridge")
+        self.do("ask yuweng 渔火")

@@ -155,6 +155,9 @@ def check_world(w: World) -> list[str]:
     for s in w.skills.values():
         for t in s.types:
             need(w.skill_types, t, f"skill {s.id}", "skill type")
+        for mv in s.moves:
+            if mv.type and mv.type not in s.types:
+                p.append(f"skill {s.id}: move {mv.name!r} is for '{mv.type}', which the skill is not")
     for i in w.items.values():
         if i.kind not in ITEM_KINDS:
             p.append(f"item {i.id}: unknown kind '{i.kind}'")
@@ -238,6 +241,8 @@ def check_world(w: World) -> list[str]:
                 need(w.items, iid, where, "item")
                 if f"has:{iid}" not in v.need:
                     p.append(f"{where}: takes '{iid}' without needing 'has:{iid}'")
+            for sid in v.grants:
+                need(w.skills, sid, where, "skill")
     for r in w.rooms.values():
         for d, lock in r.locks.items():
             if d not in r.exits:

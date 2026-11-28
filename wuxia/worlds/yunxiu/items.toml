@@ -533,3 +533,38 @@ name = "剑宫腰牌"
 kind = "misc"
 desc = "一块天枢剑宫弟子随身的铜腰牌，正面刻着北斗七星，背面刻着一个「秦」字。是从黑船舵主身上搜出来的。"
 unique = true
+
+# 第六章（终章）
+
+[old_letters]
+name = "一捆旧信"
+kind = "misc"
+desc = "用油纸包着的一捆旧信，三十来封，信封上都写着「谢守真亲启」，落款都是三个字：顾远山。每一封都被人拆开过，又原样封好。"
+unique = true
+
+[cargo_book]
+name = "钟记货簿"
+kind = "misc"
+desc = "钟记船行的货簿。一笔一笔记着运河上的货：「天枢剑谱一部，送江北某盐商」「大觉经卷一部，送京里某府」「云岫石壁拓本一份，待价」……每一笔后面都写着一个地名，和夜枭账册上的对得上。"
+unique = true
+
+[qixing_sword]
+name = "七星剑"
+kind = "weapon"
+desc = "一柄细长的古剑，剑鞘上嵌着七颗铜星，排成北斗之形。是天枢剑宫几十年前失窃的旧物，落在了钟晚舟手里。"
+damage = 26
+skill_type = "sword"
+unique = true
+
+[jianghu_tie]
+name = "群英帖"
+kind = "misc"
+desc = "各派掌门联名送来的一张帖子，天枢、大觉、谢家、云岫的印章并排盖着：持帖者，各派以上宾相待。"
+unique = true
+
+[xisui_dan]
+name = "洗髓丹"
+kind = "drug"
+desc = "夜枭堂经阁里收着的最后一颗灵丹，据说是几十年前从某个大派的丹房里「借」出来的，服下能脱胎换骨。"
+attrs = { str = 2, con = 2, dex = 2, int = 2 }
+unique = true

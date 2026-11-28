@@ -28,6 +28,7 @@ class Move:
     name: str
     text: str          # template: $N attacker, $n defender, $w weapon, $l body part
     power: int
+    type: str = ""     # for an art of several attack types: the one this move is used with
 
 
 @dataclass
@@ -121,6 +122,7 @@ class Topic:
     takes: list[str] = field(default_factory=list)      # items the player hands over (need "has:<id>")
     label: str = ""                                      # a reply: what the player says
     replies: list[Topic] = field(default_factory=list)
+    grants: dict[str, int] = field(default_factory=dict)  # arts passed on (传功): skill id -> level
 
 
 @dataclass

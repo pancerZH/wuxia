@@ -4,6 +4,7 @@ import random
 import unittest
 
 from wuxia.engine import Game, new_player
+from wuxia.engine.game import quest_log
 
 from .bot import Bot
 from .helpers import ATTRS, WORLD
@@ -73,11 +74,11 @@ class WalkthroughTest(unittest.TestCase):
                 self.assertTrue(any("旧伤" in t for t in bot.texts))   # asked about the stolen wine
                 self.assertLess(bot.ticks, 16000)
 
-    def test_chapter_five_can_be_finished_on_both_roads(self):
-        for seed, mercy in ((0, False), (1, False), (0, True)):
+    def test_the_story_can_be_finished_on_both_roads(self):
+        for seed, mercy, ending in ((0, False, 1), (1, False, 3), (0, True, 2)):
             with self.subTest(seed=seed, mercy=mercy):
                 g = Game(WORLD, new_player(WORLD, "测试", ATTRS), rng=random.Random(seed))
-                bot = Bot(g, max_ticks=24000)
+                bot = Bot(g, max_ticks=30000)
                 bot.mercy = mercy
                 for chapter in (bot.chapter1, bot.chapter2, bot.chapter3, bot.chapter4, bot.chapter5):
                     chapter()
@@ -93,6 +94,15 @@ class WalkthroughTest(unittest.TestCase):
                     self.assertEqual(g.progress["xie_guest"], 5)
                     self.assertTrue(any("寂照方丈命我二人前来相助" in t for t in bot.texts))
                 self.assertLess(bot.ticks, 24000)
+                bot.chapter6(ending)                                     # the last chapter
+                self.assertTrue(g.met("ch6_done"))
+                self.assertEqual(g.progress["bell"], 6)
+                self.assertEqual(g.progress["fisher"], 3)
+                self.assertGreaterEqual(p.skills["yanguiyun"], 80)
+                self.assertIn("qixing_sword", p.inventory)
+                self.assertTrue(any("全书完" in line for line in quest_log(g)))
+                self.assertTrue(any("谢家欠的人情，今夜还" in t for t in bot.texts))
+                self.assertLess(bot.ticks, 30000)
 
 
 if __name__ == "__main__":

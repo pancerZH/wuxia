@@ -154,15 +154,32 @@ def improve(g: Game, skill: Skill, points: int, cap: int | None = None) -> bool:
     p.skills[skill.id], p.points[skill.id] = lv, total
     if lv == before:
         return False
+    _grown(g, skill, before, attrs)
+    return True
+
+
+def grant(g: Game, skill: Skill, level: int) -> None:
+    """An art passed on (传功): the player knows it at `level` at once, if not already higher."""
+    p = g.player
+    before, attrs = p.skills.get(skill.id, 0), attr_bonus(g.world, p)
+    if before >= level:
+        return
+    p.skills[skill.id], p.points[skill.id] = level, 0
+    g.say(f"你学会了「{skill.name}」，一下子就到了 {level} 级！", "gain")
+    _grown(g, skill, before, attrs)
+
+
+def _grown(g: Game, skill: Skill, before: int, attrs: dict[str, int]) -> None:
+    """After a skill went up from `before`: new maxima, and the realms and attributes gained."""
+    p, w = g.player, g.world
     refresh(w, p)
     for st in skill.stages:
-        if before < st.level <= lv:
-            g.say(f"【境界】你的「{skill.name}」到了 {st.level} 级，领悟了「{st.name}」：{st.desc}", "gain")
+        if before < st.level <= p.skills[skill.id]:
+            g.say(f"【境界】你的「{skill.name}」到了 {st.level} 级，领悟了「{st.name}」。{st.desc}", "gain")
     now = attr_bonus(w, p)
     for a, label in ATTRS.items():
         if now[a] > attrs[a]:
             g.say(f"你的{label}提升了！（{attr(w, p, a)}）", "gain")
-    return True
 
 
 def fight_gain(g: Game, types: list[str], share: float) -> None:

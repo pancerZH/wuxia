@@ -92,7 +92,7 @@ def strike(g: Game, a: Actor, d: Actor, mult: float = 1.0, skill: Skill | None =
     t = attack_type(w, a)
     skill = skill or active_skill(w, a, t)
     moves = a.npc.moves if isinstance(a, Mob) and a.npc.moves else skill.moves
-    move = rng.choice(moves)
+    move = rng.choice([mv for mv in moves if mv.type in ("", t)] or moves)
     text = fmt(g, move.text, a, d)
     ap = eff(w, a, t) * 2 + attr(w, a, "str")
     dp = eff(w, d, "dodge") * 2 + attr(w, d, "dex")

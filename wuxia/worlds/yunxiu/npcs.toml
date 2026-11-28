@@ -249,7 +249,11 @@ accept_text = "好！你能从过山虎手里夺回本门信物，足见胆识�
 refuse_text = "本派收徒，向来讲究缘法。你若能为本门做一件大事，再来找我不迟。"
 teaches = ["yunxiu_sword", "liuyun_palm", "guiyuan", "tuxue_step"]
 skills = { yunxiu_sword = 60, liuyun_palm = 60, guiyuan = 60, tuxue_step = 60, basic_sword = 60, basic_force = 60 }
-talk = ["习武之人，先修心，再修身。", "剑法如云，变化无穷，却始终离不开一个「稳」字。"]
+talk = [
+  "习武之人，先修心，再修身。",
+  "剑法如云，变化无穷，却始终离不开一个「稳」字。",
+  { need = ["ch6_done"], text = "（顾远山望着山下的云海）守真说，开了春要来云岫山住几天。为师把后山听松洞收拾出来了。" },
+]
 
 [master.ask]
 "绝招" = "本门武功各有一式绝招：云岫剑法有「云岫三叠」，流云掌有「回风掌」，栖岚心法可以运功疗伤。先把武功激发了，内力足够自然使得出来。"
@@ -1461,6 +1465,14 @@ need = ["has:xiao_feather"]
 sets = ["ch5_boat"]
 text = "（瞥见你手里的枭羽，烟杆在船帮上磕了磕）……上船吧，舵主在舱里。"
 
+[[shaopo.ask."夜航船"]]
+need = ["ch5_done"]
+text = "（吐出一口烟）画舫上那位先生走的那夜，坐的就是钟记的夜航船，往东，枫桥。"
+
+[[shaopo.ask."信"]]
+need = ["event:linchuan"]
+text = "（吧嗒抽了两口烟）信？这河上的信，都是枫桥钟记船行的船捎的。那位先生这些年的信，也是钟老板转的。老钟那个人，运河上十封信，倒有八封过他的手。"
+
 [shaopo.ask]
 "画舫" = "（眯起眼）那是私家的船，不载客。"
 
@@ -1641,7 +1653,8 @@ talk = [
   { need = ["!ch5_feast"], text = "（老太君笑眯眯地看着你）坐吧，别拘束。" },
   { need = ["ch5_feast", "!kill:yebo"], text = "（老太君望着祠堂的方向，一言不发。）" },
   { need = ["kill:yebo", "!ch5_done"], text = "（老太君的眼睛红红的）……他走了？" },
-  { need = ["ch5_done"], text = "阿弥陀佛。" },
+  { need = ["ch5_done", "!ch6_done"], text = "阿弥陀佛。" },
+  { need = ["ch6_done"], text = "（老太君捻着佛珠，嘴角带着笑）守真捎信来了。……他说，娘，燕子回来了。" },
 ]
 
 [[taijun.ask."方丈"]]
@@ -1734,6 +1747,7 @@ talk = [
   { need = ["ch5_guest", "!ch5_done"], text = "谢家的规矩多，客人担待。" },
   { need = ["ch5_told"], text = "母亲的事……多谢你。" },
   { need = ["ch5_guest", "ch5_kept"], text = "祠堂那夜的事，多谢你。母亲这几日，气色倒好了些。" },
+  { need = ["ch5_told", "ch6_done"], text = "大哥托人捎了信来。母亲拿着信，在祠堂里坐了一整夜。" },
 ]
 
 [[xie_shouli.ask."夜枭堂"]]
@@ -2035,3 +2049,402 @@ talk = ["（秦照横剑当胸）来吧。今夜没有人看着，你也不必�
 defeat = "$N长剑脱手，插在江边的泥里。他在江风里站了很久，忽然笑了：「……痛快。」"
 exp = 900
 pot = 300
+
+# 第六章（终章）「夜半钟声」：枫桥镇、寒钟寺。夜枭堂真正下令的，是替守真管船、管信、管账的司钟。
+
+[fq_innkeeper]
+name = "客栈掌柜"
+desc = "一个胖胖的掌柜，系着围裙，一边擦桌子一边跟客人搭话。"
+sells = ["jinchuang", "huiqi", "zijin_dan"]
+talk = ["客官打尖还是住店？受了伤也不打紧，楼上躺着，药钱回头再算。"]
+
+[fq_innkeeper.ask]
+"钟老板" = "钟老板？镇上谁不知道钟老板！运河上一半的船都是他家的。人和气，逢年过节还给城外寒钟寺送米送油，说是积德。"
+"寒钟寺" = "城外那座寒钟寺？和尚早散了，倒是这几年住进去一位青衫先生，还雇了镇上好些识字的后生去抄书，工钱给得厚。只是那口钟，每夜三更还是照样响。"
+
+[zhong_shop]
+name = "钟老板"
+title = "钟记船行老板"
+desc = "一个五十来岁的胖子，圆脸，笑起来眼睛眯成一条缝，手里一把算盘拨得噼啪响。"
+need = ["!ch6_met"]
+talk = ["客官要雇船？运河上下，没有钟记的船到不了的地方。", "（算盘噼啪响）和气生财，和气生财。"]
+
+[[zhong_shop.ask."谢守真"]]
+need = ["event:fengqiao"]
+sets = ["ch6_lead"]
+text = "（算盘停了一下，又噼啪响起来）谢……守真？没听说过。不过城外寒钟寺里住着一位青衫先生，常托我的船捎东西，客官要找的，莫不是他？出了镇往东，过了枫桥就是。（笑眯眯地）替我带个好。"
+
+[zhong_shop.ask]
+"信" = "（笑）运河上的信，十封倒有八封过我钟某人的手。客官要寄信？"
+"夜枭堂" = "（摇摇头）没听说过。钟某是个生意人，只认得船和银子。"
+"寒钟寺" = "寒钟寺？我每个月给寺里送一回米。那口钟可是好钟，三更敲起来，半个枫桥都听得见。"
+
+[fq_clerk]
+name = "船行伙计"
+desc = "一个精瘦的伙计，肩上搭着一条汗巾，眼睛滴溜溜地转。"
+talk = [
+  { need = ["!ch6_met"], text = "客官雇船找老板，老板在柜上。" },
+  { need = ["ch6_met"], text = "老板？老板去寒钟寺送米了。（他往门帘那边瞟了一眼）" },
+]
+
+[fq_thug_a]
+name = "船行打手"
+desc = "一个满脸横肉的汉子，袖口绣着一只小小的夜枭。"
+once = true
+attrs = { str = 42, con = 40, dex = 38, int = 16 }
+hp = 2000
+neili = 600
+skills = { basic_unarmed = 110, wuti_hand = 100, basic_dodge = 95, basic_parry = 95, basic_force = 95 }
+enabled = { unarmed = "wuti_hand" }
+can_fight = true
+aggressive = true
+greet = "$N从樟木柜后面闪了出来：「老板说了，后堂谁也不许进！」"
+exp = 900
+pot = 300
+
+[fq_thug_b]
+name = "船行账房"
+desc = "一个瘦长的账房先生，手里攥着一支毛笔，笔杆却是精钢打的。"
+once = true
+attrs = { str = 38, con = 36, dex = 44, int = 30 }
+hp = 1700
+neili = 600
+skills = { basic_unarmed = 110, wuti_hand = 105, basic_dodge = 100, basic_parry = 95, basic_force = 95 }
+enabled = { unarmed = "wuti_hand" }
+can_fight = true
+aggressive = true
+greet = "$N把账本一合，冷冷地道：「这里的账，不是给外人看的。」"
+exp = 800
+pot = 280
+
+[yuweng]
+name = "老渔翁"
+desc = "一个须发全白的老渔翁，披着蓑衣，守着桥头一盏渔火，眼睛一直望着东边。"
+talk = [
+  { need = ["!ch6_fisher"], text = "（老渔翁望着东边的钟楼，没有说话。）" },
+  { need = ["ch6_fisher", "!kill:sizhong"], text = "阿水那孩子，打小就爱认字……" },
+  { need = ["ch6_fisher_done"], text = "（老渔翁乐呵呵地补着网）阿水回来啦，在家给我念书呢。" },
+]
+
+[[yuweng.ask."渔火"]]
+need = ["ch6_fisher_done"]
+text = "这盏灯啊，往后不用一夜一夜地点了。"
+
+[[yuweng.ask."渔火"]]
+need = ["ch6_ashui_found", "kill:sizhong"]
+sets = ["ch6_fisher_done"]
+text = "（老渔翁一下子站了起来，蓑衣上的水珠簌簌往下掉）阿水回来了？……回来了！（他抹了把脸）他说寺里的先生待他好，教他认了好多字，还教了他几手拳脚。老汉没什么谢你的，这盏渔火，往后不用一夜一夜地点了。"
+
+[[yuweng.ask."渔火"]]
+need = ["ch6_fisher"]
+text = "阿水在寒钟寺里，你见着他，叫他回家。"
+
+[[yuweng.ask."渔火"]]
+sets = ["ch6_fisher", "ch6_lead"]
+text = "（老渔翁拨了拨灯芯）这盏灯是给我儿子阿水点的。几个月前，城外寒钟寺来了一位青衫先生，雇镇上识字的后生去抄书，工钱给得厚，阿水就去了。开头还隔几天回来一趟，后来……就再没回来过。（他望着东边的钟楼）你要是去寒钟寺，见着他，叫他回家。"
+
+[fq_diver]
+name = "夜枭堂水鬼"
+desc = "一个浑身湿漉漉的汉子，嘴里叼着一根芦管，腰里别着一把砍刀，是夜枭堂在运河上管船的人。"
+need = ["event:fengqiao"]
+attrs = { str = 40, con = 38, dex = 40, int = 18 }
+hp = 1700
+neili = 500
+skills = { basic_blade = 100, changfeng_blade = 95, basic_dodge = 90, basic_parry = 90, basic_force = 90 }
+enabled = { blade = "changfeng_blade", parry = "changfeng_blade" }
+weapon = "kanbei_blade"
+can_fight = true
+aggressive = true
+greet = "$N从芦苇丛里冒了出来，吐掉嘴里的芦管：「什么人，到这里来做什么？」"
+exp = 520
+pot = 170
+money = 120
+respawn = 40
+loot = [{ item = "fat_purse", chance = 0.25 }, { item = "zhuguo", chance = 0.03 }]
+
+[yaseng]
+name = "哑僧"
+desc = "一个扫地的老和尚，耳朵不聋，嘴却说不出话来，一把扫帚把大殿扫得一尘不染。"
+talk = [
+  { need = ["!ch6_met"], text = "（哑僧停下扫帚，指了指钟楼，又连连摆手。）" },
+  { need = ["ch6_met", "!kill:sizhong"], text = "（哑僧冲你合十，又指了指钟楼底下。）" },
+  { need = ["kill:sizhong"], text = "（哑僧扫着地，嘴角带着笑。）" },
+]
+
+[hz_bellguard_a]
+name = "守钟人"
+desc = "一个铁塔似的汉子，手里提着一根撞钟用的木杵，杵头包着铁皮。"
+once = true
+attrs = { str = 46, con = 44, dex = 36, int = 16 }
+hp = 2600
+neili = 700
+skills = { basic_staff = 120, xunshan_staff = 115, basic_dodge = 100, basic_parry = 105, basic_force = 100 }
+enabled = { staff = "xunshan_staff", parry = "xunshan_staff" }
+weapon = "bintie_staff"
+can_fight = true
+aggressive = true
+greet = "$N从大钟后面转了出来：「这口钟，不是给外人看的。」"
+exp = 1200
+pot = 400
+
+[hz_bellguard_b]
+name = "守钟人"
+desc = "一个精瘦的汉子，耳朵上塞着两团棉花，一双眼睛却盯着你不放。"
+once = true
+attrs = { str = 40, con = 40, dex = 44, int = 16 }
+hp = 2300
+neili = 700
+skills = { basic_unarmed = 120, wuti_hand = 115, basic_dodge = 105, basic_parry = 100, basic_force = 100 }
+enabled = { unarmed = "wuti_hand" }
+can_fight = true
+aggressive = true
+greet = "$N一声不吭，从钟口底下钻了出来。"
+exp = 1100
+pot = 380
+
+[shouzhen]
+name = "谢守真"
+title = "夜枭堂堂主"
+desc = "那个在谢家祠堂里见过的青衫人，袖口沾着墨，正伏在长案上校一部剑谱。烛光底下，他看上去比那夜老了许多。"
+need = ["!ch6_return", "!ch6_burn"]
+talk = [
+  "（谢守真校完一页，又翻开下一页。）",
+  { need = ["ch6_spread"], text = "（谢守真把一摞刚印好的拳谱捆起来）又印了一百本。开春就能送到北边去。" },
+]
+
+[[shouzhen.ask."经阁"]]
+need = ["ch6_done"]
+text = "（笑了笑）都过去了。"
+
+[[shouzhen.ask."经阁"]]
+need = ["kill:sizhong"]
+text = "（谢守真站在书架中间，一部一部地抚过那些书脊，过了很久）……三十年，我只想把锁砸开。锁是砸开了，燕子却飞进了钟晚舟的笼子。（他转过身来）这一屋子的书，你说，该怎么办？"
+
+[[shouzhen.ask."经阁".replies]]
+label = "物归原主。"
+sets = ["ch6_return", "ch6_done"]
+gives = ["jianghu_tie"]
+note = "【终章 · 夜半钟声 完】"
+text = "（谢守真沉默了很久，点了点头）……也好。燕子总得先有个窝。（那年冬天，天枢的剑谱回了剑宫，大觉的经卷回了藏经阁，谢家的掌谱放回了祠堂那只铁匣，云岫后山的拓本，顾远山亲手烧了。开春的时候，各派掌门联名送来一张帖子：持帖者，各派以上宾相待。守真没有回临川，也没有留在枫桥。有人说在西北的大漠里见过一个青衫人，在教牧羊的孩子打拳。）"
+
+[[shouzhen.ask."经阁".replies]]
+label = "飞入寻常百姓家。"
+sets = ["ch6_spread", "ch6_done"]
+gives = ["xisui_dan"]
+note = "【终章 · 夜半钟声 完】"
+text = "（谢守真看着你，忽然大笑起来，笑着笑着，眼角有了泪）……好！好！（那年冬天，寒钟寺的地窖里日夜灯火不熄，阿水他们抄完了又刻，刻完了又印。开春的时候，江南江北的书肆里都多了些不署名的拳谱剑谱，几文钱一本。各派掌门气得跳脚，却查不出是谁。守真塞给你一颗丹药：「经阁里最后一样值钱的东西，留给你。往后谁问起，就说是一个姓谢的穷书生给的。」）"
+
+[[shouzhen.ask."经阁".replies]]
+label = "付之一炬。"
+sets = ["ch6_burn", "ch6_done"]
+grants = { yanguiyun = 85 }
+note = "【终章 · 夜半钟声 完】"
+text = "（谢守真愣住了，过了许久，才苦笑了一声）……也好。锁不住，也偷不走。（那一夜，钟楼底下的火烧到天亮。火光里，你看着那些剑谱、经卷、掌谱一页页卷起来，化成了灰，心里却有什么东西一点点亮了起来，燕归云的几处关窍，忽然都想通了。天亮的时候，守真说要回临川，给母亲磕个头。顾远山送他上了夜航船，自己回了云岫山。）"
+
+[[shouzhen.ask."经阁"]]
+need = ["ch6_truth"]
+text = "三更以前，先陪顾远山说几句话吧。三十年了。"
+
+[[shouzhen.ask."经阁"]]
+need = ["ch6_met"]
+text = "再过三个月，这一屋子的书就能抄上一百份，散到江南江北去。旧时王谢堂前燕，飞入寻常百姓家。"
+
+[[shouzhen.ask."经阁"]]
+need = ["item:xiao_feather"]
+sets = ["ch6_met"]
+text = "（谢守真抬头看见你，愣了一愣，随即笑了）梅花宴那夜的那盏假灯。……也是顾远山的徒弟。我就知道，你会找到这里。（他指了指四壁的书架）天枢的剑谱、大觉的经卷、谢家的掌谱，都在这里。这些后生都是镇上识字的穷孩子，再过三个月，就能把它们抄上一百份，散到江南江北去。燕子就要飞出去了。"
+
+[[shouzhen.ask."经阁"]]
+sets = ["ch6_met"]
+text = "（谢守真抬头看见你，愣了一愣，随即笑了）顾远山的徒弟。祠堂那夜你拦了我，今夜又找到这里来了。（他指了指四壁的书架）天枢的剑谱、大觉的经卷、谢家的掌谱，都在这里。这些后生都是镇上识字的穷孩子，再过三个月，就能把它们抄上一百份，散到江南江北去。燕子就要飞出去了。"
+
+[[shouzhen.ask."云岫"]]
+need = ["ch6_met"]
+text = "云岫？（皱起眉）云岫后山的石壁，我只在顾远山的信里听说过。拓本是钟晚舟送来的，说是从别处收来的……我从没让人动过云岫。那是他的门派。"
+
+[[shouzhen.ask."顾远山"]]
+need = ["ch6_art"]
+text = "（望了顾远山一眼）三十年，总算说上话了。三更快到了。"
+
+[[shouzhen.ask."顾远山"]]
+need = ["ch6_truth", "has:old_tassel"]
+takes = ["old_tassel"]
+sets = ["ch6_art"]
+grants = { yanguiyun = 80 }
+text = "（谢守真看着顾远山，顾远山也看着他，隔着一张长案，谁也没有先开口。过了很久，顾远山才说：「我给你写了三十年的信，都托江南来的船捎的。」谢守真把那捆信放在案上）……我一封也没收到。（两个人都笑了，笑着笑着，眼眶都红了。你取出那条旧剑穗，交到他手里。他摩挲着穗头那颗白玉梅花）三十年前在临川码头，我教你掌。如今，换你教我剑吧。（离三更还有一个多时辰，两个人就在经阁里比划起来，一个出掌，一个出剑，越比越快。末了，他们把你叫到跟前）谢家的掌，云岫的剑，合在一处。取「堂前燕」一个燕字，「云出岫」一个云字，就叫燕归云。空手是掌，执剑是剑，看你激发成哪一样。"
+
+[[shouzhen.ask."顾远山"]]
+need = ["ch6_truth"]
+sets = ["ch6_art"]
+grants = { yanguiyun = 80 }
+text = "（谢守真看着顾远山，顾远山也看着他，隔着一张长案，谁也没有先开口。过了很久，顾远山才说：「我给你写了三十年的信，都托江南来的船捎的。」谢守真把那捆信放在案上）……我一封也没收到。（两个人都笑了，笑着笑着，眼眶都红了。顾远山从剑柄上解下一条旧剑穗，递到他手里。他摩挲着穗头那颗白玉梅花）三十年前在临川码头，我教你掌。如今，换你教我剑吧。（离三更还有一个多时辰，两个人就在经阁里比划起来，一个出掌，一个出剑，越比越快。末了，他们把你叫到跟前）谢家的掌，云岫的剑，合在一处。取「堂前燕」一个燕字，「云出岫」一个云字，就叫燕归云。空手是掌，执剑是剑，看你激发成哪一样。"
+
+[[shouzhen.ask."顾远山"]]
+need = ["ch6_met"]
+text = "他还在云岫山上？……他上山以后，头几年还常给我写信，后来就一封也没有了。我想，他是怕沾上我这个被逐出家门的人。（低下头，接着校那部剑谱）也好。"
+
+[[shouzhen.ask."信"]]
+need = ["ch6_truth"]
+text = "（把那捆信按在胸口）三十年。"
+
+[[shouzhen.ask."信"]]
+need = ["ch6_met", "has:old_letters"]
+takes = ["old_letters"]
+sets = ["ch6_truth"]
+text = "（谢守真接过那捆信，手一下子抖了起来。信封上都是他的名字，都是顾远山的字，每一封都被人拆过。他一封一封地拆开，看了很久很久，一边看一边念出声来）「守真兄：今日上山……」「守真兄：后山听松洞有一面石壁……」「守真兄：开石门要用云岫令……」（他猛地站起来）钟晚舟！这些年替我管船、管信、管账的，就是他。云岫的事，是他照着这些信做的。（他抓过那本货簿，翻得飞快）……这些地名，不是藏书的地方，是买主。他把我的书，一部一部卖了出去。（他把信按在胸口，半晌才说出话来）今夜三更钟一响，买家的客船就到寺后。他要把这一屋子的书，全装船运走。（石阶上忽然传来脚步声，一个人提着剑走了下来——是顾远山。）"
+
+[[shouzhen.ask."密信"]]
+need = ["ch6_met", "has:yexiao_letter"]
+text = "（谢守真看了一眼那封烧掉了一角的信）这不是我的字。我的信，从来不画夜枭。"
+
+[[shouzhen.ask."账册"]]
+need = ["ch6_met", "has:owl_ledger"]
+text = "（谢守真翻了几页，脸色慢慢变了）……这本账，我从没见过。"
+
+[[shouzhen.ask."娘"]]
+need = ["ch6_family"]
+text = "（谢守真别过脸去）……等这件事了了，我回去看她。"
+
+[[shouzhen.ask."娘"]]
+need = ["ch5_kept", "ch6_truth"]
+sets = ["ch6_family"]
+text = "（谢守真听你说完老太君那句「娘不怪他」，背过身去，肩膀抖了很久很久）……好。"
+
+[[shouzhen.ask."祠堂"]]
+need = ["ch6_family"]
+text = "（谢守真低声念着）……祠堂的门，不必再锁。"
+
+[[shouzhen.ask."祠堂"]]
+need = ["ch5_casket", "ch6_truth"]
+sets = ["ch6_family"]
+text = "（谢守真听你说完铁匣里那封信上的话：守真若归，祠堂的门，不必再锁。他一下子坐倒在长案边，捂住了脸）……父亲他……三十年，我一直以为他到死都没原谅我。"
+
+[[shouzhen.ask."钟晚舟"]]
+need = ["ch6_truth"]
+text = "他跟了我二十年。我被赶出谢家，身上一文钱也没有，是他给了我第一条船。（苦笑了一声）原来他那时就看中了我脑子里的那部《堂前燕》。"
+
+[guyuan_fq]
+name = "顾远山"
+title = "云岫剑派掌门"
+desc = "师父风尘仆仆，长剑还背在身后，正看着满屋子的书架出神。"
+need = ["ch6_truth", "!ch6_done"]
+talk = ["（顾远山看着守真的背影，许久没有说话。）"]
+
+[[guyuan_fq.ask."守真"]]
+need = ["ch6_art"]
+text = "（顾远山看着守真）……三十年，总算说上话了。三更快到了，去吧。"
+
+[[guyuan_fq.ask."守真"]]
+text = "为师在云岫山上坐不住，跟着你后脚就来了。（顾远山朝守真那边望了一眼，却没有挪步）……你去替为师开个头吧。"
+
+[ashui]
+name = "阿水"
+title = "抄书的后生"
+desc = "一个十七八岁的后生，手上全是墨，正一笔一画地抄一部拳谱，嘴里还念念有词。"
+need = ["!kill:sizhong"]
+talk = ["（阿水头也不抬）先生说，书抄完了，天下人就都能学武了。"]
+
+[[ashui.ask."爹"]]
+need = ["ch6_ashui_found"]
+text = "等这部拳谱抄完，我就回去。真的。"
+
+[[ashui.ask."爹"]]
+need = ["ch6_fisher"]
+sets = ["ch6_ashui_found"]
+text = "（阿水的笔停了）……我爹？他还在桥头点灯？（他眼圈红了，又低下头去）我不是不想回去。先生说，再过三个月，这些书就能送到江南江北，像我这样的穷孩子都能学武。我……我想把这部拳谱抄完。"
+
+[copyist]
+name = "抄书匠"
+desc = "几个穿粗布衣裳的后生，伏在长案上一笔一画地抄书，案头的灯油添了一回又一回。"
+need = ["!ch6_return", "!ch6_burn"]
+talk = ["（抄书匠头也不抬）这一部是天枢的剑谱，字真多。", "先生说，抄完了，天下人都能学武。"]
+
+[sizhong]
+name = "钟晚舟"
+title = "夜枭堂司钟"
+desc = "钟老板换了一身黑衣，脸上的笑一点也不剩了。他手里提着一柄细长的剑，剑鞘上嵌着七颗铜星，是天枢剑宫失窃多年的旧物。"
+need = ["ch6_art"]
+once = true
+attrs = { str = 56, con = 50, dex = 50, int = 40 }
+hp = 8500
+neili = 1500
+skills = { basic_sword = 140, longguang_sword = 120, basic_force = 130, basic_parry = 130, basic_dodge = 120, shaou_step = 60 }
+enabled = { sword = "longguang_sword", parry = "longguang_sword", dodge = "shaou_step" }
+weapon = "qixing_sword"
+can_fight = true
+aggressive = true
+greet = "$N站在大钟底下，手里提着钟杵：「三更了。谢守真要做菩萨，我不拦他，可这一屋子的书，得卖个好价钱。」他一杵撞在钟上，钟声嗡嗡地传了出去。"
+last_words = "$N靠着大钟慢慢坐倒，嘴角还挂着那点笑：「二十年……我替他管了二十年的船。他要把秘籍白送给泥腿子，我替他卖个好价钱，有什么错？」"
+exp = 20000
+pot = 6000
+loot = [{ item = "qixing_sword", chance = 1.0 }]
+
+[[sizhong.weak]]
+need = ["ch6_art"]
+text = "顾远山长剑出鞘，挡在你身侧：「钟老板，这三十年的信，你看得可还尽兴？」"
+apply = [{ effect = "siege", stacks = 1 }]
+
+[[sizhong.weak]]
+need = ["ch6_truth"]
+text = "谢守真一掌拍在大钟上，钟声嗡的一声，竟把$n那一杵的余音压了下去：「钟晚舟，你的钟声，今夜不灵了。」"
+apply = [{ effect = "distracted", stacks = 2 }]
+
+[[sizhong.weak]]
+need = ["ch6_family"]
+text = "守真想起家里那句话，出掌再没有半分犹豫。"
+apply = [{ effect = "distracted", stacks = 1 }]
+
+[[sizhong.weak]]
+need = ["ch3_duel_done"]
+text = "寺外一声剑鸣，秦照白衣仗剑，掠上钟楼：「天枢的剑，我来讨回去！」"
+apply = [{ effect = "siege", stacks = 1 }]
+
+[[sizhong.weak]]
+need = ["ch4_healed"]
+text = "楚原带着几个剑宫弟子封住了钟楼的门：「云岫的朋友，我又来了！」"
+apply = [{ effect = "siege", stacks = 1 }]
+
+[[sizhong.weak]]
+need = ["item:abbot_letter"]
+text = "塔林那边赶来两个大觉寺武僧：「阿弥陀佛，寂照方丈命我二人一路跟着施主。」"
+apply = [{ effect = "siege", stacks = 2 }]
+
+[[sizhong.weak]]
+need = ["ch4_lamp_freed", "ch5_azhi_free"]
+text = "明净带着阿芷从石阶底下冲了上来：「施主救了我妹妹，小僧这条命是施主的！」"
+apply = [{ effect = "siege", stacks = 1 }]
+
+[[sizhong.weak]]
+need = ["item:xie_token"]
+text = "寺后的渡口一阵喊杀，谢守义带着一船护院杀了上来：「谢家欠的人情，今夜还！」"
+apply = [{ effect = "siege", stacks = 2 }]
+
+[sz_man_a]
+name = "客船打手"
+desc = "一个跟着钟晚舟上了钟楼的打手，手里提着一把短刀。"
+need = ["ch6_art"]
+once = true
+attrs = { str = 30, con = 28, dex = 28, int = 14 }
+hp = 600
+neili = 100
+skills = { basic_unarmed = 70, basic_dodge = 55, basic_parry = 55, basic_force = 55 }
+can_fight = true
+aggressive = true
+greet = "$N从钟楼的阴影里扑了出来。"
+exp = 300
+pot = 100
+
+[sz_man_b]
+name = "客船打手"
+desc = "一个跟着钟晚舟上了钟楼的打手，腰里缠着一条铁链。"
+need = ["ch6_art"]
+once = true
+attrs = { str = 30, con = 28, dex = 28, int = 14 }
+hp = 600
+neili = 100
+skills = { basic_unarmed = 70, basic_dodge = 55, basic_parry = 55, basic_force = 55 }
+can_fight = true
+aggressive = true
+greet = "$N甩着铁链，从楼梯口堵了上来。"
+exp = 300
+pot = 100

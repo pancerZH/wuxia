@@ -17,7 +17,7 @@ start_items = ["baozi", "baozi", "baozi"]
 # 武学品阶：越往上越难练（cost 是每级所需修为的倍数），威力和特效也越强。
 # 云岫派只是小门派，最高不过二流；一流、绝世的武学散落在更大的江湖里。
 # 在这些地方被打倒，就在指定的地方醒来；别处都回 respawn。
-area_respawn = { "江陵" = "jl_pharmacy", "天枢峰" = "jl_pharmacy", "大江" = "jl_pharmacy", "北道" = "hy_inn", "黄羊集" = "hy_inn", "大觉山" = "hy_inn", "临川" = "lc_pharmacy", "临川城外" = "lc_pharmacy", "谢府" = "lc_pharmacy" }
+area_respawn = { "江陵" = "jl_pharmacy", "天枢峰" = "jl_pharmacy", "大江" = "jl_pharmacy", "北道" = "hy_inn", "黄羊集" = "hy_inn", "大觉山" = "hy_inn", "临川" = "lc_pharmacy", "临川城外" = "lc_pharmacy", "谢府" = "lc_pharmacy", "运河" = "fq_inn", "枫桥" = "fq_inn", "枫桥城外" = "fq_inn", "寒钟寺" = "fq_inn" }
 
 grades = [
   { name = "入门" },
@@ -307,7 +307,7 @@ steps = [
   { text = "夜枭堂堂主亲自来了。", done = ["kill:yebo"] },
   { text = "去松鹤堂见老太君。", done = ["ch5_done"] },
 ]
-end = "夜泊先生走了。谢家祠堂神龛后那只刻着燕子的铁匣，至今没有人打开过。江湖还长，下回再走。（未完待续）"
+end = "夜泊先生走了。那一夜，玉带河上有一条挂着「钟」字小旗的夜航船，悄没声地往东去了。江湖还长，下回再走。（未完待续）"
 
 [[quests]]
 id = "casket"
@@ -327,6 +327,44 @@ pot = 500
 start = ["ch5_kept"]
 steps = [
   { text = "师父托你打听谢守真的下落。如今信在你手里，回云岫山告诉他。", done = ["ch5_master_letter"] },
+]
+
+[[quests]]
+id = "fq_go"
+title = "夜航枫桥"
+start = ["ch5_done"]
+steps = [
+  { text = "夜泊先生坐着夜航船往东去了。临川码头东头，泊着一条往枫桥去的夜航船。", done = ["event:fengqiao"] },
+]
+
+[[quests]]
+id = "bell"
+title = "夜半钟声"
+exp = 12000
+pot = 4000
+money = 3000
+start = ["event:fengqiao"]
+steps = [
+  { text = "在枫桥打听谢守真的下落。", done = ["ch6_lead"] },
+  { text = "城外寒钟寺。钟楼底下，另有乾坤。", done = ["ch6_met"] },
+  { text = "守真说，顾远山的信早就断了，他也从没让人动过云岫。那些信，到底去了哪里？", done = ["ch6_truth"] },
+  { text = "顾远山也来了。三更以前，还有些话要说。", done = ["ch6_art"] },
+  { text = "三更，钟楼。", done = ["kill:sizhong"] },
+  { text = "这一屋子的书，总得有个去处。", done = ["ch6_done"] },
+]
+end = "夜半钟声到客船。寒钟寺的钟，往后照旧每夜三更敲响，只是再也没有客船来了。（全书完）"
+
+[[quests]]
+id = "fisher"
+title = "渔火"
+exp = 2500
+pot = 800
+money = 500
+start = ["ch6_fisher"]
+steps = [
+  { text = "老渔翁的儿子阿水去寒钟寺抄书，几个月没回家了。找到他。", done = ["ch6_ashui_found"] },
+  { text = "阿水不肯走，说书还没抄完。等寒钟寺的事了了再说。", done = ["kill:sizhong"] },
+  { text = "回枫桥桥头，告诉老渔翁。", done = ["ch6_fisher_done"] },
 ]
 
 [[quests]]
@@ -491,6 +529,26 @@ room = "xie_library"
 on = "won"
 title = ""
 text = "你喘匀了气，借着油灯四下看了看。书架上那一格格油布包着的旧册子，翻开来都是谢家历年的田契、账簿和家书，没有一本讲武功的。案上却摊着一本谢家族谱，翻开的那一页上，「长子守真」四个字被浓墨涂掉了，旁边有人用极淡的笔迹，小小地补写了「长子」两个字。族谱边上搁着一盏孩子用的小油灯，灯座上歪歪扭扭刻着一个「真」字。"
+
+[events.fengqiao]
+room = "fq_dock"
+title = ""
+text = "夜航船在枫桥靠了岸，天还没亮。桥那头远远传来一声钟响，悠悠地荡过水面，满河的渔火都跟着晃了一晃。"
+
+[events.zhong_cabinet]   # 打倒后堂的两个人之后
+room = "fq_backroom"
+on = "won"
+title = ""
+gives = ["old_letters", "cargo_book"]
+text = "你撬开最里头那只樟木柜，里面没有银子，只有一捆用油纸包着的旧信，和一本厚厚的货簿。信封上都写着「谢守真亲启」，落款都是三个字：顾远山。"
+
+[events.hz_bell]   # 塔林里打坐，听着钟声
+room = "hz_pagodas"
+on = "meditate"
+chance = 0.04
+need = ["event:fengqiao"]
+pot = 3000
+text = "夜半，钟楼的钟响了。钟声撞在一座座骨塔上，又一层层荡回来，你只觉得体内的真气也跟着一起一伏，许多想不通的地方，忽然通了。"
 
 [events.owl_ledger]
 room = "lc_boat"

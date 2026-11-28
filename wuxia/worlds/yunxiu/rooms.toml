@@ -459,7 +459,8 @@ exits = { north = "jl_dock", east = "lc_dock" }
 name = "临川码头"
 area = "临川"
 desc = "江南的码头和江陵不同，石阶洗得发白，船娘的吴歌软软的。北边是临川大街，东边沿着河岸走，河上泊着几条画舫。"
-exits = { west = "lc_ship", north = "lc_street", east = "lc_river" }
+exits = { west = "lc_ship", north = "lc_street", east = "lc_river", southeast = "lc_nightboat" }
+locks = { southeast = { need = ["ch5_done"], text = "码头东头泊着一条乌篷的夜航船，船家坐在船尾打盹：「这几日不开船。」" } }
 
 [lc_street]
 name = "临川大街"
@@ -614,3 +615,99 @@ area = "谢府"
 desc = "祠堂里一排排祖宗牌位，香案上的长明灯幽幽地亮着。正中的神龛后面嵌着一只铁匣，匣上刻着一只衔泥的燕子。"
 exits = { south = "xie_inner" }
 npcs = ["smt", "shrine_minion_a", "shrine_minion_b", "yebo"]
+
+# 第六章（终章）：枫桥、寒钟寺
+
+[lc_nightboat]
+name = "夜航船"
+area = "运河"
+desc = "一条乌篷的夜航船，船舱低矮，舱顶挂着一盏昏黄的风灯。船家说这条船只走夜路，天亮以前能到枫桥。船尾插着一面小旗，旗上一个「钟」字。往西北回临川，往东便是枫桥。"
+exits = { northwest = "lc_dock", east = "fq_dock" }
+
+[fq_dock]
+name = "枫桥码头"
+area = "枫桥"
+desc = "运河边的小码头，一排乌篷船挤在一起，船头的渔火星星点点。北边是枫桥镇的街，东边一座石拱桥横在河上，那便是枫桥。"
+exits = { west = "lc_nightboat", north = "fq_street", east = "fq_bridge" }
+
+[fq_street]
+name = "枫桥镇"
+area = "枫桥"
+desc = "枫桥镇只有一条街，沿河铺开，两旁多是米行、船行和茶馆。西边一家客栈，东边门口挂着「钟记船行」的金字招牌，进出的伙计个个手脚麻利。"
+exits = { south = "fq_dock", west = "fq_inn", east = "fq_shop" }
+
+[fq_inn]
+name = "枫桥客栈"
+area = "枫桥"
+desc = "一家不大的客栈，楼下卖茶饭，楼上住客。柜台后面摆着几只药罐，掌柜的说，镇上来往的船工常要用。"
+exits = { east = "fq_street" }
+npcs = ["fq_innkeeper"]
+
+[fq_shop]
+name = "钟记船行"
+area = "枫桥"
+desc = "船行里堆着一摞摞货单，墙上挂着一张运河的水路图，从枫桥一直画到临川、江陵，图上密密麻麻钉满了小旗。柜台后面一道门帘，通往后堂。"
+exits = { west = "fq_street", east = "fq_backroom" }
+npcs = ["zhong_shop", "fq_clerk"]
+locks = { east = { need = ["ch6_met"], text = "伙计拦在门帘前，赔着笑：「后堂是老板的账房，外人进不得。」" } }
+
+[fq_backroom]
+name = "船行后堂"
+area = "枫桥"
+desc = "一间昏暗的账房，靠墙一排樟木柜子，柜门上都刻着一只小小的夜枭。案上一盏油灯还温着，像是主人刚走不久。"
+exits = { west = "fq_shop" }
+npcs = ["fq_thug_a", "fq_thug_b"]
+
+[fq_bridge]
+name = "枫桥"
+area = "枫桥"
+desc = "一座单孔的石拱桥，桥下的河水黑沉沉的。站在桥上往东望，远远能看见城外一座古寺的钟楼。桥头一个老渔翁守着一盏渔火，一夜一夜地坐着。"
+exits = { west = "fq_dock", east = "fq_levee" }
+npcs = ["yuweng"]
+
+[fq_levee]
+name = "城外河堤"
+area = "枫桥城外"
+desc = "河堤上种着一排老枫树，叶子红得像火。北边一大片河滩，长满了芦苇；东边山脚下，便是寒钟寺。"
+exits = { west = "fq_bridge", north = "fq_shoal", east = "hz_gate" }
+
+[fq_shoal]
+name = "渔火滩"
+area = "枫桥城外"
+desc = "河滩上的芦苇比人还高，几条小船藏在芦苇深处，船头不点灯。船上的人见了生人，便悄没声地从水里摸上岸来。"
+exits = { south = "fq_levee" }
+npcs = ["fq_diver"]
+
+[hz_gate]
+name = "寒钟寺山门"
+area = "寒钟寺"
+desc = "一座破旧的山门，门楣上「寒钟寺」三个字已经斑驳。听说寺里的和尚早就散了，山门里头却有一座钟楼，比大殿还高出一截。"
+exits = { west = "fq_levee", north = "hz_hall" }
+
+[hz_hall]
+name = "大殿"
+area = "寒钟寺"
+desc = "殿里的佛像金漆剥落，香案上却供着新鲜的果子，地也扫得干干净净。殿后一条石径通往钟楼，东边是一片塔林。"
+exits = { south = "hz_gate", north = "hz_tower", east = "hz_pagodas" }
+npcs = ["yaseng"]
+
+[hz_pagodas]
+name = "塔林"
+area = "寒钟寺"
+desc = "历代住持的骨塔一座挨着一座，塔身爬满了青苔。这里离钟楼不远，夜里钟一响，满林子都是回声。"
+exits = { west = "hz_hall" }
+
+[hz_tower]
+name = "钟楼"
+area = "寒钟寺"
+desc = "钟楼底层空荡荡的，正中悬着一口大铜钟，钟身上铸满了经文，钟口离地不过三尺。地上的灰里有几行来来去去的脚印，都消失在大钟底下。"
+exits = { south = "hz_hall", down = "hz_vault" }
+npcs = ["hz_bellguard_a", "hz_bellguard_b", "sizhong", "sz_man_a", "sz_man_b"]
+locks = { down = { need = ["kill:hz_bellguard_a", "kill:hz_bellguard_b"], hidden = true } }
+
+[hz_vault]
+name = "经阁"
+area = "寒钟寺"
+desc = "大钟底下一道石阶，通到一间宽敞的地窖。四壁都是书架，一格格码着各派的秘籍：天枢的剑谱、大觉的经卷、谢家的掌谱，连云岫后山石壁的拓本也在其中。几张长案旁，十来个穿粗布衣裳的人埋头抄书。"
+exits = { up = "hz_tower" }
+npcs = ["shouzhen", "guyuan_fq", "ashui", "copyist"]

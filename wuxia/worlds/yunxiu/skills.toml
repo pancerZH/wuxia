@@ -614,3 +614,30 @@ stages = [
   { level = 80, name = "此山中", desc = "只在此山中：身形就在眼前，偏偏摸不着。", traits = { evade = 0.03, guard = 0.03 } },
   { level = 100, name = "不知处", desc = "云深不知处。连自己也说不清落在哪里，对手更说不清。", traits = { evade = 0.04, absorb = 0.08 } },
 ]
+
+# 第六章（终章）：守真的谢家掌法与顾远山的云岫剑意合成的绝世武学。激发成拳脚是掌，激发成剑法是剑。
+
+[yanguiyun]
+name = "燕归云"
+grade = 4
+types = ["unarmed", "sword", "parry"]
+desc = "谢守真的谢家掌法和顾远山的云岫剑意，在寒钟寺的经阁里合成了一门功夫。取「旧时王谢堂前燕」一个燕字，「云无心以出岫」一个云字。空手是掌，执剑是剑。"
+parry_text = "$N掌剑一圈，如燕子回旋，把来势轻轻带到一旁"
+moves = [
+  { name = "堂前燕剪", type = "sword", text = "$N手中$w一剪，一招「堂前燕剪」，剑光如燕尾分开，左右剪向$n的$l", power = 60 },
+  { name = "岫云穿堂", type = "sword", text = "$N剑走轻灵，一招「岫云穿堂」，剑尖如一缕云气穿过堂前，直取$n的$l", power = 62 },
+  { name = "燕子掠水", type = "sword", text = "$N身随剑走，一招「燕子掠水」，$w贴着地面掠向$n的$l", power = 64 },
+  { name = "暮云四合", type = "sword", text = "$N收剑回身，一招「暮云四合」，剑光如暮云合拢，罩住$n的$l", power = 68 },
+  { name = "乌衣巷口", type = "unarmed", text = "$N双掌一错，一招「乌衣巷口」，掌影如斜阳穿巷，拍向$n的$l", power = 60 },
+  { name = "燕归旧堂", type = "unarmed", text = "$N掌势一回，一招「燕归旧堂」，掌风绕了半个圈子，从背后扑向$n的$l", power = 62 },
+  { name = "白云出岫", type = "unarmed", text = "$N右掌缓缓推出，一招「白云出岫」，掌力如白云出岫，绵绵不绝地压向$n的$l", power = 64 },
+  { name = "寻常百姓", type = "unarmed", text = "$N掌势忽然变得平平无奇，一招「寻常百姓家」，偏偏叫$n避无可避，正中$l", power = 68 },
+]
+perform = { name = "燕归来", text = "$N身形一转，似燕子掠过堂前，一招「燕归来」，漫天都是燕影，接连扑向$n！", cost = 100, cooldown = 6, hits = 4, mult = 1.25, apply = [{ effect = "flaw", stacks = 2 }] }
+stages = [
+  { level = 20, name = "衔泥", desc = "燕子衔泥，一点一点垒起来：招式不急，处处留有后手。", traits = { guard = 0.06 } },
+  { level = 40, name = "无心", desc = "云无心以出岫：出手全不着意，偏偏处处是要害。", traits = { crit = 0.12 } },
+  { level = 60, name = "双飞", desc = "一掌一剑，似燕双飞。", traits = { power = 0.15 } },
+  { level = 80, name = "旧堂", desc = "旧时王谢堂前燕：掌剑之间，有世家几百年的根底。", traits = { evade = 0.05, guard = 0.06 }, on_hit = [{ effect = "flaw", chance = 0.3 }] },
+  { level = 100, name = "归云", desc = "鸟倦飞而知还：燕归来，云也归来。", traits = { power = 0.12, crit = 0.08 } },
+]

@@ -244,6 +244,8 @@ class Game:
             if not self.unique_taken(iid):
                 self.add_item(iid)
                 self.say(f"{m.name}把{self.world.items[iid].name}交给了你。", "gain")
+        for sid, level in t.grants.items():
+            skills.grant(self, self.world.skills[sid], level)
         if t.note:
             self.say(t.note, "gain")
         self.choice = (m.iid, t.replies) if t.replies else None
