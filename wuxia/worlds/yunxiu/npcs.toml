@@ -1897,7 +1897,7 @@ last_words = "$N倒在香案前，鬓边那朵绒花落在地上：「……堂�
 exp = 7000
 pot = 1800
 money = 1000
-loot = [{ item = "shuangwen_armor", chance = 0.08 }]
+loot = [{ item = "shuangwen_armor", chance = 1.0 }]
 
 [[smt.weak]]
 need = ["item:xiao_feather"]

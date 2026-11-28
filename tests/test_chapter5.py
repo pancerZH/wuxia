@@ -314,6 +314,17 @@ class CombatTest(unittest.TestCase):
         finally:
             WORLD.npcs["yebo"].flee_at = 0.5
 
+    def test_a_boss_met_once_drops_for_certain(self):
+        from wuxia.engine.loader import check_world
+        from .helpers import WORLD
+        smt = WORLD.npcs["smt"]
+        self.assertEqual(smt.loot, [("shuangwen_armor", 1.0)])
+        smt.loot = [("shuangwen_armor", 0.08)]
+        try:
+            self.assertIn("npc smt: appears once, so its loot must be certain", check_world(WORLD))
+        finally:
+            smt.loot = [("shuangwen_armor", 1.0)]
+
 
 if __name__ == "__main__":
     unittest.main()
