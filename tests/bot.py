@@ -19,6 +19,7 @@ class Bot:
         self.texts: list[str] = []
         self.deaths = 0
         self.actions = 0
+        self.brave = False       # fight a boss to the end instead of fleeing at low health
 
     # ---------- basics ----------
 
@@ -47,7 +48,7 @@ class Bot:
                 drug = next((i for i in ("zijin_dan", "jinchuang", "wild_fruit", "baozi") if i in p.inventory), None)
                 if drug:
                     self.g.do(f"eat {drug}")
-                elif p.hp < p.max_hp * 0.2:
+                elif p.hp < p.max_hp * 0.2 and not self.brave:
                     self.texts += [m.text for m in self.g.do("flee")]
             if p.neili >= 40:
                 self.texts += [m.text for m in self.g.do("perform")]
@@ -323,3 +324,94 @@ class Bot:
         self.do("get all")
         self.goto("jg_hall")
         self.do("ask peiheng 龙光剑谱")
+
+    # ---------- chapter 4: 大觉禅寺 ----------
+
+    def practice(self, skill: str) -> None:
+        """Practise an enabled art until the basic skill, experience or 精神 says stop."""
+        while True:
+            out = self.do(f"practice {skill} 50")
+            if not any("精神不济" in t or "内力不够" in t for t in out):
+                return
+            self.rest()
+            self.meditate()
+
+    def train_ch4(self) -> None:
+        """Basics from the palace elder (and, once trusted, the temple's 戒律院), the secret
+        arts from the stone wall, then practice for what no teacher gives."""
+        self.goto("jg_guests")
+        for s in BASICS:
+            self.learn(s)
+        if self.has("ch4_proof"):
+            self.goto("dj_jielv")
+            for s in ("basic_parry", "basic_force"):
+                self.learn(s)
+        self.goto("tingsong_cave")
+        for s in SECRET:
+            self.learn(s)
+            self.practice(s)
+
+    def grow4(self, level: int) -> None:
+        """Fight the horse bandits and train until the secret arts reach `level`."""
+        p = self.p
+        stuck_at = -1
+        while min(p.skills.get(s, 0) for s in SECRET) < level:
+            low = min(p.skills.get(s, 0) for s in BASICS + SECRET)
+            if exp_cap(p.exp) > low and p.exp != stuck_at:
+                before = sum(p.skills.values())
+                self.train_ch4()
+                if sum(p.skills.values()) == before:
+                    stuck_at = p.exp
+            else:
+                self.rest(0.9)                 # the bandits attack on sight
+                self.hunt("bd_ridge", "mafei")
+
+    def gear_up(self) -> None:
+        """Better armor and sword from 江陵's 百炼坊 once there is the silver."""
+        p = self.p
+        for item, slot, cmd in (("chain_armor", "armor", "wear"), ("fine_sword", "weapon", "wield")):
+            if getattr(p, slot) != item and p.money >= self.g.world.items[item].value + 200:
+                self.buy("jl_smithy", item)
+                self.do(f"{cmd} {item}")
+
+    def ready4(self) -> None:
+        p = self.p
+        self.gear_up()
+        need = min(2 - p.inventory.get("zijin_dan", 0), p.money // 100)
+        if need > 0:
+            self.buy("hy_inn", "zijin_dan", need)
+        need = 4 - p.inventory.get("zijin_dan", 0) - p.inventory.get("jinchuang", 0)
+        if need > 0:
+            self.buy("hy_inn", "jinchuang", need)
+        self.rest(1.0)
+        self.meditate()
+
+    def beat4(self, room: str, npc: str) -> None:
+        while not self.has(f"kill:{npc}"):
+            self.ready4()
+            self.brave = True
+            self.hunt(room, npc)
+            self.brave = False
+            if not self.has(f"kill:{npc}"):
+                self.grow4(min(self.p.skills[s] for s in SECRET) + 3)
+
+    def chapter4(self) -> None:
+        self.goto("jg_hall")
+        self.do("ask peiheng 北上")
+        self.goto("bd_teahouse")
+        self.do("ask chuyuan 报信")
+        self.goto("dj_gate")
+        self.do("ask zhike 夜枭堂")
+        self.goto("dj_hall")
+        self.do("ask jiankong 夜枭堂")
+        self.goto("dj_yard")
+        self.do("ask shami 挂单僧")
+        self.goto("dj_kitchen")
+        self.do("ask fantou 挂单僧")
+        self.beat4("dj_pagoda", "juefei")
+        self.do("get all")
+        self.goto("dj_hall")
+        self.do("ask jiankong 密令")
+        self.beat4("dj_cave", "hanshanke")
+        self.do("get all")
+        self.do("ask abbot 夜枭堂")

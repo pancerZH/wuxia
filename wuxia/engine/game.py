@@ -254,9 +254,9 @@ class Game:
     def find_mob(self, token: str) -> Mob | None:
         here = self.mobs_here()
         for m in here:
-            if token in (m.iid, m.npc.id, m.name):
+            if token in (m.iid, m.npc.id, m.name) or (m.npc.title and token == m.npc.title):
                 return m
-        return next((m for m in here if token and token in m.name), None)
+        return next((m for m in here if token and (token in m.name or token in m.npc.title)), None)
 
     def find_item(self, counts: dict[str, int], token: str) -> Item | None:
         items = [self.world.items[i] for i, n in counts.items() if n > 0]

@@ -33,6 +33,17 @@ moves = [
   { name = "斜撩", text = "$N手中$w斜斜一撩，削向$n的$l", power = 14 },
 ]
 
+[basic_staff]
+name = "基本棍法"
+basic = true
+types = ["staff"]
+desc = "戳、扫、劈、挑，棍棒功夫的根基。"
+moves = [
+  { name = "直戳", text = "$N双手握住$w，往前一送，直戳$n的$l", power = 14 },
+  { name = "横扫", text = "$N抡起$w，呼的一声横扫$n的$l", power = 16 },
+  { name = "当头劈", text = "$N举起$w，当头劈向$n的$l", power = 16 },
+]
+
 [basic_force]
 name = "基本内功"
 basic = true
@@ -328,3 +339,143 @@ stages = [
   { level = 40, name = "星垂平野", desc = "进退开阔，闪避之间更从容。", traits = { evade = 0.05 } },
   { level = 60, name = "天地沙鸥", desc = "身法已入化境，飘飘然不着一物。", traits = { evade = 0.05, guard = 0.05 } },
 ]
+
+# 大觉禅寺（第四章）：佛门大派，武学名字取自佛经和禅宗公案。
+# 三流的巡山棍是武僧的日常功课，二流的忍辱铠、六如掌要立了功才传，一流的照空心法是方丈的谢礼，棒喝要靠悟。
+
+[xunshan_staff]
+name = "巡山棍法"
+grade = 1
+types = ["staff", "parry"]
+desc = "大觉寺武僧巡山护寺的棍法。招式都是从挑水、扫叶、撞钟这些日常功课里化出来的，朴实无华，却极扎实。"
+parry_text = "$N把$w往身前一横，稳稳当当地架住了来势"
+moves = [
+  { name = "担水", text = "$N把$w往肩上一横，一招「担水」，棍梢顺势扫向$n的$l", power = 28 },
+  { name = "扫叶", text = "$N俯身贴地，一招「扫叶」，$w贴着地面扫向$n的$l", power = 30 },
+  { name = "撞钟", text = "$N双手握棍，一招「撞钟」，$w如撞木般直撞$n的$l", power = 32 },
+  { name = "巡山", text = "$N足下不停，一招「巡山」，$w舞成一团棍影罩向$n的$l", power = 30 },
+]
+perform = { name = "晨钟暮鼓", text = "$N沉腰坐马，一招「晨钟暮鼓」，$w一记重一记轻，接连砸下！", cost = 50, cooldown = 5, hits = 2, mult = 1.2 }
+stages = [
+  { level = 30, name = "早课", desc = "日日不辍，棍下根基扎实，守得滴水不漏。", traits = { guard = 0.05 } },
+]
+
+[renru_armor]
+name = "忍辱铠"
+grade = 2
+types = ["parry"]
+desc = "大觉寺的横练功夫，取佛经里「被忍辱铠」的说法：受得了打，才护得住人。练到深处，刀剑加身也只留一道白印。"
+parry_text = "$N不闪不避，硬生生受了这一记，筋骨如铁，竟将力道卸去了大半"
+stages = [
+  { level = 20, name = "安忍", desc = "挨打时心不动，筋骨自然沉稳。", traits = { guard = 0.06 } },
+  { level = 40, name = "坚固", desc = "皮肉坚韧，护体之气自生。", traits = { absorb = 0.15 } },
+  { level = 60, name = "无我", desc = "不见有我，自然也就无处可伤。", traits = { guard = 0.06, hp_bonus = 10 } },
+]
+
+[liuru_palm]
+name = "六如掌"
+grade = 2
+types = ["unarmed", "parry"]
+desc = "取《金刚经》「一切有为法，如梦幻泡影，如露亦如电」之意。六掌虚实相生，有时看着是实的偏偏落空，看着是虚的却已到了身上。"
+parry_text = "$N手掌轻轻一引，来势竟如打在泡影上，悄无声息地滑了开去"
+moves = [
+  { name = "如梦", text = "$N掌势悠悠，一招「如梦」，轻飘飘地拍向$n的$l", power = 38 },
+  { name = "如幻", text = "$N双掌一错，一招「如幻」，掌影忽左忽右，按向$n的$l", power = 40 },
+  { name = "如泡", text = "$N掌心一吐，一招「如泡」，掌力似有似无地罩住$n的$l", power = 40 },
+  { name = "如影", text = "$N身随掌走，一招「如影」，如影随形般贴向$n的$l", power = 42 },
+  { name = "如露", text = "$N指尖轻弹，一招「如露」，一点劲力如露珠坠地，直落$n的$l", power = 42 },
+  { name = "如电", text = "$N掌势陡然一快，一招「如电」，一掌劈向$n的$l，快得看不清", power = 46 },
+]
+perform = { name = "应作如是观", text = "$N双掌合十又倏然分开，一式「应作如是观」，六重掌影虚实交叠，$n不知该挡哪一掌！", cost = 70, cooldown = 6, hits = 2, mult = 1.4, apply = [{ effect = "flaw", stacks = 2 }] }
+stages = [
+  { level = 20, name = "梦幻", desc = "掌势虚实难辨，叫人捉摸不定。", traits = { evade = 0.05 } },
+  { level = 40, name = "泡影", desc = "虚招里藏着实招，常能打中要害。", traits = { crit = 0.08 } },
+  { level = 60, name = "露电", desc = "掌力如露如电，中掌的人门户大开。", on_hit = [{ effect = "flaw", chance = 0.3 }] },
+]
+
+[zhaokong_force]
+name = "照空心法"
+grade = 3
+types = ["force"]
+desc = "大觉寺历代方丈相传的内功，取《心经》「照见五蕴皆空」之意。内息空明，不着一物，受了伤也平复得极快。"
+growth = { hp = 11, neili = 18 }
+perform = { name = "照见五蕴", text = "$N垂目合十，一式「照见五蕴」，内息空明澄澈，周身伤痛如雪遇汤。", cost = 0, cooldown = 8, heal_pct = 25, neili_pct = 10, cleanse = true }
+stages = [
+  { level = 20, name = "观自在", desc = "护体真气自生，所受伤害有一部分由内力抵挡。", traits = { absorb = 0.2 } },
+  { level = 40, name = "无挂碍", desc = "心无挂碍，内息源源不绝。", traits = { neili_regen = 6 } },
+  { level = 60, name = "五蕴皆空", desc = "根基深厚，又不着于伤痛。", traits = { hp_bonus = 20, neili_bonus = 20, guard = 0.05 } },
+]
+
+[banghe_staff]
+name = "棒喝"
+grade = 3
+types = ["staff", "parry"]
+desc = "禅门有「德山棒、临济喝」之说，一棒一喝之间，叫人当下开悟。前代有位禅师把这些公案化进棍法，出手毫无章法，却总落在人意想不到的地方。"
+parry_text = "$N$w一抖，看似随手一拨，偏偏拨在来势最无力的地方"
+moves = [
+  { name = "德山棒", text = "$N一言不发，一招「德山棒」，$w劈头盖脸地打向$n的$l", power = 48 },
+  { name = "临济喝", text = "$N猛然一声大喝，一招「临济喝」，喝声未落，$w已到了$n的$l", power = 52 },
+  { name = "吃茶去", text = "$N神色悠闲，一招「吃茶去」，$w轻描淡写地点向$n的$l", power = 54 },
+  { name = "庭前柏树子", text = "$N棍立如柏，一招「庭前柏树子」，$w自上而下直贯$n的$l", power = 58 },
+]
+perform = { name = "当头棒喝", text = "$N须发皆张，一声断喝如雷，一招「当头棒喝」，$w挟着风声当头砸落！", cost = 80, cooldown = 6, mult = 2.2, stun = 1 }
+stages = [
+  { level = 20, name = "参话头", desc = "心有疑情，出棍却直指要害。", traits = { crit = 0.1 } },
+  { level = 40, name = "疑团", desc = "疑团越大，棍势越沉。", traits = { power = 0.12 } },
+  { level = 60, name = "顿悟", desc = "一念顿悟，棍到之处，对手门户洞开。", traits = { evade = 0.05 }, on_hit = [{ effect = "flaw", chance = 0.3 }] },
+]
+
+# 黄羊集一带的江湖武学：北地的马市，名字直白，功夫也硬。
+
+[ganshan_fist]
+name = "赶山拳"
+grade = 1
+types = ["unarmed"]
+desc = "黄羊集一带赶脚、贩马的汉子人人会几手的拳法。传说是个赶山的力士留下的，拳拳硬碰硬，一点花巧也没有。"
+moves = [
+  { name = "当胸捶", text = "$N迈步上前，一招「当胸捶」，一拳直捣$n的$l", power = 28 },
+  { name = "顶心肘", text = "$N欺身而进，一招「顶心肘」，一肘撞向$n的$l", power = 30 },
+  { name = "拦腰抱", text = "$N张开双臂，一招「拦腰抱」，猛地箍向$n的$l", power = 30 },
+  { name = "过肩摔", text = "$N抓住$n的手腕，一招「过肩摔」，要把$n摔将出去，落地时正撞着$l", power = 34 },
+]
+perform = { name = "赶山", text = "$N大吼一声，一招「赶山」，整个人如蛮牛般撞了过去！", cost = 40, cooldown = 5, mult = 1.8, stun = 1 }
+stages = [
+  { level = 30, name = "蛮力", desc = "力气使到了底，拳头更沉。", traits = { power = 0.06 } },
+]
+
+[zhanma_blade]
+name = "斩马刀"
+grade = 2
+types = ["blade", "parry"]
+desc = "北地马匪的刀法，刀沉力猛，专砍马腿，一刀下去人马俱倒。没有门派，也没人说得清是谁传下来的。"
+parry_text = "$N把刀往下一压，刀背硬生生磕开了来势"
+moves = [
+  { name = "斩马腿", text = "$N猫腰一刀，一招「斩马腿」，$w贴地削向$n的$l", power = 40 },
+  { name = "拦腰斩", text = "$N拧身横刀，一招「拦腰斩」，$w拦腰扫向$n的$l", power = 42 },
+  { name = "劈头", text = "$N双手举刀，一招「劈头」，$w照着$n的$l劈落", power = 44 },
+  { name = "拖刀", text = "$N佯装败退，忽然回身一招「拖刀」，$w自下而上撩向$n的$l", power = 46 },
+]
+perform = { name = "一刀两断", text = "$N双手抡圆了$w，一招「一刀两断」，刀光如一道匹练当头斩下！", cost = 70, cooldown = 6, mult = 2.4, apply = [{ effect = "bleed", stacks = 2 }] }
+stages = [
+  { level = 20, name = "狠", desc = "出刀不留余地，常能砍中要害。", traits = { crit = 0.06 } },
+  { level = 40, name = "准", desc = "刀落之处，正是对手最痛的地方。", traits = { power = 0.1 } },
+  { level = 60, name = "快", desc = "刀快到这个地步，中刀的人血流不止。", traits = { evade = 0.05 }, on_hit = [{ effect = "bleed", chance = 0.3 }] },
+]
+
+# 夜枭堂护法的剑法（玩家学不到），仍取《枫桥夜泊》。
+
+[jiangfeng_sword]
+name = "江枫渔火剑"
+grade = 2
+types = ["sword", "parry"]
+desc = "夜枭堂护法的剑法，剑光点点，如江上渔火，忽明忽暗，叫人看不清剑尖在哪里。"
+parry_text = "$N剑光一闪即灭，来势竟扑了个空"
+traits = { crit = 0.08 }
+on_hit = [{ effect = "frost", chance = 0.3 }]
+moves = [
+  { name = "江枫", text = "$N剑尖轻颤，一招「江枫」，剑光如红叶飘落，罩向$n的$l", power = 44 },
+  { name = "渔火", text = "$N剑势忽明忽暗，一招「渔火」，一点寒芒直刺$n的$l", power = 46 },
+  { name = "对愁眠", text = "$N身形一晃，一招「对愁眠」，剑锋悄无声息地抹向$n的$l", power = 48 },
+  { name = "客船", text = "$N长剑一荡，一招「客船」，剑光如船行水上，横削$n的$l", power = 50 },
+]
+perform = { name = "霜满天", text = "$N长啸一声，一招「霜满天」，漫天剑光如寒霜洒落！", cost = 80, cooldown = 5, hits = 3, mult = 1.2, apply = [{ effect = "frost", stacks = 2 }] }

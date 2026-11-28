@@ -100,7 +100,7 @@ class BlackShipTest(unittest.TestCase):
         self.assertEqual(g.player.inventory["ziyuan_book"], 1)
         self.assertNotIn("交给了你", texts(g.do("问 裴衡 龙光剑谱")))
         self.assertEqual(g.player.inventory["ziyuan_book"], 1)
-        self.assertIn("（未完待续）", quest_log(g)[0])
+        self.assertIn("【北上】", quest_log(g)[0])                 # on to the next chapter
 
 
 class RespawnTest(unittest.TestCase):

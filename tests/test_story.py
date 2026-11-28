@@ -176,7 +176,7 @@ class GradeAndTraitTest(unittest.TestCase):
 
     def test_crit_and_absorb_in_combat(self):
         log = []
-        for seed in range(5):                                    # a few fights, so both show up
+        for seed in range(10):                                   # a few fights, so both show up
             g = make_game(seed=seed, room="pine_valley", weapon="qingfeng_sword", inventory={"qingfeng_sword": 1},
                           skills={"basic_sword": 60, "wuxin_sword": 60, "basic_force": 60, "zhihuan": 30},
                           enabled={"sword": "wuxin_sword", "force": "zhihuan"}, neili=500, max_neili=500)

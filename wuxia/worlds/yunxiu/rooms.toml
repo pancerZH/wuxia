@@ -214,8 +214,9 @@ npcs = ["bookseller"]
 [jl_north]
 name = "江陵北门"
 area = "江陵"
-desc = "江陵城的北门，城门洞里凉风习习。出了城，一条石阶蜿蜒着通往北边的天枢峰。东边是一家药铺，西边传来叮叮当当的打铁声。"
-exits = { south = "jl_street", north = "tianshu_path", east = "jl_pharmacy", west = "jl_smithy" }
+desc = "江陵城的北门，城门洞里凉风习习。出了城，一条石阶蜿蜒着通往北边的天枢峰，往西北则是北上的官道。东边是一家药铺，西边传来叮叮当当的打铁声。"
+exits = { south = "jl_street", north = "tianshu_path", east = "jl_pharmacy", west = "jl_smithy", northwest = "bd_road" }
+locks = { northwest = { need = ["item:jg_pass"], text = "官道口设了一道卡子，兵丁横枪拦住你：「北边闹马匪，没有路引，谁也不许过！」" } }
 
 [jl_pharmacy]
 name = "济世堂"
@@ -293,3 +294,144 @@ name = "古渡头"
 area = "江陵"
 desc = "一处荒废多年的古渡口，石阶上长满青苔，半截木桩斜斜地插在江水里。传说很久以前，有人在这里看见过两条蛟龙。"
 exits = { north = "jl_bank" }
+
+# 第四章：北上的官道、黄羊集、大觉山
+
+[bd_road]
+name = "西北官道"
+area = "北道"
+desc = "出了江陵往西北，官道越走越荒。两旁是收割过的麦田，偶尔有一两辆驮着货的骡车慢吞吞地走过，车夫一路东张西望，像是怕着什么。"
+exits = { southeast = "jl_north", north = "bd_teahouse" }
+
+[bd_teahouse]
+name = "十里茶棚"
+area = "北道"
+desc = "官道边搭着一座茶棚，几张矮桌，一口大锅里煮着粗茶，是过往行人歇脚的地方。往西是一片光秃秃的黄土岗，往北再走一程便是黄羊集。"
+exits = { south = "bd_road", west = "bd_ridge", north = "hy_gate" }
+npcs = ["teahouse_old", "chuyuan"]
+
+[bd_ridge]
+name = "黄土岗"
+area = "北道"
+desc = "一道连着一道的黄土岗子，草都长不高，风一起便尘土飞扬。岗上马蹄印杂乱，这一带的马匪就在这里出没。"
+exits = { east = "bd_teahouse" }
+npcs = ["mafei", "guadifeng"]
+
+[hy_gate]
+name = "黄羊集口"
+area = "黄羊集"
+desc = "集口立着一根拴马桩，上面挂着一只风干的羊头，算是这集子的招牌。北边人声嘈杂，牲口的叫声和讨价还价声混成一片。"
+exits = { south = "bd_teahouse", north = "hy_street" }
+
+[hy_street]
+name = "骡马市"
+area = "黄羊集"
+desc = "黄羊集最热闹的地方，满地是牲口粪，骡马牛羊拴了一排又一排，牙郎扯着嗓子吆喝。西边飘来酒香，东边是叮叮当当的马掌铺，东北角有家车马店，往北出了集子就是大觉山。"
+exits = { south = "hy_gate", west = "hy_tavern", east = "hy_smithy", northeast = "hy_inn", north = "dj_foot" }
+npcs = ["yalang", "hushang"]
+
+[hy_tavern]
+name = "烧刀子酒铺"
+area = "黄羊集"
+desc = "一间低矮的土坯酒铺，门口挑着一面油腻腻的酒旗。屋里坐满了赶脚的、贩马的汉子，大碗喝酒，大声说笑。"
+exits = { east = "hy_street" }
+npcs = ["jiubao", "hao_huzi"]
+
+[hy_smithy]
+name = "马掌铺"
+area = "黄羊集"
+desc = "本是给牲口钉马掌的铺子，墙上却也挂着几根长棍、几口砍刀。北地路不太平，来往的客商多少都要买件家伙防身。"
+exits = { west = "hy_street" }
+npcs = ["mazhang_smith"]
+
+[hy_inn]
+name = "车马店"
+area = "黄羊集"
+desc = "一座大院子，前头是牲口棚，后头是一溜土炕客房。院里住着个走方郎中，常给受了伤的客商敷药。"
+exits = { southwest = "hy_street" }
+npcs = ["langzhong"]
+
+[dj_foot]
+name = "大觉山脚"
+area = "大觉山"
+desc = "一座石牌坊立在山脚，上书「大觉」两个大字，笔力雄浑。牌坊后一条石阶直上山腰，隐约能听见山上的钟声。"
+exits = { south = "hy_street", north = "dj_steps" }
+
+[dj_steps]
+name = "千级石阶"
+area = "大觉山"
+desc = "石阶一级一级地往上，两旁古松夹道。常有挑水的僧人担着两桶水从这里上下，步子稳得一滴不洒。"
+exits = { south = "dj_foot", north = "dj_gate" }
+npcs = ["tiaoshui"]
+
+[dj_gate]
+name = "大觉寺山门"
+area = "大觉山"
+desc = "红墙黄瓦的山门，门上悬着「敕建大觉禅寺」的匾额。门前两尊石狮子，一位知客僧站在门边，合十迎送往来的香客。"
+exits = { south = "dj_steps", north = "dj_yard" }
+npcs = ["zhike"]
+locks = { north = { need = ["ch4_gate"], text = "知客僧合十拦住你：「阿弥陀佛。施主是来进香，还是另有要事？还请先说个明白。」" } }
+
+[dj_yard]
+name = "天王殿前院"
+area = "大觉山"
+desc = "一片青石铺地的大院，两株老银杏遮了半边天。几个武僧正在院中演练棍法，喝声震得落叶簌簌而下。北边是大雄宝殿，西边是香积厨，东边是禅堂。"
+exits = { south = "dj_gate", north = "dj_hall", west = "dj_kitchen", east = "dj_chan" }
+npcs = ["shami", "wuseng", "wuseng"]
+
+[dj_kitchen]
+name = "香积厨"
+area = "大觉山"
+desc = "寺里的大厨房，几口大锅里熬着粥，蒸笼摞得比人还高。灶后头堆着柴，再往里是存放米面杂物的库房。"
+exits = { east = "dj_yard" }
+npcs = ["fantou"]
+
+[dj_chan]
+name = "禅堂"
+area = "大觉山"
+desc = "一间极大的禅堂，四壁空空，地上排着一行行蒲团，僧人们闭目静坐，连呼吸声都听不见。首座手执香板，在堂中缓缓来回。"
+exits = { west = "dj_yard" }
+npcs = ["chan_master"]
+
+[dj_hall]
+name = "大雄宝殿"
+area = "大觉山"
+desc = "殿中供着三尊丈六金身，香烟缭绕。监寺僧坐在殿侧处理寺务。西边是戒律院，殿后有一扇小门通往塔林。"
+exits = { south = "dj_yard", west = "dj_jielv", north = "dj_pagoda" }
+npcs = ["jiankong"]
+locks = { west = { need = ["ch4_proof"], text = "一位执事僧拦住你：「戒律院重地，闲人免进。」" } }
+
+[dj_jielv]
+name = "戒律院"
+area = "大觉山"
+desc = "一座清静的院落，廊下挂着一面面戒牌。院中一位老僧正看着几个武僧打熬筋骨，脸上不见一丝笑意。"
+exits = { east = "dj_hall" }
+npcs = ["jieyan"]
+
+[dj_pagoda]
+name = "塔林"
+area = "大觉山"
+desc = "大雄宝殿后面的一片塔林，大大小小几十座石塔，都是历代高僧的灵塔。最西边有一座老塔，塔身爬满青苔。再往北，一条小径通往后山。"
+exits = { south = "dj_hall", north = "dj_back", down = "dj_crypt" }
+npcs = ["juefei"]
+locks = { north = { need = ["ch4_proof"], text = "小径口拉着一道黄绳，挂着木牌：「方丈闭关，诸人止步。」" }, down = { need = ["event:dj_crypt"], hidden = true } }
+
+[dj_crypt]   # 奇遇「古塔地宫」才找得到
+name = "古塔地宫"
+area = "大觉山"
+desc = "老塔下的一间小小地宫，四壁画着褪了色的壁画，正中一座石龛，龛前的香炉里积着厚厚一层香灰，不知多少年没人来过了。"
+exits = { up = "dj_pagoda" }
+items = ["puti_zi"]
+
+[dj_back]
+name = "后山小径"
+area = "大觉山"
+desc = "一条窄窄的小径穿过竹林，地上落满了竹叶，踩上去沙沙作响。尽头的山壁上开着一道石门。"
+exits = { south = "dj_pagoda", north = "dj_cave" }
+
+[dj_cave]
+name = "闭关石室"
+area = "大觉山"
+desc = "山腹里凿出的一间石室，只有一扇小窗透进天光。地上一只蒲团，墙上一个「空」字。"
+exits = { south = "dj_back" }
+npcs = ["abbot", "hanshanke"]

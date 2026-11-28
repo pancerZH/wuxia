@@ -304,6 +304,10 @@ need = ["sect:yunxiu"]
 text = "本派是小门派，比不得那些名门大派神功秘籍不计其数。可祖师留下了两门武功，刻在后山听松洞的石壁上：一门「无心出岫剑」，一门「倦飞知还诀」。历来只传掌门和对本派有大功之人。"
 
 [[master.ask."江湖"]]
+need = ["ch4_done"]
+text = "大觉寺的方丈托人捎了信来，说你救了他一命。为师在这山上教了你几年剑，如今倒要听别人来夸你了。临川谢家……谢家的人，为师年轻时打过一回交道，你去之前，记得先来问我。"
+
+[[master.ask."江湖"]]
 need = ["ch3_done"]
 text = "你在江陵的事，我都听说了。大觉禅寺是佛门大派，夜枭堂竟敢打他们的主意……你行事千万小心。"
 
@@ -655,6 +659,10 @@ talk = [
 ]
 
 [[peiheng.ask."夜枭堂"]]
+need = ["ch4_done"]
+text = "大觉寺的事，寂照方丈已派人送信来谢过本宫。临川谢家……谢家向来不与外人往来，你若要去，得先想个法子叩开他们的门。"
+
+[[peiheng.ask."夜枭堂"]]
 need = ["ch3_done"]
 text = "那舵主临死前提到大觉禅寺，夜枭堂所图，看来远不止一家一派。本宫已派人北上报信，你若有意，也可以往北走一趟。"
 
@@ -671,6 +679,19 @@ need = ["ch3_audience"]
 sets = ["ch3_trial"]
 note = "【第三章 · 天枢剑宫】"
 text = "（接过夜枭令翻来覆去看了良久，又递还给你）……不瞒你说，三个月前本宫藏剑阁失窃，丢的正是镇宫剑谱《龙光剑谱》。你一个云岫弟子，能从夜枭堂刺客手里夺下这块令牌，倒有几分本事。只是剑宫的事，向来不假外人之手。本宫的规矩：外人要插手，先过试剑这一关。去试剑坪，胜过首席弟子秦照，你便是本宫的客卿。"
+
+[[peiheng.ask."北上"]]
+need = ["item:jg_pass"]
+text = "路引你收好。楚原那孩子是往西北走的官道，过了黄羊集便是大觉山。一路小心。"
+
+[[peiheng.ask."北上"]]
+need = ["ch3_done"]
+gives = ["jg_pass"]
+text = "本宫派去大觉寺报信的弟子楚原，走了一个多月，至今没有回音。北边近来闹马匪，官道上设了卡子。这是本宫的路引，你拿着，北边的关卡见了会放行。出江陵北门往西北，过了黄羊集便是大觉山。"
+
+[[peiheng.ask."北上"]]
+need = []
+text = "北边？先把眼下的事办好再说。"
 
 [[peiheng.ask."试剑"]]
 need = ["jg_guest"]
@@ -711,3 +732,328 @@ talk = [
   "本宫的剑法，根基都在翼轸剑法里。根基不牢，龙光剑是练不成的。",
   "下棋和练剑一样，一步走错，满盘皆输。",
 ]
+
+# 第四章：北道、黄羊集、大觉山
+
+[teahouse_old]
+name = "茶棚老汉"
+desc = "一个干瘦的老汉，守着一口煮茶的大锅，见人来了便舀一碗。"
+talk = [
+  "喝碗茶再走吧，往北还远着呢。",
+  "前些日子那位剑宫的小哥，是从黄土岗那边爬回来的，浑身是血……造孽哟。",
+  { need = ["ch4_done"], text = "听说大觉寺出了大事，又听说叫一位少侠给平了。少侠，再来一碗？" },
+]
+
+[teahouse_old.ask]
+"黄土岗" = "西边那片黄土岗子？去不得！马匪就窝在那儿，领头的叫刮地风，骑一匹黑马，来去跟一阵风似的。"
+"黄羊集" = "往北再走一程就是黄羊集，贩马的、赶脚的都在那儿落脚。集子北头出去，就是大觉山了。"
+"马匪" = "这伙马匪去年冬天才冒出来的，专劫过路的客商。说来也怪，前些日子他们截那位剑宫小哥，倒不像是为了钱。"
+
+[chuyuan]
+name = "楚原"
+title = "天枢剑宫弟子"
+desc = "一个二十来岁的白衣剑客，脸色苍白，肩头裹着渗血的布条，靠在草席上，剑却始终握在手边。"
+sect = "tianshu"
+talk = [
+  "我没事……只是这伤，一时半会儿走不了路。",
+  { need = ["ch4_done"], text = "你把大觉寺的事办成了？好……好！等我伤好了，回去禀报宫主。" },
+]
+
+[[chuyuan.ask."报信"]]
+need = []
+sets = ["ch4_messenger"]
+text = "（挣扎着坐起来）我奉宫主之命去大觉寺报信。到了寺里，监寺寂空大师听我说完，只说了一句「佛门清净地，哪来的奸细」，便客客气气地把我请下了山。回来路过黄土岗，一伙马匪截住我，领头的不要钱，只要我的命……马匪怎么会认得剑宫的服色？寺里一定有人走漏了消息。你去大觉寺，千万当心寺里的人。"
+
+[chuyuan.ask]
+"马匪" = "那领头的骑黑马、使一口厚背砍刀，叫刮地风。他们就窝在西边的黄土岗上。你要是去，多带些金创药。"
+
+[mafei]
+name = "马匪"
+desc = "一个满脸横肉的汉子，头上缠着块脏布，提着一口砍刀，眼睛直往你的行囊上瞟。"
+attrs = { str = 30, con = 28, dex = 26, int = 10 }
+hp = 900
+neili = 300
+weapon = "steel_blade"
+skills = { basic_blade = 70, zhanma_blade = 45, basic_dodge = 60, basic_parry = 60, basic_force = 50 }
+enabled = { blade = "zhanma_blade", parry = "zhanma_blade" }
+can_fight = true
+aggressive = true
+greet = "$N从土岗后头转出来，砍刀一横：「此山是我开！留下买路钱！」"
+exp = 300
+pot = 100
+money = 70
+respawn = 40
+loot = [{ item = "fat_purse", chance = 0.25 }]
+
+[guadifeng]
+name = "刮地风"
+title = "马匪头子"
+desc = "一条黑铁塔似的大汉，骑在一匹高大的黑马上，胸前挂着两块熟铜护心镜，手里一口厚背砍刀足有门板宽。"
+chance = 0.3
+respawn = 60
+arrive = "一阵急促的马蹄声由远而近，尘土飞扬里，$N骑着黑马冲上岗来，勒马一声长笑：「哪来的雏儿，敢在老子的地盘上撒野？」"
+attrs = { str = 34, con = 32, dex = 28, int = 12 }
+hp = 2200
+neili = 500
+weapon = "kanbei_blade"
+skills = { basic_blade = 80, zhanma_blade = 70, basic_dodge = 70, basic_parry = 70, basic_force = 60 }
+enabled = { blade = "zhanma_blade", parry = "zhanma_blade" }
+can_fight = true
+talk = ["（拿刀背拍着马脖子）有人出了大价钱，要剑宫那小子的命。可惜叫他跑了。", "黄土岗上，老子说了算。"]
+last_words = "$N从马上栽了下来，咳着血骂道：「他娘的……那和尚给的银子……不够买老子这条命……」"
+exp = 900
+pot = 300
+money = 300
+loot = [{ item = "fat_purse", chance = 0.6 }, { item = "xuelian_dan", chance = 0.3 },
+        { item = "zhanma_manual", chance = 0.06 }, { item = "huxin_armor", chance = 0.08 }]
+
+[yalang]
+name = "牙郎"
+desc = "一个精瘦的中年人，袖子里藏着手，专替买卖牲口的两头说合，从中抽几个钱。"
+talk = ["客官买马？我这里有上好的口外马，脚力没得说！", "做我们这行的，眼睛要亮，嘴要紧。"]
+
+[yalang.ask]
+"大觉寺" = "大觉寺就在集子北头的山上，香火旺得很。寺里的武僧时常下山来买粮，个个膀大腰圆，马匪都不敢招惹他们。"
+"马匪" = "黄土岗上那伙马匪？最近手头阔得很，在酒铺里一喝就是几坛。也不知道是劫了哪家的大买卖。"
+"胡商" = "那胡商隔些日子才来一趟，带的都是西边的稀罕货，雪莲丹啦、刀谱啦，价钱可不便宜。他什么时候来，谁也说不准。"
+
+[hushang]
+name = "胡商"
+desc = "一个高鼻深目的胡人，牵着两匹骆驼，驼背上的口袋鼓鼓囊囊，也不知装着些什么稀罕东西。"
+chance = 0.25
+respawn = 90
+arrive = "一阵驼铃声叮叮当当地传过来，$N牵着骆驼进了骡马市，把货摊往地上一铺。"
+sells = ["xuelian_dan", "zhanma_manual"]
+talk = ["好东西！西边来的好东西！", "这本刀谱，是从口外一个老马匪手里换来的，别处可买不着。"]
+
+[jiubao]
+name = "酒保"
+desc = "一个围着油布围裙的小伙子，两手各拎着一坛酒在桌子间穿来穿去。"
+sells = ["shaodaozi"]
+talk = ["烧刀子！咱黄羊集的烧刀子，三碗下肚，保管你骑马都不用鞍子！"]
+
+[hao_huzi]
+name = "郝大胡子"
+title = "赶脚的把头"
+desc = "一个满脸络腮胡子的大汉，敞着怀坐在长凳上，面前摆着三只空酒碗。听说年轻时跑过口外，拳头比别人的脑袋还硬。"
+teaches = ["ganshan_fist", "basic_unarmed"]
+skills = { ganshan_fist = 60, basic_unarmed = 60, basic_dodge = 40, basic_parry = 50 }
+price = 3
+talk = ["想学拳？行啊，三两银子一回，学不会别怨我拳头硬。", "我这赶山拳，没什么花招，就是一个字：硬！"]
+
+[hao_huzi.ask]
+"赶山拳" = "早年间跑口外，路上碰着劫道的，一拳一个。这拳谁都能学，就怕你挨不住揍。"
+
+[mazhang_smith]
+name = "马掌铁匠"
+desc = "一个黑脸的铁匠，正抬着马蹄子钉马掌，嘴里叼着几根钉子。"
+sells = ["qimei_staff", "bintie_staff", "kanbei_blade"]
+talk = ["（吐出钉子）钉马掌还是买家伙？北边路不太平，带根棍子总没错。"]
+
+[langzhong]
+name = "走方郎中"
+desc = "一个背着药箱的郎中，摇着串铃，在车马店里赁了间屋子给人看病。"
+sells = ["jinchuang", "huiqi", "zijin_dan"]
+talk = ["刀伤？先敷金创药止血，再吃两颗紫金丹，保你明天又能上马。"]
+
+[tiaoshui]
+name = "挑水僧"
+desc = "一个中年僧人，挑着两只大木桶上山，扁担压得弯弯的，脚下却稳得出奇。"
+teaches = ["basic_staff"]
+skills = { basic_staff = 60, basic_parry = 50 }
+price = 1
+talk = ["阿弥陀佛。施主要学棍？这扁担上的功夫，便是棍法的根基。随喜一两银子就好。", "挑了二十年水，挑着挑着，就会使棍了。"]
+
+[tiaoshui.ask]
+"大觉寺" = "本寺是千年古刹，方丈寂照大师正在后山闭关。如今寺里大小事务，都由监寺寂空师叔做主。"
+
+[zhike]
+name = "明净"
+title = "知客僧"
+desc = "一个眉目清秀的年轻僧人，见人便合十行礼，说话轻声细语。"
+sect = "dajue"
+talk = ["阿弥陀佛，施主远来辛苦。"]
+
+[[zhike.ask."夜枭堂"]]
+need = ["ch4_gate"]
+text = "监寺寂空师叔在大雄宝殿，施主请自去见他。"
+
+[[zhike.ask."夜枭堂"]]
+need = ["ch4_messenger"]
+sets = ["ch4_gate"]
+text = "（听完你的来意，神色一变）……前些日子，天枢剑宫也来过一位施主，说的正是这件事。监寺师叔没有信他。施主既然又为此事而来，小僧不敢做主，请施主进去，亲自同监寺师叔说吧。"
+
+[[zhike.ask."夜枭堂"]]
+need = []
+text = "夜枭堂？小僧没有听说过。施主若是来进香的，请随喜。"
+
+[shami]
+name = "明月"
+title = "小沙弥"
+desc = "一个十来岁的小沙弥，光溜溜的脑袋，抱着一把比他还高的扫帚，扫一会儿便偷看一会儿武僧练棍。"
+talk = [
+  "师兄们说，扫地也是修行。可我扫了三年，还是只会扫地……",
+  "塔林最西边那座老塔，可灵了！",
+]
+
+[[shami.ask."挂单僧"]]
+need = ["ch4_doubt"]
+sets = ["ch4_clue1"]
+text = "（左右看看，压低声音）你说觉非师父？他是上个月来挂单的。我起夜的时候，看见过他两回，半夜里一个人往塔林去……我问他，他说是去给老和尚们的灵塔上香。可是，哪有半夜上香的呀？"
+
+[[shami.ask."挂单僧"]]
+need = []
+text = "挂单的师父？寺里常有外地来挂单的师父呀。师父们说了，来的都是客。"
+
+[shami.ask]
+"老塔" = "塔林最西边那座老塔，是开山祖师的灵塔。师兄说，塔底下有地宫，供着祖师的念珠。不过谁也没下去过……我有一回在塔前站了好久，好像听见底下有风声呢。"
+
+[wuseng]
+name = "武僧"
+desc = "一个膀大腰圆的武僧，赤着胳膊，正一招一式地演练棍法。"
+sect = "dajue"
+attrs = { str = 26, con = 26, dex = 22, int = 16 }
+hp = 700
+neili = 300
+weapon = "qimei_staff"
+skills = { basic_staff = 55, xunshan_staff = 40, basic_dodge = 45, basic_parry = 50, basic_force = 45 }
+enabled = { staff = "xunshan_staff", parry = "xunshan_staff" }
+can_fight = true
+defeat = "$N收棍后退，合十道：「阿弥陀佛，施主好身手。」"
+talk = ["施主要切磋？请。", "巡山棍是本寺武僧的功课，一天不练，师父就知道。"]
+exp = 160
+pot = 60
+respawn = 30
+loot = [{ item = "xunshan_manual", chance = 0.06 }]
+
+[jiankong]
+name = "寂空"
+title = "大觉寺监寺"
+desc = "一位五十来岁的高僧，面容严峻，手里捻着一串念珠，案上堆着厚厚的账册。"
+sect = "dajue"
+talk = ["阿弥陀佛。", { need = ["ch4_done"], text = "老衲有眼无珠，几乎误了方丈师兄的性命。施主大恩，本寺上下不敢或忘。" }]
+
+[[jiankong.ask."夜枭堂"]]
+need = ["ch4_proof"]
+text = "方丈师兄就在后山石室，施主快去！"
+
+[[jiankong.ask."夜枭堂"]]
+need = ["ch4_doubt"]
+text = "施主若有真凭实据，再来见老衲。"
+
+[[jiankong.ask."夜枭堂"]]
+need = ["ch4_gate"]
+sets = ["ch4_doubt"]
+text = "（放下账册，淡淡地看了你一眼）前些日子剑宫来人，说的也是这番话。本寺千年古刹，寺规森严，上下几百僧众，哪一个不是老衲看着剃度的？「奸细」二字，施主说得未免太轻巧了。……也罢，施主既是剑宫所托，远来不易，便在寺中随喜几日吧。只是莫要惊扰了众僧。"
+
+[[jiankong.ask."密令"]]
+need = ["ch4_proof"]
+text = "方丈师兄就在后山石室，施主快去！"
+
+[[jiankong.ask."密令"]]
+need = ["item:yexiao_order"]
+sets = ["ch4_proof"]
+text = "（接过密令看了一遍，手里的念珠啪地断了线，珠子滚了一地）十五……今夜就是十五！方丈师兄闭关的事，寺外无人知晓，除非……老衲糊涂！施主，后山的路老衲这就叫人撤了，戒律院的寂严师弟也会为你开方便之门。快去后山石室！"
+
+[fantou]
+name = "饭头僧"
+desc = "一个胖大和尚，挽着袖子在灶前掌勺，满头大汗，嗓门比锅铲还响。"
+sells = ["sucai"]
+talk = ["吃了没？没吃来碗素面！", "寺里几百张嘴，全靠我这几口锅。"]
+
+[[fantou.ask."挂单僧"]]
+need = ["ch4_doubt"]
+sets = ["ch4_clue2"]
+text = "挂单的那个觉非？哼！我跟你说，那人有古怪。斋堂开饭，他从来不来；可我库房里的酒——那是给山下药铺泡药酒用的——这个月少了两坛！还有，我闻见过他身上有荤腥味儿。出家人，哪有这样的？"
+
+[[fantou.ask."挂单僧"]]
+need = []
+text = "挂单的师父？来来去去的多了，我只管做饭，不管认人。"
+
+[chan_master]
+name = "寂默"
+title = "禅堂首座"
+desc = "一位瘦骨嶙峋的老僧，手执一块长长的香板，在禅堂里来回踱步。据说他已经十年没开口说过一句闲话。"
+talk = ["（寂默首座看了你一眼，一言不发。）", "（香板在你面前停了停，又走开了。）"]
+
+[chan_master.ask]
+"公案" = "（首座停下脚步，盯着你看了许久，才慢慢开口）有僧问赵州：「狗子还有佛性也无？」赵州答：「无。」……你去坐着，想一想这个「无」字。想通了，再来。"
+
+[jieyan]
+name = "寂严"
+title = "戒律院首座"
+desc = "一位面如铁铸的老僧，双手骨节粗大，袈裟下的胳膊比寻常人的小腿还粗。"
+teaches = ["liuru_palm", "renru_armor", "basic_unarmed", "basic_staff", "basic_parry", "basic_force"]
+skills = { liuru_palm = 90, renru_armor = 90, basic_unarmed = 90, basic_staff = 90, basic_parry = 90, basic_force = 90 }
+price = 3
+talk = [
+  "监寺师兄说了，施主于本寺有恩。本寺的六如掌和忍辱铠，施主想学，老衲便教。",
+  "忍辱铠是挨打挨出来的功夫。怕疼的，就别学。",
+]
+
+[juefei]
+name = "觉非"
+title = "挂单僧"
+desc = "一个四十来岁的和尚，面皮白净，眼神却阴沉沉的。他正站在一座灵塔前，手里拈着三炷香，却没有点。"
+need = ["ch4_clue1", "ch4_clue2"]
+once = true
+attrs = { str = 30, con = 30, dex = 32, int = 20 }
+hp = 2000
+neili = 600
+skills = { basic_unarmed = 80, wuti_hand = 70, basic_dodge = 70, basic_parry = 70, basic_force = 70 }
+enabled = { unarmed = "wuti_hand" }
+can_fight = true
+aggressive = true
+greet = "$N听见脚步声，慢慢转过身来，把手里的香往地上一扔，笑道：「一个小沙弥，一个饭头僧，嘴都不严。施主既然寻到这里，就别走了。」"
+last_words = "$N倒在灵塔前，喘着气笑道：「来不及了……今夜十五……护法……已经上山了……」"
+exp = 2500
+pot = 700
+money = 200
+loot = [{ item = "yexiao_order", chance = 1.0 }]
+
+[abbot]
+name = "寂照"
+title = "大觉寺方丈"
+desc = "一位须眉皆白的老僧，盘膝坐在蒲团上，身形枯瘦，一双眼睛却清亮得像个孩子。"
+need = ["ch4_proof"]
+sect = "dajue"
+talk = [
+  { need = ["!kill:hanshanke"], text = "（方丈盘膝而坐，嘴角挂着一缕血丝，双目紧闭，正在运功抵御。）" },
+  { need = ["kill:hanshanke"], text = "阿弥陀佛。施主请坐。" },
+]
+
+[[abbot.ask."夜枭堂"]]
+need = ["ch4_done"]
+text = "那本心经你好生参详。临川谢家诗礼传家，与本寺有些旧交。只是谢家的门，向来不好进。"
+
+[[abbot.ask."夜枭堂"]]
+need = ["kill:hanshanke"]
+sets = ["ch4_done"]
+gives = ["zhaokong_book"]
+note = "【第四章 · 大觉禅寺 完】"
+text = "（缓缓睁开眼睛，长出一口气）老衲闭关参禅，原想避开俗事，不料俗事自己找上门来。寒山客要的是本寺历代方丈相传的《照空心经》……他至死也不知道，这部心经一直就在老衲身上。施主救了老衲一命，这部心经，便赠与施主吧。（又翻了翻寒山客的手札，叹了口气）临川谢家……那一枝梅花，是谢家的家徽。夜枭堂的人，为什么要在谢家的名字旁边画一枝梅花呢？"
+
+[[abbot.ask."夜枭堂"]]
+need = []
+text = "（方丈闭目运功，没有回答。）"
+
+[hanshanke]
+name = "寒山客"
+title = "夜枭堂护法"
+desc = "一个四十来岁的青衫文士，面容清癯，手里一柄细长的剑泛着淡淡的青霜，看上去倒像个落第的书生。"
+need = ["ch4_proof"]
+once = true
+attrs = { str = 40, con = 36, dex = 36, int = 30 }
+hp = 4000
+neili = 1200
+weapon = "hanshan_sword"
+skills = { basic_sword = 100, jiangfeng_sword = 90, basic_dodge = 90, basic_parry = 90, basic_force = 90 }
+enabled = { sword = "jiangfeng_sword", parry = "jiangfeng_sword" }
+can_fight = true
+aggressive = true
+greet = "石室里，方丈盘膝坐在蒲团上，嘴角挂着血。$N背着手站在他面前，听见脚步声，头也不回地叹了口气：「觉非那个蠢材……也罢。月落乌啼霜满天，今夜正好多送一个人上路。」"
+last_words = "$N以剑拄地，惨笑道：「好……好剑法……可惜……江枫渔火，照不到……临川的梅花……」"
+exp = 5000
+pot = 1200
+money = 800
+loot = [{ item = "hanshan_notes", chance = 1.0 }, { item = "hanshan_sword", chance = 1.0 }]

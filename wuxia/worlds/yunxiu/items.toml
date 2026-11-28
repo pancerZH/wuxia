@@ -269,3 +269,125 @@ desc = "济世堂秘制的丹药，色作紫金，大补气血内力。"
 hp = 150
 neili = 100
 value = 100
+
+# 第四章：北道、黄羊集、大觉山
+
+[jg_pass]
+name = "剑宫路引"
+kind = "misc"
+desc = "天枢剑宫开的路引，盖着「天枢」朱印，北边的关卡见了会放行。"
+unique = true
+
+[yexiao_order]
+name = "夜枭密令"
+kind = "misc"
+desc = "从挂单僧觉非身上搜出的一张薄纸，上面只有一行小字：「十五夜，护法亲上后山石室。寺中诸事，悉听觉非安排。」落款处画着一只夜枭。"
+unique = true
+
+[hanshan_notes]
+name = "寒山客手札"
+kind = "misc"
+desc = "夜枭堂护法寒山客随身的手札，记着夜枭堂这几年的布置。天枢剑宫、大觉禅寺两条已被朱笔勾去，下一行写着「临川谢家」，旁边画着一枝梅花。"
+unique = true
+
+[puti_zi]
+name = "菩提子"
+kind = "drug"
+desc = "古塔地宫里供着的一颗菩提子，乌亮如漆，握在手里隐隐生温。传说是前代高僧坐化时手中念珠上的一颗。"
+hp = 100
+attrs = { int = 2 }
+unique = true
+
+[shaodaozi]
+name = "烧刀子"
+kind = "drug"
+desc = "黄羊集酒铺自酿的烧刀子，一口下去从喉咙一直烧到肚里，浑身都暖了。"
+hp = 60
+neili = 30
+value = 8
+
+[sucai]
+name = "素斋"
+kind = "drug"
+desc = "香积厨做的一碗素面，几片青菜、两块豆腐，清清淡淡，吃完却觉得力气都回来了。"
+hp = 120
+value = 10
+
+[xuelian_dan]
+name = "雪莲丹"
+kind = "drug"
+desc = "胡商从西边带来的丹药，据说是用雪山顶上的雪莲炼的。服下之后气血内力一并大补，还能止血。"
+hp = 300
+neili = 200
+cures = ["bleed"]
+value = 300
+
+[qimei_staff]
+name = "齐眉棍"
+kind = "weapon"
+desc = "一根白蜡杆子，立起来正好齐眉，轻巧趁手。"
+skill_type = "staff"
+damage = 12
+value = 50
+
+[bintie_staff]
+name = "镔铁棍"
+kind = "weapon"
+desc = "一根镔铁打的长棍，乌沉沉的，抡起来呜呜生风。"
+skill_type = "staff"
+damage = 18
+value = 450
+
+[kanbei_blade]
+name = "厚背砍刀"
+kind = "weapon"
+desc = "刀背有一指来厚的大砍刀，北地马匪最爱用，砍起来不卷刃。"
+skill_type = "blade"
+damage = 19
+value = 500
+
+[hanshan_sword]
+name = "寒山剑"
+kind = "weapon"
+desc = "寒山客的佩剑，剑身细长，泛着一层淡淡的青霜，剑柄上刻着「夜半」二字。"
+skill_type = "sword"
+damage = 24
+value = 1500
+
+[huxin_armor]
+name = "熟铜护心甲"
+kind = "armor"
+desc = "前后两块熟铜护心镜，用牛皮带子连着，胸口那块镜面上还留着几道刀痕。刮地风拿它挡过不少刀。"
+defense = 17
+value = 1500
+
+[xunshan_manual]
+name = "巡山棍谱"
+kind = "book"
+desc = "武僧们抄来温习的棍谱，纸上画着挑水、扫叶、撞钟的架势，旁边注着棍法。"
+skill = "xunshan_staff"
+cap = 60
+
+[zhanma_manual]
+name = "斩马刀谱"
+kind = "book"
+desc = "一本油渍斑斑的刀谱，字写得歪歪扭扭，图倒画得很明白，一招一式都是往马腿上招呼的。"
+skill = "zhanma_blade"
+cap = 60
+value = 1200
+
+[banghe_book]
+name = "棒喝"
+kind = "book"
+desc = "禅堂首座丢给你的旧册子，里面没几个字，画的全是棍子，每一页的角上都写着一则公案。"
+skill = "banghe_staff"
+cap = 80
+unique = true
+
+[zhaokong_book]
+name = "照空心经"
+kind = "book"
+desc = "大觉寺历代方丈相传的心法，用小楷抄在一本黄绢册子上，开篇便是「观自在菩萨，行深般若波罗蜜多时，照见五蕴皆空」。"
+skill = "zhaokong_force"
+cap = 80
+unique = true

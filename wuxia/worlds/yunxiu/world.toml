@@ -17,7 +17,7 @@ start_items = ["baozi", "baozi", "baozi"]
 # 武学品阶：越往上越难练（cost 是每级所需修为的倍数），威力和特效也越强。
 # 云岫派只是小门派，最高不过二流；一流、绝世的武学散落在更大的江湖里。
 # 在这些地方被打倒，就在指定的地方醒来；别处都回 respawn。
-area_respawn = { "江陵" = "jl_pharmacy", "天枢峰" = "jl_pharmacy", "大江" = "jl_pharmacy" }
+area_respawn = { "江陵" = "jl_pharmacy", "天枢峰" = "jl_pharmacy", "大江" = "jl_pharmacy", "北道" = "hy_inn", "黄羊集" = "hy_inn", "大觉山" = "hy_inn" }
 
 grades = [
   { name = "入门" },
@@ -31,6 +31,7 @@ grades = [
 unarmed = "拳脚"
 sword = "剑法"
 blade = "刀法"
+staff = "棍法"
 force = "内功"
 dodge = "轻功"
 parry = "招架"
@@ -38,6 +39,7 @@ parry = "招架"
 [sects]
 yunxiu = "云岫剑派"
 tianshu = "天枢剑宫"
+dajue = "大觉禅寺"
 
 # 状态：招式命中、绝招和境界会给对手或自己叠上几层，每层的效果相加。
 # 最后一次叠层后还持续 rounds 回合（默认 3），最多叠 max 层（默认 5），战斗一结束就消散。
@@ -114,7 +116,39 @@ steps = [
   { text = "摸进芦苇荡深处的黑船，夺回剑宫失窃的《龙光剑谱》。", done = ["item:longguang_book"] },
   { text = "回天枢殿，把剑谱的事禀报宫主（打听「龙光剑谱」）。", done = ["ch3_done"] },
 ]
-end = "黑船舵主临死前的话，指向了大觉禅寺。江湖还长，下回再走。（未完待续）"
+end = "黑船舵主临死前的话，指向了大觉禅寺。"
+
+[[quests]]
+id = "north_road"
+title = "北上"
+start = ["ch3_done"]
+steps = [
+  { text = "回天枢殿，向宫主裴衡打听「北上」的事。", done = ["item:jg_pass"] },
+  { text = "出江陵北门往西北，拿着路引沿官道北上。", done = ["event:ch4_teahouse"] },
+]
+
+[[quests]]
+id = "dajue"
+title = "大觉禅寺"
+start = ["event:ch4_teahouse"]
+steps = [
+  { text = "茶棚里躺着受伤的剑宫弟子楚原，向他打听「报信」的事。", done = ["ch4_messenger"] },
+  { text = "过黄羊集往北上大觉山，向山门的知客僧说明来意（打听「夜枭堂」）。", done = ["ch4_gate"] },
+  { text = "到大雄宝殿拜见监寺寂空，禀报夜枭堂之事（打听「夜枭堂」）。", done = ["ch4_doubt"] },
+  { text = "监寺不信。在寺里打听打听有没有形迹可疑的人：问问前院的小沙弥和香积厨的饭头僧「挂单僧」。", done = ["ch4_clue1", "ch4_clue2"] },
+  { text = "去大雄宝殿后面的塔林，截住那个挂单僧。", done = ["kill:juefei"] },
+]
+
+[[quests]]
+id = "stone_room"
+title = "后山石室"
+start = ["kill:juefei"]
+steps = [
+  { text = "把挂单僧身上搜出的密令拿给监寺看（打听「密令」）。", done = ["ch4_proof"] },
+  { text = "穿过塔林赶去后山的闭关石室，护住方丈！", done = ["kill:hanshanke"] },
+  { text = "向方丈打听「夜枭堂」。", done = ["ch4_done"] },
+]
+end = "寒山客的手札上，下一个名字是临川谢家。江湖还长，下回再走。（未完待续）"
 
 # 奇遇：进房间（on = "enter"）或在房间里打坐（on = "meditate"）时按几率触发，一局只有一次。
 # 触发之后条件「event:<id>」成立，可以拿来打开隐藏的出口（locks 里写 hidden = true）。
@@ -145,3 +179,25 @@ chance = 0.25
 need = ["ask:storyteller:双剑", "skill:longguang_sword"]
 gives = ["yanjin_book"]
 text = "江上起了雾。你望着雾里的老渡口出神，体内的龙光剑气忽然隐隐躁动。水下传来一声低沉的龙吟，两道白气破水而出，在雾中交缠盘旋，转眼又没入江心。浪头退去，岸边乱石间露出一只锈迹斑斑的铁匣，匣中是一卷用油布裹着的剑谱，封皮上写着「延津」二字。"
+
+# 第四章：大觉禅寺
+
+[events.ch4_teahouse]
+room = "bd_teahouse"
+title = ""
+text = "茶棚的布幌子被扯下了半边，桌椅东倒西歪，地上还有几道干了的血迹。角落的草席上躺着一个白衣人，肩头裹着渗血的布条，身边放着一柄剑宫的长剑——是天枢剑宫的弟子。"
+
+[events.dj_crypt]
+room = "dj_pagoda"
+chance = 0.25
+need = ["ask:shami:老塔"]
+text = "你在塔林最西边那座老塔前停下脚步。塔身爬满了青苔，塔基却有一块青砖颜色比别处新些。你伸手一推，青砖应手陷了进去，塔下轧轧作响，露出一道向下的石阶，一股陈年的檀香味扑面而来。"
+
+[events.banghe]
+room = "dj_chan"
+on = "meditate"
+chance = 0.06
+need = ["ask:chan_master:公案"]
+gives = ["banghe_book"]
+pot = 300
+text = "你在禅堂里枯坐，心里翻来覆去只是那句「狗子还有佛性也无」。正想得出神，背上忽然「啪」地挨了一记香板，寂默首座不知何时站到了身后，大喝一声：「无！」你浑身一震，那一棒一喝竟像打在心上，一时间万念俱空。首座看了你半晌，从袖中摸出一本旧册子丢在你面前，转身走了。"
