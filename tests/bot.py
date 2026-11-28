@@ -20,6 +20,7 @@ class Bot:
         self.deaths = 0
         self.actions = 0
         self.brave = False       # fight a boss to the end instead of fleeing at low health
+        self.weak_spots = True   # follow up the clues that weaken a boss
 
     # ---------- basics ----------
 
@@ -352,12 +353,13 @@ class Bot:
             self.practice(s)
 
     def grow4(self, level: int) -> None:
-        """Fight the horse bandits and train until the secret arts reach `level`."""
+        """Fight the horse bandits and train until the secret arts reach `level`, keeping
+        enough silver for medicine before the next try."""
         p = self.p
         stuck_at = -1
         while min(p.skills.get(s, 0) for s in SECRET) < level:
             low = min(p.skills.get(s, 0) for s in BASICS + SECRET)
-            if exp_cap(p.exp) > low and p.exp != stuck_at:
+            if exp_cap(p.exp) > low and p.exp != stuck_at and p.money >= 400:
                 before = sum(p.skills.values())
                 self.train_ch4()
                 if sum(p.skills.values()) == before:
@@ -408,6 +410,9 @@ class Bot:
         self.do("ask shami 挂单僧")
         self.goto("dj_kitchen")
         self.do("ask fantou 挂单僧")
+        if self.weak_spots:
+            self.goto("hy_inn")
+            self.do("ask langzhong 药酒")        # 寒山客's old wound
         self.beat4("dj_pagoda", "juefei")
         self.do("get all")
         self.goto("dj_hall")
@@ -415,3 +420,13 @@ class Bot:
         self.beat4("dj_cave", "hanshanke")
         self.do("get all")
         self.do("ask abbot 夜枭堂")
+        # 寺中之灯: one clue inside the temple, one outside, then the choice
+        self.goto("dj_yard")
+        self.do("ask shami 灯")
+        self.goto("hy_tavern")
+        self.do("ask jiubao 和尚")
+        self.goto("dj_gate")
+        self.do("ask zhike 灯")
+        self.do("reply 1")
+        self.goto("dj_cave")
+        self.do("ask abbot 灯")

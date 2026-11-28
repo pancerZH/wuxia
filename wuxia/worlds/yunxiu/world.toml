@@ -63,13 +63,21 @@ name = "灵动"
 buff = true
 traits = { evade = 0.04 }
 
+# 旧伤：事先查到的弱点，开战时叠上，整场不消。
+[effects.old_wound]
+name = "旧伤"
+rounds = 999
+traits = { guard = -0.06, evade = -0.03 }
+
+# 任务的每一步都可以带奖励（exp / pot / money），做完那一步就给。
+
 [[quests]]
 id = "join"
 title = "拜入云岫"
 steps = [
-  { text = "客栈里的老镖头消息灵通，向他打听打听山贼的事。", done = ["ask:old_escort:山贼"] },
-  { text = "去镇南的虎头寨，从寨主过山虎手里夺回云岫令。", done = ["item:token"] },
-  { text = "带着云岫令上云岫山，到云岫殿拜见掌门顾远山。", done = ["sect:yunxiu"] },
+  { text = "客栈里的老镖头消息灵通，向他打听打听山贼的事。", done = ["ask:old_escort:山贼"], exp = 50, pot = 30 },
+  { text = "去镇南的虎头寨，从寨主过山虎手里夺回云岫令。", done = ["item:token"], exp = 100, pot = 50 },
+  { text = "带着云岫令上云岫山，到云岫殿拜见掌门顾远山。", done = ["sect:yunxiu"], exp = 200, pot = 100, money = 50 },
 ]
 
 [[quests]]
@@ -77,13 +85,13 @@ id = "yunxiu_past"
 title = "云岫旧事"
 start = ["sect:yunxiu"]
 steps = [
-  { text = "向师父顾远山打听「云岫令」被夺一事。", done = ["ch2_start"] },
-  { text = "回虎头寨，到聚义厅后堂搜一搜。", done = ["item:yexiao_letter"] },
-  { text = "把找到的密信拿给师父过目（向师父打听「密信」）。", done = ["ch2_letter"] },
-  { text = "去青石镇口东边的破庙，查探夜枭堂的眼线。", done = ["kill:yexiao_spy"] },
-  { text = "夜枭堂的人上了云岫后山！从练剑坪往西，经松涛谷赶去洗心崖。", done = ["kill:guimian"] },
-  { text = "进听松洞，参悟祖师刻在石壁上的「无心出岫剑」。", done = ["skill:wuxin_sword"] },
-  { text = "把夜枭令交给师父，禀报后山之事（向师父打听「夜枭堂」）。", done = ["ch2_done"] },
+  { text = "向师父顾远山打听「云岫令」被夺一事。", done = ["ch2_start"], exp = 300, pot = 100 },
+  { text = "回虎头寨，到聚义厅后堂搜一搜。", done = ["item:yexiao_letter"], exp = 300, pot = 100 },
+  { text = "把找到的密信拿给师父过目（向师父打听「密信」）。", done = ["ch2_letter"], exp = 300, pot = 100, money = 50 },
+  { text = "去青石镇口东边的破庙，查探夜枭堂的眼线。", done = ["kill:yexiao_spy"], exp = 800, pot = 250, money = 100 },
+  { text = "夜枭堂的人上了云岫后山！从练剑坪往西，经松涛谷赶去洗心崖。", done = ["kill:guimian"], exp = 1000, pot = 300 },
+  { text = "进听松洞，参悟祖师刻在石壁上的「无心出岫剑」。", done = ["skill:wuxin_sword"], exp = 500, pot = 150 },
+  { text = "把夜枭令交给师父，禀报后山之事（向师父打听「夜枭堂」）。", done = ["ch2_done"], exp = 1000, pot = 300, money = 200 },
 ]
 
 [[quests]]
@@ -91,8 +99,8 @@ id = "road_ahead"
 title = "江湖路远"
 start = ["ch2_done"]
 steps = [
-  { text = "去青石街东边的青石渡，打听去江陵的船。", done = ["ch3_ferry"] },
-  { text = "从青石渡上船，顺江而下去江陵。", done = ["event:jiangling"] },
+  { text = "去青石街东边的青石渡，打听去江陵的船。", done = ["ch3_ferry"], exp = 200, pot = 50 },
+  { text = "从青石渡上船，顺江而下去江陵。", done = ["event:jiangling"], exp = 300, pot = 100 },
 ]
 
 [[quests]]
@@ -100,11 +108,11 @@ id = "tianshu"
 title = "天枢剑宫"
 start = ["event:jiangling"]
 steps = [
-  { text = "江陵望江楼的说书先生消息灵通，向他打听「天枢剑宫」。", done = ["ask:storyteller:天枢剑宫"] },
-  { text = "出江陵北门上天枢峰，把夜枭令的事告诉剑宫的守山弟子（打听「夜枭令」）。", done = ["ch3_audience"] },
-  { text = "进天枢殿拜见宫主裴衡，禀报夜枭堂之事（打听「夜枭堂」）。", done = ["ch3_trial"] },
-  { text = "去试剑坪，胜过剑宫首席弟子秦照。", done = ["kill:qinzhao"] },
-  { text = "回天枢殿向宫主复命（打听「试剑」）。", done = ["jg_guest"] },
+  { text = "江陵望江楼的说书先生消息灵通，向他打听「天枢剑宫」。", done = ["ask:storyteller:天枢剑宫"], exp = 400, pot = 100, money = 100 },
+  { text = "出江陵北门上天枢峰，把夜枭令的事告诉剑宫的守山弟子（打听「夜枭令」）。", done = ["ch3_audience"], exp = 400, pot = 150, money = 100 },
+  { text = "进天枢殿拜见宫主裴衡，禀报夜枭堂之事（打听「夜枭堂」）。", done = ["ch3_trial"], exp = 600, pot = 200, money = 200 },
+  { text = "去试剑坪，胜过剑宫首席弟子秦照。", done = ["kill:qinzhao"], exp = 1000, pot = 300, money = 400 },
+  { text = "回天枢殿向宫主复命（打听「试剑」）。", done = ["jg_guest"], exp = 800, pot = 250, money = 400 },
 ]
 
 [[quests]]
@@ -112,9 +120,9 @@ id = "black_ship"
 title = "江上黑船"
 start = ["jg_guest"]
 steps = [
-  { text = "江陵城外的江堤上有个打鱼的渔父，向他打听「黑船」。", done = ["ch3_ship"] },
-  { text = "摸进芦苇荡深处的黑船，夺回剑宫失窃的《龙光剑谱》。", done = ["item:longguang_book"] },
-  { text = "回天枢殿，把剑谱的事禀报宫主（打听「龙光剑谱」）。", done = ["ch3_done"] },
+  { text = "江陵城外的江堤上有个打鱼的渔父，向他打听「黑船」。", done = ["ch3_ship"], exp = 600, pot = 200, money = 300 },
+  { text = "摸进芦苇荡深处的黑船，夺回剑宫失窃的《龙光剑谱》。", done = ["item:longguang_book"], exp = 1500, pot = 400, money = 600 },
+  { text = "回天枢殿，把剑谱的事禀报宫主（打听「龙光剑谱」）。", done = ["ch3_done"], exp = 1200, pot = 300, money = 600 },
 ]
 end = "黑船舵主临死前的话，指向了大觉禅寺。"
 
@@ -123,8 +131,8 @@ id = "north_road"
 title = "北上"
 start = ["ch3_done"]
 steps = [
-  { text = "回天枢殿，向宫主裴衡打听「北上」的事。", done = ["item:jg_pass"] },
-  { text = "出江陵北门往西北，拿着路引沿官道北上。", done = ["event:ch4_teahouse"] },
+  { text = "宫主派去大觉寺报信的弟子，至今没有回音。回天枢殿见宫主，商量北上的事。", done = ["item:jg_pass"], exp = 800, pot = 250, money = 600 },
+  { text = "出江陵北门往西北，拿着路引沿官道北上。", done = ["event:ch4_teahouse"], exp = 800, pot = 250, money = 300 },
 ]
 
 [[quests]]
@@ -132,11 +140,11 @@ id = "dajue"
 title = "大觉禅寺"
 start = ["event:ch4_teahouse"]
 steps = [
-  { text = "茶棚里躺着受伤的剑宫弟子楚原，向他打听「报信」的事。", done = ["ch4_messenger"] },
-  { text = "过黄羊集往北上大觉山，向山门的知客僧说明来意（打听「夜枭堂」）。", done = ["ch4_gate"] },
-  { text = "到大雄宝殿拜见监寺寂空，禀报夜枭堂之事（打听「夜枭堂」）。", done = ["ch4_doubt"] },
-  { text = "监寺不信。在寺里打听打听有没有形迹可疑的人：问问前院的小沙弥和香积厨的饭头僧「挂单僧」。", done = ["ch4_clue1", "ch4_clue2"] },
-  { text = "去大雄宝殿后面的塔林，截住那个挂单僧。", done = ["kill:juefei"] },
+  { text = "茶棚里躺着一个受了伤的剑宫弟子。问问他出了什么事。", done = ["ch4_messenger"], exp = 500, pot = 150, money = 300 },
+  { text = "过黄羊集往北上大觉山，进寺说明来意。", done = ["ch4_gate"], exp = 500, pot = 150, money = 300 },
+  { text = "见寺里主事的人，禀报夜枭堂之事。", done = ["ch4_doubt"], exp = 800, pot = 250, money = 400 },
+  { text = "监寺不信。在寺里四处走走、问问，看有没有形迹可疑的人。", done = ["ch4_clue1", "ch4_clue2"], exp = 1500, pot = 500, money = 600 },
+  { text = "截住那个半夜往塔林去的人。", done = ["kill:juefei"], exp = 2000, pot = 600, money = 800 },
 ]
 
 [[quests]]
@@ -144,11 +152,44 @@ id = "stone_room"
 title = "后山石室"
 start = ["kill:juefei"]
 steps = [
-  { text = "把挂单僧身上搜出的密令拿给监寺看（打听「密令」）。", done = ["ch4_proof"] },
-  { text = "穿过塔林赶去后山的闭关石室，护住方丈！", done = ["kill:hanshanke"] },
-  { text = "向方丈打听「夜枭堂」。", done = ["ch4_done"] },
+  { text = "挂单僧身上搜出一张密令。拿去给寺里能做主的人看。", done = ["ch4_proof"], exp = 1000, pot = 300, money = 600 },
+  { text = "穿过塔林赶去后山的闭关石室，护住方丈！", done = ["kill:hanshanke"], exp = 2000, pot = 600, money = 800 },
+  { text = "看看方丈的伤势。", done = ["ch4_abbot"], exp = 500, pot = 200, money = 300 },
 ]
-end = "寒山客的手札上，下一个名字是临川谢家。江湖还长，下回再走。（未完待续）"
+
+[[quests]]
+id = "lamp"
+title = "寺中之灯"
+start = ["ch4_abbot"]
+steps = [
+  { text = "寒山客临死说寺里还有一盏「灯」。知道方丈在石室闭关的只有三个人：监寺寂空、戒律院首座寂严、每日送斋饭的知客明净。寺里寺外打听打听，查出谁是「灯」。", done = ["ch4_lamp_a", "ch4_lamp_b"], exp = 1500, pot = 500, money = 500 },
+  { text = "你心里已经有数了。当面问问那个人。", done = ["ch4_lamp_confessed"], exp = 500, pot = 200 },
+  { text = "他跪在地上，等你发落。", done = ["ch4_lamp_judged"], exp = 1000, pot = 300, money = 300 },
+  { text = "回后山石室，把这件事禀报方丈。", done = ["ch4_done"], exp = 2000, pot = 600, money = 1000 },
+]
+end = "寺里这盏灯灭了，另一盏还亮在临川谢家的梅花底下。江湖还长，下回再走。（未完待续）"
+
+# 第四章的两条支线：做不做都能过主线，做了能帮上忙。
+
+[[quests]]
+id = "chuyuan_wound"
+title = "茶棚伤者"
+start = ["ch4_messenger"]
+steps = [
+  { text = "楚原的伤口发黑，寻常的金创药怕是不中用。找个懂医术的人问问。", done = ["ch4_cure"], exp = 300, pot = 100, money = 100 },
+  { text = "弄一颗雪莲丹，带回十里茶棚给楚原。", done = ["ch4_healed"], exp = 1500, pot = 500, money = 300 },
+]
+end = "楚原说，等他能下地，就去大觉寺找你。"
+
+[[quests]]
+id = "ridge_silver"
+title = "黄土岗的银子"
+start = ["kill:guadifeng"]
+steps = [
+  { text = "刮地风临死骂了一句「那和尚给的银子」。黄土岗西边该有他的老窝，去搜一搜。", done = ["item:incense_silver"], exp = 300, pot = 100 },
+  { text = "银锭底下錾着「大觉」二字。拿去寺里，给管账的人看看。", done = ["ch4_silver_back"], exp = 1000, pot = 300, money = 500 },
+]
+end = "香火银的账，最后对到了知客寮头上。"
 
 # 奇遇：进房间（on = "enter"）或在房间里打坐（on = "meditate"）时按几率触发，一局只有一次。
 # 触发之后条件「event:<id>」成立，可以拿来打开隐藏的出口（locks 里写 hidden = true）。

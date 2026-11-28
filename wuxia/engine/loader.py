@@ -6,7 +6,7 @@ import tomllib
 from pathlib import Path
 
 from .model import (ATTRS, DIRECTIONS, NPC, Apply, Effect, Event, Grade, Item, Lock, Move, Perform,
-                    Quest, Room, Skill, Stage, Step, Topic, World)
+                    Quest, Room, Skill, Stage, Step, Topic, Weak, World)
 
 WORLDS_DIR = Path(__file__).resolve().parent.parent / "worlds"
 ITEM_KINDS = {"weapon", "armor", "drug", "book", "misc"}
@@ -47,12 +47,27 @@ def _build(cls, id_: str, data: dict, problems: list[str], **extra):
         return None
 
 
+def _topic(v) -> Topic:
+    if isinstance(v, str):
+        return Topic(v)
+    v = dict(v)
+    replies = [_topic(r) for r in v.pop("replies", [])]
+    return Topic(**v, replies=replies)
+
+
 def _topics(answer) -> list[Topic]:
     """An ask answer is a string, one table, or a list of tables (variants, first match wins).
     Talk lines are a list of strings and tables (each table is a line with a condition)."""
-    if isinstance(answer, str):
-        return [Topic(answer)]
-    return [Topic(v) if isinstance(v, str) else Topic(**v) for v in (answer if isinstance(answer, list) else [answer])]
+    return [_topic(v) for v in (answer if isinstance(answer, list) else [answer])]
+
+
+def all_topics(n: NPC):
+    """Every answer and talk line of an NPC, the replies inside them included."""
+    todo = [*n.talk, *(v for vs in n.ask.values() for v in vs)]
+    while todo:
+        t = todo.pop()
+        yield t
+        todo += t.replies
 
 
 def _applies(d: dict, key: str) -> list[Apply]:
@@ -89,7 +104,8 @@ def load_world(name_or_path: str = "yunxiu") -> World:
         loot = [(x["item"], float(x.get("chance", 1.0))) for x in d.pop("loot", [])]
         ask = {topic: _topics(a) for topic, a in d.pop("ask", {}).items()}
         talk = _topics(d.pop("talk", []))
-        if (n := _build(NPC, nid, d, problems, moves=moves, loot=loot, ask=ask, talk=talk,
+        weak = [Weak(**{**x, "apply": [Apply(**a) for a in x.get("apply", [])]}) for x in d.pop("weak", [])]
+        if (n := _build(NPC, nid, d, problems, moves=moves, loot=loot, ask=ask, talk=talk, weak=weak,
                         on_hit=_applies(d, "on_hit"))):
             npcs[nid] = n
 
@@ -177,9 +193,10 @@ def check_world(w: World) -> list[str]:
         for iid in r.items:
             need(w.items, iid, where, "item")
     # conditions: every referenced thing exists, and every plain flag is set by some topic
-    set_flags = ({f for n in w.npcs.values() for vs in [*n.ask.values(), n.talk] for v in vs for f in v.sets}
+    set_flags = ({f for n in w.npcs.values() for v in all_topics(n) for f in v.sets}
                  | {f for e in w.events.values() for f in e.sets})
-    kinds = {"item": w.items, "sect": w.sects, "skill": w.skills, "kill": w.npcs, "event": w.events}
+    kinds = {"item": w.items, "has": w.items, "sect": w.sects, "skill": w.skills, "kill": w.npcs,
+             "event": w.events}
 
     def conds(where: str, items: list[str]):
         for c in items:
@@ -195,15 +212,24 @@ def check_world(w: World) -> list[str]:
 
     for n in w.npcs.values():
         conds(f"npc {n.id}", n.need)
-        for line in n.talk:
-            conds(f"npc {n.id} talk", line.need)
-        for topic, variants in n.ask.items():
-            for v in variants:
-                conds(f"npc {n.id} topic {topic}", v.need)
-                for iid in v.gives:
-                    need(w.items, iid, f"npc {n.id} topic {topic}", "item")
-                    if iid in w.items and not w.items[iid].unique:
-                        p.append(f"npc {n.id} topic {topic}: gives '{iid}', which is not unique")
+        for wk in n.weak:
+            conds(f"npc {n.id} weak", wk.need)
+        todo = [(f"npc {n.id} talk", v, False) for v in n.talk]
+        todo += [(f"npc {n.id} topic {t}", v, False) for t, vs in n.ask.items() for v in vs]
+        while todo:
+            where, v, reply = todo.pop()
+            todo += [(f"{where} reply {r.label!r}", r, True) for r in v.replies]
+            conds(where, v.need)
+            if reply and not v.label:
+                p.append(f"{where}: a reply needs a label")
+            for iid in v.gives:
+                need(w.items, iid, where, "item")
+                if iid in w.items and not w.items[iid].unique:
+                    p.append(f"{where}: gives '{iid}', which is not unique")
+            for iid in v.takes:
+                need(w.items, iid, where, "item")
+                if f"has:{iid}" not in v.need:
+                    p.append(f"{where}: takes '{iid}' without needing 'has:{iid}'")
     for r in w.rooms.values():
         for d, lock in r.locks.items():
             if d not in r.exits:
@@ -237,7 +263,7 @@ def check_world(w: World) -> list[str]:
         applies(f"skill {s.id}", [*s.on_hit, *(ap for st in s.stages for ap in st.on_hit),
                                   *(s.perform.apply if s.perform else [])])
     for n in w.npcs.values():
-        applies(f"npc {n.id}", n.on_hit)
+        applies(f"npc {n.id}", [*n.on_hit, *(ap for wk in n.weak for ap in wk.apply)])
     for e in w.effects.values():
         traits(f"effect {e.id}", e.traits)
 

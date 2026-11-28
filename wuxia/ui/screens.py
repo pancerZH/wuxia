@@ -37,6 +37,7 @@ class MenuScreen(ModalScreen):
         self.menu: Menu | None = None
         self.feedback: list[Msg] = []
         self.restore_y: float | None = None
+        self.suspended = False      # a submenu is open on top of this one
 
     def compose(self) -> ComposeResult:
         self.menu = self.build()
@@ -126,6 +127,16 @@ class MenuScreen(ModalScreen):
 
     def on_mount(self) -> None:
         self.call_after_refresh(self._fit)
+
+    def on_screen_suspend(self) -> None:
+        self.suspended = True
+
+    def on_screen_resume(self) -> None:
+        """Back from a submenu: what was done there may have changed this menu, or ended it
+        (the person it is about may have left)."""
+        if self.suspended:
+            self.suspended = False
+            self.call_later(self._redraw)
 
     def on_resize(self) -> None:
         self.call_after_refresh(self._fit)

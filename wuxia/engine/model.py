@@ -15,8 +15,9 @@ DIRECTIONS = {
 ATTRS = {"str": "膂力", "con": "根骨", "dex": "身法", "int": "悟性"}
 
 # Conditions (used by quests, ask topics, locked exits and NPCs that only appear later) are
-# strings: "item:<id>" (has or once had it), "sect:<id>", "skill:<id>" (knows it),
-# "kill:<npc>" and "ask:<npc>:<topic>" (set automatically), or any flag set by a topic.
+# strings: "item:<id>" (has or once had it), "has:<id>" (has it now), "sect:<id>",
+# "skill:<id>" (knows it), "kill:<npc>" and "ask:<npc>:<topic>" (set automatically), or any
+# flag set by a topic.
 # A leading "!" negates. A list of conditions means all of them.
 
 
@@ -110,12 +111,19 @@ class Grade:
 
 @dataclass
 class Topic:
-    """One answer to an ask topic; a topic may have several, the first available is used."""
+    """One answer to an ask topic; a topic may have several, the first available is used.
+    An answer may end with `replies`: what the player can say back, each answered in turn."""
     text: str
     need: list[str] = field(default_factory=list)
     sets: list[str] = field(default_factory=list)       # flags set when asked
     note: str = ""                                       # shown as a highlighted line
     gives: list[str] = field(default_factory=list)      # unique items handed over (quest rewards)
+    takes: list[str] = field(default_factory=list)      # items the player hands over (need "has:<id>")
+    exp: int = 0                                         # rewards
+    pot: int = 0
+    money: int = 0
+    label: str = ""                                      # a reply: what the player says
+    replies: list[Topic] = field(default_factory=list)
 
 
 @dataclass
@@ -146,6 +154,18 @@ class Event:
 class Step:
     text: str
     done: list[str]
+    exp: int = 0       # rewards for getting this step done
+    pot: int = 0
+    money: int = 0
+
+
+@dataclass
+class Weak:
+    """Something the player found out or did beforehand that tells once the fight with an
+    NPC begins: `text` is shown ($N the player, $n the NPC) and `apply` lays states on it."""
+    need: list[str]
+    text: str
+    apply: list[Apply] = field(default_factory=list)
 
 
 @dataclass
@@ -218,6 +238,7 @@ class NPC:
     arrive: str = ""                                  # said when it turns up where the player is
     last_words: str = ""                              # said when killed
     defeat: str = ""                                  # replaces the death line, e.g. a sparring partner yielding
+    weak: list[Weak] = field(default_factory=list)    # weak spots the player may have learned of
 
 
 @dataclass

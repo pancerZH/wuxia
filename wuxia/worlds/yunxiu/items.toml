@@ -281,7 +281,19 @@ unique = true
 [yexiao_order]
 name = "夜枭密令"
 kind = "misc"
-desc = "从挂单僧觉非身上搜出的一张薄纸，上面只有一行小字：「十五夜，护法亲上后山石室。寺中诸事，悉听觉非安排。」落款处画着一只夜枭。"
+desc = "从挂单僧觉非身上搜出的一张薄纸，上面只有两行小字：「十五夜，护法亲上后山石室。寺中诸事，悉听觉非安排。」落款处画着一只夜枭，夜枭的爪下，还点着一点小小的灯火。"
+unique = true
+
+[incense_silver]
+name = "香火银锭"
+kind = "misc"
+desc = "一锭五十两的官银，底下錾着「大觉」两个小字，是大觉寺收香火钱时熔铸的。不知怎么到了马匪手里。"
+unique = true
+
+[xiao_feather]
+name = "枭羽"
+kind = "misc"
+desc = "一根乌黑的鸟羽，羽根缠着一圈银丝。明净说，夜枭堂安插在各处的「灯」都带着这样一根，持羽的人，堂里只当是自己人。"
 unique = true
 
 [hanshan_notes]
@@ -390,4 +402,10 @@ kind = "book"
 desc = "大觉寺历代方丈相传的心法，用小楷抄在一本黄绢册子上，开篇便是「观自在菩萨，行深般若波罗蜜多时，照见五蕴皆空」。"
 skill = "zhaokong_force"
 cap = 80
+unique = true
+
+[abbot_letter]
+name = "方丈手书"
+kind = "misc"
+desc = "大觉寺方丈寂照写给临川谢家老太君的一封信，封口压着大觉寺的印。方丈说，拿着它，谢家的门总还叩得开。"
 unique = true

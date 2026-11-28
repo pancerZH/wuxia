@@ -11,7 +11,7 @@ from wuxia.engine.save import load_player, save_player
 from wuxia.ui import menus
 from wuxia.ui.app import AUTOSAVE_TICKS, WuxiaApp
 from wuxia.ui.screens import CreateScreen, MenuScreen
-from wuxia.ui.widgets import RoomView
+from wuxia.ui.widgets import LogView, RoomView
 
 from .helpers import ATTRS, WORLD
 
@@ -121,6 +121,27 @@ class UITest(unittest.IsolatedAsyncioTestCase):
             await pilot.click(button(app.screen, "学艺…"))
             await pilot.pause()
             self.assertIsNotNone(find_link(app, "screen.run('learn basic_sword 1')"))
+
+    async def test_replies_are_buttons_in_the_ask_menu(self):
+        flags = ["ch3_done", "ch4_messenger", "ch4_gate", "ch4_abbot", "ch4_lamp_a", "ch4_lamp_b"]
+        app = self.app(room="dj_gate", sect="yunxiu", flags=flags)
+        async with app.run_test(size=SIZE) as pilot:
+            await pilot.click(offset=find_link(app, "app.npc('zhike#1')"))
+            await pilot.pause()
+            await pilot.click(button(app.screen, "打听…"))
+            await pilot.pause()
+            await pilot.click(button(app.screen, "问「灯」"))
+            self.assertTrue(await until(pilot, lambda: any(
+                str(b.label) == "答「你妹妹现在在哪里？」" for b in app.screen.query(Button))))
+            await pilot.click(button(app.screen, "答「你妹妹现在在哪里？」"))
+            self.assertTrue(await until(pilot, lambda: any(
+                str(b.label) == "答「你走吧，去救你妹妹。」" for b in app.screen.query(Button))))
+            self.assertIn("梅花", str(app.screen.query_one("#menu-feedback").content))
+            await pilot.click(button(app.screen, "答「你走吧，去救你妹妹。」"))
+            # he left: the ask menu closes, and so does his own menu underneath
+            self.assertTrue(await until(pilot, lambda: not isinstance(app.screen, MenuScreen)))
+            self.assertIn("xiao_feather", app.game.player.inventory)
+            self.assertIn("再没有回头", "\n".join(str(c.content) for c in app.query_one(LogView).children))
 
     async def test_close_button_stays_visible_in_a_small_window(self):
         app = self.app(room="wuguan", exp=100000, pot=10000, money=10000)

@@ -260,14 +260,23 @@ def _player_down(g: Game) -> None:
     g.say(f"不知过了多久，你悠悠醒转，发现自己躺在「{g.room.name}」里。（经验 -{lost}）", "warn")
 
 
+def engage(g: Game, m: Mob) -> None:
+    """The fight with m begins: weak spots of m the player knows of tell from the start."""
+    g.fighting.append(m.iid)
+    for wk in m.npc.weak:
+        if g.check(wk.need):
+            notes = "".join(add_effect(g, g.player, m, ap) for ap in wk.apply)
+            g.say(fmt(g, wk.text, g.player, m) + notes, "gain")
+
+
 def on_enter(g: Game, mobs: list[Mob]) -> None:
     """Aggressive mobs attack the player on sight."""
     for m in mobs:
         if m.alive and m.npc.aggressive and m.iid not in g.fighting:
             if g.player.meditating:
                 stop_meditation(g)
-            g.fighting.append(m.iid)
             g.say(fmt(g, m.npc.greet or "$N一言不发，向$n扑了过来！", m, g.player), "combat")
+            engage(g, m)
 
 
 @command("kill", "attack", "k", "杀", "动手", "攻击", help="和某人动手")
@@ -280,8 +289,8 @@ def kill(g: Game, args: list[str]) -> None:
     if m.iid in g.fighting:
         g.say(f"你已经在和{m.name}交手了。", "warn")
         return
-    g.fighting.append(m.iid)
     g.say(f"你对着{m.name}大喝一声：「看招！」", "combat")
+    engage(g, m)
 
 
 @command("perform", "pfm", "绝招", help="施展绝招，例如「绝招」或「绝招 云岫剑法」")

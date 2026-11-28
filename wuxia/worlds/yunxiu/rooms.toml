@@ -314,8 +314,16 @@ npcs = ["teahouse_old", "chuyuan"]
 name = "黄土岗"
 area = "北道"
 desc = "一道连着一道的黄土岗子，草都长不高，风一起便尘土飞扬。岗上马蹄印杂乱，这一带的马匪就在这里出没。"
-exits = { east = "bd_teahouse" }
+exits = { east = "bd_teahouse", west = "bd_den" }
 npcs = ["mafei", "guadifeng"]
+locks = { west = { need = ["kill:guadifeng"], hidden = true } }
+
+[bd_den]   # 打倒刮地风之后，才找得到他的老窝
+name = "马匪窝"
+area = "北道"
+desc = "黄土岗背后的一孔土窑，洞口用枯草掩着。里头铺着几张破羊皮，墙角堆着抢来的鞍子、布匹和空酒坛，一股膻味。"
+exits = { east = "bd_ridge" }
+items = ["incense_silver"]
 
 [hy_gate]
 name = "黄羊集口"
@@ -367,7 +375,7 @@ npcs = ["tiaoshui"]
 [dj_gate]
 name = "大觉寺山门"
 area = "大觉山"
-desc = "红墙黄瓦的山门，门上悬着「敕建大觉禅寺」的匾额。门前两尊石狮子，一位知客僧站在门边，合十迎送往来的香客。"
+desc = "红墙黄瓦的山门，门上悬着「敕建大觉禅寺」的匾额。门前两尊石狮子，香客三三两两地进出。"
 exits = { south = "dj_steps", north = "dj_yard" }
 npcs = ["zhike"]
 locks = { north = { need = ["ch4_gate"], text = "知客僧合十拦住你：「阿弥陀佛。施主是来进香，还是另有要事？还请先说个明白。」" } }
@@ -406,7 +414,7 @@ name = "戒律院"
 area = "大觉山"
 desc = "一座清静的院落，廊下挂着一面面戒牌。院中一位老僧正看着几个武僧打熬筋骨，脸上不见一丝笑意。"
 exits = { east = "dj_hall" }
-npcs = ["jieyan"]
+npcs = ["jieyan", "mingjing_jailed"]
 
 [dj_pagoda]
 name = "塔林"

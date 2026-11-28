@@ -68,6 +68,9 @@ class WalkthroughTest(unittest.TestCase):
                 self.assertIn("zhaokong_book", p.inventory)
                 self.assertIn("hanshan_notes", p.inventory)
                 self.assertEqual(g.progress["stone_room"], 3)
+                self.assertEqual(g.progress["lamp"], 4)             # found the lamp, took him to 戒律院
+                self.assertIn("abbot_letter", p.inventory)
+                self.assertTrue(any("旧伤" in t for t in bot.texts))   # asked about the stolen wine
                 self.assertLess(bot.ticks, 16000)
 
 

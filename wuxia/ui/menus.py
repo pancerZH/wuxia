@@ -79,9 +79,14 @@ def perform_text(w: World, pf: Perform) -> str:
     return "，".join(parts)
 
 
-def npc_menu(g: Game, iid: str) -> Menu | None:
+def _here(g: Game, iid: str):
+    """The NPC behind a menu, while it is still here to talk to (it may have left)."""
     m = g.mobs.get(iid)
-    if m is None or not m.alive or m.room != g.player.room:
+    return m if m is not None and m.room == g.player.room and g.present(m) else None
+
+
+def npc_menu(g: Game, iid: str) -> Menu | None:
+    if (m := _here(g, iid)) is None:
         return None
     n = m.npc
     opts = []
@@ -101,18 +106,20 @@ def npc_menu(g: Game, iid: str) -> Menu | None:
 
 
 def ask_menu(g: Game, iid: str) -> Menu | None:
-    m = g.mobs.get(iid)
-    if m is None or not m.alive:
+    if (m := _here(g, iid)) is None:
         return None
-    opts = [Option(f"问「{topic}」", f"ask {iid} {topic}", stay=True) for topic in g.topics(m)]
+    replies = g.replies() if g.choice and g.choice[0] == iid else []
+    opts = [Option(f"答「{r.label}」", f"reply {i}", stay=True, variant="warning")
+            for i, r in enumerate(replies, 1)]
+    opts += [Option(f"问「{topic}」", f"ask {iid} {topic}", stay=True) for topic in g.topics(m)]
     if m.npc.teaches:
         opts.append(Option("学艺…", submenu=lambda: learn_menu(g, iid), variant="primary"))
-    return Menu(f"向{m.name}打听", "想打听些什么？回答会显示在下面。", opts)
+    body = f"{m.name}在等你回答。" if replies else "想打听些什么？回答会显示在下面。"
+    return Menu(f"向{m.name}打听", body, opts)
 
 
 def shop_menu(g: Game, iid: str) -> Menu | None:
-    m = g.mobs.get(iid)
-    if m is None or not m.alive:
+    if (m := _here(g, iid)) is None:
         return None
     w, p = g.world, g.player
     lines = [f"你身上有 [b]{p.money}[/b] 两银子。", "", "[b]买[/b]"]
@@ -129,8 +136,7 @@ def shop_menu(g: Game, iid: str) -> Menu | None:
 
 
 def learn_menu(g: Game, iid: str) -> Menu | None:
-    m = g.mobs.get(iid)
-    if m is None or not m.alive:
+    if (m := _here(g, iid)) is None:
         return None
     w, p = g.world, g.player
     head = f"潜能 [b]{p.pot}[/b]　精神 [b]{p.jing}/{p.max_jing}[/b]　银两 [b]{p.money}[/b]"
