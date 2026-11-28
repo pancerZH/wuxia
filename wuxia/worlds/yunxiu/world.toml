@@ -97,15 +97,25 @@ steps = [
 [[quests]]
 id = "yunxiu_past"
 title = "云岫旧事"
-exp = 4200
-pot = 1300
-money = 350
+exp = 1700
+pot = 550
+money = 150
 start = ["sect:yunxiu"]
 steps = [
   { text = "向师父顾远山打听「云岫令」被夺一事。", done = ["ch2_start"] },
   { text = "回虎头寨，到聚义厅后堂搜一搜。", done = ["item:yexiao_letter"] },
   { text = "把找到的密信拿给师父过目（向师父打听「密信」）。", done = ["ch2_letter"] },
   { text = "去青石镇口东边的破庙，查探夜枭堂的眼线。", done = ["kill:yexiao_spy"] },
+]
+
+[[quests]]
+id = "back_hill"
+title = "后山之变"
+exp = 2500
+pot = 750
+money = 200
+start = ["kill:yexiao_spy"]
+steps = [
   { text = "夜枭堂的人上了云岫后山！从练剑坪往西，经松涛谷赶去洗心崖。", done = ["kill:guimian"] },
   { text = "进听松洞，参悟祖师刻在石壁上的「无心出岫剑」。", done = ["skill:wuxin_sword"] },
   { text = "把夜枭令交给师父，禀报后山之事（向师父打听「夜枭堂」）。", done = ["ch2_done"] },

@@ -34,7 +34,7 @@ class WalkthroughTest(unittest.TestCase):
                 self.assertTrue(g.met("ch3_ferry"))
                 self.assertGreater(p.skills["wuxin_sword"], 0)
                 self.assertEqual(p.enabled["force"], "zhihuan")
-                self.assertEqual(g.progress, {"join": 3, "yunxiu_past": 7, "road_ahead": 1})
+                self.assertEqual(g.progress, {"join": 3, "yunxiu_past": 4, "back_hill": 3, "road_ahead": 1})
                 self.assertIn("鬼面", "".join(bot.texts))
 
     def test_chapter_three_can_be_finished(self):
