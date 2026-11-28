@@ -52,7 +52,9 @@ class Game:
             for nid in room.npcs:
                 seen[nid] += 1
                 iid = f"{nid}#{seen[nid]}"
-                self.mobs[iid] = spawn(world, nid, iid, room.id)
+                self.mobs[iid] = m = spawn(world, nid, iid, room.id)
+                if self.rng.random() >= m.npc.chance:      # not around yet: try again later
+                    m.alive, m.respawn_in = False, m.npc.respawn
         for iid in player.inventory:        # saves from before unique items were tracked
             if world.items[iid].unique and iid not in player.obtained:
                 player.obtained.append(iid)
@@ -101,7 +103,10 @@ class Game:
             if not m.alive and not m.npc.once:
                 m.respawn_in -= 1
                 if m.respawn_in <= 0:
-                    self._respawn(m)
+                    if self.rng.random() < m.npc.chance:
+                        self._respawn(m)
+                    else:
+                        m.respawn_in = m.npc.respawn
             elif m.iid not in self.fighting:
                 m.hp, m.neili, m.stun = m.max_hp, m.max_neili, 0
                 combat.clear_effects(m)
@@ -307,8 +312,9 @@ class Game:
     def _respawn(self, m: Mob) -> None:
         fresh = spawn(self.world, m.npc.id, m.iid, m.room)
         self.mobs[m.iid] = fresh
-        if fresh.room == self.player.room:
-            self.say(f"{fresh.name}走了过来。", "dim")
+        if fresh.room == self.player.room and self.present(fresh):
+            self.say(combat.fmt(self, fresh.npc.arrive, fresh, self.player) if fresh.npc.arrive
+                     else f"{fresh.name}走了过来。", "dim")
             combat.on_enter(self, [fresh])
 
 

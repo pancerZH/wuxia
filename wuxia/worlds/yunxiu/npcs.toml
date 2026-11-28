@@ -533,7 +533,30 @@ exp = 170
 pot = 60
 money = 50
 respawn = 40
-loot = [{ item = "changfeng_manual", chance = 0.05 }, { item = "fat_purse", chance = 0.2 }]
+loot = [{ item = "changfeng_manual", chance = 0.05 }, { item = "fat_purse", chance = 0.25 }]
+
+[shuifei_chief]
+name = "过江鳄"
+title = "水匪头目"
+desc = "一条铁塔似的大汉，满脸横肉，胸口刺着一条张嘴的鳄鱼，正蹲在破船头上啃一只鸡腿，一双三角眼斜斜地打量着你。"
+chance = 0.3
+respawn = 60
+arrive = "芦苇丛里一阵哗啦乱响，一条破船靠了岸，$N提着雁翎刀跳了下来，骂骂咧咧地道：「哪个不长眼的，又来搅老子的买卖？」"
+attrs = { str = 32, con = 30, dex = 26, int = 12 }
+hp = 1400
+neili = 400
+weapon = "yanling_blade"
+skills = { basic_blade = 70, changfeng_blade = 66, basic_dodge = 60, basic_parry = 60, basic_force = 50 }
+enabled = { blade = "changfeng_blade", parry = "changfeng_blade" }
+can_fight = true
+talk = ["（把鸡骨头往江里一吐）看什么看？这片芦苇荡，老子说了算。",
+        "剑宫那帮人管天管地，管不到水上来。"]
+last_words = "$N捂着肚子瘫在船头，喘着粗气道：「好……好汉饶命，船舱里的东西，你都拿去……」"
+exp = 600
+pot = 200
+money = 200
+loot = [{ item = "fat_purse", chance = 0.6 }, { item = "zijin_dan", chance = 0.3 },
+        { item = "changfeng_manual", chance = 0.2 }, { item = "wuxi_armor", chance = 0.08 }]
 
 [yexiao_captain]
 name = "黑船舵主"

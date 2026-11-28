@@ -151,6 +151,8 @@ def check_world(w: World) -> list[str]:
             need(ATTRS, a, f"item {i.id}", "attribute")
     for n in w.npcs.values():
         where = f"npc {n.id}"
+        if not 0 < n.chance <= 1:
+            p.append(f"{where}: chance must be in (0, 1]")
         for sid in list(n.skills) + n.teaches:
             need(w.skills, sid, where, "skill")
         for t, sid in n.enabled.items():

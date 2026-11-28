@@ -247,6 +247,13 @@ kind = "misc"
 desc = "一只油腻腻的布钱袋，鼓鼓囊囊的，掂在手里沉甸甸，不知是从哪条过路船上抢来的。"
 money = 200
 
+[wuxi_armor]
+name = "乌犀软甲"
+kind = "armor"
+desc = "用乌犀皮鞣制的软甲，乌沉沉的毫不起眼，却比铁甲还韧，刀砍上去只滑开一道浅痕。不知过江鳄是从哪条官船上抢来的。"
+defense = 15
+value = 1000
+
 [zijin_dan]
 name = "紫金丹"
 kind = "drug"

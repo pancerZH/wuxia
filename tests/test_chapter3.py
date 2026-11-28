@@ -1,5 +1,6 @@
 """Chapter 3 「天枢剑宫」: the boat to 江陵, the sword palace's trial, quest rewards, sparring."""
 
+import random
 import unittest
 
 from wuxia.engine import combat
@@ -157,7 +158,37 @@ class ShopAndSparringTest(unittest.TestCase):
     def test_river_bandits_carry_80_to_100_silver_on_average(self):
         bandit = WORLD.npcs["shuifei"]
         purse = dict(bandit.loot)["fat_purse"]
-        self.assertTrue(80 <= bandit.money + purse * WORLD.items["fat_purse"].money <= 100)
+        silver = (bandit.money // 2 + bandit.money) / 2          # what is found on them is random
+        self.assertTrue(80 <= silver + purse * WORLD.items["fat_purse"].money <= 100)
+
+    def test_the_bandit_chief_turns_up_only_now_and_then(self):
+        class Unlucky(random.Random):
+            def random(self):
+                return 0.99
+        g = ch3_game(room="reeds")
+        g.rng = Unlucky()
+        chief = next(m for m in g.mobs.values() if m.npc.id == "shuifei_chief")
+        chief.alive, chief.respawn_in = False, 1
+        g.fighting = []
+        g.tick()
+        self.assertFalse(chief.alive)                           # not this time: try again later
+        self.assertEqual(chief.respawn_in, chief.npc.respawn)
+        g.rng = Lucky()
+        chief.respawn_in = 1
+        out = texts(g.tick())
+        chief = next(m for m in g.mobs.values() if m.npc.id == "shuifei_chief")
+        self.assertTrue(chief.alive)
+        self.assertIn("过江鳄提着雁翎刀跳了下来", out)
+        self.assertNotIn(chief.iid, g.fighting)                 # he waits for the player to start it
+        g.do(f"kill {chief.iid}")
+        chief.hp = 1
+        for _ in range(20):
+            if not g.fighting:
+                break
+            g.tick()
+        here = g.ground.get("reeds", {})
+        self.assertTrue({"fat_purse", "zijin_dan", "wuxi_armor"} <= set(here))
+        self.assertGreater(WORLD.items["wuxi_armor"].defense, WORLD.items["chain_armor"].defense)
 
     def test_opening_purses(self):
         g = ch3_game(money=0, inventory={"fat_purse": 3})

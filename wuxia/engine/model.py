@@ -214,6 +214,8 @@ class NPC:
     respawn: int = 30                                 # ticks
     need: list[str] = field(default_factory=list)     # only present while these hold
     once: bool = False                                # never comes back after being killed
+    chance: float = 1.0                               # odds of turning up each time it could (at start, on respawn)
+    arrive: str = ""                                  # said when it turns up where the player is
     last_words: str = ""                              # said when killed
     defeat: str = ""                                  # replaces the death line, e.g. a sparring partner yielding
 

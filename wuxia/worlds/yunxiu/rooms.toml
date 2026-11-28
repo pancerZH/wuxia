@@ -278,7 +278,7 @@ name = "芦苇荡"
 area = "江陵"
 desc = "一人多高的芦苇密密匝匝，风一吹便哗哗作响，看不清三步之外。近来常有水匪在这里出没。芦苇深处，隐约停着一条漆黑的大船。"
 exits = { west = "jl_bank", east = "black_ship" }
-npcs = ["shuifei"]
+npcs = ["shuifei", "shuifei_chief"]
 locks = { east = { need = ["ch3_ship"], text = "芦苇太密，水道又曲折，你找不到通往那条大船的路。" } }
 
 [black_ship]
