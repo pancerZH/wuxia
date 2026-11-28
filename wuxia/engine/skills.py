@@ -8,7 +8,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from .commands import command, split_count
-from .text import speech
+from .text import said, speech
 from .model import Actor, Player, Skill, World
 
 if TYPE_CHECKING:
@@ -209,6 +209,9 @@ def learn(g: Game, args: list[str]) -> None:
         g.say(f"这里没有人能教你「{skill.name}」。", "warn")
         return
     t = teachers[0]
+    if not g.check(t.npc.teach_need):
+        g.say(said(t.name, t.npc.verb, t.npc.refuse_text or "这门功夫，眼下还不能教你。"), "say")
+        return
     if t.npc.sect and p.sect != t.npc.sect:
         g.say(f"{t.name}摇头道：「你并非本门弟子，本门功夫不能外传。」", "say")
         return

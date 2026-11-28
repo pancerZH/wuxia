@@ -479,3 +479,90 @@ moves = [
   { name = "客船", text = "$N长剑一荡，一招「客船」，剑光如船行水上，横削$n的$l", power = 50 },
 ]
 perform = { name = "霜满天", text = "$N长啸一声，一招「霜满天」，漫天剑光如寒霜洒落！", cost = 80, cooldown = 5, hits = 3, mult = 1.2, apply = [{ effect = "frost", stacks = 2 }] }
+
+# 临川谢家（第五章）：诗礼世家，外功全用掌，名字取谢家先人的诗文。
+# 三流的春草掌随处可得，二流的余霞掌、东山心法要谢家点头才传，一流的堂前燕锁在祠堂里。
+
+[chuncao_palm]
+name = "春草掌"
+grade = 1
+types = ["unarmed", "parry"]
+desc = "谢家子弟入门的掌法，取谢灵运「池塘生春草，园柳变鸣禽」之意。掌势舒展，像春草一夜之间铺满池塘。"
+parry_text = "$N掌心一翻，像拂开一丛春草，把来势轻轻拨到一旁"
+moves = [
+  { name = "池塘春草", text = "$N掌势舒展，一招「池塘春草」，掌风贴地卷向$n的$l", power = 26 },
+  { name = "园柳鸣禽", text = "$N双掌一抖，一招「园柳鸣禽」，掌影如柳条拂动，扫向$n的$l", power = 28 },
+  { name = "初景革风", text = "$N侧身进步，一招「初景革风」，一掌推向$n的$l", power = 30 },
+  { name = "新阳改阴", text = "$N掌力由阴转阳，一招「新阳改阴」，重重按向$n的$l", power = 32 },
+]
+perform = { name = "春草生", text = "$N双掌连环拍出，一式「春草生」，掌影层层叠叠，如春草蔓生，裹住了$n！", cost = 45, cooldown = 5, hits = 2, mult = 1.2 }
+stages = [
+  { level = 30, name = "池塘", desc = "掌势绵密，常能打中要害。", traits = { crit = 0.07 } },
+]
+
+[yuxia_palm]
+name = "余霞掌"
+grade = 2
+types = ["unarmed", "parry"]
+desc = "谢家的看家掌法，取谢朓「余霞散成绮，澄江静如练」之意。出掌时掌影如晚霞散开，收掌时又静如一江秋水。"
+parry_text = "$N掌势一收，静如澄江，来势落在掌上，竟像落进了水里"
+moves = [
+  { name = "余霞散绮", text = "$N双掌一分，一招「余霞散绮」，掌影如晚霞铺开，罩向$n的$l", power = 40 },
+  { name = "澄江如练", text = "$N掌势一沉，一招「澄江如练」，一道掌力平平推向$n的$l", power = 42 },
+  { name = "喧鸟覆洲", text = "$N掌影纷飞，一招「喧鸟覆洲」，如群鸟扑落，拍向$n的$l", power = 44 },
+  { name = "杂英满甸", text = "$N掌力四散，一招「杂英满甸」，满天掌影如落英缤纷，罩住$n的$l", power = 48 },
+]
+perform = { name = "余霞成绮", text = "$N掌势陡然一变，一式「余霞成绮」，掌影如满天晚霞，一层层压向$n！", cost = 70, cooldown = 6, hits = 2, mult = 1.4, apply = [{ effect = "flaw", stacks = 2 }] }
+stages = [
+  { level = 20, name = "散绮", desc = "掌影散开，虚实难辨。", traits = { evade = 0.05 } },
+  { level = 40, name = "如练", desc = "掌力凝练，招招势沉。", traits = { power = 0.1 } },
+  { level = 60, name = "芳甸", desc = "掌势如落英满地，中掌的人门户大开。", traits = { guard = 0.04 }, on_hit = [{ effect = "flaw", chance = 0.3 }] },
+]
+
+[dongshan_force]
+name = "东山心法"
+grade = 2
+types = ["force"]
+desc = "谢家的根基心法。取谢安高卧东山、临危不乱、东山再起之意，讲究内息从容，越是危急，越是绵长。"
+growth = { hp = 9, neili = 15 }
+perform = { name = "东山高卧", text = "$N缓缓吐纳，一式「东山高卧」，神色从容如在山中闲坐，伤势竟一点点平复下去。", cost = 40, cooldown = 7, heal_pct = 18, neili_pct = 10 }
+stages = [
+  { level = 20, name = "高卧", desc = "内息从容，护体真气自生。", traits = { absorb = 0.15 } },
+  { level = 40, name = "围棋", desc = "大敌当前，仍如对弈一般镇定。", traits = { guard = 0.06 } },
+  { level = 60, name = "再起", desc = "根基深厚，每场战斗一次，气血将尽时内息自起。", traits = { hp_bonus = 12, revive = 0.2 } },
+]
+
+[tangqianyan_palm]
+name = "堂前燕"
+grade = 3
+types = ["unarmed", "parry"]
+desc = "谢家锁在祠堂里的绝学，只传家主。取刘禹锡《乌衣巷》「旧时王谢堂前燕，飞入寻常百姓家」之意：掌如燕子穿堂，来去无迹，轻轻一点，劲力却直透筋骨。"
+parry_text = "$N身形一旋，如燕子掠过檐下，掌缘轻轻一带，来势便偏了出去"
+traits = { power = 0.1 }
+moves = [
+  { name = "朱雀桥边", text = "$N掌势轻灵，一招「朱雀桥边」，掌影如燕子掠水，点向$n的$l", power = 54 },
+  { name = "乌衣巷口", text = "$N身形一斜，一招「乌衣巷口」，掌缘如燕翅斜斜切向$n的$l", power = 58 },
+  { name = "夕阳斜照", text = "$N双掌一错，一招「夕阳斜照」，掌力如斜阳一般铺满了$n的$l", power = 60 },
+  { name = "旧时王谢", text = "$N掌势一沉，一招「旧时王谢」，掌力厚重如老宅门庭，压向$n的$l", power = 64 },
+  { name = "堂前燕归", text = "$N身随掌走，一招「堂前燕归」，一掌如归燕穿堂，直取$n的$l", power = 68 },
+]
+perform = { name = "飞入寻常", text = "$N清啸一声，一式「飞入寻常」，身形化作数道燕影，掌力从四面八方落向$n！", cost = 90, cooldown = 6, hits = 4, mult = 1.1, apply = [{ effect = "flaw", stacks = 1 }] }
+stages = [
+  { level = 20, name = "乌衣", desc = "掌如燕翅，专找要害。", traits = { crit = 0.1 } },
+  { level = 40, name = "王谢", desc = "掌力厚重，招招势大力沉。", traits = { power = 0.12 } },
+  { level = 60, name = "寻常", desc = "身如燕影，进退无迹，中掌的人门户大开。", traits = { evade = 0.06 }, on_hit = [{ effect = "flaw", chance = 0.3 }] },
+]
+
+# 夜枭堂堂主的独门身法，仍取《枫桥夜泊》：夜里泊船，无声无息。
+
+[yebo_step]
+name = "夜泊身法"
+grade = 3
+types = ["dodge"]
+desc = "夜枭堂堂主「夜泊先生」的独门身法，取《枫桥夜泊》诗题之意：如夜里泊岸的船，来去悄无声息，叫人听不见、看不清。"
+dodge_text = "$N身形一晃，像夜里泊岸的船一样悄无声息地滑开了。"
+stages = [
+  { level = 20, name = "无声", desc = "脚下不带一点声响，叫人难以捉摸。", traits = { evade = 0.07 } },
+  { level = 40, name = "渔火明灭", desc = "身形忽明忽暗，如江上渔火。", traits = { evade = 0.07 } },
+  { level = 60, name = "夜半客船", desc = "来去无迹，挨了招也卸去几分力道。", traits = { evade = 0.07, guard = 0.06 } },
+]

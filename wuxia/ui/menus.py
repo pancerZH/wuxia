@@ -96,7 +96,7 @@ def npc_menu(g: Game, iid: str) -> Menu | None:
         opts.append(Option("打听…", submenu=lambda: ask_menu(g, iid)))
     if n.sells:
         opts.append(Option("买卖…", submenu=lambda: shop_menu(g, iid)))
-    if n.teaches:
+    if n.teaches and g.check(n.teach_need):
         opts.append(Option("学艺…", submenu=lambda: learn_menu(g, iid)))
     if n.master and g.player.sect != n.sect:
         opts.append(Option("拜师", f"apprentice {iid}", variant="primary"))
@@ -112,7 +112,7 @@ def ask_menu(g: Game, iid: str) -> Menu | None:
     opts = [Option(f"答「{r.label}」", f"reply {i}", stay=True, variant="warning")
             for i, r in enumerate(replies, 1)]
     opts += [Option(f"问「{topic}」", f"ask {iid} {topic}", stay=True) for topic in g.topics(m)]
-    if m.npc.teaches:
+    if m.npc.teaches and g.check(m.npc.teach_need):
         opts.append(Option("学艺…", submenu=lambda: learn_menu(g, iid), variant="primary"))
     body = f"{m.name}在等你回答。" if replies else "想打听些什么？回答会显示在下面。"
     return Menu(f"向{m.name}打听", body, opts)

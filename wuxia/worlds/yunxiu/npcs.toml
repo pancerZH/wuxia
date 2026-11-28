@@ -303,6 +303,19 @@ text = "祖师的武功，你要用心体会：云无心以出岫，鸟倦飞而
 need = ["sect:yunxiu"]
 text = "本派是小门派，比不得那些名门大派神功秘籍不计其数。可祖师留下了两门武功，刻在后山听松洞的石壁上：一门「无心出岫剑」，一门「倦飞知还诀」。历来只传掌门和对本派有大功之人。"
 
+[[master.ask."谢家"]]
+need = ["kill:yebo"]
+text = "（听你说完，望着窗外的云，许久没有说话）……他还记得我。也好。"
+
+[[master.ask."谢家"]]
+need = ["item:old_tassel"]
+text = "剑穗你收好。若在临川打听到守真的下落，替为师还给他。"
+
+[[master.ask."谢家"]]
+need = ["ch4_done"]
+gives = ["old_tassel"]
+text = "（沉默了很久）……三十年前，为师还是个穷小子，在临川码头扛包。谢家的大公子谢守真看我可怜，夜里偷偷教了我几手谢家的掌法。为师后来能拜进云岫门下，全凭那几手功夫打底。这事叫他父亲知道了，说谢家的功夫不出谢门，把他赶出了家门。他走那天对我说：「旧时王谢堂前燕，飞入寻常百姓家。功夫锁在祠堂里，和死了有什么分别？」那些年，我们说过好多话，说天下的武功，说我要去拜的云岫山……此后三十年，为师再没见过他。（从剑柄上解下一条旧剑穗）这是他当年送我的。你去临川，若打听到他的下落，替为师还给他，就说……顾远山这些年，没有一天忘了。"
+
 [[master.ask."江湖"]]
 need = ["ch4_done"]
 text = "大觉寺的方丈托人捎了信来，说你救了他一命。为师在这山上教了你几年剑，如今倒要听别人来夸你了。临川谢家……谢家的人，为师年轻时打过一回交道，你去之前，记得先来问我。"
@@ -1252,3 +1265,588 @@ apply = [{ effect = "old_wound", stacks = 2 }]
 need = ["ch4_healed"]
 text = "石室外一声清啸，楚原提剑抢了进来：「云岫的朋友，我来助你！」一剑直刺$n左肋。$n侧身避过，肋下还是多了一道血口，反手一掌把楚原震出了石室。"
 apply = [{ effect = "old_wound", stacks = 2 }]
+
+# 第五章：临川谢家
+# 两条路：带着方丈手书（item:abbot_letter）是正道，带着枭羽（item:xiao_feather）是夜枭。
+
+[chaboshi]
+name = "茶博士"
+desc = "一个精瘦的中年人，提着一把长嘴铜壶，隔着三尺远往碗里冲水，一滴不洒。"
+talk = [
+  "客官，雨前龙井还是明前碧螺春？",
+  "临川别的没有，就是读书人多，听雨楼一天能听三回诗会。",
+]
+
+[chaboshi.ask]
+"谢家" = "谢家？那是临川头一号的门第，诗礼传家几百年了。谢家的武功从不外传，府里的人也极少在江湖上走动。如今当家的是家主谢守礼，上头还有一位老太君。过几日就是谢家祭祖的梅花宴，城里都在说这件事。"
+"梅花宴" = "谢家每年梅花开的时候祭一回祖，开祠堂、摆家宴，叫梅花宴。外人是进不去的，听说连祠堂的门，都要两把钥匙一起才开得了。"
+"画舫" = "（压低了声音）玉带河上那条挂竹帘的画舫？船主是个女人，叫什么「霜满天」，来了大半年了，从不见她上岸，夜里倒常有生面孔上船……客官，喝茶，喝茶。"
+"大公子" = "谢家原先还有一位大公子，叫谢守真，是老太君的头生儿子。三十年前不知犯了什么家规，被老太爷赶了出去，从此再没人见过。谢家的人，自己是绝口不提的。"
+"二爷" = "谢家二爷谢守义？人倒是豪爽，就是好赌，听说在城南的赌坊里欠了不少。谢家城外那座田庄，就归他管。"
+
+[xie_xu]
+name = "谢絮"
+title = "谢家孙女"
+desc = "一个十六七岁的姑娘，穿着男装，手里摇着一把折扇，眉眼却藏不住。正和邻桌的书生争一句诗的平仄。"
+talk = [
+  "（谢絮压低了声音）嘘——别告诉我爹我在这儿。",
+  "爷爷那辈人说，谢家的功夫不出谢门。可功夫锁在家里，有什么意思？",
+]
+
+# 接诗：谢絮念一句谢家先人的诗，你接下一句，接上三句送一本掌谱。
+
+[[xie_xu.ask."接诗"]]
+need = ["ch5_poem3"]
+text = "你接得好！那本春草掌谱，你可别说是我给的。"
+
+[[xie_xu.ask."接诗"]]
+need = ["ch5_poem2"]
+text = "最后一句，是我们谢家一位姑娘说的。叔祖问：「白雪纷纷何所似？」——"
+
+[[xie_xu.ask."接诗".replies]]
+label = "撒盐空中差可拟。"
+text = "（谢絮扑哧一笑）那是她哥哥说的，被人笑了几百年啦。再想想？"
+
+[[xie_xu.ask."接诗".replies]]
+label = "未若柳絮因风起。"
+sets = ["ch5_poem3"]
+gives = ["chuncao_manual"]
+text = "（谢絮一拍折扇）对了！我的名字就是从这一句来的。……喏，这本春草掌谱是我偷偷抄的，谢家子弟入门都练这个，送你了。可别说是我给的。"
+
+[[xie_xu.ask."接诗".replies]]
+label = "千树万树梨花开。"
+text = "那是岑参，又不是谢家人！"
+
+[[xie_xu.ask."接诗"]]
+need = ["ch5_poem1"]
+text = "第二句，是一位叫谢朓的先祖写的：「余霞散成绮」——"
+
+[[xie_xu.ask."接诗".replies]]
+label = "长河落日圆。"
+text = "那是王维，不是谢家人。再想想？"
+
+[[xie_xu.ask."接诗".replies]]
+label = "明月松间照。"
+text = "（谢絮直摇头）也是王维。我们谢家的诗，你一句都没读过？"
+
+[[xie_xu.ask."接诗".replies]]
+label = "澄江静如练。"
+sets = ["ch5_poem2"]
+text = "好！澄江静如练，就是这一句。再来——"
+
+[[xie_xu.ask."接诗"]]
+text = "（谢絮眼睛一亮）你也会作诗？我念一句，你接一句，接得上三句，我送你一样好东西。第一句：「池塘生春草」——"
+
+[[xie_xu.ask."接诗".replies]]
+label = "春水碧于天。"
+text = "那是韦庄写江南的，好是好，可不是这一句。"
+
+[[xie_xu.ask."接诗".replies]]
+label = "园柳变鸣禽。"
+sets = ["ch5_poem1"]
+text = "对啦！谢灵运的「池塘生春草，园柳变鸣禽」。再来——"
+
+[[xie_xu.ask."接诗".replies]]
+label = "空梁落燕泥。"
+text = "那是薛道衡，不是谢家人。再想想？"
+
+[lc_doctor]
+name = "保和堂掌柜"
+desc = "一个慈眉善目的老掌柜，戴着一副玳瑁眼镜，算盘打得飞快。"
+sells = ["jinchuang", "huiqi", "zijin_dan"]
+talk = ["受了伤就在后堂躺着，药钱回头再算。"]
+
+[lc_smith]
+name = "铁器铺掌柜"
+desc = "一个瘦高个儿的掌柜，穿着长衫，说话慢条斯理，倒像个账房先生。"
+sells = ["qiushui_sword", "qinglin_armor"]
+talk = ["江南的铁，比不上北边的硬，可打得细。", "那副青鳞甲，挡得住刀，也挡得住掌力。"]
+
+[shaopo]
+name = "摇船婆子"
+desc = "一个干瘦的老婆子，蹲在船头抽水烟，一双眼睛半睁半闭，却把岸上来往的人看得清清楚楚。"
+talk = ["（吐出一口烟）看什么看？", "这河上的船，各有各的主。"]
+
+[[shaopo.ask."枭羽"]]
+need = ["ch5_boat"]
+text = "舵主在舱里，上去吧。"
+
+[[shaopo.ask."枭羽"]]
+need = ["has:xiao_feather"]
+sets = ["ch5_boat"]
+text = "（瞥见你手里的枭羽，烟杆在船帮上磕了磕）……上船吧，舵主在舱里。"
+
+[shaopo.ask]
+"画舫" = "（眯起眼）那是私家的船，不载客。"
+
+[smt_boat]
+name = "霜满天"
+title = "夜枭堂临川舵主"
+desc = "一个三十来岁的女子，一身素白，鬓边别着一朵霜白的绒花，正低头调着琴弦。她的手指又细又长，指甲修得尖尖的。"
+need = ["!ch5_feast"]
+talk = [
+  "（霜满天拨了一下琴弦，没有理你。）",
+  { need = ["ch5_owl_accepted"], text = "灯要亮，也要藏得住。" },
+]
+
+[[smt_boat.ask."枭羽"]]
+need = ["ch5_owl_accepted"]
+text = "去田庄吧，庄头那边亮出枭羽就行。"
+
+[[smt_boat.ask."枭羽"]]
+need = ["has:xiao_feather"]
+sets = ["ch5_owl_accepted", "ch5_barn_open"]
+text = "（停下琴，上上下下打量你）明净那小和尚的枭羽……他人呢？……罢了，堂里不问来路，只问能不能用。临川正缺一盏灯：城外谢家田庄的粮仓里关着个丫头，那是拴住一个人的绳子，你去替堂里看着她。庄头那边，亮出枭羽就行。（又拨了一下琴弦）堂里的规矩，灯每立一功，就能从经箱里抄一部秘籍。好好干。"
+
+[[smt_boat.ask."口信"]]
+need = ["ch5_owl_task"]
+text = "从梅园后巷的角门进去。口信只有一句：「钟声到时，燕归旧堂。」带到了，回来复命。"
+
+[[smt_boat.ask."口信"]]
+need = ["ch5_guard"]
+sets = ["ch5_owl_task"]
+text = "梅花宴前，堂主要给「梅花」捎一句话。你从梅园后巷的角门进谢府，角门今夜给你留着。口信只有一句：「钟声到时，燕归旧堂。」带到了，回来复命。"
+
+[[smt_boat.ask."复命"]]
+need = ["ch5_owl_msg"]
+sets = ["ch5_feast"]
+gives = ["tangqian_book"]
+text = "（听你说完，嘴角慢慢弯了起来）梅花答应了。……三十年，总算等到这一天。堂里说话算话：这部《堂前燕》，是堂主凭记忆默下来的谢家绝学，你拿去练吧。（她站起身，把琴收进匣子）梅花宴那夜，到谢家祠堂来。"
+
+[[smt_boat.ask."复命"]]
+need = ["ch5_owl_accepted"]
+text = "事情办完了，再来复命。"
+
+[[smt_boat.ask."堂主"]]
+need = ["ch5_owl_accepted"]
+text = "堂主？你一盏小灯，还见不着他。等梅花宴那夜吧。"
+
+[[smt_boat.ask."梅花"]]
+need = ["ch5_owl_accepted"]
+text = "梅花是谁，不是你该问的。"
+
+[zhuangtou]
+name = "庄头"
+desc = "一个矮胖的中年人，穿着绸衫，手里攥着一串钥匙，眼珠子骨碌碌乱转。"
+talk = [
+  "今年的租子，可一粒都不能少！",
+  { need = ["ch5_guard"], text = "（点头哈腰）爷，那丫头好着呢，一口饭没少给。" },
+]
+
+[[zhuangtou.ask."枭羽"]]
+need = ["ch5_guard"]
+text = "粮仓的钥匙给您了，爷。"
+
+[[zhuangtou.ask."枭羽"]]
+need = ["has:xiao_feather", "ch5_owl_accepted"]
+sets = ["ch5_guard"]
+text = "（看见枭羽，脸色一变，随即堆出满脸的笑）原来是堂里的爷！粮仓的钥匙在这儿，那丫头就交给您了。"
+
+[[zhuangtou.ask."粮仓"]]
+need = ["ch5_barn_open", "item:abbot_letter"]
+text = "（擦着汗）二爷的条子？……这、这……那几个客商说是来收粮的，小的哪知道他们……您请，您请。"
+
+[[zhuangtou.ask."粮仓"]]
+text = "粮仓？里头堆的都是谷子，有什么好看的。"
+
+[barn_guard]
+name = "看守"
+title = "夜枭堂看守"
+desc = "一个精壮的汉子，袖口绣着一只夜枭，正靠在谷堆上剔牙。"
+need = ["!item:xiao_feather"]
+once = true
+attrs = { str = 34, con = 32, dex = 34, int = 16 }
+hp = 1400
+neili = 400
+skills = { basic_unarmed = 85, wuti_hand = 75, basic_dodge = 75, basic_parry = 75, basic_force = 75 }
+enabled = { unarmed = "wuti_hand" }
+can_fight = true
+aggressive = true
+greet = "$N从谷堆后面跳了出来：「什么人？敢管夜枭堂的闲事！」"
+exp = 700
+pot = 220
+money = 120
+
+[barn_chief]
+name = "看守头目"
+title = "夜枭堂看守"
+desc = "一个满脸横肉的汉子，腰里别着一串钥匙，袖口的夜枭用金线绣成。"
+need = ["!item:xiao_feather"]
+once = true
+attrs = { str = 36, con = 34, dex = 34, int = 18 }
+hp = 1800
+neili = 500
+skills = { basic_unarmed = 90, wuti_hand = 80, basic_dodge = 80, basic_parry = 80, basic_force = 80 }
+enabled = { unarmed = "wuti_hand" }
+can_fight = true
+aggressive = true
+greet = "$N把钥匙往腰里一塞，捏着指节咯咯作响：「来得好，堂里正缺一个出气的！」"
+last_words = "$N倒在谷堆上，一封信从怀里滑了出来。"
+exp = 1000
+pot = 300
+money = 200
+loot = [{ item = "plum_letter", chance = 1.0 }]
+
+[azhi]
+name = "阿芷"
+desc = "一个十五六岁的姑娘，抱着膝盖缩在栅栏里，衣裳上沾着谷糠，一双眼睛却很亮。右手腕上有一颗小小的红痣。"
+need = ["!ch5_azhi_free"]
+talk = ["（阿芷警惕地看着你，不说话。）"]
+
+[[azhi.ask."明净"]]
+need = ["item:xiao_feather", "ch5_mingjing"]
+sets = ["ch5_azhi_free"]
+text = "（阿芷猛地站了起来）哥哥？哥哥就在外面？……（她跟着你出了粮仓。官道上，明净远远看见她，扔下包袱就跑了过来，兄妹俩抱在一起，哭得说不出话。）"
+
+[[azhi.ask."明净"]]
+need = ["item:xiao_feather"]
+text = "（往后缩了缩）你也是夜枭堂的人……你认得我哥哥？他在哪儿？他还活着吗？"
+
+[[azhi.ask."明净"]]
+need = ["kill:barn_chief"]
+sets = ["ch5_azhi_free"]
+text = "（阿芷怔了半天，眼泪一下子涌了出来）……哥哥还活着？他在大觉寺的戒律院？……我、我这就去找他！（她朝你磕了个头，跑出了粮仓。）"
+
+[[azhi.ask."明净"]]
+text = "（阿芷摇摇头，不说话。）"
+
+[mingjing_lc]
+name = "明净"
+title = "还了俗的知客僧"
+desc = "一个穿着粗布短衫的年轻人，头上已经冒出一层青茬，背着个包袱在官道边张望。"
+need = ["item:xiao_feather", "!ch5_azhi_free"]
+talk = ["（明净看见你，愣了一下，随即红了眼圈）施主……你也来了临川。"]
+
+[[mingjing_lc.ask."阿芷"]]
+sets = ["ch5_mingjing"]
+text = "我找了她三天了。听说城外谢家田庄的粮仓里关着个姑娘……可田庄四周都是夜枭堂的人，我一个人进不去。施主，你若能见着她，告诉她，哥哥就在官道上等她。"
+
+# 谢府
+
+[menfang]
+name = "门房"
+desc = "一个干瘪的老头，坐在条凳上打盹，一双手却拢在袖子里，看着倒像练过功夫。"
+talk = [
+  { need = ["!ch5_guest"], text = "谢府不见外客。" },
+  { need = ["ch5_guest"], text = "（欠了欠身）客人请。" },
+]
+
+[[menfang.ask."拜帖"]]
+need = ["ch5_guest"]
+text = "客人请进。大觉寺的两位师父也住在东跨院，说是寂照方丈派来照应的。"
+
+[[menfang.ask."拜帖"]]
+need = ["has:abbot_letter"]
+takes = ["abbot_letter"]
+sets = ["ch5_guest"]
+text = "（接过信，看见封口的大觉寺印，眼睛睁开了）……寂照大师的信？请客人稍候。（他进去了好一会儿，才又出来）老太君请客人进去。大觉寺的两位师父昨日也到了，说是寂照方丈派来照应的。"
+
+[[menfang.ask."拜帖"]]
+text = "（眼皮也不抬）谢府不收拜帖。"
+
+[taijun]
+name = "老太君"
+title = "谢家老太君"
+desc = "一位满头银发的老妇人，坐在藤椅里捻着佛珠，眉目慈和，看人的时候却很专注，像是在人脸上找什么。"
+talk = [
+  { need = ["!ch5_feast"], text = "（老太君笑眯眯地看着你）坐吧，别拘束。" },
+  { need = ["ch5_feast", "!kill:yebo"], text = "（老太君望着祠堂的方向，一言不发。）" },
+  { need = ["kill:yebo", "!ch5_done"], text = "（老太君的眼睛红红的）……他走了？" },
+  { need = ["ch5_done"], text = "阿弥陀佛。" },
+]
+
+[[taijun.ask."方丈"]]
+need = ["ch5_met"]
+text = "寂照师父的信，老身看过了。家里的事，你去问守礼吧。"
+
+[[taijun.ask."方丈"]]
+need = ["ch5_guest"]
+sets = ["ch5_met"]
+text = "（看完门房递进来的信，手微微一抖）寂照师父还记得老身……「梅花」？谢家的家徽就是一枝梅花，夜枭堂的人，倒会挑字眼。（她把信折好，收进袖子里）方丈多虑了。梅花宴就在三日后，你既是寂照师父荐来的，便在府里住下吧。家里的事，去问守礼。"
+
+[[taijun.ask."梅花"]]
+need = ["ch5_feast"]
+text = "你要拦他，就去祠堂吧。老身不怪你。"
+
+[[taijun.ask."梅花"]]
+need = ["ch5_clue_tree", "ch5_clue_letter"]
+sets = ["ch5_feast"]
+text = "（老太君沉默了很久，把手里的佛珠一颗一颗捻过去）……是老身。夜枭堂的堂主，是老身的大儿子守真。三十年前，他把谢家的掌法教给了一个外姓的穷孩子，被他父亲赶出了家门。（老泪顺着皱纹淌下来）他托人捎信来，说梅花宴那夜，要回来给他父亲上一炷香。老身……只想再见他一面。祠堂的钥匙，老身已经给了他的人。你要拦他，就去祠堂吧。老身不怪你。"
+
+[[taijun.ask."梅花"]]
+need = ["ch5_met"]
+text = "（老太君的佛珠停了一下）梅花？梅园里的梅花开得正好，你去看看吧。"
+
+[[taijun.ask."口信"]]
+need = ["ch5_feast", "item:xiao_feather"]
+text = "回去告诉他：娘等他。"
+
+[[taijun.ask."口信"]]
+need = ["ch5_owl_task"]
+sets = ["ch5_owl_msg"]
+text = "（看清你手里的枭羽，又听完那句话，佛珠一下子停住了）……燕归旧堂。他真要回来了。（她抬起头看着你）你也是他的人？……守真小时候最爱在梅园那株老梅底下练掌。他父亲说谢家的功夫不出谢门，他偏要教给一个外姓的穷孩子，就这么被赶了出去，一走三十年。（她从袖子里摸出一把铜钥匙，又放了回去）老身就是夜枭堂说的「梅花」。祠堂的钥匙，老身会给。你回去告诉他：娘等他。"
+
+[[taijun.ask."守真"]]
+need = ["ch5_done"]
+text = "（老太君摇摇头）不说他了。"
+
+[[taijun.ask."守真"]]
+need = ["kill:yebo"]
+text = "（老太君听你说完，许久没有出声，佛珠一颗颗从指间滑过去）……他还是那样。三十年了，还是那句诗。（她抬起头）这件事，你打算怎么办？"
+
+[[taijun.ask."守真".replies]]
+label = "这件事，得让家主知道。"
+sets = ["ch5_told", "ch5_done"]
+gives = ["xie_token"]
+note = "【第五章 · 临川谢家 完】"
+text = "（老太君点了点头）……你说得对。谢家的规矩，老身守了一辈子，到头来是老身先破了。你去叫守礼来吧。（谢守礼来了，在母亲面前跪了很久。第二天一早，老太君搬进了后院的小佛堂。谢守礼亲手把一面铜令交给你：「谢家欠你一个人情。」）"
+
+[[taijun.ask."守真".replies]]
+label = "今夜的事，我什么都没看见。"
+sets = ["ch5_kept", "ch5_done"]
+gives = ["shouzhen_letter"]
+note = "【第五章 · 临川谢家 完】"
+text = "（老太君拉住你的手，半晌才说出话来）……好孩子。（她从怀里摸出一封磨起了毛边的旧信）这是守真这些年唯一的一封回信，信上写着他在哪里落脚。老身不会去找他，你留着吧。往后若再遇上他，替老身说一句：娘不怪他。"
+
+[su_e]
+name = "素娥"
+title = "老太君的丫鬟"
+desc = "一个十八九岁的丫鬟，手脚麻利，说话之前总要先看一眼里屋。"
+talk = ["老太君歇着呢，客人小声些。"]
+
+[[su_e.ask."信"]]
+need = ["ch5_keys"]
+sets = ["ch5_clue_letter"]
+text = "（吓了一跳，回头看了一眼里屋）……老太君这几个月夜里常写信，用一方梅花小印封口，叫奴婢交给码头那边一个摇船的婆子。信里写的什么，奴婢真不知道……客人可千万别说是我说的。"
+
+[huajiang]
+name = "花匠"
+desc = "一个驼背的老花匠，正蹲在梅树下松土，手上全是泥。"
+talk = ["梅花要冻一冻才开得好，人也一样。"]
+
+[[huajiang.ask."老梅"]]
+need = ["ch5_keys"]
+sets = ["ch5_clue_tree"]
+text = "西角那株老梅？那是大公子守真小时候亲手种的。大公子被老太爷赶出门那年，老太君就不许人碰它，枯了半边也不许砍。这几个月，老太君夜里常一个人站在树下……有一回，我看见她往树洞里塞了一封信。（他压低了声音）树根底下还埋着大公子小时候的一只木匣子，我种花时刨到过，又给埋回去了。"
+
+[[huajiang.ask."老梅"]]
+text = "西角那株老梅，是这园子里最老的一株了。谢家的人，都不许碰它。"
+
+[xie_shouli]
+name = "谢守礼"
+title = "谢家家主"
+desc = "一个四十来岁的中年文士，面容清瘦，眉间两道很深的竖纹，正襟危坐，手里一卷书半天没翻一页。"
+talk = [
+  { need = ["!ch5_guest"], text = "（谢守礼抬眼看你）你是何人？谢府的内宅，也是随便进的？" },
+  { need = ["ch5_guest", "!ch5_done"], text = "谢家的规矩多，客人担待。" },
+  { need = ["ch5_done"], text = "母亲的事……多谢你。" },
+]
+
+[[xie_shouli.ask."夜枭堂"]]
+need = ["ch5_keys"]
+text = "祠堂的两把钥匙，一把在我身上，一把在母亲那里。府里上下，你尽管去问，只别惊动母亲。"
+
+[[xie_shouli.ask."夜枭堂"]]
+need = ["ch5_met"]
+sets = ["ch5_keys"]
+text = "（放下书卷）……寂照大师信里的话，母亲同我说了。谢家的祠堂供着祖宗牌位，也锁着一部只传家主的掌法，叫「堂前燕」。祠堂的门要两把钥匙一起才开得了：一把在我身上，一把在母亲那里。夜枭堂要进祠堂，除非……（他没有说下去）府里上下，你尽管去问。只有一样：别惊动母亲。"
+
+[[xie_shouli.ask."二弟"]]
+need = ["ch5_keys"]
+text = "守义好赌，我知道。可他没有祠堂的钥匙。"
+
+[[xie_shouli.ask."梅花印信"]]
+need = ["has:plum_letter", "ch5_keys"]
+sets = ["ch5_clue_letter"]
+text = "（接过信看了一眼封口，脸色一下子白了）这方梅花小印……是母亲的。……（他把信攥在手里，很久没有说话）你去问她吧。我……问不出口。"
+
+[[xie_shouli.ask."大哥"]]
+need = ["ch5_keys"]
+text = "（脸色一沉）谢家没有这个人。"
+
+[xie_shouyi]
+name = "谢守义"
+title = "谢家二爷"
+desc = "一条四十上下的大汉，赤着胳膊在打木桩，一掌下去，碗口粗的木桩嗡嗡直颤。说话嗓门大，笑起来更大。"
+teaches = ["yuxia_palm", "dongshan_force"]
+teach_need = ["ch5_done", "item:abbot_letter"]
+refuse_text = "大哥说了，谢家的功夫不出谢门。……等这阵子过去再说吧。"
+skills = { yuxia_palm = 100, dongshan_force = 100 }
+price = 5
+talk = [
+  "来来来，陪二爷过两招！",
+  { need = ["ch5_done", "item:abbot_letter"], text = "大哥让我把余霞掌和东山心法传给你。谢家的功夫，总算也出了一回谢门！" },
+]
+
+[[xie_shouyi.ask."田庄"]]
+need = ["ch5_barn_open"]
+text = "条子给你了，粮仓你随便看。"
+
+[[xie_shouyi.ask."田庄"]]
+need = ["ch5_keys"]
+sets = ["ch5_barn_open"]
+text = "（一拍大腿）田庄？我那庄头前些日子说，来了几个收粮的客商，借了粮仓住……收粮？谷子还没打下来，收什么粮！（脸涨得通红）走，我写个条子，你去看看！"
+
+[[xie_shouyi.ask."赌债"]]
+need = ["ch5_keys"]
+text = "（脸一红）……谁跟你说的？我是欠了几百两，可我谢守义再混，也不会拿祖宗的东西去还！"
+
+[xie_shouyi.ask]
+"余霞掌" = "余霞掌是谢家的看家掌法。想学？那得大哥点头。"
+
+[xie_coach]
+name = "护院教头"
+desc = "一个四十来岁的精瘦汉子，正在指点护院练掌，嘴里叼着一根草茎。"
+teaches = ["basic_unarmed", "basic_parry", "basic_dodge", "basic_force"]
+teach_need = ["ch5_guest"]
+refuse_text = "谢家的功夫，不教外人。"
+skills = { basic_unarmed = 100, basic_parry = 100, basic_dodge = 100, basic_force = 100 }
+price = 3
+talk = ["掌法练的是一口气，气沉了，掌才重。", "客人是寂照大师荐来的，基本功夫，老夫可以指点几手。"]
+
+[xie_guard]
+name = "护院"
+desc = "一个赤着胳膊的谢家护院，正对着木桩练掌。"
+attrs = { str = 32, con = 30, dex = 30, int = 16 }
+hp = 1100
+neili = 300
+skills = { basic_unarmed = 80, chuncao_palm = 70, basic_dodge = 70, basic_parry = 70, basic_force = 70 }
+enabled = { unarmed = "chuncao_palm", parry = "chuncao_palm" }
+can_fight = true
+defeat = "$N收掌后退，抱拳道：「客人好功夫。」"
+talk = ["要切磋？请。"]
+exp = 380
+pot = 120
+respawn = 30
+loot = [{ item = "chuncao_manual", chance = 0.06 }]
+
+# 城外竹林：夜枭堂在临川的喽啰，两条路都拿来练手。
+
+[owl_minion]
+name = "夜枭堂喽啰"
+desc = "一个蒙着半张脸的汉子，袖口绣着一只夜枭，在竹林里转来转去，像是在放哨。"
+attrs = { str = 34, con = 32, dex = 34, int = 16 }
+hp = 1200
+neili = 400
+skills = { basic_unarmed = 85, wuti_hand = 75, basic_dodge = 75, basic_parry = 75, basic_force = 75 }
+enabled = { unarmed = "wuti_hand" }
+can_fight = true
+aggressive = true
+greet = "$N从竹子后面闪了出来：「什么人？竹林里也是你乱闯的？」"
+exp = 420
+pot = 140
+money = 90
+respawn = 40
+loot = [{ item = "fat_purse", chance = 0.25 }, { item = "chuncao_manual", chance = 0.05 }]
+
+# 祠堂：梅花宴之夜
+
+[smt]
+name = "霜满天"
+title = "夜枭堂临川舵主"
+desc = "一身素白的女子，鬓边别着一朵霜白的绒花，十根手指又细又长，指甲修得尖尖的。"
+need = ["ch5_feast"]
+once = true
+attrs = { str = 52, con = 40, dex = 48, int = 30 }
+hp = 7000
+neili = 1500
+skills = { basic_unarmed = 140, wuti_hand = 130, basic_dodge = 105, yebo_step = 30, basic_parry = 100, basic_force = 100 }
+enabled = { unarmed = "wuti_hand", dodge = "yebo_step" }
+can_fight = true
+aggressive = true
+greet = "祠堂的门已经开了一道缝。$N站在香案前，回头看见$n，笑了笑：「来的倒是时候。」"
+last_words = "$N倒在香案前，鬓边那朵绒花落在地上：「……堂主……已经……到了……」"
+exp = 7000
+pot = 1800
+money = 1000
+loot = [{ item = "shuangwen_armor", chance = 0.08 }]
+
+[[smt.weak]]
+need = ["item:xiao_feather"]
+text = "你没有跟着$n往香案那边去，而是一步跨到祠堂门口，挡住了去路。$n的笑容一点一点冷了下来：「……原来是一盏假灯。」"
+
+[[smt.weak]]
+need = ["item:abbot_letter"]
+text = "院子里火把通明，谢守义带着护院冲了进来，把夜枭堂的喽啰拦在了祠堂外：「这里交给我们！」"
+apply = [{ effect = "siege", stacks = 2 }]
+
+[[smt.weak]]
+need = ["item:abbot_letter"]
+text = "两个大觉寺武僧从墙头跃下，一左一右封住了$n的退路：「阿弥陀佛，寂照方丈命我二人前来相助！」"
+apply = [{ effect = "siege", stacks = 2 }]
+
+[[smt.weak]]
+need = ["item:abbot_letter", "ch4_healed"]
+text = "门外一声清啸，楚原带着两个剑宫弟子赶到：「云岫的朋友，我说过要来帮你！」"
+apply = [{ effect = "siege", stacks = 1 }]
+
+# 夜枭路线没有援军，霜满天还带着两个喽啰。
+
+[shrine_minion_a]
+name = "夜枭堂喽啰"
+desc = "一个蒙着半张脸的汉子，提着一口弯刀守在香案边。"
+need = ["ch5_feast", "item:xiao_feather"]
+once = true
+attrs = { str = 26, con = 24, dex = 26, int = 16 }
+hp = 550
+neili = 200
+skills = { basic_unarmed = 55, wuti_hand = 45, basic_dodge = 45, basic_parry = 45, basic_force = 45 }
+enabled = { unarmed = "wuti_hand" }
+can_fight = true
+aggressive = true
+greet = "$N见势不对，从香案后面闪了出来，扑向$n！"
+exp = 420
+pot = 140
+money = 90
+
+[shrine_minion_b]
+name = "夜枭堂喽啰"
+desc = "一个蒙着半张脸的汉子，堵在祠堂的窗下。"
+need = ["ch5_feast", "item:xiao_feather"]
+once = true
+attrs = { str = 26, con = 24, dex = 26, int = 16 }
+hp = 550
+neili = 200
+skills = { basic_unarmed = 55, wuti_hand = 45, basic_dodge = 45, basic_parry = 45, basic_force = 45 }
+enabled = { unarmed = "wuti_hand" }
+can_fight = true
+aggressive = true
+greet = "$N从窗下跳了起来，也扑了上来！"
+exp = 420
+pot = 140
+money = 90
+
+[yebo]
+name = "夜泊先生"
+title = "夜枭堂堂主"
+desc = "一个五十来岁的青衫人，背着手站在祖宗牌位前，眉眼和老太君有七分相像。他身形瘦削，站在那里，却像一点声音也没有。"
+need = ["kill:smt"]
+once = true
+attrs = { str = 42, con = 44, dex = 42, int = 40 }
+hp = 7000
+neili = 2500
+skills = { basic_unarmed = 90, tangqianyan_palm = 75, basic_dodge = 90, yebo_step = 35, basic_parry = 90, basic_force = 90, dongshan_force = 60 }
+enabled = { unarmed = "tangqianyan_palm", parry = "tangqianyan_palm", dodge = "yebo_step", force = "dongshan_force" }
+can_fight = true
+flee_at = 0.5
+talk = ["（望着牌位，没有回头）……三十年没回来了。", "旧时王谢堂前燕，飞入寻常百姓家。"]
+last_words = "$N按住胸口退了一步，低声道：「……好。顾远山教出来的好徒弟。」"
+defeat = "$N看了一眼祖宗牌位，深深一揖，身形一晃，已经没入夜色之中，只留下一句话在祠堂里回响：「娘，守真走了。」"
+exp = 9000
+pot = 2500
+
+[[yebo.ask."谢守真"]]
+text = "（转过身来，笑了笑）这个名字，三十年没人叫过了。谢家的祠堂里锁着一部《堂前燕》，几百年来，只有家主能看。天枢的剑谱、大觉的心经、云岫后山的石壁，也都是这样，一代代锁着，锁到失传为止。我不过是想把它们放出来。旧时王谢堂前燕，飞入寻常百姓家——你说，这有什么错？"
+
+[[yebo.ask."谢守真".replies]]
+label = "偷来的东西，就不算锁着了？"
+text = "（沉默了一下）……也许。可总得有人先把锁砸开。你要拦我，便动手吧。"
+
+[[yebo.ask."谢守真".replies]]
+label = "我师父是顾远山。"
+text = "（怔了一怔，随即笑了）我早看出来了，你的步法里有他的影子。他还在云岫山上？……好，好。你要拦我，便动手吧。"
+
+[[yebo.weak]]
+need = ["has:old_tassel"]
+text = "你取出师父托付的那条旧剑穗。$n看见穗头那颗白玉梅花，整个人怔住了：「这是……顾远山？」他出掌的手，慢了半拍。"
+apply = [{ effect = "distracted", stacks = 2 }]

@@ -213,6 +213,9 @@ def check_world(w: World) -> list[str]:
 
     for n in w.npcs.values():
         conds(f"npc {n.id}", n.need)
+        conds(f"npc {n.id} teach_need", n.teach_need)
+        if not 0 <= n.flee_at < 1:
+            p.append(f"npc {n.id}: flee_at must be in [0, 1)")
         for wk in n.weak:
             conds(f"npc {n.id} weak", wk.need)
         for look in n.looks:

@@ -21,6 +21,7 @@ class Bot:
         self.actions = 0
         self.brave = False       # fight a boss to the end instead of fleeing at low health
         self.weak_spots = True   # follow up the clues that weaken a boss
+        self.mercy = False       # chapter 4: let 明净 go (the 夜枭 road in chapter 5) instead of 戒律院
 
     # ---------- basics ----------
 
@@ -43,8 +44,11 @@ class Bot:
             self.deaths += 1
 
     def _fight(self) -> None:
-        p = self.p
-        while self.g.fighting:
+        p, g = self.p, self.g
+        while g.fighting:
+            weakest = min(g.fighting, key=lambda i: g.mobs[i].max_hp)   # several at once: the small fry first
+            if weakest != g.fighting[0]:
+                self.texts += [m.text for m in g.do(f"kill {weakest}")]
             if p.hp < p.max_hp * 0.35:
                 drug = next((i for i in ("zijin_dan", "jinchuang", "wild_fruit", "baozi") if i in p.inventory), None)
                 if drug:
@@ -80,7 +84,7 @@ class Bot:
         while queue:
             r = queue.popleft()
             for d, nxt in rooms[r].exits.items():
-                if nxt not in prev:
+                if nxt not in prev and self.g.open(d, r):
                     prev[nxt] = (r, d)
                     queue.append(nxt)
         steps = []
@@ -427,6 +431,100 @@ class Bot:
         self.do("ask jiubao 和尚")
         self.goto("dj_gate")
         self.do("ask zhike 灯")
-        self.do("reply 1")
+        self.do("reply 2" if self.mercy else "reply 1")
+        if self.mercy:
+            self.do("reply 1")
         self.goto("dj_cave")
         self.do("ask abbot 灯")
+
+    # ---------- chapter 5: 临川谢家 ----------
+
+    def gear_up5(self) -> None:
+        """临川's 铁器铺 sells better armor and a better sword."""
+        p = self.p
+        for item, slot, cmd in (("qinglin_armor", "armor", "wear"), ("qiushui_sword", "weapon", "wield")):
+            if getattr(p, slot) != item and p.money >= self.g.world.items[item].value + 300:
+                self.buy("lc_smithy", item)
+                self.do(f"{cmd} {item}")
+
+    def train_ch5(self) -> None:
+        """As in chapter 4, and a guest of the 谢 family also learns from their coach."""
+        self.train_ch4()
+        if self.has("ch5_guest"):
+            self.goto("xie_yard")
+            for s in BASICS:
+                self.learn(s)
+
+    def grow5(self, level: int) -> None:
+        """Fight 夜枭堂's men in the bamboo wood and train until the secret arts reach `level`."""
+        p = self.p
+        stuck_at = -1
+        while min(p.skills.get(s, 0) for s in SECRET) < level:
+            low = min(p.skills.get(s, 0) for s in BASICS + SECRET)
+            if exp_cap(p.exp) > low and p.exp != stuck_at and p.money >= 600:
+                before = sum(p.skills.values())
+                self.train_ch5()
+                if sum(p.skills.values()) == before:
+                    stuck_at = p.exp
+            else:
+                self.rest(0.9)
+                self.hunt("lc_woods", "owl_minion")
+
+    def ready5(self) -> None:
+        p = self.p
+        self.gear_up5()
+        need = min(2 - p.inventory.get("zijin_dan", 0), p.money // 100)
+        if need > 0:
+            self.buy("lc_pharmacy", "zijin_dan", need)
+        need = 4 - p.inventory.get("zijin_dan", 0) - p.inventory.get("jinchuang", 0)
+        if need > 0:
+            self.buy("lc_pharmacy", "jinchuang", need)
+        self.rest(1.0)
+        self.meditate()
+
+    def beat5(self, npc: str) -> None:
+        while not self.has(f"kill:{npc}"):
+            self.ready5()
+            self.brave = True
+            self.hunt("xie_shrine", npc)
+            self.brave = False
+            if not self.has(f"kill:{npc}"):
+                self.grow5(min(self.p.skills[s] for s in SECRET) + 3)
+
+    def chapter5(self) -> None:
+        self.goto("main_hall")
+        self.do("ask master 谢家")                     # 师父的旧友: the tassel
+        self.goto("lc_dock")
+        if self.has("item:abbot_letter"):             # 正道
+            self.goto("xie_gate")
+            self.do("ask menfang 拜帖")
+            self.goto("xie_inner")
+            self.do("ask taijun 方丈")
+            self.goto("xie_hall")
+            self.do("ask xie_shouli 夜枭堂")
+            self.goto("xie_garden")
+            self.do("ask huajiang 老梅")
+            self.goto("xie_inner")
+            self.do("ask su_e 信")
+            self.do("ask taijun 梅花")
+        else:                                         # 夜枭
+            self.goto("lc_river")
+            self.do("ask shaopo 枭羽")
+            self.goto("lc_boat")
+            self.do("ask smt_boat 枭羽")
+            self.goto("lc_farm")
+            self.do("ask zhuangtou 枭羽")
+            self.goto("lc_boat")
+            self.do("ask smt_boat 口信")
+            self.goto("xie_inner")
+            self.do("ask taijun 口信")
+            self.goto("lc_boat")
+            self.do("ask smt_boat 复命")
+        self.beat5("smt")
+        self.beat5("yebo")
+        self.goto("xie_inner")
+        self.do("ask taijun 守真")
+        self.do("reply 1")
+        if self.has("item:xiao_feather"):
+            self.goto("lc_hold")
+            self.do("get all")

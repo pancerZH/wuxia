@@ -73,6 +73,27 @@ class WalkthroughTest(unittest.TestCase):
                 self.assertTrue(any("旧伤" in t for t in bot.texts))   # asked about the stolen wine
                 self.assertLess(bot.ticks, 16000)
 
+    def test_chapter_five_can_be_finished_on_both_roads(self):
+        for seed, mercy in ((0, False), (1, False), (0, True)):
+            with self.subTest(seed=seed, mercy=mercy):
+                g = Game(WORLD, new_player(WORLD, "测试", ATTRS), rng=random.Random(seed))
+                bot = Bot(g, max_ticks=24000)
+                bot.mercy = mercy
+                for chapter in (bot.chapter1, bot.chapter2, bot.chapter3, bot.chapter4, bot.chapter5):
+                    chapter()
+                p = g.player
+                self.assertTrue(g.met("ch5_done"))
+                self.assertTrue(g.met("kill:yebo"))
+                self.assertIn("xie_token", p.inventory)                  # told the head of the family
+                if mercy:                                                # the owl road pays in arts
+                    self.assertEqual(g.progress["owl_lamp"], 6)
+                    self.assertIn("tangqian_book", p.inventory)
+                    self.assertIn("yebo_book", p.inventory)
+                else:                                                    # the righteous road had help
+                    self.assertEqual(g.progress["xie_guest"], 5)
+                    self.assertTrue(any("寂照方丈命我二人前来相助" in t for t in bot.texts))
+                self.assertLess(bot.ticks, 24000)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -17,7 +17,7 @@ start_items = ["baozi", "baozi", "baozi"]
 # 武学品阶：越往上越难练（cost 是每级所需修为的倍数），威力和特效也越强。
 # 云岫派只是小门派，最高不过二流；一流、绝世的武学散落在更大的江湖里。
 # 在这些地方被打倒，就在指定的地方醒来；别处都回 respawn。
-area_respawn = { "江陵" = "jl_pharmacy", "天枢峰" = "jl_pharmacy", "大江" = "jl_pharmacy", "北道" = "hy_inn", "黄羊集" = "hy_inn", "大觉山" = "hy_inn" }
+area_respawn = { "江陵" = "jl_pharmacy", "天枢峰" = "jl_pharmacy", "大江" = "jl_pharmacy", "北道" = "hy_inn", "黄羊集" = "hy_inn", "大觉山" = "hy_inn", "临川" = "lc_pharmacy", "临川城外" = "lc_pharmacy", "谢府" = "lc_pharmacy" }
 
 grades = [
   { name = "入门" },
@@ -68,6 +68,17 @@ traits = { evade = 0.04 }
 name = "旧伤"
 rounds = 999
 traits = { guard = -0.06, evade = -0.03 }
+
+# 第五章的援军和剑穗：同样整场不消。
+[effects.siege]
+name = "围攻"
+rounds = 999
+traits = { guard = -0.05, evade = -0.03 }
+
+[effects.distracted]
+name = "心神不宁"
+rounds = 999
+traits = { power = -0.08, evade = -0.04 }
 
 # 任务可以带奖励（exp / pot / money），整件事做完才给，中途的每一步都不给。
 
@@ -195,6 +206,115 @@ steps = [
 ]
 end = "寺里这盏灯灭了，另一盏还亮在临川谢家的梅花底下。江湖还长，下回再走。（未完待续）"
 
+# 第五章：临川谢家。第四章的抉择决定走哪条路：方丈手书是正道，枭羽是夜枭。
+
+[[quests]]
+id = "lc_go"
+title = "东下临川"
+start = ["ch4_done"]
+steps = [
+  { text = "江陵码头南边泊着东下的大船。坐船去临川。", done = ["event:linchuan"] },
+]
+
+[[quests]]
+id = "xie_guest"
+title = "谢府之客"
+exp = 6000
+pot = 2000
+money = 1500
+start = ["event:linchuan", "item:abbot_letter"]
+steps = [
+  { text = "临川大街北头就是谢府。去门前递上方丈的信。", done = ["ch5_guest"] },
+  { text = "拜见谢家老太君。", done = ["ch5_met"] },
+  { text = "见谢家家主，说明夜枭堂的事。", done = ["ch5_keys"] },
+  { text = "祠堂要两把钥匙，一把在家主身上，一把在老太君手里。在谢府里查一查，谁是夜枭堂的「梅花」。", done = ["ch5_clue_tree", "ch5_clue_letter"] },
+  { text = "你心里已经有数了。去见那个人。", done = ["ch5_feast"] },
+]
+
+[[quests]]
+id = "owl_lamp"
+title = "画舫之灯"
+exp = 6000
+pot = 2000
+money = 2500
+start = ["event:linchuan", "item:xiao_feather"]
+steps = [
+  { text = "明净说过，持枭羽的人，夜枭堂只当是自己人。去河边找夜枭堂的船。", done = ["ch5_boat"] },
+  { text = "上画舫，见夜枭堂在临川的舵主。", done = ["ch5_owl_accepted"] },
+  { text = "舵主派你去城外田庄，替堂里看着一个人。", done = ["ch5_guard"] },
+  { text = "回画舫领下一件差事。", done = ["ch5_owl_task"] },
+  { text = "从梅园后巷的角门进谢府，把口信带给「梅花」。", done = ["ch5_owl_msg"] },
+  { text = "回画舫复命。", done = ["ch5_feast"] },
+]
+
+[[quests]]
+id = "feast"
+title = "梅花宴"
+exp = 8000
+pot = 2500
+money = 2000
+start = ["ch5_feast"]
+steps = [
+  { text = "梅花宴之夜，夜枭堂要进谢家祠堂。赶去祠堂！", done = ["kill:smt"] },
+  { text = "夜枭堂堂主亲自来了。", done = ["kill:yebo"] },
+  { text = "去松鹤堂见老太君。", done = ["ch5_done"] },
+]
+end = "夜泊先生走了。谢家祠堂神龛后那只刻着燕子的铁匣，至今没有人打开过。江湖还长，下回再走。（未完待续）"
+
+[[quests]]
+id = "xie_teach"
+title = "谢家传艺"
+start = ["ch5_done", "item:abbot_letter"]
+steps = [
+  { text = "家主答应把谢家的掌法传给你。去演武场找二爷谢守义。", done = ["skill:yuxia_palm"] },
+]
+
+[[quests]]
+id = "empty_boat"
+title = "人去舟空"
+exp = 2000
+pot = 600
+money = 1000
+start = ["kill:yebo", "item:xiao_feather"]
+steps = [
+  { text = "霜满天死了，夜泊先生也走了。玉带河上那条画舫，舱底还有什么？回去看看。", done = ["item:yebo_book"] },
+]
+
+# 第五章的支线
+
+[[quests]]
+id = "old_friend"
+title = "师父的旧友"
+exp = 1500
+pot = 500
+start = ["ch4_done"]
+steps = [
+  { text = "师父说过：去临川谢家之前，先回云岫山问他。", done = ["item:old_tassel"] },
+  { text = "师父托你：若在临川打听到谢守真的下落，把剑穗还给他。", done = ["kill:yebo"] },
+]
+
+[[quests]]
+id = "azhi"
+title = "田庄的姑娘"
+exp = 2000
+pot = 600
+money = 300
+start = ["ch5_barn_open"]
+steps = [
+  { text = "城外谢家田庄的粮仓里关着一个姑娘。把她救出来。", done = ["ch5_azhi_free"] },
+]
+end = "阿芷找她哥哥去了。"
+
+[[quests]]
+id = "poem"
+title = "听雨楼接诗"
+exp = 800
+pot = 300
+start = ["ask:xie_xu:接诗"]
+steps = [
+  { text = "谢絮念一句谢家先人的诗，你接下一句。接上三句。", done = ["ch5_poem3"] },
+]
+
 # 第四章的两条支线：做不做都能过主线，做了能帮上忙。
 
 [[quests]]
@@ -274,3 +394,25 @@ need = ["ask:chan_master:公案"]
 gives = ["banghe_book"]
 pot = 300
 text = "你在禅堂里枯坐，心里翻来覆去只是那句「狗子还有佛性也无」。正想得出神，背上忽然「啪」地挨了一记香板，寂默首座不知何时站到了身后，大喝一声：「无！」你浑身一震，那一棒一喝竟像打在心上，一时间万念俱空。首座看了你半晌，从袖中摸出一本旧册子丢在你面前，转身走了。"
+
+# 第五章：临川
+
+[events.linchuan]
+room = "lc_dock"
+title = ""
+text = "船在临川靠了岸。江南的风软软的，带着一股水汽和梅花香。谢家就在这座城里，夜枭堂的「梅花」也在。"
+
+[events.xie_canye]
+room = "xie_garden"
+on = "meditate"
+chance = 0.05
+need = ["ask:huajiang:老梅"]
+gives = ["tangqian_canye"]
+text = "你在老梅树下打坐，夜风吹过，枯了的那半边树枝咯吱作响。你想起花匠的话，拨开树根边的落叶，土里露出一只朽了的木匣。匣里是几页旧纸，一个孩子用歪歪扭扭的字抄着几式掌法，末尾写着「守真记」。"
+
+[events.owl_ledger]
+room = "lc_boat"
+chance = 0.25
+need = ["ch5_owl_accepted"]
+gives = ["owl_ledger"]
+text = "霜满天出舱去了。你顺手敲了敲舱壁，有一块木板声音发空，一推便开，后面的暗格里藏着一本账册。"

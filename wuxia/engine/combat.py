@@ -220,9 +220,9 @@ def _check_dead(g: Game) -> None:
     p, w = g.player, g.world
     for iid in list(g.fighting):
         m = g.mobs[iid]
-        if m.hp > 0:
-            continue
         n = m.npc
+        if m.hp > max(0, int(m.max_hp * n.flee_at)):
+            continue
         m.alive, m.respawn_in = False, n.respawn
         g.fighting.remove(iid)
         g.set_flag(f"kill:{n.id}")
@@ -287,7 +287,12 @@ def kill(g: Game, args: list[str]) -> None:
         g.say(f"你不能对{m.name}动手。", "warn")
         return
     if m.iid in g.fighting:
-        g.say(f"你已经在和{m.name}交手了。", "warn")
+        if g.fighting[0] == m.iid:
+            g.say(f"你已经在和{m.name}交手了。", "warn")
+        else:                           # in a fight with several: turn on this one
+            g.fighting.remove(m.iid)
+            g.fighting.insert(0, m.iid)
+            g.say(f"你转身攻向{m.name}！", "combat")
         return
     g.say(f"你对着{m.name}大喝一声：「看招！」", "combat")
     engage(g, m)

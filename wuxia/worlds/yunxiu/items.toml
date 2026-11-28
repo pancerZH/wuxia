@@ -409,3 +409,89 @@ name = "方丈手书"
 kind = "misc"
 desc = "大觉寺方丈寂照写给临川谢家老太君的一封信，封口压着大觉寺的印。方丈说，拿着它，谢家的门总还叩得开。"
 unique = true
+
+# 第五章：临川谢家
+
+[qiushui_sword]
+name = "秋水剑"
+kind = "weapon"
+desc = "临川铁器铺打的长剑，剑身薄而亮，横过来看，像一泓秋水。"
+skill_type = "sword"
+damage = 22
+value = 2200
+
+[qinglin_armor]
+name = "青鳞甲"
+kind = "armor"
+desc = "一片片青铜鳞甲缀在牛皮上，穿在身上沙沙作响，挡得住刀，也挡得住掌力。"
+defense = 20
+value = 2400
+
+[shuangwen_armor]
+name = "霜纹软甲"
+kind = "armor"
+desc = "霜满天贴身穿的软甲，银丝织成，上面绣着一层霜花，轻得像一件夹衣。"
+defense = 22
+value = 3000
+
+[chuncao_manual]
+name = "春草掌谱"
+kind = "book"
+desc = "谢家子弟入门用的掌谱，扉页上抄着一句「池塘生春草，园柳变鸣禽」。"
+skill = "chuncao_palm"
+cap = 60
+unique = true
+
+[tangqian_canye]
+name = "堂前燕残页"
+kind = "book"
+desc = "老梅树下木匣里的几页旧纸，是一个孩子用歪歪扭扭的字抄下的掌法，只抄了开头几式，末尾写着「守真记」。"
+skill = "tangqianyan_palm"
+cap = 30
+unique = true
+
+[tangqian_book]
+name = "堂前燕抄本"
+kind = "book"
+desc = "夜枭堂经箱里的一部手抄掌谱，字迹清峻。霜满天说，这是堂主凭记忆默下来的谢家绝学。"
+skill = "tangqianyan_palm"
+cap = 80
+unique = true
+
+[yebo_book]
+name = "夜泊身法图谱"
+kind = "book"
+desc = "画舫舱底的一卷图谱，画着一个人在夜色里起落的身形，题着「夜泊」二字。"
+skill = "yebo_step"
+cap = 80
+unique = true
+
+[old_tassel]
+name = "旧剑穗"
+kind = "misc"
+desc = "一条褪了色的青丝剑穗，穗头系着一颗小小的白玉梅花。三十年前，谢家大公子谢守真送给顾远山的。"
+unique = true
+
+[plum_letter]
+name = "梅花印信"
+kind = "misc"
+desc = "从粮仓看守身上搜出的一封信，封口压着一朵小小的梅花印。信上只有一句：「梅花宴夜，钥匙在梅树下。」"
+unique = true
+
+[owl_ledger]
+name = "夜枭账册"
+kind = "misc"
+desc = "画舫暗格里的一本账册，一笔一笔记着这些年夜枭堂从各派「借」来的东西：云岫、天枢、大觉……每一笔后面，都写着一个地名。"
+unique = true
+
+[xie_token]
+name = "梅花令"
+kind = "misc"
+desc = "谢家家主亲手交给你的一面铜令，正面一枝梅花，背面一个「谢」字。谢守礼说：谢家欠你一个人情。"
+unique = true
+
+[shouzhen_letter]
+name = "守真的信"
+kind = "misc"
+desc = "谢守真这些年寄给母亲的唯一一封回信，信纸已经磨得起了毛边，末尾写着他落脚的地方。"
+unique = true

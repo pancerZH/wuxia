@@ -210,6 +210,7 @@ class NPC:
     verb: str = "说道"                                # how its words are introduced
     ask: dict[str, list[Topic]] = field(default_factory=dict)
     teaches: list[str] = field(default_factory=list)
+    teach_need: list[str] = field(default_factory=list)  # teaches only once these hold (refuse_text otherwise)
     price: int = 0                                    # silver per lesson
     sells: list[str] = field(default_factory=list)
     sect: str = ""                                    # teaches only members of this sect
@@ -232,6 +233,7 @@ class NPC:
     arrive: str = ""                                  # said when it turns up where the player is
     last_words: str = ""                              # said when killed
     defeat: str = ""                                  # replaces the death line, e.g. a sparring partner yielding
+    flee_at: float = 0.0                              # beaten once its qi-xue drops to this share: it withdraws
     weak: list[Weak] = field(default_factory=list)    # weak spots the player may have learned of
 
 
