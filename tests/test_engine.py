@@ -45,6 +45,53 @@ class MoveAndLookTest(unittest.TestCase):
         self.assertIn("肉包子", texts(g.do("看 肉包子")))
 
 
+class TravelTest(unittest.TestCase):
+    def test_walk_back_to_a_place_already_visited(self):
+        g = make_game()
+        for d in ["东", "北", "南", "东"]:                   # 青石街, 武馆, back, on east
+            g.do(d)
+        here = g.player.room
+        out = texts(g.do("去往 醉月客栈"))
+        self.assertEqual(g.player.room, "inn")
+        self.assertIn("你经过青石街，来到了「醉月客栈」", out)
+        g.do("去 武馆")                                      # part of a name is enough
+        self.assertEqual(g.player.room, "wuguan")
+        self.assertIn(here, g.player.visited)
+
+    def test_only_known_places_and_open_ways(self):
+        g = make_game()
+        self.assertIn("没去过", texts(g.do("去往 武馆")))
+        self.assertIn("就在", texts(g.do("去往 醉月客栈")))
+        self.assertIn("你要去哪里", texts(g.do("去往")))
+        g.do("去 东")                                        # a direction still works
+        self.assertEqual(g.player.room, "street_w")
+        g.player.visited.append("boat")                     # been there, but the ferry is shut now
+        self.assertIn("没有路", texts(g.do("去往 客船")))
+
+    def test_stops_when_set_upon_on_the_way(self):
+        g = make_game(room="jl_bank", sect="yunxiu", flags=["ch3_ship", "jg_guest"])
+        g.player.visited += ["jl_bank", "reeds", "black_ship"]
+        out = texts(g.do("去往 黑船"))
+        self.assertEqual(g.player.room, "reeds")             # the river bandit jumps out
+        self.assertTrue(g.fighting)
+        self.assertLess(out.index("来到了「芦苇荡」"), out.index("这片水是老子的地盘"))
+        self.assertIn("战斗中", texts(g.do("去往 江堤")))
+
+    def test_old_saves_know_the_places_in_reach(self):
+        from wuxia.engine import Game
+        from .helpers import WORLD
+        g = make_game()
+        p = g.player
+        p.visited = []
+        p.room = "ferry"
+        g = Game(WORLD, p)
+        self.assertIn("inn", p.visited)
+        self.assertIn("main_hall", p.visited)
+        self.assertNotIn("pine_valley", p.visited)            # behind the story so far
+        self.assertNotIn("boat", p.visited)                  # the ferry is not open yet
+        self.assertNotIn("yunshen", p.visited)               # nor the hidden path
+
+
 class ItemTest(unittest.TestCase):
     def test_get_wield_drop(self):
         g = make_game(room="wuguan")

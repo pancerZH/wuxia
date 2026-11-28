@@ -73,6 +73,11 @@ class MenuScreen(ModalScreen):
             self.dismiss()
             self.app.run_command(opt.command)
 
+    def action_leave(self, command: str) -> None:
+        """Close the menu, then run the command (e.g. walking off somewhere)."""
+        self.dismiss()
+        self.app.run_command(command)
+
     def action_run(self, command: str) -> None:
         # Keep the last few lines, so pressing the same button again still visibly adds a reply.
         self.feedback = (self.feedback + self.app.run_command(command))[-FEEDBACK_LINES:]

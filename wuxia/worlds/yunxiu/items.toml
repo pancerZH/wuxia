@@ -202,6 +202,14 @@ skill = "changfeng_blade"
 cap = 60
 value = 300
 
+[qianduixue_book]
+name = "千堆雪刀谱"
+kind = "book"
+desc = "一本被江水泡得发皱的刀谱，扉页上题着「乱石穿空，惊涛拍岸」。过江鳄抢来以后翻了几页，看不明白，便一直塞在怀里。"
+skill = "qianduixue_blade"
+cap = 80
+unique = true
+
 [shaou_manual]
 name = "沙鸥身法图"
 kind = "book"

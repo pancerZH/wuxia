@@ -298,6 +298,25 @@ stages = [
   { level = 30, name = "多歧路", desc = "刀路多变，叫人防不胜防。", traits = { crit = 0.06 } },
 ]
 
+[qianduixue_blade]
+name = "千堆雪刀法"
+grade = 2
+types = ["blade", "parry"]
+desc = "不知哪位刀客在江边观潮悟出的刀法。取苏轼「乱石穿空，惊涛拍岸，卷起千堆雪」之意，刀势一浪高过一浪，后浪总比前浪更猛。"
+parry_text = "$N刀光一卷，如浪头倒拍回去，将来势挡了开去"
+moves = [
+  { name = "大江东去", text = "$N横刀当胸，一招「大江东去」，刀势滔滔不绝，直卷$n的$l", power = 40 },
+  { name = "乱石穿空", text = "$N刀尖连点，一招「乱石穿空」，$w化作点点寒星，攒刺$n的$l", power = 42 },
+  { name = "惊涛拍岸", text = "$N双手握刀，一招「惊涛拍岸」，$w挟着风雷之声，重重劈向$n的$l", power = 44 },
+  { name = "卷起千堆雪", text = "$N刀光一圈圈荡开，一招「卷起千堆雪」，雪亮的刀光如浪花般卷向$n的$l", power = 46 },
+]
+perform = { name = "樯橹灰飞", text = "$N一声断喝，一招「樯橹灰飞」，刀光一浪接一浪，连环三刀劈出！", cost = 70, cooldown = 6, hits = 3, mult = 1.0, apply = [{ effect = "bleed", stacks = 2 }] }
+stages = [
+  { level = 20, name = "浪淘尽", desc = "刀势连绵，一刀快过一刀。", traits = { power = 0.06 } },
+  { level = 40, name = "惊涛", desc = "刀如惊涛，常能劈中要害。", traits = { crit = 0.08 } },
+  { level = 60, name = "千堆雪", desc = "刀光过处，伤口血流不止。", on_hit = [{ effect = "bleed", chance = 0.3 }] },
+]
+
 [shaou_step]
 name = "沙鸥身法"
 grade = 2

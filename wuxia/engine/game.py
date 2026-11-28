@@ -26,7 +26,7 @@ def roll_attrs(rng: random.Random) -> dict[str, int]:
 def new_player(world: World, name: str, attrs: dict[str, int]) -> Player:
     p = Player(name=name, attrs=dict(attrs), hp=1, max_hp=1, room=world.start,
                money=world.start_money, pot=world.start_pot,
-               inventory=dict(Counter(world.start_items)))
+               inventory=dict(Counter(world.start_items)), visited=[world.start])
     skills.refresh(world, p)
     p.hp, p.jing = p.max_hp, p.max_jing
     return p
@@ -53,7 +53,7 @@ class Game:
                 seen[nid] += 1
                 iid = f"{nid}#{seen[nid]}"
                 self.mobs[iid] = m = spawn(world, nid, iid, room.id)
-                if self.rng.random() >= m.npc.chance:      # not around yet: try again later
+                if m.npc.chance < 1 and self.rng.random() >= m.npc.chance:   # not around yet
                     m.alive, m.respawn_in = False, m.npc.respawn
         for iid in player.inventory:        # saves from before unique items were tracked
             if world.items[iid].unique and iid not in player.obtained:
@@ -62,6 +62,8 @@ class Game:
             rid: dict(Counter(i for i in r.items if i not in player.obtained))
             for rid, r in world.rooms.items()}
         self.fighting: list[str] = []      # iids of mobs fighting the player
+        if not player.visited:             # saves from before visits were kept: what is in reach
+            player.visited = list(self.reachable(player.room))
         self.last_room = player.room       # where fleeing runs back to
         self.med_gain = 0
         self.med_idle = False      # this sitting began full at the cap: it lasts until the player acts
@@ -80,6 +82,7 @@ class Game:
             if self.player.meditating and verb not in PASSIVE:
                 skills.stop_meditation(self)
             COMMANDS[verb](self, args)
+        self._visit()
         self._quest_news()
         return self._flush()
 
@@ -103,17 +106,22 @@ class Game:
             if not m.alive and not m.npc.once:
                 m.respawn_in -= 1
                 if m.respawn_in <= 0:
-                    if self.rng.random() < m.npc.chance:
+                    if m.npc.chance >= 1 or self.rng.random() < m.npc.chance:
                         self._respawn(m)
                     else:
                         m.respawn_in = m.npc.respawn
             elif m.iid not in self.fighting:
                 m.hp, m.neili, m.stun = m.max_hp, m.max_neili, 0
                 combat.clear_effects(m)
+        self._visit()
         self._quest_news()
         return self._flush()
 
     # ---------- helpers ----------
+
+    def _visit(self) -> None:
+        if self.player.room not in self.player.visited:
+            self.player.visited.append(self.player.room)
 
     def say(self, text: str, kind: str = "info") -> None:
         self.out.append(Msg(text, kind))
@@ -129,14 +137,38 @@ class Game:
     def mobs_here(self) -> list[Mob]:
         return [m for m in self.mobs.values() if m.room == self.player.room and self.present(m)]
 
-    def open(self, direction: str) -> bool:
-        lock = self.room.locks.get(direction)
+    def open(self, direction: str, room: str = "") -> bool:
+        lock = self.world.rooms[room or self.player.room].locks.get(direction)
         return lock is None or self.check(lock.need)
 
-    def exits(self) -> dict[str, str]:
-        """Exits the player can see here: hidden ones only once they are open."""
-        return {d: dest for d, dest in self.room.exits.items()
-                if not (d in self.room.locks and self.room.locks[d].hidden) or self.open(d)}
+    def exits(self, room: str = "") -> dict[str, str]:
+        """Exits the player can see here (or in `room`): hidden ones only once they are open."""
+        r = self.world.rooms[room or self.player.room]
+        return {d: dest for d, dest in r.exits.items()
+                if not (d in r.locks and r.locks[d].hidden) or self.open(d, r.id)}
+
+    def reachable(self, start: str, within: set[str] | None = None) -> dict[str, tuple[str, str] | None]:
+        """Rooms one can walk to from `start` through open exits (only through `within`, if
+        given), each with the (room, direction) it is entered from."""
+        came: dict[str, tuple[str, str] | None] = {start: None}
+        queue = [start]
+        for r in queue:
+            for d, nxt in self.exits(r).items():
+                if nxt not in came and self.open(d, r) and (within is None or nxt in within):
+                    came[nxt] = (r, d)
+                    queue.append(nxt)
+        return came
+
+    def path(self, dest: str) -> list[str] | None:
+        """Directions from here to `dest` through rooms already visited; None if there is no way."""
+        came = self.reachable(self.player.room, set(self.player.visited))
+        if dest not in came:
+            return None
+        steps = []
+        while came[dest]:
+            dest, d = came[dest]
+            steps.append(d)
+        return steps[::-1]
 
     def run_events(self, trigger: str) -> None:
         """Chance encounters (奇遇) in the current room for this trigger."""
@@ -332,10 +364,52 @@ def go(g: Game, args: list[str]) -> None:
     if (lock := g.room.locks.get(d)) and not g.check(lock.need):
         g.say(lock.text, "warn")
         return
+    _step(g, d, f"你往{DIRECTIONS[d]}走去，来到了「{g.world.rooms[g.room.exits[d]].name}」。")
+
+
+def _step(g: Game, d: str, text: str = "") -> None:
+    """Walk through an open exit, say `text`, then meet whoever and whatever is there."""
     g.last_room, g.player.room = g.player.room, g.room.exits[d]
-    g.say(f"你往{DIRECTIONS[d]}走去，来到了「{g.room.name}」。", "room")
+    g._visit()
+    if text:
+        g.say(text, "room")
     combat.on_enter(g, g.mobs_here())
     g.run_events("enter")
+
+
+@command("goto", "去往", "前往", "去", help="走到去过的地方，例如「去往 芦苇荡」；路上遇到动手的就停下")
+def goto(g: Game, args: list[str]) -> None:
+    w, p = g.world, g.player
+    name = " ".join(args)
+    if name.lower() in DIR_ALIASES:            # 「去 北」
+        go(g, args)
+        return
+    if g.fighting:
+        g.say("你正在战斗中，脱不开身！想走就先「逃跑」。", "warn")
+        return
+    dest = next((r for r in p.visited if name in (r, w.rooms[r].name)), None) \
+        or next((r for r in p.visited if name and name in w.rooms[r].name), None)
+    if dest is None:
+        g.say("你没去过这个地方。" if name else "你要去哪里？", "warn")
+        return
+    if dest == p.room:
+        g.say(f"你就在「{w.rooms[dest].name}」。", "warn")
+        return
+    steps = g.path(dest)
+    if steps is None:
+        g.say(f"眼下没有路能走到「{w.rooms[dest].name}」。", "warn")
+        return
+    passed: list[str] = []
+    for d in steps:
+        mark = len(g.out)
+        _step(g, d)
+        passed.append(g.room.name)
+        if len(g.out) > mark or p.room == dest:    # something happened here, or arrived
+            *way, there = passed
+            g.out.insert(mark, Msg((f"你经过{'、'.join(way)}，" if way else "你") + f"来到了「{there}」。", "room"))
+            passed = []
+        if g.fighting:                             # set upon on the way
+            break
 
 
 @command("look", "l", "看", "观察", "查看", help="观察四周，或「看 某人/某物」", passive=True)

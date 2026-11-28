@@ -230,6 +230,21 @@ def perform_menu(g: Game) -> Menu:
     return Menu("施展绝招", "" if opts else "你现在没有可以施展的绝招。", opts)
 
 
+def travel_menu(g: Game) -> Menu:
+    """The places already visited, by area; clicking one walks there."""
+    w, p = g.world, g.player
+    areas: dict[str, list[str]] = {}
+    for r in w.rooms.values():                 # in the order the world lists them
+        if r.id in p.visited:
+            here = r.id == p.room
+            areas.setdefault(r.area or "别处", []).append(
+                f"[reverse] {escape(r.name)} [/]" if here
+                else f"[@click=screen.leave('goto {r.id}')][b] {escape(r.name)} [/b][/]")
+    lines = ["点一个去过的地方，一路走过去；路上有人动手就停下。", ""]
+    lines += [f"[dim]{escape(area)}[/]\n" + " ".join(names) for area, names in areas.items()]
+    return Menu("去往", "\n".join(lines))
+
+
 def drug_menu(g: Game) -> Menu:
     w, p = g.world, g.player
     drugs = [(w.items[i], n) for i, n in p.inventory.items() if w.items[i].kind == "drug"]

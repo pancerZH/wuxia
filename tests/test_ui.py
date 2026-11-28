@@ -233,6 +233,20 @@ class UITest(unittest.IsolatedAsyncioTestCase):
                 await pilot.pause()
             self.assertEqual(box().scroll_y, 0)                # the player can read the start
 
+    async def test_travel_by_clicking_a_place(self):
+        app = self.app(room="wuguan", visited=["inn", "street_w", "wuguan"])
+        async with app.run_test(size=SIZE) as pilot:
+            await pilot.click("#act-travel")
+            await pilot.pause()
+            self.assertIsInstance(app.screen, MenuScreen)
+            pos = find_link(app, "screen.leave('goto inn')")
+            self.assertIsNotNone(pos)
+            self.assertIsNone(find_link(app, "screen.leave('goto wuguan')"))   # already here
+            await pilot.click(offset=pos)
+            await pilot.pause()
+            self.assertNotIsInstance(app.screen, MenuScreen)
+            self.assertEqual(app.game.player.room, "inn")
+
     async def test_pressing_the_mouse_while_a_menu_is_rebuilt(self):
         app = self.app(skills={"basic_sword": 10, "yunxiu_sword": 10}, sect="yunxiu")
         async with app.run_test(size=SIZE) as pilot:

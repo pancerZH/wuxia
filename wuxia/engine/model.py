@@ -294,6 +294,7 @@ class Player(Actor):
     meditating: bool = False
     obtained: list[str] = field(default_factory=list)       # unique items ever picked up
     flags: list[str] = field(default_factory=list)          # story progress, see conditions above
+    visited: list[str] = field(default_factory=list)        # rooms been to: where 去往 can take you
 
 
 @dataclass(kw_only=True)

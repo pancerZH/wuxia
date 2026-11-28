@@ -187,7 +187,7 @@ class ShopAndSparringTest(unittest.TestCase):
                 break
             g.tick()
         here = g.ground.get("reeds", {})
-        self.assertTrue({"fat_purse", "zijin_dan", "wuxi_armor"} <= set(here))
+        self.assertTrue({"fat_purse", "zijin_dan", "wuxi_armor", "qianduixue_book"} <= set(here))
         self.assertGreater(WORLD.items["wuxi_armor"].defense, WORLD.items["chain_armor"].defense)
 
     def test_opening_purses(self):

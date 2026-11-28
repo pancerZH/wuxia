@@ -556,7 +556,7 @@ exp = 600
 pot = 200
 money = 200
 loot = [{ item = "fat_purse", chance = 0.6 }, { item = "zijin_dan", chance = 0.3 },
-        { item = "changfeng_manual", chance = 0.2 }, { item = "wuxi_armor", chance = 0.08 }]
+        { item = "qianduixue_book", chance = 0.05 }, { item = "wuxi_armor", chance = 0.08 }]
 
 [yexiao_captain]
 name = "黑船舵主"

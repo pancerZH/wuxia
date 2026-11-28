@@ -144,6 +144,7 @@ class ActionBar(Horizontal):
         with Horizontal(id="peace"):
             yield Button("观察", id="act-look", compact=True)
             yield Button("打坐", id="act-meditate", compact=True)
+            yield Button("去往", id="act-travel", compact=True)
             yield Button("存档", id="act-save", compact=True)
             yield Button("帮助", id="act-help", compact=True)
         with Horizontal(id="war"):
