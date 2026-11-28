@@ -13,12 +13,23 @@ DIRECTIONS = {
 }
 
 ATTRS = {"str": "膂力", "con": "根骨", "dex": "身法", "int": "悟性"}
+CMP_OPS = (">=", "<=", "==", "!=", ">", "<")
 
-# Conditions (used by quests, ask topics, locked exits and NPCs that only appear later) are
-# strings: "item:<id>" (has or once had it), "has:<id>" (has it now), "sect:<id>",
-# "skill:<id>" (knows it), "kill:<npc>" and "ask:<npc>:<topic>" (set automatically), or any
-# flag set by a topic.
+# Conditions (used by quests, ask topics, room objects, locked exits and NPCs) are strings:
+# "item:<id>" (has or once had it), "has:<id>" (has it now, or "has:<id>>=2"), "sect:<id>",
+# "skill:<id>" (knows it, or "skill:<id>>=50"), "attr:<str|con|dex|int>>=20",
+# "var:<name>>=3", "money>=100", "exp>=500", "pot>=50", "kill:<npc>",
+# "ask:<npc>:<topic>", "event:<id>", or any flag set by a topic / object / event.
 # A leading "!" negates. A list of conditions means all of them.
+
+
+def split_cmp(expr: str) -> tuple[str, str, str]:
+    """Split 'attr:int>=20' -> ('attr:int', '>=', '20'), or (expr, '', '') if plain."""
+    for op in CMP_OPS:
+        if op in expr:
+            lhs, _, rhs = expr.partition(op)
+            return lhs.strip(), op, rhs.strip()
+    return expr, "", ""
 
 
 # ---------- templates ----------
@@ -117,6 +128,7 @@ class Topic:
     text: str
     need: list[str] = field(default_factory=list)
     sets: list[str] = field(default_factory=list)       # flags set when asked
+    changes: dict[str, int] = field(default_factory=dict)  # counters (reputation/favor/karma): var -> delta
     note: str = ""                                       # shown as a highlighted line
     gives: list[str] = field(default_factory=list)      # unique items handed over (quest rewards)
     takes: list[str] = field(default_factory=list)      # items the player hands over (need "has:<id>")
@@ -146,6 +158,7 @@ class Event:
     gives: list[str] = field(default_factory=list)   # items
     pot: int = 0
     sets: list[str] = field(default_factory=list)
+    changes: dict[str, int] = field(default_factory=dict)
     title: str = "奇遇"                                # the message's 【tag】; empty for a plain story beat
 
 
@@ -241,6 +254,17 @@ class NPC:
 
 
 @dataclass
+class Prop:
+    """An interactive object in a room (碑文、暗格、铁匣、机关): looked at, or acted on."""
+    id: str
+    name: str
+    desc: str = ""
+    need: list[str] = field(default_factory=list)
+    away: list[str] = field(default_factory=list)
+    actions: dict[str, list[Topic]] = field(default_factory=dict)  # verb -> variants (first matching)
+
+
+@dataclass
 class Room:
     id: str
     name: str
@@ -250,6 +274,7 @@ class Room:
     npcs: list[str] = field(default_factory=list)
     items: list[str] = field(default_factory=list)
     locks: dict[str, Lock] = field(default_factory=dict)   # direction -> what it takes to pass
+    objects: list[Prop] = field(default_factory=list)      # interactive scenery in this room
 
 
 @dataclass
@@ -272,6 +297,7 @@ class World:
     effects: dict[str, Effect] = field(default_factory=dict)
     events: dict[str, Event] = field(default_factory=dict)
     area_respawn: dict[str, str] = field(default_factory=dict)   # area -> where you wake up after a defeat there
+    vars: dict[str, str] = field(default_factory=dict)           # optional named counters (id -> display name)
 
     @cached_property
     def basics(self) -> dict[str, str]:
@@ -314,6 +340,7 @@ class Player(Actor):
     meditating: bool = False
     obtained: list[str] = field(default_factory=list)       # unique items ever picked up
     flags: list[str] = field(default_factory=list)          # story progress, see conditions above
+    vars: dict[str, int] = field(default_factory=dict)      # numeric counters (karma, favor, reputation, ...)
     visited: list[str] = field(default_factory=list)        # rooms been to: where 去往 can take you
 
 

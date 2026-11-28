@@ -60,7 +60,7 @@ class WuxiaApp(App):
                         with VerticalScroll():
                             yield QuestView(id="quests")
         yield ActionBar(id="actions")
-        yield Input(placeholder="输入命令，如：北、看 店小二、学 基本剑法 10（输入「帮助」查看全部）",
+        yield Input(placeholder="输入命令，如：北、看 人物、学 武功 10（输入「帮助」查看全部）",
                     id="cmd", select_on_focus=False)
         yield Footer()
 
@@ -172,6 +172,9 @@ class WuxiaApp(App):
 
     def action_ground(self, item_id: str) -> None:
         self.push_screen(MenuScreen(lambda: menus.ground_menu(self.game, item_id)))
+
+    def action_prop(self, prop_id: str) -> None:
+        self.push_screen(MenuScreen(lambda: menus.prop_menu(self.game, prop_id)))
 
     def action_item(self, item_id: str) -> None:
         self.push_screen(MenuScreen(lambda: menus.item_menu(self.game, item_id)))

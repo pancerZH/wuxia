@@ -42,6 +42,8 @@ def room_markup(g: Game) -> str:
             names.append(f"[red]{name}[/]" if m.iid in g.fighting else
                          f"[$warning]{name}[/]" if m.npc.aggressive else name)
         lines.append("[b]人物[/b]  " + "  ".join(names))
+    if (props := g.props_here()):
+        lines.append("[b]景物[/b]  " + "  ".join(link(f"app.prop('{pr.id}')", pr.name) for pr in props))
     if (things := g.ground_here()):
         lines.append("[b]地上[/b]  " + "  ".join(
             link(f"app.ground('{i}')", w.items[i].name + (f"×{n}" if n > 1 else ""))
@@ -90,6 +92,7 @@ class StatusPanel(Static):
             "精神 " + bar(p.jing, p.max_jing, "green"),
             "  ".join(f"{label} [b]{attr(w, p, a)}[/b]" for a, label in ATTRS.items()),
             f"经验 [b]{p.exp}[/b]  潜能 [b]{p.pot}[/b]  银两 [b]{p.money}[/b]",
+            "  ".join(f"{escape(label)} [b]{p.vars.get(k, 0)}[/b]" for k, label in w.vars.items()) if w.vars else None,
             f"兵器 {escape(weapon)}  护具 {escape(armor)}",
         ]
         if p.meditating:
@@ -125,7 +128,7 @@ class SkillsView(Static):
         p, w = g.player, g.world
         lines = [f"[dim]有效等级：{type_summary(g)}[/]", ""]
         if not p.skills:
-            lines.append("[dim]还什么武功都不会。去镇远武馆找王教头学点基本功吧。[/]")
+            lines.append("[dim]还什么武功都不会。四处走走，找人请教些基本功夫吧。[/]")
             self.update("\n".join(lines))
             return
 

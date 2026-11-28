@@ -6,7 +6,7 @@ import tomllib
 from pathlib import Path
 
 from .model import (ATTRS, DIRECTIONS, NPC, Apply, Effect, Event, Grade, Item, Lock, Move, Perform,
-                    Quest, Room, Skill, Stage, Step, Topic, Weak, World)
+                    Prop, Quest, Room, Skill, Stage, Step, Topic, Weak, World, split_cmp)
 
 WORLDS_DIR = Path(__file__).resolve().parent.parent / "worlds"
 ITEM_KINDS = {"weapon", "armor", "drug", "book", "misc"}
@@ -70,6 +70,15 @@ def all_topics(n: NPC):
         todo += t.replies
 
 
+def prop_topics(pr: Prop):
+    """Every action answer of a room object, the replies inside them included."""
+    todo = [v for vs in pr.actions.values() for v in vs]
+    while todo:
+        t = todo.pop()
+        yield t
+        todo += t.replies
+
+
 def _applies(d: dict, key: str) -> list[Apply]:
     return [Apply(**x) for x in d.pop(key, [])]
 
@@ -113,7 +122,14 @@ def load_world(name_or_path: str = "yunxiu") -> World:
     rooms = {}
     for rid, d in _read(folder, "rooms.toml").items():
         locks = {k: Lock(**v) for k, v in d.pop("locks", {}).items()}
-        if (r := _build(Room, rid, d, problems, locks=locks)):
+        objects = []
+        for raw in d.pop("objects", []):
+            raw = dict(raw)
+            oid = raw.pop("id", "")
+            actions = {verb: _topics(a) for verb, a in raw.pop("actions", {}).items()}
+            if (pr := _build(Prop, oid, raw, problems, actions=actions)):
+                objects.append(pr)
+        if (r := _build(Room, rid, d, problems, locks=locks, objects=objects)):
             rooms[rid] = r
 
     quests = []
@@ -133,6 +149,7 @@ def load_world(name_or_path: str = "yunxiu") -> World:
         effects={eid: e for eid, d in meta.get("effects", {}).items() if (e := _build(Effect, eid, d, problems))},
         events={eid: e for eid, d in meta.get("events", {}).items() if (e := _build(Event, eid, d, problems))},
         area_respawn=meta.get("area_respawn", {}),
+        vars=meta.get("vars", {}),
     )
     problems += check_world(world)
     if problems:
@@ -196,23 +213,69 @@ def check_world(w: World) -> list[str]:
             need(w.npcs, nid, where, "npc")
         for iid in r.items:
             need(w.items, iid, where, "item")
-    # conditions: every referenced thing exists, and every plain flag is set by some topic
-    set_flags = ({f for n in w.npcs.values() for v in all_topics(n) for f in v.sets}
-                 | {f for e in w.events.values() for f in e.sets})
+    # conditions: every referenced thing exists, and every plain flag / var is set somewhere
+    all_t = ([*(v for n in w.npcs.values() for v in all_topics(n)),
+              *(v for r in w.rooms.values() for pr in r.objects for v in prop_topics(pr))])
+    set_flags = {f for v in all_t for f in v.sets} | {f for e in w.events.values() for f in e.sets}
+    known_vars = set(w.vars) | {k for v in all_t for k in v.changes} | {k for e in w.events.values() for k in e.changes}
     kinds = {"item": w.items, "has": w.items, "sect": w.sects, "skill": w.skills, "kill": w.npcs,
              "event": w.events}
 
     def conds(where: str, items: list[str]):
         for c in items:
-            kind, _, arg = c.lstrip("!").partition(":")
-            if kind in kinds:
+            body = c.lstrip("!")
+            lhs, op, rhs = split_cmp(body)
+            if op:
+                try:
+                    int(rhs)
+                except ValueError:
+                    p.append(f"{where}: non-integer bound in condition '{c}'")
+                    continue
+                kind, _, arg = lhs.partition(":")
+                if lhs in ("money", "exp", "pot"):
+                    continue
+                if kind == "attr":
+                    need(ATTRS, arg, where, "attribute in condition")
+                elif kind == "skill":
+                    need(w.skills, arg, where, "skill in condition")
+                elif kind == "has":
+                    need(w.items, arg, where, "item in condition")
+                elif kind == "var":
+                    if not arg or arg not in known_vars:
+                        p.append(f"{where}: var '{arg}' in condition '{c}' is never set")
+                else:
+                    p.append(f"{where}: unknown numeric condition '{c}'")
+                continue
+            kind, _, arg = body.partition(":")
+            if kind in ("attr", "var"):
+                p.append(f"{where}: condition '{c}' needs a comparison (e.g. >=10)")
+            elif kind in kinds:
                 need(kinds[kind], arg, where, f"{kind} in condition")
             elif kind == "ask":
                 npc, _, topic = arg.partition(":")
                 if npc not in w.npcs or topic not in w.npcs[npc].ask:
                     p.append(f"{where}: condition asks about unknown topic '{arg}'")
-            elif c.lstrip("!") not in set_flags:
+            elif body not in set_flags:
                 p.append(f"{where}: flag '{c}' is never set")
+
+    def check_topics(todo: list[tuple[str, Topic, bool]]):
+        while todo:
+            where, v, reply = todo.pop()
+            todo += [(f"{where} reply {r.label!r}", r, True) for r in v.replies]
+            conds(where, v.need)
+            if reply and not v.label:
+                p.append(f"{where}: a reply needs a label")
+            for iid in v.gives:
+                need(w.items, iid, where, "item")
+                if iid in w.items and not w.items[iid].unique:
+                    p.append(f"{where}: gives '{iid}', which is not unique")
+            for iid in v.takes:
+                need(w.items, iid, where, "item")
+                if not any(c == f"has:{iid}" or c.startswith(f"has:{iid}>") or c.startswith(f"has:{iid}==")
+                           for c in v.need):
+                    p.append(f"{where}: takes '{iid}' without needing 'has:{iid}'")
+            for sid in v.grants:
+                need(w.skills, sid, where, "skill")
 
     for n in w.npcs.values():
         conds(f"npc {n.id}", n.need)
@@ -228,27 +291,23 @@ def check_world(w: World) -> list[str]:
             conds(f"npc {n.id} looks", look.need)
         todo = [(f"npc {n.id} talk", v, False) for v in n.talk]
         todo += [(f"npc {n.id} topic {t}", v, False) for t, vs in n.ask.items() for v in vs]
-        while todo:
-            where, v, reply = todo.pop()
-            todo += [(f"{where} reply {r.label!r}", r, True) for r in v.replies]
-            conds(where, v.need)
-            if reply and not v.label:
-                p.append(f"{where}: a reply needs a label")
-            for iid in v.gives:
-                need(w.items, iid, where, "item")
-                if iid in w.items and not w.items[iid].unique:
-                    p.append(f"{where}: gives '{iid}', which is not unique")
-            for iid in v.takes:
-                need(w.items, iid, where, "item")
-                if f"has:{iid}" not in v.need:
-                    p.append(f"{where}: takes '{iid}' without needing 'has:{iid}'")
-            for sid in v.grants:
-                need(w.skills, sid, where, "skill")
+        check_topics(todo)
     for r in w.rooms.values():
         for d, lock in r.locks.items():
             if d not in r.exits:
                 p.append(f"room {r.id}: lock on missing exit '{d}'")
             conds(f"room {r.id} lock {d}", lock.need)
+        seen_props: set[str] = set()
+        for pr in r.objects:
+            where = f"room {r.id} object {pr.id or '(missing id)'}"
+            if not pr.id:
+                p.append(f"{where}: needs an id")
+            elif pr.id in seen_props:
+                p.append(f"{where}: duplicate object id in room {r.id}")
+            seen_props.add(pr.id)
+            conds(where, pr.need)
+            conds(f"{where} away", pr.away)
+            check_topics([(f"{where} action {verb}", v, False) for verb, vs in pr.actions.items() for v in vs])
     for e in w.events.values():
         where = f"event {e.id}"
         need(w.rooms, e.room, where, "room")

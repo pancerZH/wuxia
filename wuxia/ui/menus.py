@@ -108,7 +108,7 @@ def npc_menu(g: Game, iid: str) -> Menu | None:
 def ask_menu(g: Game, iid: str) -> Menu | None:
     if (m := _here(g, iid)) is None:
         return None
-    replies = g.replies() if g.choice and g.choice[0] == iid else []
+    replies = g.replies() if g.choice and g.choice[0] == "mob" and g.choice[1] == iid else []
     opts = [Option(f"答「{r.label}」", f"reply {i}", stay=True, variant="warning")
             for i, r in enumerate(replies, 1)]
     opts += [Option(f"问「{topic}」", f"ask {iid} {topic}", stay=True) for topic in g.topics(m)]
@@ -156,6 +156,18 @@ def ground_menu(g: Game, item_id: str) -> Menu | None:
         return None
     it = g.world.items[item_id]
     return Menu(it.name, escape(g.describe_item(it)), [Option("捡起来", f"get {item_id}", variant="primary")])
+
+
+def prop_menu(g: Game, prop_id: str) -> Menu | None:
+    pr = next((x for x in g.props_here() if x.id == prop_id), None)
+    if pr is None:
+        return None
+    ref = f"{g.player.room}:{pr.id}"
+    replies = g.replies() if g.choice and g.choice[0] == "prop" and g.choice[1] == ref else []
+    opts = [Option(f"答「{r.label}」", f"reply {i}", stay=True, variant="warning")
+            for i, r in enumerate(replies, 1)]
+    opts += [Option(verb, f"inspect {pr.id} {verb}", stay=True) for verb in g.prop_verbs(pr)]
+    return Menu(pr.name, escape(pr.desc), opts)
 
 
 def item_menu(g: Game, item_id: str) -> Menu | None:

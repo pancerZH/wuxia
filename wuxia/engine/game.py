@@ -8,9 +8,18 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .commands import COMMANDS, DIR_ALIASES, HELP, PASSIVE, command, parse, split_count
-from .model import ATTRS, DIRECTIONS, Item, Mob, Player, Skill, Topic, World
+from .model import ATTRS, DIRECTIONS, Item, Mob, Player, Prop, Skill, Topic, World, split_cmp
 from .save import save_player
 from .text import said, speech
+
+_CMP = {
+    ">=": lambda a, b: a >= b,
+    "<=": lambda a, b: a <= b,
+    "==": lambda a, b: a == b,
+    "!=": lambda a, b: a != b,
+    ">": lambda a, b: a > b,
+    "<": lambda a, b: a < b,
+}
 
 
 @dataclass
@@ -70,7 +79,7 @@ class Game:
         self.med_idle = False      # this sitting began full at the cap: it lasts until the player acts
         self.out: list[Msg] = []
         self.progress = self.quest_progress()
-        self.choice: tuple[str, list[Topic]] | None = None   # (iid, replies) someone waits for
+        self.choice: tuple[str, str, list[Topic]] | None = None   # ("mob"|"prop", ref, replies) waiting for an answer
 
     # ---------- entry points ----------
 
@@ -190,18 +199,56 @@ class Game:
                 self.say(f"你的潜能增加了 {e.pot} 点。", "gain")
             for flag in e.sets:
                 self.set_flag(flag)
+            self.change_vars(e.changes)
 
     def present(self, m: Mob) -> bool:
         n = m.npc
         return (m.alive and self.check(n.need) and not (n.away and self.check(n.away))
                 and not (n.once and f"kill:{n.id}" in self.player.flags))
 
-    # ---------- story: conditions, flags, quests ----------
+    def props_here(self) -> list[Prop]:
+        return [pr for pr in self.room.objects if self.check(pr.need) and not (pr.away and self.check(pr.away))]
+
+    def prop_action(self, pr: Prop, verb: str) -> Topic | None:
+        return next((v for v in pr.actions.get(verb, []) if self.check(v.need)), None)
+
+    def prop_verbs(self, pr: Prop) -> list[str]:
+        return [v for v in pr.actions if self.prop_action(pr, v)]
+
+    def find_prop(self, token: str) -> Prop | None:
+        here = self.props_here()
+        for pr in here:
+            if token in (pr.id, pr.name):
+                return pr
+        return next((pr for pr in here if token and token in pr.name), None)
+
+    # ---------- story: conditions, flags, vars, quests ----------
 
     def met(self, cond: str) -> bool:
         if cond.startswith("!"):
             return not self.met(cond[1:])
         p = self.player
+        lhs, op, rhs = split_cmp(cond)
+        if op:
+            bound = int(rhs)
+            kind, _, arg = lhs.partition(":")
+            if lhs == "money":
+                val = p.money
+            elif lhs == "exp":
+                val = p.exp
+            elif lhs == "pot":
+                val = p.pot
+            elif kind == "attr":
+                val = skills.attr(self.world, p, arg)
+            elif kind == "skill":
+                val = p.skills.get(arg, 0)
+            elif kind == "has":
+                val = p.inventory.get(arg, 0)
+            elif kind == "var":
+                val = p.vars.get(arg, 0)
+            else:
+                return False
+            return _CMP[op](val, bound)
         kind, _, arg = cond.partition(":")
         if kind == "item":
             return arg in p.obtained or arg in p.inventory
@@ -220,6 +267,16 @@ class Game:
         if flag not in self.player.flags:
             self.player.flags.append(flag)
 
+    def change_vars(self, changes: dict[str, int]) -> None:
+        for k, delta in changes.items():
+            if not delta:
+                continue
+            self.player.vars[k] = self.player.vars.get(k, 0) + delta
+            if (label := self.world.vars.get(k)):
+                verb = "增加" if delta > 0 else "减少"
+                self.say(f"你的{label}{verb}了 {abs(delta)} 点。（{self.player.vars[k]}）",
+                         "gain" if delta > 0 else "warn")
+
     def topic(self, m: Mob, name: str):
         """The answer m gives about `name` right now, or None."""
         return next((v for v in m.npc.ask.get(name, []) if self.check(v.need)), None)
@@ -233,6 +290,24 @@ class Game:
         gains = [f"{exp} 点经验" if exp else "", f"{pot} 点潜能" if pot else "", f"{money} 两银子" if money else ""]
         self.say("你获得了 " + "、".join(x for x in gains if x) + "。", "gain")
 
+    def _finish_topic(self, t: Topic, giver: str, choice_key: tuple[str, str]) -> None:
+        for flag in t.sets:
+            self.set_flag(flag)
+        self.change_vars(t.changes)
+        for iid in t.gives:
+            if not self.unique_taken(iid):
+                self.add_item(iid)
+                name = self.world.items[iid].name
+                self.say(f"{giver}把{name}交给了你。" if giver else f"你得到了{name}。", "gain")
+        for sid, level in t.grants.items():
+            skills.grant(self, self.world.skills[sid], level)
+        if t.note:
+            self.say(t.note, "gain")
+        self.choice = (*choice_key, t.replies) if t.replies else None
+        if (opts := self.replies()):
+            self.say("你可以回答（输入「答 1」，或点菜单里的按钮）：　"
+                     + "　".join(f"{i}.{r.label}" for i, r in enumerate(opts, 1)), "room")
+
     def answer(self, m: Mob, t: Topic) -> None:
         """m says answer t; whatever it hands over, takes or sets happens, and its replies
         become what the player can say back."""
@@ -241,29 +316,30 @@ class Game:
                 self.remove_item(iid)
                 self.say(f"你把{self.world.items[iid].name}交给了{m.name}。", "dim")
         self.say(said(m.name, m.npc.verb, t.text), "say")
-        for flag in t.sets:
-            self.set_flag(flag)
-        for iid in t.gives:
-            if not self.unique_taken(iid):
-                self.add_item(iid)
-                self.say(f"{m.name}把{self.world.items[iid].name}交给了你。", "gain")
-        for sid, level in t.grants.items():
-            skills.grant(self, self.world.skills[sid], level)
-        if t.note:
-            self.say(t.note, "gain")
-        self.choice = (m.iid, t.replies) if t.replies else None
-        if (opts := self.replies()):
-            self.say("你可以回答（输入「答 1」，或点打听里的按钮）：　"
-                     + "　".join(f"{i}.{r.label}" for i, r in enumerate(opts, 1)), "room")
+        self._finish_topic(t, m.name, ("mob", m.iid))
+
+    def interact(self, pr: Prop, t: Topic) -> None:
+        """Act on room object pr with outcome t."""
+        for iid in t.takes:
+            if self.player.inventory.get(iid):
+                self.remove_item(iid)
+                self.say(f"你用上了{self.world.items[iid].name}。", "dim")
+        self.say(t.text, "room")
+        self._finish_topic(t, "", ("prop", f"{self.player.room}:{pr.id}"))
 
     def replies(self) -> list[Topic]:
-        """What the player can say back to whoever is waiting for an answer here."""
+        """What the player can choose/say back to whoever or whatever is waiting here."""
         if not self.choice:
             return []
-        iid, opts = self.choice
-        m = self.mobs.get(iid)
-        if m is None or m.room != self.player.room or not self.present(m):
-            return []
+        kind, ref, opts = self.choice
+        if kind == "mob":
+            m = self.mobs.get(ref)
+            if m is None or m.room != self.player.room or not self.present(m):
+                return []
+        else:
+            room_id, _, prop_id = ref.partition(":")
+            if room_id != self.player.room or not any(pr.id == prop_id for pr in self.props_here()):
+                return []
         return [r for r in opts if self.check(r.need)]
 
     def topics(self, m: Mob) -> list[str]:
@@ -391,6 +467,13 @@ class Game:
             lines.append(f"价值 {it.value} 两银子")
         return "\n".join(x for x in lines if x)
 
+    def describe_prop(self, pr: Prop) -> str:
+        verbs = self.prop_verbs(pr)
+        lines = [pr.name, pr.desc]
+        if verbs:
+            lines.append("可以：" + "、".join(verbs))
+        return "\n".join(x for x in lines if x)
+
     def _respawn(self, m: Mob) -> None:
         fresh = spawn(self.world, m.npc.id, m.iid, m.room)
         self.mobs[m.iid] = fresh
@@ -427,7 +510,7 @@ def _step(g: Game, d: str, text: str = "") -> None:
     g.run_events("enter")
 
 
-@command("goto", "去往", "前往", "去", help="走到去过的地方，例如「去往 芦苇荡」；路上遇到动手的就停下")
+@command("goto", "去往", "前往", "去", help="走到去过的地方，例如「去往 客栈」；路上遇到动手的就停下")
 def goto(g: Game, args: list[str]) -> None:
     w, p = g.world, g.player
     name = " ".join(args)
@@ -473,6 +556,8 @@ def look(g: Game, args: list[str]) -> None:
         g.say(f"出口：{exits or '无'}", "dim")
         if (people := g.mobs_here()):
             g.say("这里有：" + "、".join(m.name for m in people), "dim")
+        if (props := g.props_here()):
+            g.say("景物：" + "、".join(pr.name for pr in props), "dim")
         if (things := g.ground_here()):
             g.say("地上有：" + "、".join(_with_count(g.world.items[i].name, n) for i, n in things.items()), "dim")
         return
@@ -481,6 +566,8 @@ def look(g: Game, args: list[str]) -> None:
         g.say(g.describe_mob(m))
     elif (it := g.find_item(g.player.inventory, token) or g.find_item(g.ground_here(), token)):
         g.say(g.describe_item(it))
+    elif (pr := g.find_prop(token)):
+        g.say(g.describe_prop(pr))
     else:
         g.say("你要看什么？", "warn")
 
@@ -499,6 +586,8 @@ def score(g: Game, args: list[str]) -> None:
                     for a, label in ATTRS.items()))
     g.say(f"气血 {p.hp}/{p.max_hp}  内力 {p.neili}/{p.max_neili}  精神 {p.jing}/{p.max_jing}")
     g.say(f"经验 {p.exp}  潜能 {p.pot}  银两 {p.money}")
+    if w.vars:
+        g.say("  ".join(f"{label} {p.vars.get(k, 0)}" for k, label in w.vars.items()))
 
 
 @command("help", "帮助", "?", help="显示这份命令列表", passive=True)
@@ -697,14 +786,45 @@ def talk(g: Game, args: list[str]) -> None:
     g.say(said(m.name, m.npc.verb, line.text), "say")
     for flag in line.sets:
         g.set_flag(flag)
+    g.change_vars(line.changes)
 
 
-@command("ask", "问", "询问", help="向某人打听，例如「问 店小二 山贼」")
+@command("inspect", "examine", "调查", "查", "互动", help="查看或操作房间里的景物，例如「调查 铁匣」或「调查 铁匣 打开」")
+def inspect(g: Game, args: list[str]) -> None:
+    if not args:
+        props = g.props_here()
+        if not props:
+            g.say("这里没什么可调查的。", "warn")
+        else:
+            g.say("这里可以调查：" + "、".join(pr.name for pr in props), "dim")
+        return
+    pr = g.find_prop(args[0])
+    if pr is None:
+        g.say("这里没有这样东西。", "warn")
+        return
+    verbs = g.prop_verbs(pr)
+    if len(args) == 1:
+        if len(verbs) == 1:
+            g.choice = None
+            g.interact(pr, g.prop_action(pr, verbs[0]))
+        else:
+            g.say(g.describe_prop(pr))
+        return
+    token = " ".join(args[1:])
+    verb = next((v for v in verbs if token == v), None) or next((v for v in verbs if token and token in v), None)
+    if verb is None:
+        g.say(f"你没法对{pr.name}做这件事。", "warn")
+        return
+    g.choice = None
+    g.interact(pr, g.prop_action(pr, verb))
+
+
+@command("ask", "问", "询问", help="向某人打听，例如「问 掌柜 江湖」")
 def ask(g: Game, args: list[str]) -> None:
     if len(args) >= 3 and args[1] == "about":
         args = [args[0], *args[2:]]
     if len(args) < 2:
-        g.say("你要问谁什么事？例如：问 店小二 山贼", "warn")
+        g.say("你要问谁什么事？例如：问 掌柜 江湖", "warn")
         return
     m = g.find_mob(args[0])
     if m is None:
@@ -735,9 +855,16 @@ def reply(g: Game, args: list[str]) -> None:
     if pick is None:
         g.say("你要怎么回答？" + "　".join(f"{i}.{r.label}" for i, r in enumerate(opts, 1)), "warn")
         return
-    m = g.mobs[g.choice[0]]
-    g.say(f"你说道：{speech(pick.label)}", "dim")
-    g.answer(m, pick)
+    kind, ref, _ = g.choice
+    if kind == "mob":
+        m = g.mobs[ref]
+        g.say(f"你说道：{speech(pick.label)}", "dim")
+        g.answer(m, pick)
+    else:
+        _, _, prop_id = ref.partition(":")
+        pr = next(pr for pr in g.props_here() if pr.id == prop_id)
+        g.say(f"你选择了「{pick.label}」。", "dim")
+        g.interact(pr, pick)
 
 
 @command("quests", "quest", "记事", "任务", help="查看江湖记事（当前要做的事）", passive=True)

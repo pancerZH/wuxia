@@ -295,7 +295,7 @@ def resolve_skill(g: Game, token: str) -> Skill | None:
     return g.find_skill(token)
 
 
-@command("practice", "练", "练习", help="练习已激发的门派武功，例如「练 云岫剑法 10」")
+@command("practice", "练", "练习", help="练习已激发的武学，例如「练 剑法 10」")
 def practice(g: Game, args: list[str]) -> None:
     p, w = g.player, g.world
     times, name = _count(args)
@@ -336,7 +336,7 @@ def practice(g: Game, args: list[str]) -> None:
         g.say(reason, "warn")
 
 
-@command("enable", "激发", "jifa", help="把门派武功激发到基本功夫上，例如「激发 剑法 云岫剑法」；「激发」查看当前")
+@command("enable", "激发", "jifa", help="把武学激发到基本功夫上，例如「激发 剑法 武功名」；「激发」查看当前")
 def enable(g: Game, args: list[str]) -> None:
     p, w = g.player, g.world
     if not args:

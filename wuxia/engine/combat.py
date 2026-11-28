@@ -320,7 +320,7 @@ def kill(g: Game, args: list[str]) -> None:
     engage(g, m)
 
 
-@command("perform", "pfm", "绝招", help="施展绝招，例如「绝招」或「绝招 云岫剑法」")
+@command("perform", "pfm", "绝招", help="施展绝招，例如「绝招」或「绝招 武功名」")
 def perform(g: Game, args: list[str]) -> None:
     p = g.player
     choices = usable_performs(g)
