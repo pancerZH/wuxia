@@ -1,0 +1,233 @@
+# 序章 · 霜降孤城：黑水堡废墟 → 塞外官道 → 风陵镇（17 房）
+
+[cellar]
+name = "守备府地窖"
+area = "黑水堡"
+desc = "一间阴冷逼仄的暗窖，头顶的木盖被焦炭和碎砖压了一半，几缕刺骨的雪风正从缝里往里灌。草席上躺着拼死把你推进来的老亲兵，胸口插着半截断箭，已经没了气息。"
+exits = { up = "fort_ruins" }
+locks = { up = { need = ["p0_escaped_cellar"], text = "头顶的地窖木盖从里面上了铁插销，还压着碎砖，得先找法子打开它。" } }
+
+[[cellar.objects]]
+id = "guard_body"
+name = "老亲兵"
+desc = "陆家最忠心的老卒，临死前仍死死护着怀里的东西。"
+
+[[cellar.objects.actions."查验"]]
+need = ["!p0_tally"]
+sets = ["p0_tally"]
+gives = ["left_tally", "cellar_key"]
+text = "你轻轻掰开老亲兵冻僵的手指，从他贴身暗袋里摸出半块冰凉的玄铁虎符和一把生锈铁钥。虎符内侧刻着「丙午·霜降」，断口整齐，像是与另一半相合的信物。你替他合上双目，默默记下了这笔血债。"
+
+[[cellar.objects.actions."查验"]]
+text = "老亲兵静静躺在草席上。你低头拜了一拜，不敢再耽搁。"
+
+[[cellar.objects]]
+id = "trapdoor"
+name = "地窖木盖"
+desc = "一扇厚重的榆木活板，铁插销锈得发紧，外面还压着坍塌下来的碎砖。"
+
+[[cellar.objects.actions."推开"]]
+need = ["p0_escaped_cellar"]
+text = "木盖已经掀开，冷风灌进来，随时可以爬出去。"
+
+[[cellar.objects.actions."推开"]]
+need = ["has:cellar_key"]
+takes = ["cellar_key"]
+sets = ["p0_escaped_cellar"]
+text = "你用铁钥捅开锈死的插销，顶开压在上面的碎砖，地窖木盖吱呀一声掀开了。外头风雪扑面。"
+
+[[cellar.objects.actions."推开"]]
+need = ["attr:str>=20"]
+sets = ["p0_escaped_cellar"]
+text = "你沉腰聚力，双掌抵住木盖猛地一托，锈死的铁插销竟应声崩断，碎砖滚落一地！"
+
+[[cellar.objects.actions."推开"]]
+text = "铁插销锈死了，单凭蛮力推不动（膂力不足）。不妨先在暗窖里翻找一下有没有钥匙。"
+
+[fort_ruins]
+name = "黑水堡残垣"
+area = "黑水堡"
+desc = "黑水堡内院已成一片焦土，断成两截的守备旗杆斜插在雪地里。院角一只铁炭盆还冒着微弱青烟，东侧立着一块被火熏黑的守边旧碑。往南便是孤堡南门。"
+exits = { down = "cellar", south = "fort_gate" }
+npcs = ["scavenger"]
+
+[[fort_ruins.objects]]
+id = "brazier"
+name = "焦炭盆"
+desc = "一只翻倒的铁炭盆，里头堆着仓促焚烧过的公文纸灰。"
+
+[[fort_ruins.objects.actions."翻找"]]
+need = ["!p0_clue_paper"]
+sets = ["p0_clue_paper"]
+gives = ["burnt_paper"]
+text = "你拿断木拨开冷灰，从盆底抽出一片没烧透的厚宣纸。残角上隐约印着「太岳」二字，旁边还压着半枚兵部的朱红关防印。"
+
+[[fort_ruins.objects.actions."翻找"]]
+text = "炭盆里只剩一捧被雪打湿的纸灰，再无别物。"
+
+[[fort_ruins.objects]]
+id = "beacon_stone"
+name = "断碑"
+desc = "守备府院中的纪功石碑，碑身裂了一道长缝，底下有人用刀尖仓促划了几道刻痕。"
+
+[[fort_ruins.objects.actions."细看"]]
+need = ["!p0_beacon_clue", "attr:int>=18"]
+sets = ["p0_beacon_clue"]
+text = "你拂去雪沫细看那几道新刻的刀痕，竟是陆铮绝笔：「霜降夜，外燧不举，非敌袭也。」你心头一凛——古道西边那座旧烽燧台，多半还留着当年被人动过手脚的痕迹。"
+
+[[fort_ruins.objects.actions."细看"]]
+need = ["!p0_beacon_clue"]
+sets = ["p0_beacon_clue"]
+text = "碑脚刻着一行歪斜的刀痕：「霜降夜，外燧不举。」看来当年城破时烽火没有点起来，古道西边的旧烽燧台值得一查。"
+
+[[fort_ruins.objects.actions."细看"]]
+text = "断碑静立雪中，碑脚那行刻痕像一道没结痂的伤。"
+
+[fort_gate]
+name = "孤堡南门"
+area = "黑水堡"
+desc = "两扇包铁城门烧得只剩焦木，官道口摆着几副拒马，搜捕余党的官兵正缩着脖子烤火。西墙根下杂草丛里，隐约露出一道干涸的砖砌排水暗沟。"
+exits = { north = "fort_ruins", south = "snow_road" }
+npcs = ["gate_patrol"]
+locks = { south = { need = ["p0_gate_passed"], text = "官兵横刀挡在拒马前，没法大摇大摆走出去——要么硬杀出城，要么看看墙根下有没有暗道能溜。" } }
+
+[[fort_gate.objects]]
+id = "dry_ditch"
+name = "排水暗沟"
+desc = "城墙脚下一条半人高的干涸暗沟，被枯草和积雪掩着，正好通到南门外。"
+
+[[fort_gate.objects.actions."潜行钻出"]]
+need = ["p0_gate_passed"]
+text = "暗沟外头就是官道，已经没人拦你了。"
+
+[[fort_gate.objects.actions."潜行钻出"]]
+need = ["attr:dex>=16"]
+sets = ["p0_gate_passed"]
+text = "你贴着阴影伏低身子，轻手轻脚钻进暗沟，借着雪声掩护悄无声息溜到了南门外，没惊动半个官兵。"
+
+[[fort_gate.objects.actions."潜行钻出"]]
+sets = ["p0_gate_passed"]
+text = "你屏住呼吸钻进又窄又冷的排水沟，虽蹭了一身泥雪，总算避开烤火的官兵，悄悄摸到了南门外。"
+
+[snow_road]
+name = "风陵古道"
+area = "塞外官道"
+desc = "黄土官道被积雪盖了一层，车辙纵横。北边远远可见黑水堡焦黑的轮廓，西边土坡上孤零零立着一座旧烽燧台，往南走半日便是边关重镇风陵镇。"
+exits = { north = "fort_gate", west = "beacon_hill", south = "fl_gate" }
+npcs = ["snow_hare", "snow_hare"]
+
+[beacon_hill]
+name = "旧烽燧台"
+area = "塞外官道"
+desc = "一座荒废的夯土烽燧台，台顶的狼烟灶早已冷透。北风卷着砂砾抽打在土墙上，近来常有雪狼和流窜的沙匪斥候在此落脚。"
+exits = { east = "snow_road" }
+npcs = ["frost_wolf", "horse_thief"]
+
+[[beacon_hill.objects]]
+id = "fire_pit"
+name = "冷灰灶台"
+desc = "烽燧台顶用来点狼烟的土灶，里头堆着干柴与板结的泥块。"
+
+[[beacon_hill.objects.actions."查验"]]
+need = ["!p0_mud_clue"]
+sets = ["p0_mud_clue"]
+gives = ["old_horse_tag"]
+text = "你扒开浮雪与干柴，手指猛地触到一层冻得铁硬的泥壳——整个狼烟灶的通风口，当年竟被人提前灌满了湿泥封死！又在灶边砖缝里摸出一块沾灰的乌木旧马牌，背面刻着「黑沙」二字。此处风冷气寒，静坐调息说不定另有一番体悟。"
+
+[[beacon_hill.objects.actions."查验"]]
+text = "灶底板结的湿泥无声地证明了一件事：当年黑水堡不是没点烽火，而是根本点不着。"
+
+# 风陵镇
+
+[fl_gate]
+name = "风陵镇北口"
+area = "风陵镇"
+desc = "风陵镇的北城门，土墙上风吹雨打，城洞边竖着一面贴满官府告示的榜文木牌。来往的骆驼队和镖车在此排队进镇。"
+exits = { north = "snow_road", south = "fl_street" }
+npcs = ["fl_guard"]
+
+[[fl_gate.objects]]
+id = "wanted_board"
+name = "榜文木牌"
+desc = "一块钉在城门边的告示牌，最显眼处贴着三年前抄斩黑水堡守备陆氏的旧榜文，旁边新贴着捉拿「北狄通译」的悬赏。"
+
+[[fl_gate.objects.actions."细看"]]
+text = "泛黄的榜文上罗列着「守备陆铮私通北狄、自毁城防」的罪状，落款是「凉州推官周文远拟，兵部复核」。另一张新榜则悬赏五十两捉拿逃窜的汉人通译。"
+
+[[fl_gate.objects.actions."撕下旧榜"]]
+need = ["!p0_tore_poster"]
+sets = ["p0_tore_poster"]
+changes = { chivalry = 1, heat = 1 }
+text = "你冷笑一声，趁守门兵丁打盹，一把将那张污蔑父兄的旧榜撕得粉碎。围观的几个老卒默默低下头，谁也没吭声，但镇上官差的风声怕是要多一分警惕。"
+
+[[fl_gate.objects.actions."撕下旧榜"]]
+text = "污蔑陆家的旧榜早已被你撕掉了。"
+
+[fl_street]
+name = "风陵长街"
+area = "风陵镇"
+desc = "风陵镇最热闹的长街，铺着粗砺的青石。西边是飘出酒香的风雪客栈，东边叮叮当当响着打铁声，西南角是济民药铺，东南边是镇边武馆。往南走便是风陵南市，镇上三家大势力都在那头落脚。"
+exits = { north = "fl_gate", west = "fl_inn", east = "fl_smithy", southwest = "fl_pharmacy", southeast = "fl_dojo", south = "fl_square" }
+
+[fl_inn]
+name = "风雪客栈"
+area = "风陵镇"
+desc = "镇上最大的客栈，大堂里炭盆烧得旺，烤羊肉与烈酒的气味混在一起。跑关外的商客、退伍老兵、江湖散客三五成群地低声交谈。北面一道垂帘通往后院柴房。"
+exits = { east = "fl_street", north = "fl_backyard" }
+npcs = ["innkeeper", "storyteller"]
+locks = { north = { need = ["p0_interp_heard"], text = "伙计拦住你：「客官，后头是堆柴禾的地方，乱得很，没事别往里进。」" } }
+
+[fl_backyard]
+name = "客栈柴房"
+area = "风陵镇"
+desc = "一间低矮的土坯柴房，堆满了半湿的胡杨木柴，角落里草帘微动，隐约透出一阵压抑的咳嗽声。"
+exits = { south = "fl_inn" }
+npcs = ["interp"]
+
+[fl_smithy]
+name = "老周铁铺"
+area = "风陵镇"
+desc = "炭炉红彤彤的，架子上挂着刀剑长棍和几副熟牛皮甲。铁铺老板赤着膀子抡大锤，顺带也收些塞外猎户带回来的皮货。"
+exits = { west = "fl_street" }
+npcs = ["smith"]
+
+[fl_pharmacy]
+name = "济民药铺"
+area = "风陵镇"
+desc = "满墙深褐色的药斗，苦涩的药香扑鼻而来。铺子虽小，治外伤、祛风寒的药一应俱全。"
+exits = { northeast = "fl_street" }
+npcs = ["doctor"]
+
+[fl_dojo]
+name = "镇边武馆"
+area = "风陵镇"
+desc = "一方夯得平平整整的土院子，木桩和兵器架一字排开。几个年轻后生正呼呼喝喝地练着基本功。"
+exits = { northwest = "fl_street" }
+npcs = ["coach"]
+
+[fl_square]
+name = "风陵南市"
+area = "风陵镇"
+desc = "镇南一块开阔的集市，三面旗号分明：西边青砖大门挂着靖安司的玄铁牌匾；东边素墙青瓦，是太岳剑宗设在边镇的外院；正南一面黑底金边马旗迎风猎猎，那是黑沙帮的马场。东南方通往凉州城的官道被大雪封着，商队都还没起程。"
+exits = { north = "fl_street", west = "fl_jingan", east = "fl_taiyue", south = "fl_heisha" }
+
+[fl_jingan]
+name = "靖安司风陵分署"
+area = "风陵镇"
+desc = "青砖黑瓦的公门小院，檐下挂着两盏写着「靖安」的白纱灯笼，院里静得出奇。正堂案上堆着一摞泛黄的边关案卷。"
+exits = { east = "fl_square" }
+npcs = ["xiaolie", "jingan_clerk"]
+
+[fl_taiyue]
+name = "太岳剑宗外院"
+area = "风陵镇"
+desc = "一座清幽雅致的三进院落，院中栽着两株从关内移来的古松，石阶扫得一尘不染。几名青衣剑客正在坪上拆招练剑。"
+exits = { west = "fl_square" }
+npcs = ["suchenzhou", "taiyue_disciple"]
+
+[fl_heisha]
+name = "黑沙马场"
+area = "风陵镇"
+desc = "宽阔的土围子里拴着二十来匹神骏的河西马，火堆旁烤着整羊，几个敞着怀的江湖汉子大碗喝酒、大声说笑，浑不把公门规矩放在眼里。"
+exits = { north = "fl_square" }
+npcs = ["huajiuniang", "heisha_broker"]

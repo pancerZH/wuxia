@@ -1,0 +1,145 @@
+name = "断符行"
+intro = """
+丙午年霜降，镇守北疆的黑水堡一夜城破。
+守备陆铮战死沙场，朝廷却以「私通北狄、自毁城防」之罪，将陆氏满门抄斩。
+
+你从塌了半边的守备府地窖里醒来，满嘴都是烟灰与血腥气。
+头顶的断梁外，朔风卷着雪沫子呼呼作响，远处隐约传来搜捕官兵的呼喝。
+身边冰冷的草席上，躺着拼死把你推进地窖的老亲兵。
+
+（用鼠标点击出口、人物、景物和物品即可行动，也可以在下方输入命令，输入「帮助」查看全部命令。）
+"""
+start = "cellar"
+respawn = "fl_inn"
+start_money = 40
+start_pot = 180
+start_items = ["dry_ration", "dry_ration", "jinchuang"]
+
+area_respawn = { "黑水堡" = "fl_inn", "塞外官道" = "fl_inn", "风陵镇" = "fl_inn" }
+
+grades = [
+  { name = "入门" },
+  { name = "三流", color = "green" },
+  { name = "二流", cost = 1.5, color = "dodgerblue" },
+  { name = "一流", cost = 2.0, color = "gold" },
+  { name = "绝世", cost = 3.0, color = "red" },
+]
+
+[skill_types]
+unarmed = "拳脚"
+sword = "剑法"
+blade = "刀法"
+staff = "棍法"
+force = "内功"
+dodge = "轻功"
+parry = "招架"
+
+[sects]
+jingan = "靖安司"
+taiyue = "太岳剑宗"
+heisha = "黑沙帮"
+
+# 显式追踪的双轴数值：侠义与风声。核心人物好感（favor_*）作为隐藏变量记录。
+[vars]
+chivalry = "侠义"
+heat = "风声"
+
+# 战斗叠层状态
+
+[effects.bleed]
+name = "流血"
+dot = 6
+tick_text = "$N身上的伤口血流不止"
+
+[effects.frost]
+name = "寒意"
+traits = { evade = -0.04 }
+
+[effects.flaw]
+name = "破绽"
+traits = { guard = -0.05 }
+
+[effects.nimble]
+name = "轻身"
+buff = true
+traits = { evade = 0.04 }
+
+[effects.distracted]
+name = "心神不宁"
+rounds = 999
+traits = { power = -0.08, evade = -0.04 }
+
+# 序章主线与支线任务
+
+[[quests]]
+id = "p0_escape"
+title = "霜降孤城"
+exp = 450
+pot = 220
+money = 60
+steps = [
+  { text = "地窖里烟气呛人。先查查身边倒下的老亲兵，再设法推开地窖木盖逃出去。", done = ["p0_escaped_cellar"] },
+  { text = "孤堡南门有官兵盘查。可以硬杀过去，也可以找找门边有没有暗沟能溜出城，逃往南边的风陵镇。", done = ["event:fl_arrived"] },
+  { text = "先在风雪客栈落脚，找掌柜打听打听如今风陵镇上的三家势力。", done = ["p0_heard_factions"] },
+]
+
+[[quests]]
+id = "p0_sect"
+title = "孤身借势"
+exp = 650
+pot = 300
+money = 100
+start = ["p0_heard_factions"]
+steps = [
+  { text = "单凭一人之力查不清三年前的血案。去风陵南市走访靖安司（官）、太岳剑宗（正）或黑沙帮（黑），打听他们的入门规矩。", done = ["p0_met_master"] },
+  { text = "按规矩拿到投名状并拜入其中一家，随后把从黑水堡带出的左半块玄铁虎符拿给师父看看。", done = ["p0_done"] },
+]
+end = "三年前霜降之夜的迷雾刚掀开一角，线索直指凉州城。往后的路还长。（序章完，第一章敬请期待）"
+
+[[quests]]
+id = "p0_interp"
+title = "通译之命"
+exp = 400
+pot = 180
+money = 50
+start = ["p0_interp_heard"]
+steps = [
+  { text = "掌柜压低声音说，客栈后院柴房里躲着一个被官差追捕的汉人通译。去看看是怎么回事。", done = ["p0_interp_done"] },
+]
+end = "风陵镇柴房里的这一场相遇，日后会在寒江暗市再见分晓。"
+
+[[quests]]
+id = "p0_beacon"
+title = "未燃之燧"
+exp = 350
+pot = 160
+start = ["p0_beacon_clue"]
+steps = [
+  { text = "黑水堡断碑上刻着当年烽燧未燃的疑点。去风陵古道西边的旧烽燧台查个明白。", done = ["p0_mud_clue"] },
+]
+end = "灶底灌满了干硬的湿泥——当年不是没点烽火，是有人提前把烽燧堵死了。"
+
+# 场景触发事件
+
+[events.p0_gate_fight]
+room = "fort_gate"
+on = "won"
+title = ""
+need = ["kill:gate_patrol"]
+sets = ["p0_gate_passed"]
+changes = { heat = 1 }
+text = "你解决了守门官兵，擦去兵器上的血，趁着换防的空当冲出了孤堡南门。只是这一战动静不小，官府的风声怕是要紧上一分了。"
+
+[events.fl_arrived]
+room = "fl_gate"
+title = ""
+text = "风雪稍歇，风陵镇斑驳的土城门出现在眼前。城门洞旁贴着几张被雪水泡皱的通缉榜文，镇里马蹄声与吆喝声混成一片——这里鱼龙混杂，正好藏身，也正好打听三年前的真相。"
+
+[events.p0_yinbing]
+room = "beacon_hill"
+on = "meditate"
+chance = 0.08
+need = ["p0_mud_clue"]
+gives = ["yinbing_manual"]
+pot = 200
+text = "你在冰冷的烽燧台旁盘膝调息，北风如刀割面，胸中却翻涌着难以平息的郁火。一冷一热在丹田相激，忽然想起石碑后夹缝里藏着的一卷油纸——伸手摸去，竟是陆铮当年留下的《饮冰诀》手抄本：「朝受命而夕饮冰，心愈热，气愈冷。」"

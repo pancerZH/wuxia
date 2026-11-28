@@ -1,0 +1,379 @@
+# 序章 · 黑水堡与塞外官道
+
+[scavenger]
+name = "摸尸匪徒"
+desc = "一个贼眉鼠眼的流民，腰里别着生锈的柴刀，正弯着腰在废墟里翻死人的靴子。"
+attrs = { str = 12, con = 12, dex = 13, int = 8 }
+hp = 60
+skills = { basic_unarmed = 8, basic_dodge = 8 }
+can_fight = true
+exp = 22
+pot = 12
+money = 12
+respawn = 35
+loot = [{ item = "dry_ration", chance = 0.5 }, { item = "silver_pouch", chance = 0.25 }]
+talk = ["滚远点！这堆废墟里的东西老子先瞧上的！"]
+moves = [
+  { name = "挥刀", text = "$N胡乱挥着柴刀砍向$n的$l", power = 11 },
+  { name = "踹", text = "$N抬脚往$n的$l狠踹过来", power = 10 },
+]
+
+[gate_patrol]
+name = "搜捕官兵"
+title = "边关巡卒"
+desc = "两名披着旧铁甲的官兵，握着腰刀守在拒马旁，不时朝废墟里张望。硬闯过去动静不小，若不想惊动官府，不妨看看西墙根下的暗沟。"
+need = ["!p0_gate_passed"]
+once = true
+attrs = { str = 16, con = 16, dex = 14, int = 10 }
+hp = 130
+weapon = "iron_blade"
+skills = { basic_blade = 16, basic_dodge = 12, basic_parry = 14 }
+can_fight = true
+exp = 90
+pot = 45
+money = 25
+talk = ["站住！黑水堡余党未清，上头有令，一只苍蝇也不许放出去！"]
+last_words = "$N捂着胸口踉跄后退，咬牙喝道：「有……有陆家余党闯关……」"
+
+[snow_hare]
+name = "雪兔"
+desc = "一只毛色雪白的野兔，蹲在枯草丛里啃草根，耳朵警觉地竖着。"
+attrs = { str = 6, con = 6, dex = 18, int = 2 }
+hp = 35
+can_fight = true
+exp = 8
+pot = 5
+respawn = 15
+moves = [{ name = "蹬", text = "$N惊慌地后腿一蹬，撞向$n的$l", power = 6 }]
+
+[frost_wolf]
+name = "雪狼"
+desc = "一头皮毛灰白的塞外恶狼，眼冒绿光，喉咙里滚着低吼。"
+attrs = { str = 15, con = 14, dex = 17, int = 5 }
+hp = 95
+skills = { basic_dodge = 12 }
+can_fight = true
+exp = 32
+pot = 16
+respawn = 30
+loot = [{ item = "wolf_pelt", chance = 0.65 }]
+moves = [
+  { name = "扑咬", text = "$N低吼一声，张嘴扑向$n的$l", power = 15 },
+  { name = "撕抓", text = "$N前爪一扬，狠狠抓向$n的$l", power = 14 },
+]
+
+[horse_thief]
+name = "沙匪斥候"
+title = "塞外马贼"
+desc = "一个裹着羊皮袄的彪悍汉子，腰间挂着一面铜耳牌，手里拎着一把厚背弯刀，正盯着南来北往的商道。"
+attrs = { str = 17, con = 16, dex = 15, int = 10 }
+hp = 155
+neili = 80
+weapon = "iron_blade"
+armor = "hide_armor"
+skills = { basic_blade = 20, shubian_blade = 8, basic_dodge = 16, basic_parry = 16, basic_force = 15 }
+enabled = { blade = "shubian_blade", parry = "shubian_blade" }
+can_fight = true
+exp = 140
+pot = 65
+money = 45
+respawn = 50
+loot = [
+  { item = "bandit_badge", chance = 1.0 },
+  { item = "shubian_manual", chance = 0.35 },
+  { item = "silver_pouch", chance = 0.5 },
+]
+talk = ["看什么看？这烽燧台是爷爷们歇脚的地界，识相的趁早滚！"]
+last_words = "$N吐出一口血沫：「妈的……点子扎手……」"
+
+# 风陵镇街市
+
+[fl_guard]
+name = "守门兵丁"
+desc = "一个靠着城门洞烤炭盆的兵丁，眼神懒散，腰间的长刀却按得很稳。"
+talk = [
+  { need = ["var:heat>=2"], text = "（上下打量了你两眼，手慢慢按上刀柄）面生得很啊，这两天镇上风声紧，进城安分些。" },
+  { need = ["!var:heat>=2"], text = "进镇缴税没有？没带货就快走，别挡着后头驼队。" },
+  "榜文上那个汉人通译还没抓着，上头催得紧呢。",
+]
+
+[fl_guard.ask]
+"通译" = "一个叫陈平的汉人，早年给北狄商队当通译。前几天不知怎么惹了兵部大人物的眼，重赏五十两要活口呢。"
+"黑水堡" = "（压低声音）三年前那场血案，少打听为妙。陆家满门都抄干净了，谁提谁倒霉。"
+
+[innkeeper]
+name = "客栈掌柜"
+desc = "一个留着八字胡的精明掌柜，一边拨算盘一边不动声色地听着大堂里的风吹草动。"
+sells = ["dry_ration", "shaodaozi"]
+talk = [
+  "客官打尖还是住店？北风硬，来碗烈酒暖暖身子！",
+  { need = ["var:heat>=2"], text = "（压低了嗓门）客官，刚才有几个官差在门口转悠，您要是身上带了事，吃罢酒早点避避。" },
+]
+
+[[innkeeper.ask."三家势力"]]
+sets = ["p0_heard_factions"]
+text = "风陵镇这地方，天高皇帝远，如今全靠南市那三家撑着场面：西边是朝廷的「靖安司」，镇西指挥使萧烈亲自坐镇，刀快嘴严；东边是关内头一号名门「太岳剑宗」的外院，执剑长老苏沉舟为人端方，最重侠义；正南是跑大漠暗线的「黑沙帮」，帮主花九娘虽是女流，手下却狠辣得很。客官要在边镇站稳脚跟，绕不开这三家。"
+
+[[innkeeper.ask."通译"]]
+need = ["p0_interp_done"]
+text = "后院柴房早就空啦。客官喝酒，喝酒。"
+
+[[innkeeper.ask."通译"]]
+sets = ["p0_interp_heard"]
+text = "（左右瞅了瞅，声音压得像蚊子哼）客官也看见城门口的新榜了？昨夜后半夜，有个满身雪水的汉子翻墙躲进了咱家后院柴房，我听他咳血咳得吓人，多半就是榜上那位通译……我一个小买卖人不敢报官也不敢收留，客官若有胆量，后头门帘没闩，自己去瞧瞧吧。"
+
+[innkeeper.ask]
+"武馆" = "街东南角就是镇边武馆，赵教头是边军退下来的老把式，一两银子教一回，基本功夫扎实得很。"
+
+[storyteller]
+name = "盲眼说书人"
+desc = "一个披着旧羊皮褂的瞎眼老人，抱着一把缺了漆的琵琶，独坐在炉火边。"
+talk = [
+  "（琵琶一拨）三年前丙午霜降，黑水孤堡一夜尽赤，三千守卒竟无一人降胡……",
+  "天下人都说太岳剑宗岳掌门德高望重，可三年前霜降前十日，老汉在风陵镇外听见一阵熟悉的太岳步声，往北去了。",
+]
+
+[storyteller.ask]
+"黑水堡" = "（停下琵琶，叹了口气）陆守备在黑水堡守了十二年，从未退过半步。那夜城破，听说烽燧台竟连一缕狼烟都没升起来，事后却被扣了顶「私通北狄」的帽子……呵呵，老汉眼瞎，心可不瞎。"
+"岳承钧" = "太岳剑宗的掌门，天下正道魁首。说来也怪，他老人家素来深居关内，三年前霜降前却曾悄悄北上风陵，对外只说是「访一位京城旧友」。"
+"三家势力" = "靖安司手里握着朝廷的刀，太岳剑宗握着江湖的名，黑沙帮握着塞外的路。三家看着各走各的道，其实脚底下踩着同一块霜降的旧冰。"
+
+[interp]
+name = "陈平"
+title = "汉人通译"
+desc = "一个三十多岁的瘦削汉子，棉袍划破了好几道口子，缩在柴垛后头死死捂着嘴不敢咳出声。"
+away = ["p0_interp_done"]
+talk = ["（听见脚步声，浑身一紧，摸出一把短匕首戒备地盯着你）别过来！你是官府的人？"]
+
+[[interp.ask."黑水堡"]]
+text = "（脸色刷地白了，压低声音）你怎么知道我跟黑水堡有关？……我当年在北狄左贤王部下当汉人通译，城破前一夜，大营里悄悄来过一个讲官话的汉人密使！那人兜帽压得极低，临走时袖口却露出一截青色剑穗……我只因酒后多嘴提了半句，兵部那边就派人一路追杀我到这儿！"
+
+[[interp.ask."去留"]]
+text = "（盯着你的眼睛，嗓音发颤）城门口悬赏五十两要拿我。你进柴房来，到底想怎么样？"
+
+[[interp.ask."去留".replies]]
+label = "跟我从后墙走，我保你出镇。"
+sets = ["p0_saved_interp", "p0_interp_done"]
+gives = ["nomad_pass"]
+changes = { chivalry = 1, heat = 1 }
+text = "（陈平怔了一瞬，眼眶发红，朝你重重抱拳）救命之恩，陈某铭记在心！你既是陆家旧人，这块北狄商队的骨质腰牌你务必收好——当年攻破黑水堡的拓跋烈将军，其实最敬重陆守备的血性。日后你若追查到运河鬼市「沉舟渡」，亮出此牌，陈某定替你引荐！（他翻过后墙矮窗，转眼没入风雪之中。）"
+
+[[interp.ask."去留".replies]]
+label = "我不管你的闲事，你自己好自为之。"
+sets = ["p0_interp_done"]
+text = "（陈平惨笑一声，缓缓放下匕首）……也罢，在这世道，不落井下石已是厚道。保重。（他趁着天黑从后墙溜走了。）"
+
+[[interp.ask."去留".replies]]
+label = "官差正在找你——对不住了。"
+sets = ["p0_betrayed_interp", "p0_interp_done"]
+changes = { chivalry = -2, heat = -1 }
+text = "（你悄悄退到街口唤来巡街官差，陈平没来得及反抗便被锁链捆走，回头死死看了你一眼，一言未发。领队差役拍着你的肩膀递过一封碎银，镇上搜查你的风声倒因此松懈了几分。）"
+
+[smith]
+name = "周铁匠"
+desc = "一个缺了半只耳朵的老铁匠，年轻时在军器监打过刀。"
+sells = ["iron_blade", "iron_sword", "wax_staff", "hide_armor", "frontier_armor"]
+talk = ["要买家伙？咱这刀剑虽不花哨，砍骨头绝不卷刃。", "有雪狼皮也尽管拿来，老周按公道价收。"]
+
+[doctor]
+name = "济民大夫"
+desc = "一位须发皆白的老大夫，手指常年沾着药渍。"
+sells = ["jinchuang", "huiqi", "cold_powder"]
+talk = ["边地寒气重，出门记得带包驱寒散。", "外伤别硬扛，金创药常备身上。"]
+
+[coach]
+name = "赵铁山"
+title = "镇边武馆教头"
+desc = "一条身高八尺的退伍老兵，右臂留着一道箭疤，声音洪亮如钟。"
+teaches = ["basic_unarmed", "basic_sword", "basic_blade", "basic_staff", "basic_force", "basic_dodge", "basic_parry", "yilu_fist"]
+skills = { basic_unarmed = 25, basic_sword = 25, basic_blade = 25, basic_staff = 25, basic_force = 25, basic_dodge = 25, basic_parry = 25, yilu_fist = 30 }
+price = 1
+talk = [
+  "刀枪剑棍、内功轻功，根基不牢，学再花哨的绝招也是白搭！",
+  "老子在边军待了二十年，陆守备是个顶天立地的汉子——别信城门口那些屁话。",
+]
+ask = { "学武" = "七门基本功夫我这都能教，一两银子一回。想学套实打实的拳脚防身，我这套「驿路长拳」也可以教你。" }
+
+# 三派据点：靖安司（官）、太岳剑宗（正）、黑沙帮（黑）
+
+[xiaolie]
+name = "萧烈"
+title = "靖安司镇西指挥使"
+desc = "一位四十出头的冷面汉子，玄色飞鱼服洗得有些发白，左手常按在雁翎刀柄上，目光如刀锋般锐利。"
+sect = "jingan"
+master = true
+requires_item = "bandit_badge"
+gift = "jingan_blade"
+accept_text = "手底下有股狠劲，也没吓破胆。从今日起，你便是我靖安司外勤密探。记住：公门办事，只认铁证，不认眼泪。"
+refuse_text = "靖安司不养闲人。古道西边旧烽燧台藏着沙匪斥候，提他的铜耳牌来见我，我再考虑收不收你。"
+teaches = ["yanling_blade", "suowan_hand", "basic_blade", "basic_unarmed", "basic_parry", "basic_force"]
+skills = { yanling_blade = 50, suowan_hand = 50, basic_blade = 50, basic_unarmed = 50, basic_parry = 50, basic_force = 50 }
+talk = [
+  { need = ["!sect:jingan"], text = "（抬头冷冷瞥你一眼）有案子就报，没事别在分署晃悠。" },
+  { need = ["sect:jingan"], text = "刀要稳，嘴要严。司里人多眼杂，有些话烂在肚子里。" },
+]
+
+[[xiaolie.ask."拜师"]]
+need = ["sect:jingan"]
+text = "你已是靖安司的人。雁翎刀与锁腕擒拿勤加修习，莫丢了分署的脸。"
+
+[[xiaolie.ask."拜师"]]
+sets = ["p0_met_master"]
+text = "想入靖安司？可以。古道西边的旧烽燧台盘踞着一伙沙匪斥候，去拿一枚「沙匪耳牌」回来交差，我就收你入司，授你本司刀法与擒拿。"
+
+[[xiaolie.ask."虎符"]]
+need = ["p0_done", "sect:jingan"]
+text = "凉州推官周文远是当年起草罪状的经手人。等雪化开路，你持本司腰牌南下凉州，务必赶在灭口之前见到他。"
+
+[[xiaolie.ask."虎符"]]
+need = ["sect:jingan", "has:left_tally", "has:burnt_paper"]
+sets = ["p0_done"]
+changes = { favor_xiao = 1 }
+note = "【序章 · 霜降孤城 完】"
+text = "（接过左半块玄铁虎符与那片印着「太岳」和兵部朱印的焦纸，指节骤然攥白，良久才沉声开口）……三年前本官奉命抄没陆家时，就疑心那封「通敌密信」的笔迹有假。没想到连兵部关防和太岳剑宗都牵扯了进来。（他把虎符与焦纸郑重交还给你）此事连司里的副使严恪都不可轻信！当年拟定陆家罪状的凉州推官周文远如今就在凉州官驿，待开春雪化，本官便派你南下查案！"
+
+[[xiaolie.ask."虎符"]]
+need = ["sect:jingan", "has:left_tally"]
+sets = ["p0_done"]
+changes = { favor_xiao = 1 }
+note = "【序章 · 霜降孤城 完】"
+text = "（摩挲着虎符内侧「丙午·霜降」四字，目光骤冷）……这不是调兵虎符，是某种暗约的勘合信物。三年前本官奉命抄没陆家时，便觉那封通敌书信破绽百出。（他把虎符递还给你）此事莫要声张，连副使严恪也不可多言。当年执笔写下陆家罪状的凉州推官周文远，正是突破口——待大雪一化，你即刻南下凉州！"
+
+[[xiaolie.ask."虎符"]]
+text = "（看了你一眼）你是谁？外人拿来路不明的东西到靖安司，不怕本官先拿你问话？"
+
+[jingan_clerk]
+name = "靖安司书吏"
+desc = "一个伏在案前整理旧档的瘦削文吏，袖口沾满了墨汁。"
+talk = [
+  "指挥使大人这三年一直在翻黑水堡的旧卷宗，眉头就没松开过。",
+  { need = ["sect:jingan"], text = "（压低声音）新来的兄弟，以后去凉州办事多留个心眼——副使严恪大人是京城兵部韩尚书一手提拔的。" },
+]
+
+[suchenzhou]
+name = "苏沉舟"
+title = "太岳剑宗执剑长老"
+desc = "一位五十上下的青衫剑客，眉目刚正，腰悬一柄古朴长剑，站姿如岳松般挺拔。"
+sect = "taiyue"
+master = true
+requires_item = "sword_pass"
+gift = "taiyue_sword"
+accept_text = "剑招虽还稚嫩，骨子里却有一股不肯屈服的正气。从今日起，你便是我太岳剑宗弟子。切记：剑在手中，正道在心。"
+refuse_text = "太岳剑宗收徒重风骨也重根骨。先去院里和门下弟子切磋一场，拿到「论剑木牌」，再来拜师不迟。"
+teaches = ["songfeng_sword", "yangqi_force", "basic_sword", "basic_parry", "basic_dodge", "basic_force"]
+skills = { songfeng_sword = 50, yangqi_force = 50, basic_sword = 50, basic_parry = 50, basic_dodge = 50, basic_force = 50 }
+talk = [
+  { need = ["!sect:taiyue"], text = "少侠远来边镇，若愿习正道剑法，不妨与院中弟子切磋一二。" },
+  { need = ["sect:taiyue"], text = "松风剑贵在稳重，养气诀贵在持恒。切莫急躁。" },
+]
+
+[[suchenzhou.ask."拜师"]]
+need = ["sect:taiyue"]
+text = "你已是太岳门下，用心练剑便是。"
+
+[[suchenzhou.ask."拜师"]]
+sets = ["p0_met_master"]
+text = "想拜入太岳剑宗？先与院里的剑馆弟子比划一场，胜过他、拿到「论剑木牌」，老夫便收你为徒，亲传松风剑与养气诀。"
+
+[[suchenzhou.ask."虎符"]]
+need = ["p0_done", "sect:taiyue"]
+text = "师门清誉不容玷污，陆氏冤屈也不可不雪。待雪开路通，你便随线索往凉州去查那位周推官。"
+
+[[suchenzhou.ask."虎符"]]
+need = ["sect:taiyue", "has:left_tally", "has:burnt_paper"]
+sets = ["p0_done"]
+changes = { favor_su = 1 }
+note = "【序章 · 霜降孤城 完】"
+text = "（看到那片残纸上的「太岳」二字与兵部朱印，苏沉舟脸色骤变，手里的茶盏咔地裂开一道缝）……荒谬！我太岳剑宗立派百年，岂会与朝堂奸佞勾结害忠良！定是有人冒用本宗名号！（他盯着玄铁虎符沉默片刻，神色凝重）只是……三年前霜降前，掌门师兄确实曾独自北上一趟。此事老夫绝不护短！你先勤练剑法，待大雪开路，便赴凉州查当年执笔定罪的推官周文远！"
+
+[[suchenzhou.ask."虎符"]]
+need = ["sect:taiyue", "has:left_tally"]
+sets = ["p0_done"]
+changes = { favor_su = 1 }
+note = "【序章 · 霜降孤城 完】"
+text = "（细看虎符内侧的「丙午·霜降」，双眉紧锁）……陆守备一生忠勇，老夫从不信他会通敌。这半块铁符，绝非寻常军物。（他沉声道）你既入了太岳门下，陆家的冤案，老夫助你查到底！当年起草罪状的凉州推官周文远如今就在凉州城，待雪化开道，便去会会他。"
+
+[[suchenzhou.ask."虎符"]]
+text = "（沉吟片刻）少侠身负隐情，若信得过太岳剑宗，不妨先拜入门下，老夫自当替你主持公道。"
+
+[taiyue_disciple]
+name = "剑馆弟子"
+title = "太岳外门弟子"
+desc = "一名二十来岁的青衣少年，抱剑立在松树下，神气颇为骄傲。"
+sect = "taiyue"
+attrs = { str = 16, con = 15, dex = 15, int = 14 }
+hp = 135
+neili = 80
+weapon = "iron_sword"
+skills = { basic_sword = 18, songfeng_sword = 8, basic_dodge = 15, basic_parry = 15, basic_force = 15 }
+enabled = { sword = "songfeng_sword", parry = "songfeng_sword" }
+can_fight = true
+defeat = "$N收剑后退两步，抱拳笑道：「好身手！这块论剑木牌，请收好。」"
+exp = 110
+pot = 55
+respawn = 40
+loot = [{ item = "sword_pass", chance = 1.0 }]
+talk = ["想拜苏长老为师？先过我这一关，点到为止！"]
+
+[huajiuniang]
+name = "花九娘"
+title = "黑沙帮帮主"
+desc = "一个三十来岁的英气女子，披着赤狐大氅，腰缠铁鞭，手里端着一只粗瓷酒碗，笑起来眼角带着几分狡黠与狠辣。"
+sect = "heisha"
+master = true
+requires_item = "old_horse_tag"
+gift = "heisha_staff"
+accept_text = "（一把接过旧马牌攥在掌心，把酒碗摔在地上）好小子，够胆也够细心！从今儿起你就是我黑沙帮的兄弟——官府不敢查的账，咱们自己去掀！"
+refuse_text = "想进黑沙帮？三年前我大哥在黑水堡外丢了命，他那块「旧马牌」多半还落在了古道西边的旧烽燧台里。帮老娘找回来，老娘就认你这个徒弟。"
+teaches = ["juanfeng_staff", "shaxing_step", "basic_staff", "basic_dodge", "basic_parry", "basic_force"]
+skills = { juanfeng_staff = 50, shaxing_step = 50, basic_staff = 50, basic_dodge = 50, basic_parry = 50, basic_force = 50 }
+talk = [
+  { need = ["!sect:heisha"], text = "（眯眼打量你）官府的人还是剑宗的乖徒弟？都不是的话，坐下喝一碗。" },
+  { need = ["sect:heisha"], text = "在咱们黑沙帮，棍子要硬，脚底板要滑——打得过就打，打不过就溜！" },
+]
+
+[[huajiuniang.ask."拜师"]]
+need = ["sect:heisha"]
+text = "都进了马场还客气什么？卷风棍和沙行步练熟了，往后跑暗线全靠它们保命。"
+
+[[huajiuniang.ask."拜师"]]
+sets = ["p0_met_master"]
+text = "想入黑沙帮？老娘不考什么破刀破剑，就考你一双眼睛和脚力——三年前我大哥替官府送完一趟私信后暴毙，他的「旧马牌」十有八九掉在了古道西边的旧烽燧台。去把旧马牌翻出来带给我，老娘就收你入帮！"
+
+[[huajiuniang.ask."虎符"]]
+need = ["p0_done", "sect:heisha"]
+text = "周文远那条老狗如今缩在凉州官驿。等大雪一开，黑沙帮的暗线送你摸进凉州城，把这桩旧账连根刨出来！"
+
+[[huajiuniang.ask."虎符"]]
+need = ["sect:heisha", "has:left_tally", "has:burnt_paper"]
+sets = ["p0_done"]
+changes = { favor_hua = 1 }
+note = "【序章 · 霜降孤城 完】"
+text = "（花九娘看清虎符上的「丙午·霜降」与焦纸上的兵部朱印，笑意瞬间冷得像冰，一掌拍裂了木桌）……丙午霜降！我大哥正是那一天，替京城兵部往黑水堡送了一封封蜡密信，回程就被人毒死在驿道上！连太岳剑宗那帮满口仁义的伪君子也掺了一脚？（她深吸一口气，把虎符拍回你手里）这笔血债，咱们一起讨！凉州推官周文远手里捏着当年定罪的底稿，待大雪开路，黑沙帮带你去掀他的官驿！"
+
+[[huajiuniang.ask."虎符"]]
+need = ["sect:heisha", "has:left_tally"]
+sets = ["p0_done"]
+changes = { favor_hua = 1 }
+note = "【序章 · 霜降孤城 完】"
+text = "（盯着虎符内侧的「丙午·霜降」四个字，花九娘猛地站了起来）……丙午霜降！我大哥就是那夜替官府往黑水堡跑了一趟密信，回来就没了命！看来你陆家的血账，和我大哥的命绑在一根绳上。（她抓起酒坛灌了一大口）好！凉州推官周文远当年替他们圆的谎，待雪化开道，咱们去凉州撬开他的嘴！"
+
+[[huajiuniang.ask."虎符"]]
+text = "（挑了挑眉）你兜里揣着烫手山芋呢？先办了入帮的投名状，成了自家人再亮底牌不迟。"
+
+[heisha_broker]
+name = "黑沙账房"
+title = "暗市掮客"
+desc = "一个戴着瓜皮小帽的瘦老头，手指飞快拨着铁算盘，眼角余光却能把人兜里有几两银子看穿。"
+sells = ["shubian_manual"]
+talk = [
+  { need = ["var:heat>=2"], text = "（嘿嘿一笑，压低了声音）官府的风声都在找你呢？敢跟公门硬顶的主儿，咱黑沙帮最喜欢——我这儿有本军中流出来的《戍边刀谱》，拿去防身吧。" },
+  { need = ["!var:heat>=2"], text = "买卖消息，童叟无欺。我这儿顺带也卖一本边军老卒留下的《戍边刀谱》。" },
+]
+
+[[heisha_broker.ask."凉州"]]
+need = ["var:heat>=2"]
+text = "（凑近半步，低声道）看你是个不怕事的狠角色，白送你一句：凉州官驿最近夜里多了一批不挂腰牌的京城密探，全是冲着周推官去的。去了凉州，千万别走大路。"
+
+[[heisha_broker.ask."凉州"]]
+text = "凉州城的消息可贵着呢。等你闯出点风声、或者成了帮里人再说吧。"

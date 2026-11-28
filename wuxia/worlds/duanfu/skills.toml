@@ -1,0 +1,205 @@
+# 基本功夫：七类各一门，可在镇边武馆请教。
+
+[basic_unarmed]
+name = "基本拳脚"
+basic = true
+types = ["unarmed"]
+desc = "拳脚擒拿的入门根基。"
+moves = [
+  { name = "直拳", text = "$N沉肩坠肘，一记直拳捣向$n的$l", power = 12 },
+  { name = "劈掌", text = "$N竖掌如刀，斜劈$n的$l", power = 14 },
+  { name = "绊腿", text = "$N矮身切进，一记扫腿攻向$n的$l", power = 15 },
+]
+
+[basic_sword]
+name = "基本剑法"
+basic = true
+types = ["sword"]
+desc = "点、刺、撩、劈，剑法的根基。"
+moves = [
+  { name = "直刺", text = "$N抖腕出剑，$w直刺$n的$l", power = 14 },
+  { name = "斜削", text = "$N手腕一沉，$w斜削$n的$l", power = 15 },
+  { name = "上挑", text = "$N顺势上撩，$w挑向$n的$l", power = 15 },
+]
+
+[basic_blade]
+name = "基本刀法"
+basic = true
+types = ["blade"]
+desc = "劈、砍、抹、扫，刀法的根基。"
+moves = [
+  { name = "劈刀", text = "$N双手握柄，$w当头劈向$n的$l", power = 16 },
+  { name = "横扫", text = "$N横刀一甩，$w拦腰扫向$n的$l", power = 15 },
+  { name = "反撩", text = "$N反转刀背，$w斜撩$n的$l", power = 14 },
+]
+
+[basic_staff]
+name = "基本棍法"
+basic = true
+types = ["staff"]
+desc = "劈、扫、点、拨，棍棒的根基。"
+moves = [
+  { name = "直点", text = "$N双手送棍，$w前端直点$n的$l", power = 14 },
+  { name = "横打", text = "$N腰马一拧，$w横扫$n的$l", power = 16 },
+  { name = "劈棍", text = "$N高举$w，当头砸向$n的$l", power = 16 },
+]
+
+[basic_force]
+name = "基本内功"
+basic = true
+types = ["force"]
+desc = "吐纳调息之法，学了方能打坐积蓄内力。"
+
+[basic_dodge]
+name = "基本轻功"
+basic = true
+types = ["dodge"]
+desc = "步法腾挪的根基。"
+
+[basic_parry]
+name = "基本招架"
+basic = true
+types = ["parry"]
+desc = "架格卸力的法门。"
+
+# 靖安司（官）三流入门
+
+[yanling_blade]
+name = "雁翎刀"
+grade = 1
+types = ["blade", "parry"]
+desc = "靖安司外勤密探的制式刀法，出刀疾如边雁掠霜，重在快、准、狠。"
+parry_text = "$N横刀一架，以「雁翎刀」的卸劲诀稳稳磕开了来招"
+moves = [
+  { name = "秋雁点水", text = "$N刀尖轻颤，一招「秋雁点水」，$w疾削$n的$l", power = 24 },
+  { name = "斜风掠羽", text = "$N错步进身，一招「斜风掠羽」，$w贴着寒风横斩$n的$l", power = 27 },
+  { name = "惊霜断翅", text = "$N反手翻腕，一招「惊霜断翅」，$w倒劈向$n的$l", power = 29 },
+]
+perform = { name = "孤雁回斩", text = "$N长吸一口气，身随刀转，一式「孤雁回斩」连劈两刀！", cost = 35, cooldown = 4, hits = 2, mult = 1.15, apply = [{ effect = "bleed", stacks = 1, chance = 0.7 }] }
+stages = [
+  { level = 30, name = "惊霜", desc = "刀光带寒，出招常令对手来不及收势。", traits = { crit = 0.06 } },
+]
+
+[suowan_hand]
+name = "锁腕擒拿"
+grade = 1
+types = ["unarmed", "parry"]
+desc = "公门捉拿悍匪所用的近身擒拿手，专扣脉门关节，出手不留余地。"
+parry_text = "$N顺手一扣一引，以「锁腕擒拿」拿住了来招的劲头"
+moves = [
+  { name = "探囊锁脉", text = "$N五指成钩，一招「探囊锁脉」，直扣$n的$l", power = 23 },
+  { name = "错骨分筋", text = "$N欺身切入，一招「错骨分筋」，反手拧向$n的$l", power = 26 },
+  { name = "铁索横江", text = "$N双臂交错，一招「铁索横江」，沉劲震向$n的$l", power = 28 },
+]
+perform = { name = "锁脉断劲", text = "$N步子一错，双手如铁钳扣上，一招「锁脉断劲」直取要害！", cost = 30, cooldown = 4, mult = 1.8, stun = 1, apply = [{ effect = "flaw", stacks = 1 }] }
+stages = [
+  { level = 30, name = "扣关", desc = "出手专寻关节破绽，令对手防不胜防。", on_hit = [{ effect = "flaw", chance = 0.25 }] },
+]
+
+# 太岳剑宗（正）三流入门
+
+[songfeng_sword]
+name = "松风剑"
+grade = 1
+types = ["sword", "parry"]
+desc = "太岳剑宗入门剑法，招式取意山间老松迎风，沉稳绵密、后劲极足。"
+parry_text = "$N剑脊轻画半圆，以「松风剑」稳稳化去了来势"
+moves = [
+  { name = "松针拂面", text = "$N剑锋轻抖，一招「松针拂面」，$w化作点点寒星刺向$n的$l", power = 24 },
+  { name = "老干横斜", text = "$N斜步出剑，一招「老干横斜」，$w平削$n的$l", power = 27 },
+  { name = "风起万壑", text = "$N手腕一振，一招「风起万壑」，剑声嗡然压向$n的$l", power = 29 },
+]
+perform = { name = "松涛三叠", text = "$N清啸一声，$w连递三剑，正是太岳「松涛三叠」！", cost = 38, cooldown = 5, hits = 3, mult = 0.9 }
+stages = [
+  { level = 30, name = "听涛", desc = "剑势起落有度，攻守之间越发从容。", traits = { guard = 0.05, crit = 0.04 } },
+]
+
+[yangqi_force]
+name = "养气诀"
+grade = 1
+types = ["force"]
+desc = "太岳剑宗弟子打底用的吐纳心法，重在中正平和、固本培元。"
+growth = { hp = 7, neili = 11 }
+perform = { name = "归元定息", text = "$N垂目调息，默运「养气诀」，一股温润真气缓缓护住心脉。", cost = 35, cooldown = 6, heal = 45 }
+stages = [
+  { level = 30, name = "固本", desc = "丹田气海愈发沉实，气血不易虚耗。", traits = { hp_bonus = 6, neili_regen = 2 } },
+]
+
+# 黑沙帮（黑）三流入门
+
+[juanfeng_staff]
+name = "卷风棍"
+grade = 1
+types = ["staff", "parry"]
+desc = "黑沙帮在戈壁护商劫道练出的棍法，大开大合，抡起来沙尘四起。"
+parry_text = "$N手中长棍一绞，以「卷风棍」把来招拨到一旁"
+moves = [
+  { name = "平沙起风", text = "$N贴地扫棍，一招「平沙起风」，$w直袭$n的$l", power = 25 },
+  { name = "枯草折腰", text = "$N借势翻腕，一招「枯草折腰」，$w狠砸$n的$l", power = 28 },
+  { name = "黄沙扑面", text = "$N舞起一片棍影，一招「黄沙扑面」，罩向$n的$l", power = 29 },
+]
+perform = { name = "狂沙裂石", text = "$N喝了一声，双手抡圆长棍，一招「狂沙裂石」挟风砸落！", cost = 35, cooldown = 4, mult = 1.9, apply = [{ effect = "flaw", stacks = 2 }] }
+stages = [
+  { level = 30, name = "卷尘", desc = "棍势愈发凌厉，一棍既出，对手难守门户。", traits = { power = 0.06 } },
+]
+
+[shaxing_step]
+name = "沙行步"
+grade = 1
+types = ["dodge"]
+desc = "关西沙民和走私客练出的步法，踩在松沙上也不陷脚，胜在灵巧耐跑。"
+dodge_text = "$N脚尖在地上轻轻一搓，身形滑出半丈，避开了这一招。"
+stages = [
+  { level = 30, name = "踏沙无声", desc = "落脚极轻，转折之间越发敏捷。", traits = { evade = 0.07 } },
+]
+
+# 江湖三流散学（不限门派，人人可学）
+
+[yilu_fist]
+name = "驿路长拳"
+grade = 1
+types = ["unarmed", "parry"]
+desc = "北疆驿卒与镖师常练的一套长拳，没有花架子，全是实打实的硬功夫。"
+parry_text = "$N沉肘格挡，以「驿路长拳」硬生生架住了来势"
+moves = [
+  { name = "跨马冲拳", text = "$N弓步前踏，一招「跨马冲拳」，重重砸向$n的$l", power = 22 },
+  { name = "单鞭横扫", text = "$N拧腰甩臂，一招「单鞭横扫」，扫向$n的$l", power = 25 },
+  { name = "铁门栓", text = "$N双拳齐出，一招「铁门栓」，直捣$n的$l", power = 26 },
+]
+perform = { name = "连环炮拳", text = "$N低喝一声，双拳如鼓点连砸，正是「连环炮拳」！", cost = 30, cooldown = 4, hits = 2, mult = 1.05 }
+stages = [
+  { level = 30, name = "筋骨齐鸣", desc = "拳风刚猛，硬碰硬绝不吃亏。", traits = { power = 0.05 } },
+]
+
+[shubian_blade]
+name = "戍边刀"
+grade = 1
+types = ["blade", "parry"]
+desc = "北疆守军代代相传的战阵刀法，简朴沉重，专克马贼与胡骑。"
+parry_text = "$N沉肩举刀，以「戍边刀」稳稳磕开来袭"
+moves = [
+  { name = "迎风斩", text = "$N不闪不避，一招「迎风斩」，$w迎面劈向$n的$l", power = 24 },
+  { name = "断马腿", text = "$N矮身沉刀，一招「断马腿」，$w斜削$n的$l", power = 26 },
+  { name = "守关门", text = "$N反手横抹，一招「守关门」，$w直切$n的$l", power = 28 },
+]
+perform = { name = "破阵一刀", text = "$N眼中寒光一闪，双手举刀力劈，正是边军绝招「破阵一刀」！", cost = 35, cooldown = 5, mult = 1.95, apply = [{ effect = "bleed", stacks = 1 }] }
+stages = [
+  { level = 30, name = "百战", desc = "越战越稳，刀势沉如铁壁。", traits = { guard = 0.06 } },
+]
+
+# 序章奇遇二流内功（陆铮遗留）
+
+[yinbing_force]
+name = "饮冰诀"
+grade = 2
+types = ["force"]
+desc = "守备陆铮生前所修心法，取「朝受命而夕饮冰」之意：胸中血热，运功却如含冰止沸，临危不乱。"
+growth = { hp = 9, neili = 14 }
+perform = { name = "含冰止沸", text = "$N默念心诀，一式「含冰止沸」，丹田一股清冽寒气游走周身，顿时神思一清！", cost = 35, cooldown = 6, heal_pct = 18, cleanse = true }
+stages = [
+  { level = 20, name = "饮冰", desc = "真气清冽，受伤时能以寒气护住心脉。", traits = { guard = 0.05, neili_regen = 3 } },
+  { level = 40, name = "止沸", desc = "寒意暗藏真气之中，久战不竭。", traits = { hp_bonus = 8, neili_bonus = 8 } },
+  { level = 60, name = "雪夜孤心", desc = "风雪愈急，心神愈定，内力源源不绝。", traits = { absorb = 0.15, neili_regen = 4 } },
+  { level = 80, name = "照寒潭", desc = "气息沉如寒潭，招架拆解皆能多见几分先机。", traits = { evade = 0.05, guard = 0.06 } },
+  { level = 100, name = "不冻泉", desc = "冰层之下自有活泉，气血内力浑然一体。", traits = { hp_bonus = 12, neili_bonus = 12 } },
+]

@@ -1,0 +1,182 @@
+# 序章：黑水堡与风陵镇
+
+# 兵器与护具
+
+[iron_blade]
+name = "铁刀"
+kind = "weapon"
+desc = "边镇铁铺打的厚背铁刀，分量趁手，适合劈砍。"
+skill_type = "blade"
+damage = 9
+value = 28
+
+[iron_sword]
+name = "青钢剑"
+kind = "weapon"
+desc = "一柄寻常青钢长剑，剑刃磨得雪亮。"
+skill_type = "sword"
+damage = 8
+value = 28
+
+[wax_staff]
+name = "白蜡棍"
+kind = "weapon"
+desc = "一根柔韧结实的白蜡木长棍，走镖护商的汉子最常用。"
+skill_type = "staff"
+damage = 8
+value = 24
+
+[jingan_blade]
+name = "制式雁翎刀"
+kind = "weapon"
+desc = "靖安司外勤密探佩刀，刀身狭长微弯，刃口冷冽如霜。"
+skill_type = "blade"
+damage = 16
+unique = true
+
+[taiyue_sword]
+name = "松纹青钢剑"
+kind = "weapon"
+desc = "太岳剑宗弟子佩剑，剑格上刻着一枝老松，轻重极合手。"
+skill_type = "sword"
+damage = 16
+unique = true
+
+[heisha_staff]
+name = "铁箍沙棍"
+kind = "weapon"
+desc = "黑沙帮特制的硬木长棍，两头包着乌铁箍，挥起来呜呜带风。"
+skill_type = "staff"
+damage = 16
+unique = true
+
+[hide_armor]
+name = "熟牛皮甲"
+kind = "armor"
+desc = "塞外牧民鞣制的熟牛皮护甲，挡风又挡刀。"
+defense = 5
+value = 40
+
+[frontier_armor]
+name = "旧棉铁甲"
+kind = "armor"
+desc = "北疆边军穿的暗甲，里头衬着厚棉，胸口镶着铁片，沾着几处陈年血渍。"
+defense = 8
+value = 75
+
+# 药品与干粮
+
+[dry_ration]
+name = "干粮"
+kind = "drug"
+desc = "硬邦邦的麦饼，啃着费牙，逃命路上却顶饿。"
+hp = 25
+value = 2
+
+[shaodaozi]
+name = "烈酒"
+kind = "drug"
+desc = "风雪客栈自酿的北地烈酒，一口下去浑身发暖。"
+hp = 45
+neili = 20
+value = 8
+
+[jinchuang]
+name = "金创药"
+kind = "drug"
+desc = "治刀剑外伤的常备药粉，敷上便能止血。"
+hp = 70
+cures = ["bleed"]
+value = 12
+
+[huiqi]
+name = "回气丹"
+kind = "drug"
+desc = "补足内力的褐色药丸。"
+neili = 60
+value = 25
+
+[cold_powder]
+name = "驱寒散"
+kind = "drug"
+desc = "济民药铺配的塞外药散，能祛体内寒意、补气提神。"
+hp = 50
+neili = 40
+cures = ["frost"]
+value = 18
+
+# 秘籍
+
+[shubian_manual]
+name = "戍边刀谱"
+kind = "book"
+desc = "一册被翻得起毛边的军中刀谱，图画粗糙，招招却都是战阵里活命的真功夫。"
+skill = "shubian_blade"
+cap = 35
+value = 50
+
+[yinbing_manual]
+name = "饮冰诀手抄本"
+kind = "book"
+desc = "油纸包着的一卷薄册，是陆铮生前手抄的心法，扉页题着八个字：「朝受命而夕饮冰」。"
+skill = "yinbing_force"
+cap = 60
+unique = true
+
+# 战利品与杂物
+
+[wolf_pelt]
+name = "雪狼皮"
+kind = "misc"
+desc = "一张厚实的灰白狼皮，皮毛完整，铁铺和客商都肯收。"
+value = 14
+
+[silver_pouch]
+name = "碎银袋"
+kind = "misc"
+desc = "一只脏兮兮的布袋，里面叮当作响装着些碎银子。"
+money = 45
+
+# 剧情与拜师信物
+
+[left_tally]
+name = "玄铁虎符·左半"
+kind = "misc"
+desc = "半块乌沉沉的玄铁虎符，断口极齐，内侧阴刻着四个小字：「丙午·霜降」。这不是寻常调兵虎符，倒像是某种密约的勘合信物。"
+unique = true
+
+[cellar_key]
+name = "地窖铁钥"
+kind = "misc"
+desc = "一把沉甸甸的生锈铁钥匙，从老亲兵怀里摸出来的，正好开地窖顶上的铁插销。"
+unique = true
+
+[burnt_paper]
+name = "半片焦纸"
+kind = "misc"
+desc = "从黑水堡焦炭盆里翻出的残纸，烧去了一大半，残角上隐约可见「太岳」二字和半枚兵部朱印。"
+unique = true
+
+[bandit_badge]
+name = "沙匪耳牌"
+kind = "misc"
+desc = "沙匪斥候腰间挂着的铜耳牌，靖安司认这个凭据。"
+unique = true
+
+[sword_pass]
+name = "论剑木牌"
+kind = "misc"
+desc = "太岳剑宗外院的试剑凭证，正面烙着一枝苍松，胜过剑馆弟子方能得此牌。"
+unique = true
+
+[old_horse_tag]
+name = "旧马牌"
+kind = "misc"
+desc = "一块沾满冷灰的乌木马牌，背面刻着「黑沙」二字。三年前花九娘的大哥失踪时，身上戴的便是这一块。"
+unique = true
+
+[nomad_pass]
+name = "北狄商队腰牌"
+kind = "misc"
+desc = "汉人通译陈平临走前留给你的骨质腰牌，刻着塞外互市商队的暗记。他说日后到了运河鬼市，亮出此牌或许能救命。"
+unique = true
