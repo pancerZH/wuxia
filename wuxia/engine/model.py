@@ -121,6 +121,23 @@ class Topic:
 class Lock:
     need: list[str]
     text: str = "这个方向的路走不通。"
+    hidden: bool = False   # not shown at all until the conditions hold
+
+
+@dataclass
+class Event:
+    """A chance encounter (奇遇): when the player enters `room` (on = "enter") or meditates
+    there (on = "meditate"), it may happen, once per playthrough. Afterwards the condition
+    "event:<id>" holds."""
+    id: str
+    room: str
+    text: str
+    on: str = "enter"
+    chance: float = 1.0
+    need: list[str] = field(default_factory=list)
+    gives: list[str] = field(default_factory=list)   # items
+    pot: int = 0
+    sets: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -153,6 +170,7 @@ class Item:
     skill: str = ""    # book: the skill it teaches
     cap: int = 0       # book: highest level it can teach
     cures: list[str] = field(default_factory=list)  # drug: states (effect ids) it removes
+    attrs: dict[str, int] = field(default_factory=dict)  # drug: permanent attribute gains
     unique: bool = False  # one per playthrough: drops only once, cannot be dropped or sold
 
 
@@ -226,6 +244,7 @@ class World:
     grades: list[Grade] = field(default_factory=lambda: [Grade("入门")])
     quests: list[Quest] = field(default_factory=list)
     effects: dict[str, Effect] = field(default_factory=dict)
+    events: dict[str, Event] = field(default_factory=dict)
 
     @cached_property
     def basics(self) -> dict[str, str]:

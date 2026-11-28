@@ -24,6 +24,7 @@ WOUNDS = [  # (fraction of max hp, text)
     (9.99, "结果$n「哇」地喷出一大口鲜血！"),
 ]
 NPC_PERFORM_CHANCE = 0.3
+RARE = 0.1          # loot below this chance is announced as a rare find
 
 
 def _name(g: Game, a: Actor) -> str:
@@ -239,7 +240,8 @@ def _check_dead(g: Game) -> None:
                 continue
             if g.rng.random() < chance:
                 here[item] = here.get(item, 0) + 1
-                g.say(f"{m.name}身上掉出了{w.items[item].name}。", "gain")
+                rare = "这可是难得一见的东西！" if chance < RARE else ""
+                g.say(f"{m.name}身上掉出了{w.items[item].name}。{rare}", "gain")
 
 
 def _player_down(g: Game) -> None:
@@ -311,7 +313,7 @@ def flee(g: Game, args: list[str]) -> None:
     if g.rng.random() > min(0.85, max(0.15, 0.4 + (mine - enemy) / 100)):
         g.say("你想要逃跑，却被缠住了，脱身不得！", "warn")
         return
-    exits = list(g.room.exits.values())
+    exits = [dest for d, dest in g.room.exits.items() if g.open(d)]
     dest = g.last_room if g.last_room in exits else g.rng.choice(exits)
     g.fighting = []
     g.last_room, p.room = p.room, dest

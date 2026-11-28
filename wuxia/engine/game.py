@@ -127,6 +127,29 @@ class Game:
         lock = self.room.locks.get(direction)
         return lock is None or self.check(lock.need)
 
+    def exits(self) -> dict[str, str]:
+        """Exits the player can see here: hidden ones only once they are open."""
+        return {d: dest for d, dest in self.room.exits.items()
+                if not (d in self.room.locks and self.room.locks[d].hidden) or self.open(d)}
+
+    def run_events(self, trigger: str) -> None:
+        """Chance encounters (奇遇) in the current room for this trigger."""
+        p = self.player
+        for e in self.world.events.values():
+            if (e.room != p.room or e.on != trigger or f"event:{e.id}" in p.flags
+                    or not self.check(e.need) or self.rng.random() >= e.chance):
+                continue
+            self.set_flag(f"event:{e.id}")
+            self.say("【奇遇】" + e.text, "gain")
+            for iid in e.gives:
+                self.add_item(iid)
+                self.say(f"你得到了{self.world.items[iid].name}。", "gain")
+            if e.pot:
+                p.pot += e.pot
+                self.say(f"你的潜能增加了 {e.pot} 点。", "gain")
+            for flag in e.sets:
+                self.set_flag(flag)
+
     def present(self, m: Mob) -> bool:
         n = m.npc
         return m.alive and self.check(n.need) and not (n.once and f"kill:{n.id}" in self.player.flags)
@@ -266,7 +289,8 @@ class Game:
             lines.append(f"护具 · 防御 +{it.defense}")
         elif it.kind == "drug":
             effects = [f"气血 +{it.hp}" if it.hp else "", f"内力 +{it.neili}" if it.neili else "",
-                       *(f"可除{w.effects[e].name}" for e in it.cures)]
+                       *(f"可除{w.effects[e].name}" for e in it.cures),
+                       *(f"{ATTRS[a]}永久 +{n}" for a, n in it.attrs.items())]
             lines.append("药品 · " + "，".join(e for e in effects if e))
         elif it.kind == "book":
             sk = w.skills[it.skill]
@@ -293,7 +317,7 @@ def go(g: Game, args: list[str]) -> None:
     if g.fighting:
         g.say("你正在战斗中，脱不开身！想走就先「逃跑」。", "warn")
         return
-    if d is None or d not in g.room.exits:
+    if d is None or d not in g.exits():
         g.say("这个方向没有路。", "warn")
         return
     if (lock := g.room.locks.get(d)) and not g.check(lock.need):
@@ -302,6 +326,7 @@ def go(g: Game, args: list[str]) -> None:
     g.last_room, g.player.room = g.player.room, g.room.exits[d]
     g.say(f"你往{DIRECTIONS[d]}走去，来到了「{g.room.name}」。", "room")
     combat.on_enter(g, g.mobs_here())
+    g.run_events("enter")
 
 
 @command("look", "l", "看", "观察", "查看", help="观察四周，或「看 某人/某物」", passive=True)
@@ -311,7 +336,7 @@ def look(g: Game, args: list[str]) -> None:
         g.say(f"【{r.name}】{r.area and ' · ' + r.area}", "room")
         g.say(r.desc)
         exits = "、".join(f"{DIRECTIONS[d]}（{g.world.rooms[dest].name}{'，不通' if not g.open(d) else ''}）"
-                         for d, dest in r.exits.items())
+                         for d, dest in g.exits().items())
         g.say(f"出口：{exits or '无'}", "dim")
         if (people := g.mobs_here()):
             g.say("这里有：" + "、".join(m.name for m in people), "dim")
@@ -440,8 +465,13 @@ def eat(g: Game, args: list[str]) -> None:
     p.hp += hp
     p.neili += neili
     cured = [g.world.effects[e].name for e in it.cures if p.effects.pop(e, None)]
+    for a, n in it.attrs.items():
+        p.attrs[a] += n
+    if it.attrs:
+        skills.refresh(g.world, p)
+        g.say("你只觉一股热流直冲四肢百骸，浑身骨节噼啪作响，脱胎换骨一般。", "gain")
     gains = [f"气血 +{hp}" if hp else "", f"内力 +{neili}" if neili else "",
-             f"{'、'.join(cured)}已除" if cured else ""]
+             f"{'、'.join(cured)}已除" if cured else "", *(f"{ATTRS[a]} +{n}" for a, n in it.attrs.items())]
     g.say(f"你服下{it.name}，" + ("，".join(x for x in gains if x) or "可惜没什么效果") + "。", "gain")
 
 

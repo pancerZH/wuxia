@@ -351,6 +351,7 @@ def meditate(g: Game, args: list[str]) -> None:
 
 def meditate_tick(g: Game) -> None:
     p = g.player
+    g.run_events("meditate")
     cap = neili_cap(g.world, p)
     p.neili += 3 + eff(g.world, p, "force") // 4
     if p.neili > p.max_neili:

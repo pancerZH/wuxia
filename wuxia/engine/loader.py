@@ -5,8 +5,8 @@ from __future__ import annotations
 import tomllib
 from pathlib import Path
 
-from .model import (DIRECTIONS, NPC, Apply, Effect, Grade, Item, Lock, Move, Perform, Quest, Room,
-                    Skill, Stage, Step, Topic, World)
+from .model import (ATTRS, DIRECTIONS, NPC, Apply, Effect, Event, Grade, Item, Lock, Move, Perform,
+                    Quest, Room, Skill, Stage, Step, Topic, World)
 
 WORLDS_DIR = Path(__file__).resolve().parent.parent / "worlds"
 ITEM_KINDS = {"weapon", "armor", "drug", "book", "misc"}
@@ -114,6 +114,7 @@ def load_world(name_or_path: str = "yunxiu") -> World:
         grades=[Grade(**g) for g in meta.get("grades", [{"name": "入门"}])],
         quests=quests,
         effects={eid: e for eid, d in meta.get("effects", {}).items() if (e := _build(Effect, eid, d, problems))},
+        events={eid: e for eid, d in meta.get("events", {}).items() if (e := _build(Event, eid, d, problems))},
     )
     problems += check_world(world)
     if problems:
@@ -145,6 +146,8 @@ def check_world(w: World) -> list[str]:
             need(w.skills, i.skill, f"item {i.id}", "skill")
         for e in i.cures:
             need(w.effects, e, f"item {i.id}", "effect")
+        for a in i.attrs:
+            need(ATTRS, a, f"item {i.id}", "attribute")
     for n in w.npcs.values():
         where = f"npc {n.id}"
         for sid in list(n.skills) + n.teaches:
@@ -171,8 +174,9 @@ def check_world(w: World) -> list[str]:
         for iid in r.items:
             need(w.items, iid, where, "item")
     # conditions: every referenced thing exists, and every plain flag is set by some topic
-    set_flags = {f for n in w.npcs.values() for vs in [*n.ask.values(), n.talk] for v in vs for f in v.sets}
-    kinds = {"item": w.items, "sect": w.sects, "skill": w.skills, "kill": w.npcs}
+    set_flags = ({f for n in w.npcs.values() for vs in [*n.ask.values(), n.talk] for v in vs for f in v.sets}
+                 | {f for e in w.events.values() for f in e.sets})
+    kinds = {"item": w.items, "sect": w.sects, "skill": w.skills, "kill": w.npcs, "event": w.events}
 
     def conds(where: str, items: list[str]):
         for c in items:
@@ -198,6 +202,14 @@ def check_world(w: World) -> list[str]:
             if d not in r.exits:
                 p.append(f"room {r.id}: lock on missing exit '{d}'")
             conds(f"room {r.id} lock {d}", lock.need)
+    for e in w.events.values():
+        where = f"event {e.id}"
+        need(w.rooms, e.room, where, "room")
+        if e.on not in ("enter", "meditate"):
+            p.append(f"{where}: unknown trigger '{e.on}'")
+        for iid in e.gives:
+            need(w.items, iid, where, "item")
+        conds(where, e.need)
     for q in w.quests:
         conds(f"quest {q.id}", q.start)
         for s in q.steps:

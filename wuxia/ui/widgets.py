@@ -30,7 +30,7 @@ def exit_link(g: Game, d: str, dest: str) -> str:
 
 def room_markup(g: Game) -> str:
     r, w = g.room, g.world
-    exits = "  ".join(exit_link(g, d, dest) for d, dest in r.exits.items())
+    exits = "  ".join(exit_link(g, d, dest) for d, dest in g.exits().items())
     lines = [escape(r.desc), "", f"[b]出口[/b]  {exits or '无'}"]
     if (people := g.mobs_here()):
         names = []

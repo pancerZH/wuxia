@@ -88,3 +88,19 @@ steps = [
   { text = "去青石街东边的青石渡，打听去江陵的船。", done = ["ch3_ferry"] },
 ]
 end = "江湖很大，名门大派、神功秘籍不计其数。后面的路，下回再走。（未完待续）"
+
+# 奇遇：进房间（on = "enter"）或在房间里打坐（on = "meditate"）时按几率触发，一局只有一次。
+# 触发之后条件「event:<id>」成立，可以拿来打开隐藏的出口（locks 里写 hidden = true）。
+
+[events.pine_song]
+room = "pine_valley"
+chance = 0.2
+text = "松涛声里，忽然夹着一阵清亮的童声，像是有个孩子在林子深处唱歌：「松下问童子，言师采药去。只在此山中，云深不知处……」你循声望去，西边那片云雾缭绕的老松林里，竟隐约现出一条小径。"
+
+[events.xixin_clouds]
+room = "xixin_cliff"
+on = "meditate"
+chance = 0.04
+need = ["skill:wuxin_sword"]
+pot = 300
+text = "你在崖边打坐，望着脚下的云海一缕缕从山坳里升起，聚了又散，散了又聚。心中忽然一动：云出岫本是无心，剑出手又何必有心？祖师那一句「云无心以出岫」，你又多懂了一分。"

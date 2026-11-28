@@ -148,9 +148,18 @@ exits = { east = "sword_yard", west = "pine_valley" }
 [pine_valley]
 name = "松涛谷"
 area = "云岫山"
-desc = "两山夹着一道深谷，满谷都是百年老松，风一过便松涛滚滚，如潮水一般。林间不时有野兽的低吼。北边一条陡峭的小路通往洗心崖。"
-exits = { east = "back_path", north = "xixin_cliff" }
+desc = "两山夹着一道深谷，满谷都是百年老松，风一过便松涛滚滚，如潮水一般。林间不时有野兽的低吼。北边一条陡峭的小路通往洗心崖；西边的松林更密，云雾终日不散。"
+exits = { east = "back_path", north = "xixin_cliff", west = "yunshen" }
 npcs = ["leopard", "shanxiao"]
+locks = { west = { need = ["event:pine_song"], hidden = true } }
+
+[yunshen]   # 奇遇「松下问童子」才找得到
+name = "云深处"
+area = "云岫山"
+desc = "老松林的尽头，云气浓得化不开，三步之外便看不清人影。一块青石上摆着药篓和小锄，几株老松盘根错节，根下生着一团团灰褐色的茯苓。"
+exits = { east = "pine_valley" }
+npcs = ["yaotong"]
+items = ["fuling"]
 
 [xixin_cliff]
 name = "洗心崖"

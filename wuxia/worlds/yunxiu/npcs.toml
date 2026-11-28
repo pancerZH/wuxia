@@ -130,7 +130,7 @@ can_fight = true
 exp = 35
 pot = 18
 respawn = 30
-loot = [{ item = "wild_fruit", chance = 0.8 }]
+loot = [{ item = "wild_fruit", chance = 0.8 }, { item = "houerjiu", chance = 0.03 }]
 moves = [{ name = "抓", text = "$N吱吱怪叫，伸爪往$n的$l抓去", power = 14 }]
 
 [bandit]
@@ -405,11 +405,23 @@ can_fight = true
 exp = 150
 pot = 60
 respawn = 60
-loot = [{ item = "shanshen", chance = 0.5 }]
+loot = [{ item = "shanshen", chance = 0.5 }, { item = "zhuguo", chance = 0.02 }]
 moves = [
   { name = "捶", text = "$N怪叫一声，抡起两只毛茸茸的拳头捶向$n的$l", power = 32 },
   { name = "撞", text = "$N低头猛冲，一头撞向$n的$l", power = 28 },
 ]
+
+[yaotong]
+name = "采药童子"
+desc = "一个扎着双髻的小童，蹲在青石边择药，见了你也不害怕，只歪着头打量你。"
+talk = [
+  "松下问童子，言师采药去。只在此山中，云深不知处。",
+  "你是怎么找到这里的？平常人进了这片云，转来转去又回到谷口了。",
+]
+
+[yaotong.ask]
+"师父" = "师父采药去了。只在此山中，云深不知处。你要找他？那可难啦，连我都常常找不着。"
+"茯苓" = "那几块茯苓长在松根底下，少说也有几百年了。师父说，能走进这片云的便是有缘人，让你拿一块去。"
 
 [stone_wall]
 name = "石壁遗刻"

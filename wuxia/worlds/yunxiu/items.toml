@@ -129,6 +129,30 @@ kind = "misc"
 desc = "一张花斑豹皮，毛色油亮，能卖个好价钱。"
 value = 24
 
+[fuling]
+name = "千年茯苓"
+kind = "drug"
+desc = "长在老松根下的茯苓，大如拳头，外皮灰褐，断面洁白如玉。古人说松脂入地千年化为茯苓，服之轻身延年。"
+hp = 200
+attrs = { con = 2 }
+unique = true
+
+[zhuguo]
+name = "朱果"
+kind = "drug"
+desc = "一枚鸽蛋大小的红色果子，通体晶莹，异香扑鼻。山魈把它当宝贝藏着，自己都舍不得吃。"
+hp = 100
+attrs = { str = 2 }
+unique = true
+
+[houerjiu]
+name = "猴儿酒"
+kind = "drug"
+desc = "灵猴采百果酿成的酒，盛在一只小葫芦里，酒香扑鼻。山里人说，一百只猴子里也未必有一只会酿。"
+hp = 150
+neili = 100
+value = 50
+
 [shanshen]
 name = "山参"
 kind = "drug"
