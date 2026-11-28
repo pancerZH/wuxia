@@ -6,7 +6,8 @@ from typing import TYPE_CHECKING
 
 from .commands import command
 from .model import Actor, Apply, Mob, Skill
-from .skills import active_skill, attack_type, eff, refresh, stop_meditation, trait, unlocked
+from .skills import (FIGHT_SHARE, PERFORM_SHARE, active_skill, attack_type, eff, fight_gain, refresh,
+                     stop_meditation, trait, unlocked)
 
 if TYPE_CHECKING:
     from .game import Game
@@ -195,6 +196,7 @@ def run_round(g: Game) -> None:
         g.say("你眼冒金星，一时回不过神来。", "combat")
     else:
         strike(g, p, target)
+    fight_gain(g, [attack_type(g.world, p), "dodge", "parry", "force"], FIGHT_SHARE)
     _check_dead(g)
     for m in enemies:
         if not m.alive:
@@ -301,6 +303,8 @@ def perform(g: Game, args: list[str]) -> None:
         return
     target = next((g.mobs[i] for i in g.fighting), None)
     do_perform(g, p, target, skill)
+    if target:                          # a perform shown off with nobody to fight teaches nothing
+        fight_gain(g, [t for t in skill.types if p.enabled.get(t) == skill.id][:1], PERFORM_SHARE)
     _check_dead(g)
 
 

@@ -22,6 +22,8 @@ IDLE_FORCE_SHARE = 0.5  # an inner art that is not enabled still gives this shar
 JING_PER_LEVEL = 2      # max 精神 grows with the level cap experience allows
 JING_REGEN = 5          # out of combat, 1/JING_REGEN of max 精神 comes back every tick
 PRACTICE_NEILI = 5
+FIGHT_SHARE = 1.0      # each round of a fight: one practice for every art in use and its basic skill
+PERFORM_SHARE = 5      # a perform used by hand in a fight: five practices for its art and basic skill
 MAX_REPEAT = 50
 
 
@@ -119,20 +121,42 @@ def refresh(world: World, p: Player) -> None:
     p.hp, p.jing = min(p.hp, p.max_hp), min(p.jing, p.max_jing)
 
 
-def improve(g: Game, skill: Skill, points: int) -> bool:
-    """Add progress to a skill; return True if it gained a level."""
+def improve(g: Game, skill: Skill, points: int, cap: int | None = None) -> bool:
+    """Add progress to a skill; return True if it gained a level. At `cap` the progress
+    stops just short of the next level, and the level comes once the cap rises."""
     p = g.player
     lv = p.skills.get(skill.id, 0)
     total = p.points.get(skill.id, 0) + points
     up = False
-    while total >= need_for(g.world, skill, lv):
+    while total >= need_for(g.world, skill, lv) and (cap is None or lv < cap):
         total -= need_for(g.world, skill, lv)
         lv += 1
         up = True
+    if cap is not None and lv >= cap:
+        total = min(total, need_for(g.world, skill, lv) - 1)
     p.skills[skill.id], p.points[skill.id] = lv, total
     if up:
         refresh(g.world, p)
     return up
+
+
+def fight_gain(g: Game, types: list[str], share: float) -> None:
+    """What fighting teaches: for each skill type used, the basic skill grows up to what
+    experience allows, and the art enabled on it up to the basic skill."""
+    p, w = g.player, g.world
+    cap, seen = exp_cap(p.exp), set()
+    for t in types:
+        if t not in w.basics:
+            continue
+        basic = w.skills[w.basics[t]]
+        points = max(1, int((2 + p.skills.get(basic.id, 0) // 4) * share))
+        for s in (basic, w.skills.get(p.enabled.get(t) or "")):
+            if s is None or s.id in seen:
+                continue
+            seen.add(s.id)
+            limit = cap if s is basic else min(cap, p.skills.get(basic.id, 0))
+            if improve(g, s, points, limit):
+                g.say(f"你在实战中对「{s.name}」有了新的领悟，升到了 {p.skills[s.id]} 级！", "gain")
 
 
 def _count(args: list[str]) -> tuple[int, str]:

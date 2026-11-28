@@ -153,6 +153,65 @@ class PerformTest(unittest.TestCase):
         self.assertIn("回风掌", texts(g.do("绝招 流云掌")))
 
 
+class FightGainTest(unittest.TestCase):
+    """Fighting trains the arts in use and their basic skills; performs by hand train more."""
+
+    def swordsman(self, **kw):
+        kw.setdefault("exp", 100000)
+        return make_game(room="wild_road", sect="yunxiu", weapon="qingfeng_sword", inventory={"qingfeng_sword": 1},
+                         skills={"basic_sword": 20, "yunxiu_sword": 20, "basic_unarmed": 20},
+                         enabled={"sword": "yunxiu_sword"}, neili=500, max_neili=500, **kw)
+
+    def round_of(self, g):
+        rabbit = mob(g, "rabbit")
+        g.do(f"kill {rabbit.iid}")
+        rabbit.hp = rabbit.max_hp = 10 ** 6             # a fight that lasts
+        before = dict(g.player.points)
+        g.tick()
+        return {k: v - before.get(k, 0) for k, v in g.player.points.items()}
+
+    def test_a_round_trains_the_sword_and_its_basic_not_the_fist(self):
+        gained = self.round_of(self.swordsman())
+        self.assertEqual(gained["basic_sword"], 2 + 20 // 4)
+        self.assertEqual(gained["yunxiu_sword"], 2 + 20 // 4)
+        self.assertGreater(gained["basic_dodge"], 0)       # dodging and parrying, even unlearned
+        self.assertNotIn("basic_unarmed", gained)
+
+    def test_a_perform_by_hand_trains_more(self):
+        g = self.swordsman()
+        self.round_of(g)
+        before = g.player.points["yunxiu_sword"]
+        g.do("绝招 云岫剑法")
+        self.assertEqual(g.player.points["yunxiu_sword"] - before, (2 + 20 // 4) * 5)
+
+    def test_limits_experience_and_basic_skill(self):
+        g = self.swordsman(exp=0)                          # experience allows level 10 only
+        for _ in range(30):
+            self.round_of(g)
+        self.assertEqual(g.player.skills["basic_sword"], 20)
+        self.assertEqual(g.player.points["basic_sword"], 104)   # full but for one point: waits
+        g = self.swordsman()
+        for _ in range(20):                                # yunxiu_sword waits for basic_sword
+            self.round_of(g)
+        p = g.player
+        self.assertEqual(p.skills["yunxiu_sword"], p.skills["basic_sword"])
+        self.assertEqual(p.skills["basic_sword"], 21)
+
+    def test_level_up_in_a_fight_is_told(self):
+        g = self.swordsman()
+        g.player.points["basic_sword"] = 104               # 105 needed at level 20
+        rabbit = mob(g, "rabbit")
+        g.do(f"kill {rabbit.iid}")
+        rabbit.hp = 10 ** 6
+        self.assertIn("「基本剑法」有了新的领悟，升到了 21 级", texts(g.tick()))
+
+    def test_heal_perform_out_of_a_fight_teaches_nothing(self):
+        g = make_game(skills={"basic_force": 30, "guiyuan": 30}, enabled={"force": "guiyuan"},
+                      sect="yunxiu", neili=200, max_neili=200, hp=20)
+        g.do("绝招 栖岚心法")
+        self.assertEqual(g.player.points.get("guiyuan", 0), 0)
+
+
 class FleeTest(unittest.TestCase):
     def test_flee_returns_to_previous_room(self):
         g = make_game(seed=3, room="wild_road", attrs={"str": 17, "con": 17, "dex": 40, "int": 17})

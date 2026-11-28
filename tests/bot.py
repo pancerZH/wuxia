@@ -160,8 +160,10 @@ class Bot:
             self.do("get all")
 
     def join_sect(self) -> None:
-        self.goto("main_hall")
-        self.do("apprentice master")
+        while not self.p.sect:           # knocked out on the way: rest and try again
+            self.rest()
+            self.goto("main_hall")
+            self.do("apprentice master")
         self.do("wield qingfeng_sword")
         for s in SECT:
             self.learn(s)
