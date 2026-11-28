@@ -18,6 +18,7 @@ UNARMED = "unarmed"
 LEARN_JING = 5          # 精神 per lesson / per reading
 LEARN_POT = 1           # 潜能 per lesson / per reading
 PRACTICE_JING = 5
+IDLE_FORCE_SHARE = 0.5  # an inner art that is not enabled still gives this share of its growth
 JING_PER_LEVEL = 2      # max 精神 grows with the level cap experience allows
 JING_REGEN = 5          # out of combat, 1/JING_REGEN of max 精神 comes back every tick
 PRACTICE_NEILI = 5
@@ -51,13 +52,17 @@ def trait(world: World, a: Actor, name: str) -> float:
 
 def force_growth(world: World, a: Actor) -> tuple[int, int]:
     """(qi-xue, neili cap) that come from internal arts: half the basic level counts with
-    the default growth, the enabled inner art with its own growth per level."""
+    the default growth, the enabled inner art with its own growth per level, and every
+    other inner art known with a share of it (its foundation is not lost)."""
     half_basic = a.skills.get(world.basics["force"], 0) // 2
     hp, neili = half_basic * 6, half_basic * 10
-    if (special := a.enabled.get("force")):
-        growth, lv = world.skills[special].growth, a.skills.get(special, 0)
-        hp += lv * growth.get("hp", 6)
-        neili += lv * growth.get("neili", 10)
+    for sid, lv in a.skills.items():
+        s = world.skills[sid]
+        if s.basic or "force" not in s.types:
+            continue
+        share = 1 if a.enabled.get("force") == sid else IDLE_FORCE_SHARE
+        hp += int(lv * s.growth.get("hp", 6) * share)
+        neili += int(lv * s.growth.get("neili", 10) * share)
     return hp, neili
 
 

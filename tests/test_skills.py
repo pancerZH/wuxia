@@ -1,6 +1,6 @@
 import unittest
 
-from wuxia.engine.skills import eff, exp_cap, need_points, neili_cap
+from wuxia.engine.skills import eff, exp_cap, force_growth, need_points, neili_cap
 
 from .helpers import WORLD, make_game, mob, texts
 
@@ -118,6 +118,12 @@ class MeditateTest(unittest.TestCase):
         self.assertEqual((p.max_neili, p.neili), (cap, cap))
         self.assertIn("瓶颈", out)
         self.assertIn("内力已满", texts(g.do("打坐")))
+
+    def test_idle_inner_arts_keep_half_their_growth(self):
+        g = make_game(skills={"guiyuan": 30, "zhihuan": 10}, enabled={"force": "guiyuan"})
+        self.assertEqual(force_growth(WORLD, g.player), (30 * 6 + 10 * 9 // 2, 30 * 10 + 10 * 14 // 2))
+        g.player.enabled["force"] = "zhihuan"
+        self.assertEqual(force_growth(WORLD, g.player), (30 * 6 // 2 + 10 * 9, 30 * 10 // 2 + 10 * 14))
 
     def test_any_action_interrupts(self):
         g = make_game(skills={"basic_force": 10})
