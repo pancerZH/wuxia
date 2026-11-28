@@ -348,26 +348,28 @@ def meditate(g: Game, args: list[str]) -> None:
     if cap <= 0:
         g.say("你还不会内功，打坐也只是枯坐而已。先去学点「基本内功」吧。", "warn")
         return
-    if p.neili >= p.max_neili >= cap:
-        g.say("你的内力已满，内功修为也到了瓶颈。", "warn")
-        return
     p.meditating = True
     g.med_gain = 0
-    g.say("你盘膝坐下，闭目调息，运起内功……", "dim")
+    if p.neili >= p.max_neili >= cap:     # nothing to gain, but sitting still has its uses (奇遇)
+        g.say("你的内力已满，内功修为也到了瓶颈，便只盘膝静坐，收摄心神……", "dim")
+    else:
+        g.say("你盘膝坐下，闭目调息，运起内功……", "dim")
 
 
 def meditate_tick(g: Game) -> None:
     p = g.player
     g.run_events("meditate")
     cap = neili_cap(g.world, p)
+    was_full = p.neili >= p.max_neili
     p.neili += 3 + eff(g.world, p, "force") // 4
-    if p.neili > p.max_neili:
-        if p.max_neili < cap:
-            gain = min(cap - p.max_neili, 1 + eff(g.world, p, "force") // 10)
-            p.max_neili += gain
-            g.med_gain += gain
+    if p.neili >= p.max_neili:
+        gain = min(max(0, cap - p.max_neili), 1 + eff(g.world, p, "force") // 10)
+        p.max_neili += gain
+        g.med_gain += gain
         p.neili = p.max_neili
-        if p.max_neili >= cap:
+        # Get up once this sitting has filled up to the cap; one begun at the cap, with
+        # nothing left to gain, goes on until the player does something.
+        if p.max_neili >= cap and (gain or not was_full):
             stop_meditation(g, "你的内功修为已到瓶颈，再坐下去也没有长进了。")
 
 

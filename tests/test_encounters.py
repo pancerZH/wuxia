@@ -45,6 +45,12 @@ class HiddenPathTest(unittest.TestCase):
 
 
 class MeditationInsightTest(unittest.TestCase):
+    def test_sitting_at_the_neili_cap_can_still_bring_the_insight(self):
+        g = make_game(room="xixin_cliff", skills={"basic_force": 10, "wuxin_sword": 1}, neili=50, max_neili=50)
+        g.do("打坐")
+        g.rng = Lucky()
+        self.assertIn("云无心以出岫", texts(g.tick()))
+
     def test_meditating_on_the_cliff_after_learning_the_sword(self):
         g = make_game(room="xixin_cliff", skills={"basic_force": 30, "wuxin_sword": 1}, flags=["kill:guimian"],
                       neili=0, max_neili=10)

@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import deque
 
 from wuxia.engine import Game
-from wuxia.engine.skills import exp_cap
+from wuxia.engine.skills import exp_cap, neili_cap
 
 BASICS = ["basic_sword", "basic_dodge", "basic_parry", "basic_force"]
 SECT = ["yunxiu_sword", "guiyuan", "tuxue_step"]
@@ -167,6 +167,8 @@ class Bot:
         self.do("enable dodge tuxue_step")
 
     def meditate(self) -> None:
+        if self.p.neili >= self.p.max_neili >= neili_cap(self.g.world, self.p):
+            return                     # at the cap there is nothing to gain
         self.do("meditate")
         while self.p.meditating:
             self.tick()

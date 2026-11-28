@@ -117,7 +117,21 @@ class MeditateTest(unittest.TestCase):
                 break
         self.assertEqual((p.max_neili, p.neili), (cap, cap))
         self.assertIn("瓶颈", out)
-        self.assertIn("内力已满", texts(g.do("打坐")))
+        self.assertIn("静坐", texts(g.do("打坐")))              # at the cap: sit still, gain nothing
+        for _ in range(20):
+            g.tick()
+        self.assertTrue(p.meditating)
+        self.assertEqual(p.max_neili, cap)
+        g.do("look")                                          # looking around keeps you sitting
+        self.assertTrue(p.meditating)
+        g.do("go north")
+        self.assertFalse(p.meditating)
+
+    def test_filling_up_to_the_cap_ends_the_sitting(self):
+        g = make_game(skills={"basic_force": 10}, neili=46, max_neili=50)   # +4 a tick: exactly full
+        g.do("打坐")
+        g.tick()
+        self.assertFalse(g.player.meditating)
 
     def test_idle_inner_arts_keep_half_their_growth(self):
         g = make_game(skills={"guiyuan": 30, "zhihuan": 10}, enabled={"force": "guiyuan"})
