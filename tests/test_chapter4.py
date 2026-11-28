@@ -66,6 +66,7 @@ class TempleTest(unittest.TestCase):
         self.assertTrue(g.fighting)
         monk = mob(g, "juefei")
         monk.hp = 0
+        g.do("动手")
         g.tick()
         g.do("get all")
         self.assertIn("yexiao_order", g.player.inventory)

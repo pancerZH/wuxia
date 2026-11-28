@@ -62,6 +62,7 @@ class Game:
             rid: dict(Counter(i for i in r.items if i not in player.obtained))
             for rid, r in world.rooms.items()}
         self.fighting: list[str] = []      # iids of mobs fighting the player
+        self.held = False                  # a story fight waits for the player's first blow
         if not player.visited:             # saves from before visits were kept: what is in reach
             player.visited = list(self.reachable(player.room))
         self.last_room = player.room       # where fleeing runs back to
@@ -92,7 +93,8 @@ class Game:
         self.out = []
         p = self.player
         if self.fighting:
-            combat.run_round(self)
+            if not self.held:
+                combat.run_round(self)
         else:
             combat.clear_effects(p)
             p.hp = min(p.max_hp, p.hp + max(1, p.max_hp // 25))

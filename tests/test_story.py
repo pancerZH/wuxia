@@ -123,7 +123,7 @@ class OnceNpcTest(unittest.TestCase):
         out = texts(g.do("look"))
         self.assertIn("黑衣人", out)
         combat.on_enter(g, g.mobs_here())
-        log = []
+        log = g.do("动手")
         for _ in range(300):
             log += g.tick()
             if not g.fighting:

@@ -46,6 +46,8 @@ class Bot:
     def _fight(self) -> None:
         p, g = self.p, self.g
         while g.fighting:
+            if g.held:                       # a story fight: strike first
+                self.texts += [m.text for m in g.do(f"kill {g.fighting[0]}")]
             weakest = min(g.fighting, key=lambda i: g.mobs[i].max_hp)   # several at once: the small fry first
             if weakest != g.fighting[0]:
                 self.texts += [m.text for m in g.do(f"kill {weakest}")]

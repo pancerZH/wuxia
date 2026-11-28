@@ -194,6 +194,7 @@ class UITest(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(app.game.fighting)
             self.assertTrue(app.query_one("#war").display)
             self.assertFalse(app.query_one("#peace").display)
+            self.assertFalse(app.query_one("#act-kill").display)     # only a story fight waits
             await pilot.click("#act-drug")
             await pilot.pause()
             self.assertIsInstance(app.screen, MenuScreen)

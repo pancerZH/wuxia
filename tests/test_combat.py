@@ -8,7 +8,7 @@ STRONG = {"basic_sword": 40, "basic_dodge": 40, "basic_parry": 40, "basic_force"
 
 
 def fight_out(g, limit=300):
-    out = []
+    out = g.do("动手") if g.held else []
     for _ in range(limit):
         out += g.tick()
         if not g.fighting:
@@ -22,7 +22,30 @@ class AggroTest(unittest.TestCase):
         out = texts(g.do("西"))
         self.assertEqual(len(g.fighting), 2)
         self.assertIn("野狼低吼一声", out)
+        self.assertFalse(g.held)                                   # no story: they just bite
         self.assertIn("脱不开身", texts(g.do("东")))
+
+    def test_a_story_fight_waits_for_the_first_blow(self):
+        g = make_game(room="ruined_temple", flags=["ch2_letter"], skills=dict(STRONG))
+        p, spy = g.player, mob(g, "yexiao_spy")
+        combat.on_enter(g, g.mobs_here())
+        self.assertTrue(g.held)
+        self.assertIn("等着你出手", texts(g.out))
+        for _ in range(10):
+            g.tick()
+        self.assertEqual((p.hp, spy.hp), (p.max_hp, spy.max_hp))     # nobody has moved
+        self.assertIn("看招", texts(g.do("动手")))
+        self.assertFalse(g.held)
+        for _ in range(5):
+            g.tick()
+        self.assertTrue(p.hp < p.max_hp or spy.hp < spy.max_hp)
+
+    def test_walking_away_before_a_story_fight_always_works(self):
+        g = make_game(room="ruined_temple", flags=["ch2_letter"])
+        combat.on_enter(g, g.mobs_here())
+        g.rng.random = lambda: 0.999                                # would be caught in a real fight
+        self.assertIn("逃到了", texts(g.do("逃跑")))
+        self.assertEqual((g.fighting, g.held), ([], False))
 
     def test_peaceful_npcs_cannot_be_attacked(self):
         g = make_game()

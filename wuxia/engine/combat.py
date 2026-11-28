@@ -273,22 +273,39 @@ def engage(g: Game, m: Mob) -> None:
 
 
 def on_enter(g: Game, mobs: list[Mob]) -> None:
-    """Aggressive mobs attack the player on sight."""
-    for m in mobs:
-        if m.alive and m.npc.aggressive and m.iid not in g.fighting:
-            if g.player.meditating:
-                stop_meditation(g)
-            g.say(fmt(g, m.npc.greet or "$N一言不发，向$n扑了过来！", m, g.player), "combat")
-            engage(g, m)
+    """Aggressive mobs attack the player on sight. A fight with someone met only once is part
+    of the story: it waits, so what is said can be read, until the player strikes first."""
+    fresh = not g.fighting
+    attackers = [m for m in mobs if m.alive and m.npc.aggressive and m.iid not in g.fighting]
+    for m in attackers:
+        if g.player.meditating:
+            stop_meditation(g)
+        g.say(fmt(g, m.npc.greet or "$N一言不发，向$n扑了过来！", m, g.player), "combat")
+        engage(g, m)
+    if fresh and attackers:
+        g.held = any(m.npc.once for m in attackers)
+        if g.held:
+            foe = max(attackers, key=lambda m: m.max_hp)
+            g.say(f"（{foe.name}摆开了架势，等着你出手。准备好了就「动手」；"
+                  "没准备好，现在「逃跑」一定走得掉。）", "warn")
 
 
 @command("kill", "attack", "k", "杀", "动手", "攻击", help="和某人动手")
 def kill(g: Game, args: list[str]) -> None:
+    if not args and g.fighting:          # 「动手」 alone: whoever is fighting you
+        args = [g.fighting[0]]
     if not (m := g.need_target(args, "攻击")):
         return
     if not m.npc.can_fight:
         g.say(f"你不能对{m.name}动手。", "warn")
         return
+    if g.held:                          # a story fight starts with the player's first blow
+        g.held = False
+        if m.iid in g.fighting:
+            g.fighting.remove(m.iid)
+            g.fighting.insert(0, m.iid)
+            g.say(f"你对着{m.name}大喝一声：「看招！」", "combat")
+            return
     if m.iid in g.fighting:
         if g.fighting[0] == m.iid:
             g.say(f"你已经在和{m.name}交手了。", "warn")
@@ -319,6 +336,8 @@ def perform(g: Game, args: list[str]) -> None:
         g.say(f"你的内力不够，施展不出「{pf.name}」。（需要 {pf.cost} 点）", "warn")
         return
     target = next((g.mobs[i] for i in g.fighting), None)
+    if target and not pf.self_only:     # opening a story fight with a perform starts it
+        g.held = False
     do_perform(g, p, target, skill)
     if target:                          # a perform shown off with nobody to fight teaches nothing
         fight_gain(g, [t for t in skill.types if p.enabled.get(t) == skill.id][:1], PERFORM_SHARE)
@@ -333,12 +352,12 @@ def flee(g: Game, args: list[str]) -> None:
         return
     enemy = max((eff(w, g.mobs[i], "dodge") * 2 + attr(w, g.mobs[i], "dex") for i in g.fighting))
     mine = eff(w, p, "dodge") * 2 + attr(w, p, "dex")
-    if g.rng.random() > min(0.85, max(0.15, 0.4 + (mine - enemy) / 100)):
+    if not g.held and g.rng.random() > min(0.85, max(0.15, 0.4 + (mine - enemy) / 100)):
         g.say("你想要逃跑，却被缠住了，脱身不得！", "warn")
         return
     exits = [dest for d, dest in g.room.exits.items() if g.open(d)]
     dest = g.last_room if g.last_room in exits else g.rng.choice(exits)
-    g.fighting = []
+    g.fighting, g.held = [], False
     g.last_room, p.room = p.room, dest
     g.say(f"你瞅准空子，转身就跑，一口气逃到了「{g.room.name}」。", "warn")
     on_enter(g, g.mobs_here())

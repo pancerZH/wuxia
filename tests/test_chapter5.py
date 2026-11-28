@@ -29,6 +29,8 @@ def strong(road: str, **kw):
 
 
 def win(g, limit=600):
+    if g.held:                          # a story fight waits for the first blow
+        g.do("动手")
     for _ in range(limit):
         if not g.fighting:
             return
@@ -37,7 +39,7 @@ def win(g, limit=600):
 
 def fight_out(g, limit=600) -> str:
     """Fight it out; what was said meanwhile."""
-    out = []
+    out = texts(g.do("动手")) if g.held else []
     for _ in range(limit):
         if not g.fighting:
             break
@@ -174,6 +176,7 @@ class FeastTest(unittest.TestCase):
         self.assertIn("假灯", out)
         self.assertEqual([g.mobs[i].npc.id for i in g.fighting], ["smt", "shrine_minion_a", "shrine_minion_b"])
         self.assertNotIn("siege", mob(g, "smt").effects)
+        g.do("动手")
         out = texts(g.do("杀 shrine_minion_b"))                 # turn on one of the others
         self.assertIn("转身攻向", out)
         self.assertEqual(g.mobs[g.fighting[0]].npc.id, "shrine_minion_b")
@@ -344,6 +347,7 @@ class CombatTest(unittest.TestCase):
     def test_the_attack_target_can_be_switched(self):
         g = ch5_game("yx", room="xie_inner", flags=["ch5_feast"])
         g.do("北")
+        self.assertIn("看招", texts(g.do("杀 霜满天")))                # the first blow starts it
         self.assertIn("已经在和霜满天交手了", texts(g.do("杀 霜满天")))
         g.do("杀 shrine_minion_a")
         g.do("杀 霜满天")

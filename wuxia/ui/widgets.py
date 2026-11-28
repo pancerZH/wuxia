@@ -190,6 +190,7 @@ class ActionBar(Horizontal):
             yield Button("存档", id="act-save", compact=True)
             yield Button("帮助", id="act-help", compact=True)
         with Horizontal(id="war"):
+            yield Button("动手", id="act-kill", compact=True, variant="primary")
             yield Button("绝招", id="act-perform", compact=True, variant="warning")
             yield Button("服药", id="act-drug", compact=True, variant="success")
             yield Button("逃跑", id="act-flee", compact=True, variant="error")
@@ -198,3 +199,4 @@ class ActionBar(Horizontal):
         fighting = bool(g.fighting)
         self.query_one("#peace").display = not fighting
         self.query_one("#war").display = fighting
+        self.query_one("#act-kill").display = g.held      # a story fight waits for the first blow
