@@ -119,9 +119,6 @@ class Topic:
     note: str = ""                                       # shown as a highlighted line
     gives: list[str] = field(default_factory=list)      # unique items handed over (quest rewards)
     takes: list[str] = field(default_factory=list)      # items the player hands over (need "has:<id>")
-    exp: int = 0                                         # rewards
-    pot: int = 0
-    money: int = 0
     label: str = ""                                      # a reply: what the player says
     replies: list[Topic] = field(default_factory=list)
 
@@ -154,11 +151,6 @@ class Event:
 class Step:
     text: str
     done: list[str]
-    exp: int = 0       # rewards for getting this step done
-    pot: int = 0
-    money: int = 0
-
-
 @dataclass
 class Weak:
     """Something the player found out or did beforehand that tells once the fight with an
@@ -175,8 +167,9 @@ class Quest:
     steps: list[Step]
     start: list[str] = field(default_factory=list)
     end: str = ""                                        # shown when every step is done
-
-
+    exp: int = 0                                         # rewards, paid once the quest is done
+    pot: int = 0
+    money: int = 0
 @dataclass
 class Item:
     id: str

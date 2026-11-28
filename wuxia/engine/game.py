@@ -244,7 +244,6 @@ class Game:
             if not self.unique_taken(iid):
                 self.add_item(iid)
                 self.say(f"{m.name}把{self.world.items[iid].name}交给了你。", "gain")
-        self.reward(t.exp, t.pot, t.money)
         if t.note:
             self.say(t.note, "gain")
         self.choice = (m.iid, t.replies) if t.replies else None
@@ -286,10 +285,9 @@ class Game:
             n = now[q.id]
             if q.id not in self.progress:
                 self.say(f"【记事】新的事情：「{q.title}」", "gain")
-            for s in q.steps[self.progress.get(q.id, 0):n]:
-                self.reward(s.exp, s.pot, s.money)
             if n == len(q.steps):
                 self.say(f"【记事】「{q.title}」完成。" + q.end, "gain")
+                self.reward(q.exp, q.pot, q.money)
             else:
                 self.say(f"【记事】{q.steps[n].text}", "gain")
         self.progress = now

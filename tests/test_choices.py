@@ -1,4 +1,4 @@
-"""Story machinery added for chapter 4's rework: step rewards, replies, handing things over,
+"""Story machinery added for chapter 4's rework: quest rewards, replies, handing things over,
 weak spots, and how spoken lines are told."""
 
 import random
@@ -15,25 +15,35 @@ from .helpers import WORLD, make_game, texts
 from .test_chapter4 import LAMP, ch4_game
 
 
-class StepRewardTest(unittest.TestCase):
-    def test_a_step_pays_once(self):
+class QuestRewardTest(unittest.TestCase):
+    def test_only_a_finished_quest_pays_and_only_once(self):
         g = make_game(room="inn")
-        exp, pot = g.player.exp, g.player.pot
-        out = texts(g.do("问 老镖头 山贼"))
-        self.assertIn("你获得了 50 点经验、30 点潜能。", out)
-        self.assertEqual((g.player.exp, g.player.pot), (exp + 50, pot + 30))
-        g.do("问 老镖头 山贼")
-        self.assertEqual(g.player.exp, exp + 50)
+        exp, pot, money = g.player.exp, g.player.pot, g.player.money
+        self.assertNotIn("你获得了", texts(g.do("问 老镖头 山贼")))     # a step of 拜入云岫, no pay
+        self.assertEqual((g.player.exp, g.player.pot, g.player.money), (exp, pot, money))
+        g.add_item("token")
+        g.player.sect = "yunxiu"
+        out = texts(g.do("看"))
+        self.assertIn("「拜入云岫」完成", out)
+        self.assertIn("你获得了 350 点经验、180 点潜能、50 两银子。", out)
+        self.assertEqual(g.player.exp, exp + 350)
+        g.do("看")
         again = Game(WORLD, g.player, rng=random.Random(0))     # loading a save pays nothing again
         again.do("看")
-        self.assertEqual(g.player.exp, exp + 50)
+        self.assertEqual(g.player.exp, exp + 350)
 
-    def test_steps_done_together_pay_each(self):
+    def test_talking_to_the_wounded_messenger_pays_nothing(self):
+        g = ch4_game(room="bd_teahouse", flags=["event:ch4_teahouse"])
+        exp = g.player.exp
+        self.assertNotIn("你获得了", texts(g.do("问 楚原 报信")))
+        self.assertEqual(g.player.exp, exp)
+
+    def test_a_quest_finished_in_one_go_pays_once(self):
         g = ch4_game(room="dj_hall", flags=["event:ch4_teahouse", "ch4_messenger", "ch4_gate", "ch4_doubt"])
         before = g.player.exp
         g.player.flags += ["ch4_clue1", "ch4_clue2", "kill:juefei", "ch4_proof"]
         g.do("看")
-        self.assertEqual(g.player.exp - before, 1500 + 2000 + 1000)   # two steps, and the next quest's first
+        self.assertEqual(g.player.exp - before, 5300)    # 大觉禅寺 done; 后山石室 only begun
 
 
 class HasTest(unittest.TestCase):
