@@ -62,6 +62,7 @@ class Game:
         self.fighting: list[str] = []      # iids of mobs fighting the player
         self.last_room = player.room       # where fleeing runs back to
         self.med_gain = 0
+        self.med_idle = False      # this sitting began full at the cap: it lasts until the player acts
         self.out: list[Msg] = []
         self.progress = self.quest_progress()
 
@@ -140,7 +141,7 @@ class Game:
                     or not self.check(e.need) or self.rng.random() >= e.chance):
                 continue
             self.set_flag(f"event:{e.id}")
-            self.say("【奇遇】" + e.text, "gain")
+            self.say((f"【{e.title}】" if e.title else "") + e.text, "gain" if e.title else "room")
             for iid in e.gives:
                 self.add_item(iid)
                 self.say(f"你得到了{self.world.items[iid].name}。", "gain")
@@ -570,6 +571,10 @@ def ask(g: Game, args: list[str]) -> None:
     g.say(said(m.name, m.npc.verb, answer.text), "say")
     for flag in [f"ask:{m.npc.id}:{topic}", *answer.sets]:
         g.set_flag(flag)
+    for iid in answer.gives:
+        if not g.unique_taken(iid):
+            g.add_item(iid)
+            g.say(f"{m.name}把{g.world.items[iid].name}交给了你。", "gain")
     if answer.note:
         g.say(answer.note, "gain")
 

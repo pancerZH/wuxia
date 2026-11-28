@@ -16,6 +16,9 @@ start_items = ["baozi", "baozi", "baozi"]
 
 # 武学品阶：越往上越难练（cost 是每级所需修为的倍数），威力和特效也越强。
 # 云岫派只是小门派，最高不过二流；一流、绝世的武学散落在更大的江湖里。
+# 在这些地方被打倒，就在指定的地方醒来；别处都回 respawn。
+area_respawn = { "江陵" = "jl_pharmacy", "天枢峰" = "jl_pharmacy", "大江" = "jl_pharmacy" }
+
 grades = [
   { name = "入门" },
   { name = "三流", color = "green" },
@@ -34,6 +37,7 @@ parry = "招架"
 
 [sects]
 yunxiu = "云岫剑派"
+tianshu = "天枢剑宫"
 
 # 状态：招式命中、绝招和境界会给对手或自己叠上几层，每层的效果相加。
 # 最后一次叠层后还持续 rounds 回合（默认 3），最多叠 max 层（默认 5），战斗一结束就消散。
@@ -86,8 +90,31 @@ title = "江湖路远"
 start = ["ch2_done"]
 steps = [
   { text = "去青石街东边的青石渡，打听去江陵的船。", done = ["ch3_ferry"] },
+  { text = "从青石渡上船，顺江而下去江陵。", done = ["event:jiangling"] },
 ]
-end = "江湖很大，名门大派、神功秘籍不计其数。后面的路，下回再走。（未完待续）"
+
+[[quests]]
+id = "tianshu"
+title = "天枢剑宫"
+start = ["event:jiangling"]
+steps = [
+  { text = "江陵望江楼的说书先生消息灵通，向他打听「天枢剑宫」。", done = ["ask:storyteller:天枢剑宫"] },
+  { text = "出江陵北门上天枢峰，把夜枭令的事告诉剑宫的守山弟子（打听「夜枭令」）。", done = ["ch3_audience"] },
+  { text = "进天枢殿拜见宫主裴衡，禀报夜枭堂之事（打听「夜枭堂」）。", done = ["ch3_trial"] },
+  { text = "去试剑坪，胜过剑宫首席弟子秦照。", done = ["kill:qinzhao"] },
+  { text = "回天枢殿向宫主复命（打听「试剑」）。", done = ["jg_guest"] },
+]
+
+[[quests]]
+id = "black_ship"
+title = "江上黑船"
+start = ["jg_guest"]
+steps = [
+  { text = "江陵城外的江堤上有个打鱼的渔父，向他打听「黑船」。", done = ["ch3_ship"] },
+  { text = "摸进芦苇荡深处的黑船，夺回剑宫失窃的《龙光剑谱》。", done = ["item:longguang_book"] },
+  { text = "回天枢殿，把剑谱的事禀报宫主（打听「龙光剑谱」）。", done = ["ch3_done"] },
+]
+end = "黑船舵主临死前的话，指向了大觉禅寺。江湖还长，下回再走。（未完待续）"
 
 # 奇遇：进房间（on = "enter"）或在房间里打坐（on = "meditate"）时按几率触发，一局只有一次。
 # 触发之后条件「event:<id>」成立，可以拿来打开隐藏的出口（locks 里写 hidden = true）。
@@ -104,3 +131,17 @@ chance = 0.04
 need = ["skill:wuxin_sword"]
 pot = 300
 text = "你在崖边打坐，望着脚下的云海一缕缕从山坳里升起，聚了又散，散了又聚。心中忽然一动：云出岫本是无心，剑出手又何必有心？祖师那一句「云无心以出岫」，你又多懂了一分。"
+
+# 第三章：到江陵是剧情里的一步，不算奇遇，所以 title 留空。
+
+[events.jiangling]
+room = "jl_dock"
+title = ""
+text = "客船靠了岸。江陵城就在眼前：城墙沿着江岸蜿蜒，码头上桅杆如林，南来北往的商旅、挑夫、江湖人挤得水泄不通。夜枭令背面那几个名字，在这里或许能打听到些消息。"
+
+[events.yanjin]
+room = "old_ferry"
+chance = 0.25
+need = ["ask:storyteller:双剑", "skill:longguang_sword"]
+gives = ["yanjin_book"]
+text = "江上起了雾。你望着雾里的老渡口出神，体内的龙光剑气忽然隐隐躁动。水下传来一声低沉的龙吟，两道白气破水而出，在雾中交缠盘旋，转眼又没入江心。浪头退去，岸边乱石间露出一只锈迹斑斑的铁匣，匣中是一卷用油布裹着的剑谱，封皮上写着「延津」二字。"

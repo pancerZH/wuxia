@@ -160,3 +160,68 @@ desc = "松涛谷里长的野山参，须根齐全，补气养神。"
 hp = 120
 neili = 40
 value = 30
+
+# 第三章：江陵与天枢剑宫
+
+[longguang_book]
+name = "龙光剑谱"
+kind = "book"
+desc = "天枢剑宫藏剑阁失窃的镇宫剑谱，紫绫封面，扉页钤着一方「天枢」朱印。"
+skill = "longguang_sword"
+cap = 80
+unique = true
+
+[ziyuan_book]
+name = "紫垣心法"
+kind = "book"
+desc = "一册薄薄的线装书，记着天枢剑宫的内功心法，是宫主裴衡亲手所赠。"
+skill = "ziyuan_force"
+cap = 80
+unique = true
+
+[guwu_manual]
+name = "孤鹜步图谱"
+kind = "book"
+desc = "剑宫弟子随身带着温习的轻功图谱，画着一只掠水的孤鹜，旁边注着步法。"
+skill = "guwu_step"
+cap = 60
+
+[yanjin_book]
+name = "延津剑谱"
+kind = "book"
+desc = "从江边古渡的铁匣里得来的剑谱，油布裹了几层，纸页已经发黄，字迹却依然清晰。"
+skill = "yanjin_sword"
+cap = 80
+unique = true
+
+[changfeng_manual]
+name = "长风破浪刀谱"
+kind = "book"
+desc = "江湖上流传的刀谱，刻本粗糙，图画却很清楚。"
+skill = "changfeng_blade"
+cap = 60
+value = 300
+
+[shaou_manual]
+name = "沙鸥身法图"
+kind = "book"
+desc = "一卷手绘的身法图，画着江上的沙鸥，题着「飘飘何所似，天地一沙鸥」。"
+skill = "shaou_step"
+cap = 60
+value = 900
+
+[jg_sword]
+name = "天枢长剑"
+kind = "weapon"
+desc = "天枢剑宫弟子的佩剑，剑身狭长，剑脊上錾着七颗小星。"
+skill_type = "sword"
+damage = 19
+value = 120
+
+[zijin_dan]
+name = "紫金丹"
+kind = "drug"
+desc = "济世堂秘制的丹药，色作紫金，大补气血内力。"
+hp = 150
+neili = 100
+value = 100

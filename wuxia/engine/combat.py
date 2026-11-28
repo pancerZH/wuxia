@@ -226,7 +226,7 @@ def _check_dead(g: Game) -> None:
         g.set_flag(f"kill:{n.id}")
         if n.last_words:
             g.say(fmt(g, n.last_words, m, p), "say")
-        g.say(f"{m.name}晃了两晃，扑通一声倒在地上，再也起不来了。", "combat")
+        g.say(fmt(g, n.defeat or "$N晃了两晃，扑通一声倒在地上，再也起不来了。", m, p), "combat")
         p.exp += n.exp
         p.pot += n.pot
         refresh(w, p)                      # more experience, more 精神
@@ -252,7 +252,7 @@ def _player_down(g: Game) -> None:
     lost = p.exp // 20
     p.exp -= lost
     refresh(w, p)
-    p.room = w.respawn
+    p.room = w.area_respawn.get(g.room.area, w.respawn)
     p.hp, p.stun = max(1, p.max_hp // 3), 0
     g.say("你只觉眼前一黑，什么都不知道了……", "warn")
     g.say(f"不知过了多久，你悠悠醒转，发现自己躺在「{g.room.name}」里。（经验 -{lost}）", "warn")

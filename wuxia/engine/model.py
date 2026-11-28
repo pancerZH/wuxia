@@ -115,6 +115,7 @@ class Topic:
     need: list[str] = field(default_factory=list)
     sets: list[str] = field(default_factory=list)       # flags set when asked
     note: str = ""                                       # shown as a highlighted line
+    gives: list[str] = field(default_factory=list)      # unique items handed over (quest rewards)
 
 
 @dataclass
@@ -138,6 +139,7 @@ class Event:
     gives: list[str] = field(default_factory=list)   # items
     pot: int = 0
     sets: list[str] = field(default_factory=list)
+    title: str = "奇遇"                                # the message's 【tag】; empty for a plain story beat
 
 
 @dataclass
@@ -212,6 +214,7 @@ class NPC:
     need: list[str] = field(default_factory=list)     # only present while these hold
     once: bool = False                                # never comes back after being killed
     last_words: str = ""                              # said when killed
+    defeat: str = ""                                  # replaces the death line, e.g. a sparring partner yielding
 
 
 @dataclass
@@ -245,6 +248,7 @@ class World:
     quests: list[Quest] = field(default_factory=list)
     effects: dict[str, Effect] = field(default_factory=dict)
     events: dict[str, Event] = field(default_factory=dict)
+    area_respawn: dict[str, str] = field(default_factory=dict)   # area -> where you wake up after a defeat there
 
     @cached_property
     def basics(self) -> dict[str, str]:

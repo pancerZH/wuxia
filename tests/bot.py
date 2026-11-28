@@ -36,16 +36,15 @@ class Bot:
             raise RuntimeError(f"ran out of time at {self.p.room}: exp {self.p.exp}")
         self.ticks += 1
         exp_before = self.p.exp
-        before = self.p.room
         self.texts += [m.text for m in self.g.tick()]
-        if self.p.room != before and self.p.room == self.g.world.respawn and self.p.exp < exp_before:
+        if self.p.exp < exp_before:          # experience is only ever lost by being knocked out
             self.deaths += 1
 
     def _fight(self) -> None:
         p = self.p
         while self.g.fighting:
             if p.hp < p.max_hp * 0.35:
-                drug = next((i for i in ("jinchuang", "wild_fruit", "baozi") if i in p.inventory), None)
+                drug = next((i for i in ("zijin_dan", "jinchuang", "wild_fruit", "baozi") if i in p.inventory), None)
                 if drug:
                     self.g.do(f"eat {drug}")
                 elif p.hp < p.max_hp * 0.2:
@@ -61,11 +60,16 @@ class Bot:
             self._fight()
 
     def goto(self, dest: str) -> None:
-        for d in self.path(dest):
-            before = self.p.room
-            self.do(f"go {d}")
-            if self.p.room not in (before, self.g.world.rooms[before].exits[d]):
-                return               # knocked out or fled on the way
+        for _ in range(5):           # fleeing from a fight on the way leaves the bot off its path
+            deaths = self.deaths
+            for d in self.path(dest):
+                before = self.p.room
+                self.do(f"go {d}")
+                if self.p.room != self.g.world.rooms[before].exits[d]:
+                    break            # blocked, knocked out or fled
+            if self.p.room == dest or self.deaths > deaths:
+                return               # arrived, or knocked out: the caller decides what next
+            self.rest(0.8)
 
     def path(self, dest: str) -> list[str]:
         rooms = self.g.world.rooms
@@ -252,3 +256,68 @@ class Bot:
         self.do("ask master 夜枭堂")
         self.goto("ferry")
         self.do("ask ferryman 江陵")
+
+    # ---------- chapter 3: 天枢剑宫 ----------
+
+    def train_ch3(self) -> None:
+        """Basics from the best teacher open to the bot, the secret arts from the stone wall."""
+        self.goto("jg_guests" if self.has("jg_guest") else "sword_yard")
+        for s in BASICS:
+            self.learn(s)
+        self.goto("tingsong_cave")
+        for s in SECRET:
+            self.learn(s)
+
+    def grow3(self, level: int) -> None:
+        """Fight the river bandits and train until the secret arts reach `level`."""
+        p = self.p
+        stuck_at = -1
+        while min(p.skills.get(s, 0) for s in SECRET) < level:
+            low = min(p.skills.get(s, 0) for s in BASICS + SECRET)
+            if exp_cap(p.exp) > low and p.exp != stuck_at:
+                before = sum(p.skills.values())
+                self.train_ch3()
+                if sum(p.skills.values()) == before:
+                    stuck_at = p.exp
+            else:
+                self.rest(0.9)                 # the bandits attack on sight
+                self.hunt("reeds", "shuifei")
+
+    def ready3(self) -> None:
+        """Medicine from 济世堂 (紫金丹 if there is the money), then full health and neili."""
+        p = self.p
+        need = min(2 - p.inventory.get("zijin_dan", 0), p.money // 100)
+        if need > 0:
+            self.buy("jl_pharmacy", "zijin_dan", need)
+        need = 4 - p.inventory.get("zijin_dan", 0) - p.inventory.get("jinchuang", 0)
+        if need > 0:
+            self.buy("jl_pharmacy", "jinchuang", need)
+        self.rest(1.0)
+        self.meditate()
+
+    def beat(self, room: str, npc: str) -> None:
+        """Get ready, go and fight `npc` until it is beaten, training in between."""
+        while not self.has(f"kill:{npc}"):
+            self.ready3()
+            self.hunt(room, npc)
+            if not self.has(f"kill:{npc}"):
+                self.grow3(min(self.p.skills[s] for s in SECRET) + 3)
+
+    def chapter3(self) -> None:
+        self.goto("jl_dock")
+        self.goto("jl_tavern")
+        self.do("ask storyteller 天枢剑宫")
+        self.do("ask storyteller 双剑")
+        self.goto("jg_gate")
+        self.do("ask jg_gatekeeper 夜枭令")
+        self.goto("jg_hall")
+        self.do("ask peiheng 夜枭堂")
+        self.beat("jg_yard", "qinzhao")
+        self.goto("jg_hall")
+        self.do("ask peiheng 试剑")
+        self.goto("jl_bank")
+        self.do("ask yufu 黑船")
+        self.beat("black_ship", "yexiao_captain")
+        self.do("get all")
+        self.goto("jg_hall")
+        self.do("ask peiheng 龙光剑谱")

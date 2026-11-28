@@ -122,8 +122,9 @@ npcs = ["master"]
 name = "青石渡"
 area = "青石镇"
 desc = "镇东的渡口，一条大江从这里流过，江面宽阔，雾气蒙蒙。几条乌篷船拴在岸边的木桩上，随着江水轻轻摇晃。顺江而下，便是江陵。"
-exits = { west = "street_e" }
+exits = { west = "street_e", east = "boat" }
 npcs = ["ferryman"]
+locks = { east = { need = ["ch3_ferry"], text = "老艄公摆摆手：「江上不太平，这会儿不开船。」" } }
 
 [ruined_temple]
 name = "破庙"
@@ -175,3 +176,113 @@ area = "云岫山"
 desc = "石门被人撬开了一道缝，你侧身挤了进去。洞中清凉幽静，隐隐听得见洞外的松涛。四壁刻满了字迹和剑痕，正中一块石壁上，刻着十四个大字：「云无心以出岫，鸟倦飞而知还」。"
 exits = { out = "xixin_cliff" }
 npcs = ["stone_wall"]
+
+# 第三章：江陵与天枢剑宫
+
+[boat]
+name = "客船"
+area = "大江"
+desc = "老艄公的乌篷船，船舱里铺着草席，舱外江水哗哗作响。两岸青山一重重退向身后。往西回青石渡，往东便是江陵。"
+exits = { west = "ferry", east = "jl_dock" }
+
+[jl_dock]
+name = "江陵码头"
+area = "江陵"
+desc = "江陵城南的码头，桅杆如林，挑夫来来往往，吆喝声、讨价声不绝于耳。北边是江陵城的南门，东边一道江堤沿着江岸伸出去。"
+exits = { west = "boat", north = "jl_street", east = "jl_bank" }
+
+[jl_street]
+name = "江陵大街"
+area = "江陵"
+desc = "江陵是南北通衢，一条青石大街从南门直通北门，两旁店铺林立。西边临江是望江楼，东边有一家书肆。"
+exits = { south = "jl_dock", north = "jl_north", west = "jl_tavern", east = "jl_books" }
+
+[jl_tavern]
+name = "望江楼"
+area = "江陵"
+desc = "临江的一座三层酒楼，凭窗便能望见大江东去。楼下摆着十几张八仙桌，一位说书先生正拍着醒木，讲得满堂喝彩。"
+exits = { east = "jl_street" }
+npcs = ["storyteller"]
+
+[jl_books]
+name = "墨香斋"
+area = "江陵"
+desc = "一间不大的书肆，书架顶到房梁，经史子集之外，角落里还堆着些刀谱、拳经、身法图，都是从江湖上收来的。"
+exits = { west = "jl_street" }
+npcs = ["bookseller"]
+
+[jl_north]
+name = "江陵北门"
+area = "江陵"
+desc = "江陵城的北门，城门洞里凉风习习。出了城，一条石阶蜿蜒着通往北边的天枢峰。东边是一家药铺。"
+exits = { south = "jl_street", north = "tianshu_path", east = "jl_pharmacy" }
+
+[jl_pharmacy]
+name = "济世堂"
+area = "江陵"
+desc = "江陵城里最大的药铺，满墙的药斗子，空气里尽是药香。柜上除了寻常的金创药，还摆着几瓶秘制的丹药。"
+exits = { west = "jl_north" }
+npcs = ["jl_doctor"]
+
+[tianshu_path]
+name = "天枢峰山道"
+area = "天枢峰"
+desc = "一条青石阶顺着山势盘旋而上，两旁古柏参天。偶尔有身着白衣、背负长剑的剑宫弟子从身边走过，脚步轻快。"
+exits = { south = "jl_north", up = "jg_gate" }
+
+[jg_gate]
+name = "剑宫山门"
+area = "天枢峰"
+desc = "天枢峰顶，一座白石牌坊上刻着「天枢剑宫」四个大字，剑意凛然。北边是天枢殿，东边传来金铁交鸣之声，是剑宫弟子试剑的地方；西边一座清幽的院落是客卿院。"
+exits = { down = "tianshu_path", north = "jg_hall", east = "jg_yard", west = "jg_guests" }
+npcs = ["jg_gatekeeper"]
+locks = { north = { need = ["ch3_audience"], text = "守山弟子横剑拦住你：「天枢殿重地，外客止步。」" }, west = { need = ["jg_guest"], text = "守山弟子摇头：「客卿院只有本宫的客卿才能进。」" } }
+
+[jg_yard]
+name = "试剑坪"
+area = "天枢峰"
+desc = "一片开阔的青石坪，四周插着一圈石剑。剑宫弟子在这里相互切磋，有外人来试剑，也是在这里过招。"
+exits = { west = "jg_gate" }
+npcs = ["jg_disciple", "jg_disciple", "qinzhao"]
+
+[jg_hall]
+name = "天枢殿"
+area = "天枢峰"
+desc = "剑宫的正殿，殿顶开着一方天窗，夜里能望见北斗。殿中供着开派祖师的剑匣，宫主便在这里起居理事。"
+exits = { south = "jg_gate" }
+npcs = ["peiheng"]
+
+[jg_guests]
+name = "客卿院"
+area = "天枢峰"
+desc = "一座清幽的院落，院中一株老梅，石桌上摆着棋枰。剑宫礼遇各派来的客卿，有一位传剑长老常住在这里，指点客卿的剑法。"
+exits = { east = "jg_gate" }
+npcs = ["jg_elder"]
+
+[jl_bank]
+name = "江堤"
+area = "江陵"
+desc = "城东的江堤，堤上垂柳成行。堤下江水滔滔，一个渔父戴着斗笠，坐在石头上补网。往东是一大片芦苇荡，往南有一处荒废的古渡口。"
+exits = { west = "jl_dock", east = "reeds", south = "old_ferry" }
+npcs = ["yufu"]
+
+[reeds]
+name = "芦苇荡"
+area = "江陵"
+desc = "一人多高的芦苇密密匝匝，风一吹便哗哗作响，看不清三步之外。近来常有水匪在这里出没。芦苇深处，隐约停着一条漆黑的大船。"
+exits = { west = "jl_bank", east = "black_ship" }
+npcs = ["shuifei"]
+locks = { east = { need = ["ch3_ship"], text = "芦苇太密，水道又曲折，你找不到通往那条大船的路。" } }
+
+[black_ship]
+name = "黑船"
+area = "江陵"
+desc = "一条漆黑的大船，船舷上画着一只夜枭。舱里堆着十几口箱子，有几口撬开了，露出成摞的书册和兵器。"
+exits = { west = "reeds" }
+npcs = ["yexiao_captain"]
+
+[old_ferry]
+name = "古渡头"
+area = "江陵"
+desc = "一处荒废多年的古渡口，石阶上长满青苔，半截木桩斜斜地插在江水里。传说很久以前，有人在这里看见过两条蛟龙。"
+exits = { north = "jl_bank" }

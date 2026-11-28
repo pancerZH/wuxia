@@ -115,6 +115,7 @@ def load_world(name_or_path: str = "yunxiu") -> World:
         quests=quests,
         effects={eid: e for eid, d in meta.get("effects", {}).items() if (e := _build(Effect, eid, d, problems))},
         events={eid: e for eid, d in meta.get("events", {}).items() if (e := _build(Event, eid, d, problems))},
+        area_respawn=meta.get("area_respawn", {}),
     )
     problems += check_world(world)
     if problems:
@@ -197,6 +198,10 @@ def check_world(w: World) -> list[str]:
         for topic, variants in n.ask.items():
             for v in variants:
                 conds(f"npc {n.id} topic {topic}", v.need)
+                for iid in v.gives:
+                    need(w.items, iid, f"npc {n.id} topic {topic}", "item")
+                    if iid in w.items and not w.items[iid].unique:
+                        p.append(f"npc {n.id} topic {topic}: gives '{iid}', which is not unique")
     for r in w.rooms.values():
         for d, lock in r.locks.items():
             if d not in r.exits:
@@ -236,6 +241,11 @@ def check_world(w: World) -> list[str]:
 
     need(w.rooms, w.start, "world", "start room")
     need(w.rooms, w.respawn, "world", "respawn room")
+    areas = {r.area for r in w.rooms.values()}
+    for area, rid in w.area_respawn.items():
+        need(w.rooms, rid, f"area_respawn {area}", "room")
+        if area not in areas:
+            p.append(f"area_respawn: no room is in area '{area}'")
     for iid in w.start_items:
         need(w.items, iid, "world", "start item")
     return p

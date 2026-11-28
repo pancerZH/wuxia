@@ -12,7 +12,7 @@ from .helpers import WORLD
 class LoaderTest(unittest.TestCase):
     def test_bundled_world_is_consistent(self):
         self.assertEqual(check_world(WORLD), [])
-        self.assertEqual(len(WORLD.rooms), 24)
+        self.assertEqual(len(WORLD.rooms), 40)
         self.assertEqual(WORLD.basics["sword"], "basic_sword")
 
     def test_dangling_references_are_reported(self):

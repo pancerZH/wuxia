@@ -133,6 +133,16 @@ class MeditateTest(unittest.TestCase):
         g.tick()
         self.assertFalse(g.player.meditating)
 
+    def test_regeneration_topping_up_the_neili_still_ends_the_sitting(self):
+        g = make_game(skills={"basic_force": 40, "zhihuan": 40}, enabled={"force": "zhihuan"})
+        p = g.player
+        p.max_neili = neili_cap(WORLD, p)
+        p.neili = p.max_neili - 21          # sitting adds 17, then 知还 tops it up by 4
+        g.do("打坐")
+        for _ in range(5):
+            g.tick()
+        self.assertFalse(p.meditating)
+
     def test_idle_inner_arts_keep_half_their_growth(self):
         g = make_game(skills={"guiyuan": 30, "zhihuan": 10}, enabled={"force": "guiyuan"})
         self.assertEqual(force_growth(WORLD, g.player), (30 * 6 + 10 * 9 // 2, 30 * 10 + 10 * 14 // 2))

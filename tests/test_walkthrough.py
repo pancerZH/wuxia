@@ -37,6 +37,22 @@ class WalkthroughTest(unittest.TestCase):
                 self.assertEqual(g.progress, {"join": 3, "yunxiu_past": 7, "road_ahead": 1})
                 self.assertIn("鬼面", "".join(bot.texts))
 
+    def test_chapter_three_can_be_finished(self):
+        for seed in range(2):
+            with self.subTest(seed=seed):
+                g = Game(WORLD, new_player(WORLD, "测试", ATTRS), rng=random.Random(seed))
+                bot = Bot(g, max_ticks=12000)
+                bot.chapter1()
+                bot.chapter2()
+                bot.chapter3()
+                p = g.player
+                self.assertTrue(g.met("ch3_done"))
+                self.assertEqual(p.sect, "yunxiu")                  # a guest of the palace, not a member
+                self.assertIn("ziyuan_book", p.inventory)
+                self.assertEqual(g.progress["tianshu"], 5)
+                self.assertEqual(g.progress["black_ship"], 3)
+                self.assertLess(bot.ticks, 12000)
+
 
 if __name__ == "__main__":
     unittest.main()
