@@ -132,9 +132,9 @@ class Lock:
 
 @dataclass
 class Event:
-    """A chance encounter (奇遇): when the player enters `room` (on = "enter") or meditates
-    there (on = "meditate"), it may happen, once per playthrough. Afterwards the condition
-    "event:<id>" holds."""
+    """A chance encounter (奇遇): when the player enters `room` (on = "enter"), meditates
+    there (on = "meditate") or has just beaten the last enemy there (on = "won"), it may
+    happen, once per playthrough. Afterwards the condition "event:<id>" holds."""
     id: str
     room: str
     text: str

@@ -218,12 +218,13 @@ def run_round(g: Game) -> None:
 
 def _check_dead(g: Game) -> None:
     p, w = g.player, g.world
+    beaten = False
     for iid in list(g.fighting):
         m = g.mobs[iid]
         n = m.npc
         if m.hp > max(0, int(m.max_hp * n.flee_at)):
             continue
-        m.alive, m.respawn_in = False, n.respawn
+        m.alive, m.respawn_in, beaten = False, n.respawn, True
         g.fighting.remove(iid)
         g.set_flag(f"kill:{n.id}")
         if n.last_words:
@@ -245,6 +246,8 @@ def _check_dead(g: Game) -> None:
                 here[item] = here.get(item, 0) + 1
                 rare = "这可是难得一见的东西！" if chance < RARE else ""
                 g.say(f"{m.name}身上掉出了{w.items[item].name}。{rare}", "gain")
+    if beaten and not g.fighting:          # the last one here is down: what is there to see now
+        g.run_events("won")
 
 
 def _player_down(g: Game) -> None:

@@ -259,11 +259,25 @@ class SneakTest(unittest.TestCase):
         g.rng = Lucky()
         out = texts(g.do("北"))
         self.assertIn("你是第二个", out)
-        self.assertIn("长子守真", out)
-        win(g)
+        self.assertNotIn("族谱", out)                  # no time to look around in a fight
+        out = fight_out(g)
+        self.assertLess(out.index("掉出了东山心法残卷"), out.index("长子守真"))   # once he is down
         g.do("拿 all")
         self.assertIn("dongshan_scroll", g.player.inventory)
         self.assertEqual(g.world.items["dongshan_scroll"].cap, 50)
+
+    def test_the_genealogy_waits_for_a_win(self):
+        g = ch5_game("yx", room="xie_garden", flags=["ch5_owl_task"])    # too weak for him
+        for m in g.mobs_here():
+            m.alive = m.npc.id != "xie_patrol"
+        g.do("北")
+        self.assertTrue(g.fighting)
+        for _ in range(600):
+            if not g.fighting and g.player.room != "xie_library":
+                break
+            g.tick()
+        self.assertNotEqual(g.player.room, "xie_library")              # knocked out
+        self.assertNotIn("event:wuyi_genealogy", g.player.flags)
 
 
 class PoemTest(unittest.TestCase):

@@ -244,7 +244,7 @@ def check_world(w: World) -> list[str]:
     for e in w.events.values():
         where = f"event {e.id}"
         need(w.rooms, e.room, where, "room")
-        if e.on not in ("enter", "meditate"):
+        if e.on not in ("enter", "meditate", "won"):
             p.append(f"{where}: unknown trigger '{e.on}'")
         for iid in e.gives:
             need(w.items, iid, where, "item")
