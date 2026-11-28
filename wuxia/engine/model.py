@@ -171,7 +171,7 @@ class NPC:
     armor: str = ""
     moves: list[Move] = field(default_factory=list)   # natural attacks (beasts)
     on_hit: list[Apply] = field(default_factory=list)  # ... and the states they lay on
-    talk: list[str] = field(default_factory=list)
+    talk: list[Topic] = field(default_factory=list)  # chat lines; those whose `need` holds are picked at random
     verb: str = "说道"                                # how its words are introduced
     ask: dict[str, list[Topic]] = field(default_factory=dict)
     teaches: list[str] = field(default_factory=list)

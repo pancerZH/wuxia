@@ -48,10 +48,11 @@ def _build(cls, id_: str, data: dict, problems: list[str], **extra):
 
 
 def _topics(answer) -> list[Topic]:
-    """An ask answer is a string, one table, or a list of tables (variants, first match wins)."""
+    """An ask answer is a string, one table, or a list of tables (variants, first match wins).
+    Talk lines are a list of strings and tables (each table is a line with a condition)."""
     if isinstance(answer, str):
         return [Topic(answer)]
-    return [Topic(**v) for v in (answer if isinstance(answer, list) else [answer])]
+    return [Topic(v) if isinstance(v, str) else Topic(**v) for v in (answer if isinstance(answer, list) else [answer])]
 
 
 def _applies(d: dict, key: str) -> list[Apply]:
@@ -87,7 +88,9 @@ def load_world(name_or_path: str = "yunxiu") -> World:
         moves = [Move(**m) for m in d.pop("moves", [])]
         loot = [(x["item"], float(x.get("chance", 1.0))) for x in d.pop("loot", [])]
         ask = {topic: _topics(a) for topic, a in d.pop("ask", {}).items()}
-        if (n := _build(NPC, nid, d, problems, moves=moves, loot=loot, ask=ask, on_hit=_applies(d, "on_hit"))):
+        talk = _topics(d.pop("talk", []))
+        if (n := _build(NPC, nid, d, problems, moves=moves, loot=loot, ask=ask, talk=talk,
+                        on_hit=_applies(d, "on_hit"))):
             npcs[nid] = n
 
     rooms = {}
@@ -168,7 +171,7 @@ def check_world(w: World) -> list[str]:
         for iid in r.items:
             need(w.items, iid, where, "item")
     # conditions: every referenced thing exists, and every plain flag is set by some topic
-    set_flags = {f for n in w.npcs.values() for vs in n.ask.values() for v in vs for f in v.sets}
+    set_flags = {f for n in w.npcs.values() for vs in [*n.ask.values(), n.talk] for v in vs for f in v.sets}
     kinds = {"item": w.items, "sect": w.sects, "skill": w.skills, "kill": w.npcs}
 
     def conds(where: str, items: list[str]):
@@ -185,6 +188,8 @@ def check_world(w: World) -> list[str]:
 
     for n in w.npcs.values():
         conds(f"npc {n.id}", n.need)
+        for line in n.talk:
+            conds(f"npc {n.id} talk", line.need)
         for topic, variants in n.ask.items():
             for v in variants:
                 conds(f"npc {n.id} topic {topic}", v.need)

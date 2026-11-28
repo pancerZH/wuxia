@@ -511,10 +511,13 @@ def sell(g: Game, args: list[str]) -> None:
 def talk(g: Game, args: list[str]) -> None:
     if not (m := g.need_target(args, "和谁聊")):
         return
-    if not m.npc.talk:
+    if not (lines := [t for t in m.npc.talk if g.check(t.need)]):
         g.say(f"{m.name}没有理你。", "dim")
         return
-    g.say(said(m.name, m.npc.verb, g.rng.choice(m.npc.talk)), "say")
+    line = g.rng.choice(lines)
+    g.say(said(m.name, m.npc.verb, line.text), "say")
+    for flag in line.sets:
+        g.set_flag(flag)
 
 
 @command("ask", "问", "询问", help="向某人打听，例如「问 店小二 山贼」")

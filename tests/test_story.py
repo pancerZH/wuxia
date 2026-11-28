@@ -64,6 +64,26 @@ class TopicTest(unittest.TestCase):
         self.assertIn("ask:master:密信", g.player.flags)
         self.assertIn("『携令至青石镇外破庙", out)                 # inner quotes become 『』
 
+    def test_chat_changes_after_joining(self):
+        g = make_game(room="mountain_gate", seed=0)
+        before = {texts(g.do("交谈 守山弟子")) for _ in range(20)}
+        self.assertTrue(any("来者何人" in t for t in before))
+        g.player.sect = "yunxiu"
+        after = {texts(g.do("交谈 守山弟子")) for _ in range(20)}
+        self.assertFalse(any("来者何人" in t for t in after))
+        self.assertTrue(any("同门" in t for t in after))
+
+    def test_answers_follow_the_story(self):
+        g = make_game(room="main_hall", sect="yunxiu", flags=["ch2_start", "ch2_letter", "kill:yexiao_spy"],
+                      obtained=["token", "yexiao_letter"])
+        self.assertIn("伏了法", texts(g.do("问 顾远山 密信")))
+        self.assertIn("鬼面上了后山", texts(g.do("问 顾远山 夜枭堂")))
+        g.player.inventory["yexiao_token"] = 1
+        self.assertIn("【第二章 · 云岫旧事 完】", texts(g.do("问 顾远山 夜枭堂")))
+        again = texts(g.do("问 顾远山 夜枭堂"))
+        self.assertNotIn("完】", again)                         # the hand-over is not replayed
+        self.assertIn("江陵", again)
+
     def test_stone_wall_speaks_with_its_own_verb(self):
         g = make_game(room="tingsong_cave")
         self.assertIn("石壁遗刻上刻着：「", texts(g.do("交谈 石壁遗刻")))
@@ -188,6 +208,10 @@ class LoaderStoryCheckTest(unittest.TestCase):
             rooms = folder / "rooms.toml"
             rooms.write_text(rooms.read_text(encoding="utf-8").replace(
                 'need = ["ch2_start"]', 'need = ["ch2_strat"]'), encoding="utf-8")
+            npcs = folder / "npcs.toml"
+            npcs.write_text(npcs.read_text(encoding="utf-8").replace(
+                '{ need = ["sect:yunxiu"], text = "（抱拳行礼）', '{ need = ["sect:yunxui"], text = "（抱拳行礼）'),
+                encoding="utf-8")
             skills = folder / "skills.toml"
             skills.write_text(skills.read_text(encoding="utf-8").replace(
                 "traits = { crit = 0.1 }", "traits = { critt = 0.1 }"), encoding="utf-8")
@@ -195,6 +219,7 @@ class LoaderStoryCheckTest(unittest.TestCase):
                 load_world(str(folder))
         problems = "\n".join(ctx.exception.problems)
         self.assertIn("flag 'ch2_strat' is never set", problems)
+        self.assertIn("npc gate_disciple talk: unknown sect in condition 'yunxui'", problems)
         self.assertIn("unknown trait 'critt'", problems)
 
 
