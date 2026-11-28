@@ -99,22 +99,20 @@ class MenuScreen(ModalScreen):
             body.update(menu.body)
         for fb in self.query("#menu-feedback"):
             fb.update(self._feedback_text())
-        for box in self.query("#menu-feedback-box"):
-            box.scroll_end(animate=False)
         self.call_after_refresh(self._fit)
         return True
 
     async def _redraw(self) -> None:
-        if self._update(self.build()):
-            return
-        # Stay where the player had scrolled the body to. Quick repeated clicks redraw again
-        # before the restore has happened, so keep the pending value until it is applied.
-        if self.restore_y is None:
-            self.restore_y = next((m.scroll_y for m in self.query("#menu-scroll")), 0)
-        await self.recompose()
+        if not self._update(self.build()):
+            # Stay where the player had scrolled the body to. Quick repeated clicks redraw again
+            # before the restore has happened, so keep the pending value until it is applied.
+            if self.restore_y is None:
+                self.restore_y = next((m.scroll_y for m in self.query("#menu-scroll")), 0)
+            await self.recompose()
+            self.call_after_refresh(self._fit)
+        # Only after a new reply: a tick must not pull back a player reading an older line.
         for box in self.query("#menu-feedback-box"):
-            box.scroll_end(animate=False)      # newest reply in view
-        self.call_after_refresh(self._fit)
+            box.scroll_end(animate=False)
 
     def refresh_body(self) -> None:
         """Show changed numbers (e.g. 精神 coming back); a change of buttons waits for the

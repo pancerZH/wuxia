@@ -217,6 +217,22 @@ class UITest(unittest.IsolatedAsyncioTestCase):
             self.assertIs(app.screen.query_one("#menu-body"), body)
             self.assertRegex(str(body.content), rf"基本剑法\s+{app.game.player.skills['basic_sword']} / 25")
 
+    async def test_a_tick_keeps_where_the_reply_box_was_scrolled(self):
+        app = self.app(room="jg_hall", flags=["ch3_audience"])
+        async with app.run_test(size=SIZE) as pilot:
+            peiheng = next(m for m in app.game.mobs_here() if m.npc.id == "peiheng")
+            app.push_screen(MenuScreen(lambda: menus.ask_menu(app.game, peiheng.iid)))
+            await pilot.pause()
+            app.screen.action_run("ask peiheng 夜枭堂")          # a reply longer than the box
+            box = lambda: next(iter(app.screen.query("#menu-feedback-box")), None)
+            self.assertTrue(await until(pilot, lambda: box() and box().scroll_y > 0))   # newest line in view
+            box().scroll_home(animate=False)
+            self.assertTrue(await until(pilot, lambda: box().scroll_y == 0))
+            for _ in range(3):
+                app._tick()
+                await pilot.pause()
+            self.assertEqual(box().scroll_y, 0)                # the player can read the start
+
     async def test_pressing_the_mouse_while_a_menu_is_rebuilt(self):
         app = self.app(skills={"basic_sword": 10, "yunxiu_sword": 10}, sect="yunxiu")
         async with app.run_test(size=SIZE) as pilot:

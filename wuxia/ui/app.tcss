@@ -88,7 +88,7 @@ MenuScreen {
 
 #menu-feedback-box {
     height: auto;
-    max-height: 4;
+    max-height: 6;
     margin-top: 1;
     border-left: thick $accent;
     padding: 0 1;
