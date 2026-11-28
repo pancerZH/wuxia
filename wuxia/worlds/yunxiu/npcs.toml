@@ -533,7 +533,7 @@ exp = 170
 pot = 60
 money = 50
 respawn = 40
-loot = [{ item = "changfeng_manual", chance = 0.05 }]
+loot = [{ item = "changfeng_manual", chance = 0.05 }, { item = "fat_purse", chance = 0.2 }]
 
 [yexiao_captain]
 name = "黑船舵主"

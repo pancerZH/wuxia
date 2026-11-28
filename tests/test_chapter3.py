@@ -15,7 +15,7 @@ def ch3_game(**kw):
     """A 云岫 disciple who has finished chapter 2 and still carries the 夜枭令."""
     flags, obtained = kw.pop("flags", []), kw.pop("obtained", [])
     return make_game(sect="yunxiu", flags=CH2 + flags, obtained=["token", "yexiao_token", *obtained],
-                     inventory={"yexiao_token": 1}, **kw)
+                     inventory={"yexiao_token": 1, **kw.pop("inventory", {})}, **kw)
 
 
 class BoatTest(unittest.TestCase):
@@ -153,6 +153,22 @@ class ShopAndSparringTest(unittest.TestCase):
         self.assertGreater(items["fine_sword"].damage, items["qingfeng_sword"].damage)
         self.assertGreater(items["chain_armor"].defense, items["tiger_vest"].defense)
         self.assertGreater(items["jg_sword"].damage, items["fine_sword"].damage)   # the rare drop stays best
+
+    def test_river_bandits_carry_80_to_100_silver_on_average(self):
+        bandit = WORLD.npcs["shuifei"]
+        purse = dict(bandit.loot)["fat_purse"]
+        self.assertTrue(80 <= bandit.money + purse * WORLD.items["fat_purse"].money <= 100)
+
+    def test_opening_purses(self):
+        g = ch3_game(money=0, inventory={"fat_purse": 3})
+        self.assertIn("200 两银子", g.describe_item(WORLD.items["fat_purse"]))
+        self.assertIn("400 两", texts(g.do("打开 鼓鼓的钱袋 2")))
+        self.assertEqual((g.player.money, g.player.inventory["fat_purse"]), (400, 1))
+        g.do("open fat_purse 5")                              # more than there are: opens what is left
+        self.assertEqual(g.player.money, 600)
+        self.assertNotIn("fat_purse", g.player.inventory)
+        self.assertIn("没有能打开", texts(g.do("打开 鼓鼓的钱袋")))
+        self.assertIn("没有能打开", texts(g.do("打开 夜枭令")))
 
     def test_sparring_partners_come_back_and_can_drop_the_step_manual(self):
         g = ch3_game(room="jg_yard")

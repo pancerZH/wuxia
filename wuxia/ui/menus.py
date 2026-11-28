@@ -163,6 +163,10 @@ def item_menu(g: Game, item_id: str) -> Menu | None:
         opts.append(Option("卸下" if worn else "装备", f"{'unwield' if worn else 'wield'} {item_id}", stay=True))
     if it.kind == "drug":
         opts.append(Option("服用", f"eat {item_id}", stay=True, variant="success"))
+    if it.money:
+        opts.append(Option("打开", f"open {item_id}", stay=True, variant="success"))
+        if p.inventory[item_id] > 1:
+            opts.append(Option("全部打开", f"open {item_id} {p.inventory[item_id]}", stay=True))
     if it.kind == "book":
         opts += [Option("研读 1 遍", f"read {item_id} 1", stay=True),
                  Option("研读 10 遍", f"read {item_id} 10", stay=True)]

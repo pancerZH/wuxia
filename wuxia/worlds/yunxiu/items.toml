@@ -241,6 +241,12 @@ desc = "用上千个铁环一环扣一环编成的甲衣，穿在外衣里头，
 defense = 12
 value = 450
 
+[fat_purse]
+name = "鼓鼓的钱袋"
+kind = "misc"
+desc = "一只油腻腻的布钱袋，鼓鼓囊囊的，掂在手里沉甸甸，不知是从哪条过路船上抢来的。"
+money = 200
+
 [zijin_dan]
 name = "紫金丹"
 kind = "drug"

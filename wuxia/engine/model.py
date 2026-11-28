@@ -173,6 +173,7 @@ class Item:
     cap: int = 0       # book: highest level it can teach
     cures: list[str] = field(default_factory=list)  # drug: states (effect ids) it removes
     attrs: dict[str, int] = field(default_factory=dict)  # drug: permanent attribute gains
+    money: int = 0     # silver inside, taken out with 打开 (a purse)
     unique: bool = False  # one per playthrough: drops only once, cannot be dropped or sold
 
 

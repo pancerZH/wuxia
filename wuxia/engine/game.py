@@ -296,6 +296,8 @@ class Game:
         elif it.kind == "book":
             sk = w.skills[it.skill]
             lines.append(f"秘籍 · 可研读「{sk.name}」至 {it.cap} 级")
+        if it.money:
+            lines.append(f"打开来，里面有 {it.money} 两银子")
         if it.unique:
             lines.append("要紧之物，世间仅此一件，不能丢弃或出售")
         elif it.value:
@@ -474,6 +476,20 @@ def eat(g: Game, args: list[str]) -> None:
     gains = [f"气血 +{hp}" if hp else "", f"内力 +{neili}" if neili else "",
              f"{'、'.join(cured)}已除" if cured else "", *(f"{ATTRS[a]} +{n}" for a, n in it.attrs.items())]
     g.say(f"你服下{it.name}，" + ("，".join(x for x in gains if x) or "可惜没什么效果") + "。", "gain")
+
+
+@command("open", "打开", "拆开", help="打开钱袋之类的东西，例如「打开 钱袋」")
+def open_(g: Game, args: list[str]) -> None:
+    p = g.player
+    n, args = split_count(args, limit=9999)
+    it = g.find_item(p.inventory, " ".join(args)) if args else None
+    if it is None or not it.money:
+        g.say("你身上没有能打开的这样东西。", "warn")
+        return
+    n = min(n, p.inventory[it.id])
+    g.remove_item(it.id, n)
+    p.money += it.money * n
+    g.say(f"你解开{it.name}{f' ×{n}' if n > 1 else ''}，倒出 {it.money * n} 两银子。", "gain")
 
 
 # ---------- trading ----------

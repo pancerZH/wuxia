@@ -33,7 +33,7 @@ uv run wuxia check      # 校验世界数据包
 | `world.toml` | 名称、开场白、出生点、初始银两和潜能、武学品阶（名字、修炼倍数、颜色）、武功类型、门派、状态（`[effects.*]`）、任务（`[[quests]]`）、奇遇（`[events.*]`） |
 | `rooms.toml` | 房间：描述、出口、人物、地上的物品、上锁的出口（`locks`，加 `hidden = true` 则条件满足前完全看不见） |
 | `npcs.toml` | 人物：属性、武功、交谈台词和打听话题（都可以按剧情加条件）、教什么、卖什么、能否动手、掉落、出现条件（`need`）、只出现一次（`once`）、临终遗言、被打败时的话（`defeat`，比如切磋认输）、野兽爪牙带的状态（`on_hit`）；打听回答可以用 `gives` 交给玩家唯一的物品，当作任务奖励 |
-| `items.toml` | 物品：兵器、护具、药品（`cures` 列出能解除的状态，`attrs` 永久增加属性）、秘籍、杂物；掉率低于 10% 的掉落会特别提示；`unique = true` 的只掉一次、不能丢弃或出售 |
+| `items.toml` | 物品：兵器、护具、药品（`cures` 列出能解除的状态，`attrs` 永久增加属性）、秘籍、杂物（`money` 是钱袋里的银子，用「打开」取出）；掉率低于 10% 的掉落会特别提示；`unique = true` 的只掉一次、不能丢弃或出售 |
 | `skills.toml` | 武功：类型、品阶、招式文字模板（`$N` 出招者、`$n` 对手、`$w` 兵器、`$l` 部位）、绝招、特效、命中时挂的状态（`on_hit`）、境界（`stages`，也可以带特效和 `on_hit`）、内功成长（`growth`） |
 
 挂状态的写法是 `{ effect = "bleed", stacks = 1, chance = 0.35 }`，加 `on_self = true` 表示挂在自己身上；绝招用 `apply = [...]`，在出招之后结算。特效可用 `hp_bonus`、`neili_bonus`、`neili_regen`、`power`、`crit`、`evade`、`guard`、`absorb`、`revive`，状态每层的 `traits` 也用这几个名字，负数表示削减。
