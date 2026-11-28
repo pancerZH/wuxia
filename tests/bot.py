@@ -461,8 +461,10 @@ class Bot:
                 self.learn(s)
 
     def grow5(self, level: int) -> None:
-        """Fight 夜枭堂's men in the bamboo wood and train until the secret arts reach `level`."""
+        """Fight 夜枭堂's men in the bamboo wood (or, on the owl road, the 谢 family's night
+        watch) and train until the secret arts reach `level`."""
         p = self.p
+        room, npc = ("xie_garden", "xie_patrol") if self.has("ch5_owl_task") else ("lc_woods", "owl_minion")
         stuck_at = -1
         while min(p.skills.get(s, 0) for s in SECRET) < level:
             low = min(p.skills.get(s, 0) for s in BASICS + SECRET)
@@ -473,7 +475,7 @@ class Bot:
                     stuck_at = p.exp
             else:
                 self.rest(0.9)
-                self.hunt("lc_woods", "owl_minion")
+                self.hunt(room, npc)
 
     def ready5(self) -> None:
         p = self.p

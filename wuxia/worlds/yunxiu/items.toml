@@ -443,6 +443,22 @@ skill = "chuncao_palm"
 cap = 60
 unique = true
 
+[yuxia_notes]
+name = "余霞掌·偷记"
+kind = "book"
+desc = "伏在演武场屋脊上偷看来的几式余霞掌，回去凭记忆画在纸上。有几处画歪了，自己也说不清对不对。"
+skill = "yuxia_palm"
+cap = 60
+unique = true
+
+[dongshan_scroll]
+name = "东山心法残卷"
+kind = "book"
+desc = "乌衣楼守楼老家人贴身收着的一卷旧书。前半部是东山心法的口诀，后半部被虫蛀得厉害，只剩些零零碎碎的字。"
+skill = "dongshan_force"
+cap = 50
+unique = true
+
 [tangqian_canye]
 name = "堂前燕残页"
 kind = "book"

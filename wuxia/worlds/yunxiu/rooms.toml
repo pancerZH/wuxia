@@ -589,9 +589,24 @@ locks = { north = { need = ["ch5_feast"], text = "回廊尽头的祠堂门上落
 [xie_garden]
 name = "梅园"
 area = "谢府"
-desc = "谢府后头的一片梅林，几十株梅树疏疏落落，西角有一株老梅，树干虬曲，半边已经枯了，另半边却开得正好。南边墙上有一道角门，通往后巷。"
-exits = { west = "xie_inner", south = "lc_lane" }
-npcs = ["huajiang"]
+desc = "谢府后头的一片梅林，几十株梅树疏疏落落，西角有一株老梅，树干虬曲，半边已经枯了，另半边却开得正好。北边梅林尽头立着一座两层小楼；东墙边一株老槐，枝杈一直搭到演武场的屋脊上。南边墙上有一道角门，通往后巷。"
+exits = { west = "xie_inner", south = "lc_lane", north = "xie_library", up = "xie_roof" }
+npcs = ["huajiang", "xie_patrol", "xie_patrol"]
+locks = { north = { need = ["ch5_owl_task"], text = "乌衣楼的门上挂着一把大锁。谢家的书，不给外人看。" }, up = { need = ["ch5_owl_task"], hidden = true } }
+
+[xie_roof]   # 夜枭线：偷看演武场
+name = "演武场屋脊"
+area = "谢府"
+desc = "顺着老槐爬上来，伏在瓦上，底下就是整片演武场。夜里场上只点着一盏风灯，木桩的影子拖得老长。瓦缝里塞着一截早就朽了的草绳，像是很多年前有人在这里趴过。"
+exits = { down = "xie_garden" }
+npcs = ["xie_nightguard"]
+
+[xie_library]   # 夜枭线：谢家书楼
+name = "乌衣楼"
+area = "谢府"
+desc = "谢家藏书的小楼，取的是乌衣巷的旧名。楼上楼下一排排书架，经史子集之外，还有一格格用油布包着的旧册子。墙角一张竹榻，案上一盏油灯，守楼的人就睡在这里。"
+exits = { south = "xie_garden" }
+npcs = ["xie_keeper"]
 
 [xie_shrine]
 name = "谢家祠堂"

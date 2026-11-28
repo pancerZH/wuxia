@@ -1481,7 +1481,7 @@ text = "从梅园后巷的角门进去。口信只有一句：「钟声到时，
 [[smt_boat.ask."口信"]]
 need = ["ch5_guard"]
 sets = ["ch5_owl_task"]
-text = "梅花宴前，堂主要给「梅花」捎一句话。你从梅园后巷的角门进谢府，角门今夜给你留着。口信只有一句：「钟声到时，燕归旧堂。」带到了，回来复命。"
+text = "梅花宴前，堂主要给「梅花」捎一句话。你从梅园后巷的角门进谢府，角门今夜给你留着。口信只有一句：「钟声到时，燕归旧堂。」带到了，回来复命。（她拨了一下琴弦）谢府夜里有家丁巡夜。撞上了，打晕便是，别下死手：谢家的人，堂主不许动。"
 
 [[smt_boat.ask."复命"]]
 need = ["ch5_owl_msg"]
@@ -1698,7 +1698,11 @@ text = "（吓了一跳，回头看了一眼里屋）……老太君这几个月
 [huajiang]
 name = "花匠"
 desc = "一个驼背的老花匠，正蹲在梅树下松土，手上全是泥。"
-talk = ["梅花要冻一冻才开得好，人也一样。"]
+talk = [
+  "梅花要冻一冻才开得好，人也一样。",
+  { need = ["ch5_owl_task", "!ch5_told"], text = "（花匠瞥了你一眼，又低头松土）夜里的梅园可不清静。乌衣楼那个老家伙，三十年没睡过一个囫囵觉。" },
+  { need = ["ch5_owl_task", "!ch5_told"], text = "（花匠拍了拍那株老槐）老太爷在世的时候，夜里常一个人在演武场练祠堂里那套掌法。大公子才十来岁，就顺着这棵树爬上屋脊偷看，看了一个冬天。如今是二爷夜里在底下练掌。" },
+]
 
 [[huajiang.ask."老梅"]]
 need = ["ch5_keys"]
@@ -1795,6 +1799,64 @@ exp = 380
 pot = 120
 respawn = 30
 loot = [{ item = "chuncao_manual", chance = 0.06 }]
+
+# 夜探谢府：只有夜枭线从后巷角门潜进来时才遇得到。被打败的只是晕过去，告诉家主之后谢家便认得你了。
+
+[xie_patrol]
+name = "巡夜家丁"
+desc = "一个提着灯笼的谢家家丁，腰里别着一根短棍，在梅树间转来转去。"
+need = ["ch5_owl_task", "!ch5_told"]
+attrs = { str = 30, con = 28, dex = 28, int = 15 }
+hp = 950
+neili = 250
+skills = { basic_unarmed = 75, chuncao_palm = 65, basic_dodge = 65, basic_parry = 65, basic_force = 65 }
+enabled = { unarmed = "chuncao_palm", parry = "chuncao_palm" }
+can_fight = true
+aggressive = true
+greet = "$N提着灯笼转过梅树，一眼看见了$n：「什么人！」"
+defeat = "$N闷哼一声，软软地倒在梅树底下，晕了过去。"
+exp = 220
+pot = 75
+money = 40
+respawn = 45
+loot = [{ item = "chuncao_manual", chance = 0.05 }]
+
+[xie_nightguard]
+name = "守夜护院"
+desc = "一个精壮的谢家护院，猫着腰伏在屋脊另一头，眼睛盯着底下的演武场，也盯着四周的动静。"
+need = ["ch5_owl_task", "!ch5_told"]
+attrs = { str = 34, con = 32, dex = 32, int = 16 }
+hp = 1300
+neili = 350
+skills = { basic_unarmed = 85, chuncao_palm = 80, basic_dodge = 75, basic_parry = 75, basic_force = 75 }
+enabled = { unarmed = "chuncao_palm", parry = "chuncao_palm" }
+can_fight = true
+aggressive = true
+greet = "$N从屋脊另一头猫着腰过来，压低了声音：「好大的胆子，偷看谢家练功！」"
+arrive = "$N从屋脊另一头摸了过来。"
+defeat = "$N脚下一滑，顺着瓦面滚了下去，扑通一声摔进了草丛，半天没爬起来。"
+exp = 420
+pot = 140
+money = 60
+respawn = 40
+
+[xie_keeper]
+name = "守楼老家人"
+desc = "一个白发稀疏的老家人，裹着一床旧棉被坐在竹榻上，看着弱不禁风，一双眼睛却亮得吓人。"
+need = ["ch5_owl_task", "!ch5_told"]
+attrs = { str = 38, con = 40, dex = 34, int = 30 }
+hp = 2600
+neili = 900
+skills = { basic_unarmed = 105, yuxia_palm = 90, basic_dodge = 85, basic_parry = 85, basic_force = 90, dongshan_force = 85 }
+enabled = { unarmed = "yuxia_palm", parry = "yuxia_palm", force = "dongshan_force" }
+can_fight = true
+aggressive = true
+greet = "竹榻上的$N睁开眼，慢慢坐了起来：「三十年了，夜里来翻谢家书的，你是第二个。」"
+defeat = "$N退了两步，靠着书架坐倒，喘着气摆了摆手：「老了……老了。」"
+exp = 800
+pot = 260
+respawn = 60
+loot = [{ item = "dongshan_scroll", chance = 0.08 }]
 
 # 城外竹林：夜枭堂在临川的喽啰，两条路都拿来练手。
 

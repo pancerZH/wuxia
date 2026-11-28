@@ -7,6 +7,7 @@ from wuxia.engine.game import quest_log
 
 from .helpers import make_game, mob, texts
 from .test_chapter4 import CH3, LAMP
+from .test_encounters import Lucky
 
 CH4 = CH3 + LAMP + ["ch4_lamp_a", "ch4_lamp_b", "ch4_lamp_confessed", "ch4_lamp_judged", "ch4_done"]
 STRONG = {k: 200 for k in ("basic_sword", "basic_dodge", "basic_parry", "basic_force", "wuxin_sword", "zhihuan")}
@@ -32,6 +33,16 @@ def win(g, limit=600):
         if not g.fighting:
             return
         g.tick()
+
+
+def fight_out(g, limit=600) -> str:
+    """Fight it out; what was said meanwhile."""
+    out = []
+    for _ in range(limit):
+        if not g.fighting:
+            break
+        out += texts(g.tick())
+    return "".join(out)
 
 
 class RoadTest(unittest.TestCase):
@@ -114,7 +125,7 @@ class RighteousRoadTest(unittest.TestCase):
 
 class OwlRoadTest(unittest.TestCase):
     def test_from_the_boat_to_the_book(self):
-        g = ch5_game("yx", room="lc_boat", flags=["event:linchuan", "ch5_boat"])
+        g = strong("yx", room="lc_boat", flags=["event:linchuan", "ch5_boat"])
         self.assertIn("拴住一个人的绳子", texts(g.do("问 霜满天 枭羽")))
         g.player.room = "lc_farm"
         self.assertIn("交给您了", texts(g.do("问 庄头 枭羽")))
@@ -126,7 +137,8 @@ class OwlRoadTest(unittest.TestCase):
         g.player.room = "lc_boat"
         self.assertIn("燕归旧堂", texts(g.do("问 霜满天 口信")))
         g.player.room = "lc_lane"
-        g.do("北")
+        self.assertIn("什么人", texts(g.do("北")))                   # the night watch
+        win(g)
         g.do("西")
         self.assertEqual(g.player.room, "xie_inner")
         self.assertIn("老身就是夜枭堂说的『梅花』", texts(g.do("问 老太君 口信")))
@@ -204,6 +216,54 @@ class FeastTest(unittest.TestCase):
         out = texts(g.do("拿 夜泊身法图谱"))
         self.assertIn("「人去舟空」完成", out)
         self.assertIn("yebo_book", g.player.inventory)
+
+
+class SneakTest(unittest.TestCase):
+    """夜探谢府: on the owl road the back gate leads into a house that does not know you."""
+
+    def test_the_night_watch_meets_only_the_intruder(self):
+        g = strong("yx", room="lc_lane", flags=["ch5_owl_task"])
+        out = texts(g.do("北"))
+        self.assertIn("什么人", out)
+        self.assertEqual([g.mobs[i].npc.id for i in g.fighting], ["xie_patrol", "xie_patrol"])
+        self.assertIn("up", g.exits())
+        self.assertIn("晕了过去", fight_out(g))                       # knocked out, not killed
+        guest = strong("zd", room="xie_garden", flags=["ch5_guest", "ch5_met", "ch5_keys"])
+        self.assertNotIn("xie_patrol", [m.npc.id for m in guest.mobs_here()])
+        self.assertNotIn("up", guest.exits())
+        self.assertIn("不给外人看", texts(guest.do("北")))
+        told = strong("yx", room="xie_garden", flags=["ch5_owl_task", "ch5_told"])
+        self.assertNotIn("xie_patrol", [m.npc.id for m in told.mobs_here()])   # 谢家 knows you now
+
+    def test_the_patrols_carry_the_spring_grass_manual(self):
+        g = strong("yx", room="lc_lane", flags=["ch5_owl_task"])
+        g.rng = Lucky()
+        g.do("北")
+        self.assertEqual(fight_out(g).count("掉出了春草掌谱"), 1)       # two patrols, one copy
+
+    def test_watching_from_the_roof(self):
+        g = strong("yx", room="xie_garden", flags=["ch5_owl_task"])
+        g.rng = Lucky()
+        self.assertIn("偷看谢家练功", texts(g.do("上")))
+        win(g)
+        g.do("打坐")
+        out = texts(g.tick())
+        self.assertIn("【偷学】", out)
+        self.assertIn("yuxia_notes", g.player.inventory)
+        self.assertEqual(g.world.items["yuxia_notes"].cap, 60)
+
+    def test_the_keeper_of_the_library(self):
+        g = strong("yx", room="xie_garden", flags=["ch5_owl_task", "kill:xie_patrol"])
+        for m in g.mobs_here():
+            m.alive = m.npc.id != "xie_patrol"
+        g.rng = Lucky()
+        out = texts(g.do("北"))
+        self.assertIn("你是第二个", out)
+        self.assertIn("长子守真", out)
+        win(g)
+        g.do("拿 all")
+        self.assertIn("dongshan_scroll", g.player.inventory)
+        self.assertEqual(g.world.items["dongshan_scroll"].cap, 50)
 
 
 class PoemTest(unittest.TestCase):
