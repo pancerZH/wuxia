@@ -275,13 +275,15 @@ def engage(g: Game, m: Mob) -> None:
 def on_enter(g: Game, mobs: list[Mob]) -> None:
     """Aggressive mobs attack the player on sight. A fight with someone met only once is part
     of the story: it waits, so what is said can be read, until the player strikes first."""
-    fresh = not g.fighting
+    before = list(g.fighting)
     attackers = [m for m in mobs if m.alive and m.npc.aggressive and m.iid not in g.fighting]
-    for m in attackers:
+    for m in sorted(attackers, key=lambda m: m.max_hp):     # the small fry first, the leader speaks last
         if g.player.meditating:
             stop_meditation(g)
         g.say(fmt(g, m.npc.greet or "$N一言不发，向$n扑了过来！", m, g.player), "combat")
         engage(g, m)
+    g.fighting = before + [m.iid for m in attackers]       # yet the leader is the one you face
+    fresh = not before
     if fresh and attackers:
         g.held = any(m.npc.once for m in attackers)
         if g.held:
