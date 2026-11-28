@@ -752,7 +752,11 @@ talk = [
 [chuyuan]
 name = "楚原"
 title = "天枢剑宫弟子"
-desc = "一个二十来岁的白衣剑客，脸色苍白，肩头裹着渗血的布条，靠在草席上，剑却始终握在手边。"
+desc = "一个二十来岁的白衣剑客，靠在草席上，剑始终握在手边。"
+looks = [
+  { need = ["!ch4_healed"], text = "他脸色苍白，肩头裹着渗血的布条，伤口边上隐隐发黑，伤得不轻。" },
+  { need = ["ch4_healed"], text = "他肩头的伤口已经结了痂，脸上有了血色，再养几天就好了。" },
+]
 sect = "tianshu"
 talk = [
   { need = ["!ch4_healed"], text = "我没事……只是这伤，一时半会儿走不了路。" },
@@ -1164,6 +1168,10 @@ name = "寂照"
 title = "大觉寺方丈"
 desc = "一位须眉皆白的老僧，盘膝坐在蒲团上，身形枯瘦，一双眼睛却清亮得像个孩子。"
 need = ["ch4_proof"]
+looks = [
+  { need = ["!kill:hanshanke"], text = "他嘴角挂着一缕血丝，受了不轻的内伤，正闭目运功抵御。" },
+  { need = ["kill:hanshanke"], text = "他内伤未愈，脸色还有些发白，气息却已平稳下来。" },
+]
 sect = "dajue"
 talk = [
   { need = ["!kill:hanshanke"], text = "（方丈盘膝而坐，嘴角挂着一缕血丝，双目紧闭，正在运功抵御。）" },

@@ -359,7 +359,8 @@ class Game:
     def describe_mob(self, m: Mob) -> str:
         n = m.npc
         title = f"{n.title}「{m.name}」" if n.title else m.name
-        lines = [title, n.desc, m.name + self.condition(m)]
+        look = next((t.text for t in n.looks if self.check(t.need)), None)   # e.g. hurt, not in a fight
+        lines = [title, n.desc, look or m.name + self.condition(m)]
         if n.can_fight:
             lines.append(combat.compare(self, m))
         return "\n".join(x for x in lines if x)

@@ -104,8 +104,9 @@ def load_world(name_or_path: str = "yunxiu") -> World:
         loot = [(x["item"], float(x.get("chance", 1.0))) for x in d.pop("loot", [])]
         ask = {topic: _topics(a) for topic, a in d.pop("ask", {}).items()}
         talk = _topics(d.pop("talk", []))
+        looks = _topics(d.pop("looks", []))
         weak = [Weak(**{**x, "apply": [Apply(**a) for a in x.get("apply", [])]}) for x in d.pop("weak", [])]
-        if (n := _build(NPC, nid, d, problems, moves=moves, loot=loot, ask=ask, talk=talk, weak=weak,
+        if (n := _build(NPC, nid, d, problems, moves=moves, loot=loot, ask=ask, talk=talk, looks=looks, weak=weak,
                         on_hit=_applies(d, "on_hit"))):
             npcs[nid] = n
 
@@ -214,6 +215,8 @@ def check_world(w: World) -> list[str]:
         conds(f"npc {n.id}", n.need)
         for wk in n.weak:
             conds(f"npc {n.id} weak", wk.need)
+        for look in n.looks:
+            conds(f"npc {n.id} looks", look.need)
         todo = [(f"npc {n.id} talk", v, False) for v in n.talk]
         todo += [(f"npc {n.id} topic {t}", v, False) for t, vs in n.ask.items() for v in vs]
         while todo:

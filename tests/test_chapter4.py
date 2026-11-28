@@ -177,6 +177,16 @@ class SideQuestTest(unittest.TestCase):
         self.assertIn("「茶棚伤者」完成", out)
         self.assertNotIn("交给了楚原", texts(g.do("问 楚原 伤势")))
 
+    def test_the_wounded_look_wounded(self):
+        g = ch4_game(room="bd_teahouse", flags=["event:ch4_teahouse"])
+        out = texts(g.do("看 楚原"))
+        self.assertIn("伤得不轻", out)
+        self.assertNotIn("没有受伤", out)                 # not the health line of a full-health NPC
+        g.player.flags.append("ch4_healed")
+        self.assertIn("结了痂", texts(g.do("看 楚原")))
+        g = ch4_game(room="dj_cave", flags=["ch4_proof", "kill:juefei", "kill:hanshanke"])
+        self.assertIn("气息却已平稳", texts(g.do("看 寂照")))
+
     def test_the_bandit_den_and_the_temple_silver(self):
         g = ch4_game(room="bd_ridge", flags=["event:ch4_teahouse", "ch4_messenger"])
         self.assertNotIn("bd_den", g.exits().values())               # hidden until 刮地风 falls
