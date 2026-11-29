@@ -22,6 +22,14 @@ skill_type = "blade"
 damage = 9
 value = 30
 
+[leather_gloves]
+name = "牛皮拳套"
+kind = "weapon"
+desc = "一副缝着铁钉的厚牛皮拳套，练拳脚的江湖人常备。"
+skill_type = "unarmed"
+damage = 8
+value = 30
+
 [qingfeng_sword]
 name = "青锋剑"
 kind = "weapon"
@@ -243,6 +251,14 @@ skill_type = "blade"
 damage = 17
 value = 350
 
+[iron_gloves]
+name = "嵌铁护手"
+kind = "weapon"
+desc = "百炼坊打的精钢护手，掌背镶着鱼鳞般的薄铁片，出掌带风、护腕又伤敌。"
+skill_type = "unarmed"
+damage = 18
+value = 400
+
 [chain_armor]
 name = "锁子甲"
 kind = "armor"
@@ -420,6 +436,14 @@ desc = "临川铁器铺打的长剑，剑身薄而亮，横过来看，像一泓
 skill_type = "sword"
 damage = 22
 value = 2200
+
+[silk_gloves]
+name = "银丝护手"
+kind = "weapon"
+desc = "江南细工织就的银丝软手套，贴手轻巧却坚逾精铁，临川善掌的世家子弟颇爱此物。"
+skill_type = "unarmed"
+damage = 23
+value = 2300
 
 [qinglin_armor]
 name = "青鳞甲"

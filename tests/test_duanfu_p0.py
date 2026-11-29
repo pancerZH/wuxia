@@ -165,6 +165,17 @@ class ThreeFactionsTest(unittest.TestCase):
         g.do("拿 all")
         self.assertIn("bandit_badge", g.player.inventory)
 
+    def test_unarmed_gloves_wear_message_and_fight_with_fist_art(self):
+        g = duanfu_game(room="snow_road",
+                        skills={"basic_unarmed": 25, "yilu_fist": 25, "basic_dodge": 20, "basic_parry": 20},
+                        enabled={"unarmed": "yilu_fist"},
+                        inventory={"leather_gloves": 1})
+        self.assertIn("你戴上了熟牛皮护手", texts(g.do("装备 熟牛皮护手")))
+        self.assertEqual(g.player.weapon, "leather_gloves")
+        g.do("杀 雪兔")
+        out = fight_out(g)
+        self.assertTrue(any(mv.name in out for mv in DUANFU.skills["yilu_fist"].moves), out)
+
 
 if __name__ == "__main__":
     unittest.main()

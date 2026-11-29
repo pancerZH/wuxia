@@ -26,6 +26,22 @@ skill_type = "staff"
 damage = 8
 value = 24
 
+[leather_gloves]
+name = "熟牛皮护手"
+kind = "weapon"
+desc = "用厚熟牛皮缝制的半指拳套，指节处衬了薄铁片，出拳既护手又增力。"
+skill_type = "unarmed"
+damage = 8
+value = 26
+
+[iron_knuckles]
+name = "乌铁指虎"
+kind = "weapon"
+desc = "一副冷冰冰的乌铁指虎，扣在指间颇具分量，近身搏杀极狠。"
+skill_type = "unarmed"
+damage = 12
+value = 55
+
 [jingan_blade]
 name = "制式雁翎刀"
 kind = "weapon"

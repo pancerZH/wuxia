@@ -657,7 +657,7 @@ def wield(g: Game, args: list[str]) -> None:
         return
     if it.kind == "weapon":
         p.weapon = it.id
-        g.say(f"你把{it.name}握在手中。")
+        g.say(f"你戴上了{it.name}。" if it.skill_type == "unarmed" else f"你把{it.name}握在手中。")
     else:
         p.armor = it.id
         g.say(f"你穿上了{it.name}。")

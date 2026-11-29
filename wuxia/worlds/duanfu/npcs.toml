@@ -172,7 +172,7 @@ text = "（你悄悄退到街口唤来巡街官差，陈平没来得及反抗便
 [smith]
 name = "周铁匠"
 desc = "一个缺了半只耳朵的老铁匠，年轻时在军器监打过刀。"
-sells = ["iron_blade", "iron_sword", "wax_staff", "hide_armor", "frontier_armor"]
+sells = ["iron_blade", "iron_sword", "wax_staff", "leather_gloves", "hide_armor", "frontier_armor"]
 talk = ["要买家伙？咱这刀剑虽不花哨，砍骨头绝不卷刃。", "有雪狼皮也尽管拿来，老周按公道价收。"]
 
 [doctor]
@@ -365,7 +365,7 @@ text = "（挑了挑眉）你兜里揣着烫手山芋呢？先办了入帮的投
 name = "黑沙账房"
 title = "暗市掮客"
 desc = "一个戴着瓜皮小帽的瘦老头，手指飞快拨着铁算盘，眼角余光却能把人兜里有几两银子看穿。"
-sells = ["shubian_manual"]
+sells = ["shubian_manual", "iron_knuckles"]
 talk = [
   { need = ["var:heat>=2"], text = "（嘿嘿一笑，压低了声音）官府的风声都在找你呢？敢跟公门硬顶的主儿，咱黑沙帮最喜欢——我这儿有本军中流出来的《戍边刀谱》，拿去防身吧。" },
   { need = ["!var:heat>=2"], text = "买卖消息，童叟无欺。我这儿顺带也卖一本边军老卒留下的《戍边刀谱》。" },

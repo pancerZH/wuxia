@@ -100,7 +100,7 @@ talk = ["受了伤别硬撑，金创药常备身边。", "内力耗尽的时候�
 name = "张铁匠"
 title = "铁匠"
 desc = "一个膀大腰圆的汉子，赤着上身抡锤打铁，浑身是汗。"
-sells = ["iron_sword", "steel_blade", "leather_armor"]
+sells = ["iron_sword", "steel_blade", "leather_gloves", "leather_armor"]
 talk = ["好铁要千锤百炼，人也一样！", "要兵器？我这里的刀剑可都结实得很。"]
 
 [guard]
@@ -565,7 +565,7 @@ talk = ["本堂的紫金丹是祖传的方子，气血内力一并补足，走�
 name = "韩铁匠"
 title = "百炼坊主"
 desc = "一个须发焦黄的老铁匠，两条胳膊上满是火星烫出的疤，打起铁来一锤是一锤。"
-sells = ["fine_sword", "yanling_blade", "chain_armor"]
+sells = ["fine_sword", "yanling_blade", "iron_gloves", "chain_armor"]
 talk = ["剑宫的弟子下山，也常来我这里挑兵器。",
         "好钢要百炼，差一锤都不成。",
         "那副锁子甲是一环一环扣起来的，寻常刀剑砍上去，只留一道白印。"]
@@ -1450,7 +1450,7 @@ talk = ["受了伤就在后堂躺着，药钱回头再算。"]
 [lc_smith]
 name = "铁器铺掌柜"
 desc = "一个瘦高个儿的掌柜，穿着长衫，说话慢条斯理，倒像个账房先生。"
-sells = ["qiushui_sword", "qinglin_armor"]
+sells = ["qiushui_sword", "silk_gloves", "qinglin_armor"]
 talk = ["江南的铁，比不上北边的硬，可打得细。", "那副青鳞甲，挡得住刀，也挡得住掌力。"]
 
 [shaopo]
