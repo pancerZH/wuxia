@@ -218,7 +218,7 @@ need = ["sect:qixia", "kill:shen_qingyan"]
 sets = ["ch1_exam_done", "qx_exam_passed"]
 changes = { merit = 4, renown = 1 }
 title = "剑坪考校"
-text = "沈青砚收剑归鞘，微笑拱手：「师弟根基扎实，这一场考校算你过了。我会替你禀明林师叔。」"
+text = "沈青砚收剑归鞘，微笑拱手：「你根基扎实，这一场考校算你过了。我会替你禀明林师叔。」"
 
 [events.ch1_exam_zh_won]
 room = "zh_ring"
@@ -227,7 +227,7 @@ need = ["sect:zhenhe", "kill:zhou_dazhu"]
 sets = ["ch1_exam_done", "zh_exam_passed"]
 changes = { merit = 4, renown = 1 }
 title = "校场考校"
-text = "周大柱哈哈大笑，拍了拍手上的灰：「好小子，下盘够稳！老周这就去给戚堂主递话，算你过了押镖考校！」"
+text = "周大柱哈哈大笑，拍了拍手上的灰：「好身手，下盘够稳！老周这就去给戚堂主递话，算你过了押镖考校！」"
 
 [events.ch1_exam_cm_won]
 room = "cm_ring"

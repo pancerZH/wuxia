@@ -233,6 +233,22 @@ class FuxueThreeSectsAndGatesTest(unittest.TestCase):
         g3.player.room = "cm_hall"
         self.assertIn("镇河帮", texts(g3.do("问 花见愁 拜师")))
 
+        # Sparring another sect's exam master uses neutral lines and does not grant sect exam credit
+        g4 = fuxue_game(
+            room="qx_ring", sect="zhenhe", exp=80000,
+            skills={"basic_blade": 35, "shunfeng_blade": 32, "basic_force": 32, "panshi_force": 30,
+                    "basic_dodge": 32, "basic_parry": 32},
+            enabled={"blade": "shunfeng_blade", "parry": "shunfeng_blade", "force": "panshi_force"},
+            weapon="zhenhe_blade", inventory={"zhenhe_blade": 1},
+        )
+        self.assertIn("别派同道", texts(g4.do("交谈 沈青砚")))
+        g4.do("杀 沈青砚")
+        out = fight_out(g4)
+        self.assertIn("承让了", out)
+        self.assertNotIn("师弟", out)
+        self.assertNotIn("qx_exam_passed", g4.player.flags)
+        self.assertNotIn("ch1_exam_done", g4.player.flags)
+
 
 class FuxueChapter1Test(unittest.TestCase):
     def test_winter_transition_npcs_evolve_without_duplicates(self):
