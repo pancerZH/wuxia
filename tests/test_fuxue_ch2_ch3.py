@@ -316,7 +316,10 @@ class FuxueChapter3Test(unittest.TestCase):
         # Visit clinic: Meng Shutong is recovering, Jiang Wanzhou gives armor shatter powder
         g.player.room = "ch3_clinic"
         self.assertIn("meng_shutong_ch3_hurt", [m.npc.id for m in g.mobs_here()])
-        g.do("问 孟疏桐 伤势")
+        meng_out = texts(g.do("问 孟疏桐 伤势"))
+        self.assertNotIn("孟疏桐说道：「你告诉他", meng_out)
+        self.assertIn("半截芦苇落在铺上", meng_out)
+        self.assertIn("孟疏桐往里挪了挪", meng_out)
         self.assertIn("ch3_meng_visited", g.player.flags)
         out = texts(g.do("问 姜晚舟 虫金刚"))
         self.assertIn("破甲寒硝散", out)
@@ -376,6 +379,11 @@ class FuxueChapter3Test(unittest.TestCase):
         self.assertIn("待入冬北上", out)
         g.do("北")
         self.assertEqual(g.player.room, "ch3_north_pass")
+        # After ch3_done, Meng Shutong no longer warns about Tie Jiatuo as still alive
+        g.player.room = "ch3_clinic"
+        after_out = texts(g.do("问 孟疏桐 伤势"))
+        self.assertIn("既已伏诛", after_out)
+        self.assertNotIn("阁下千万小心", after_out)
 
     def test_blackwater_rescue_before_briefing(self):
         for sect, elder, art in (("qixia", "清衡长老", "shuanglin_sword"),
