@@ -260,17 +260,39 @@ def can_teach(g: Game, m: Mob, skill_id: str) -> bool:
             and (not n.sect or g.player.sect == n.sect))
 
 
+def _match_teacher(g: Game, token: str) -> Mob | None:
+    here = [m for m in g.mobs_here() if m.npc.teaches]
+    for m in here:
+        if token in (m.iid, m.npc.id, m.name) or (m.npc.title and token == m.npc.title):
+            return m
+    return next((m for m in here if token and (token in m.name or token in m.npc.title)), None)
+
+
+def _practice_basic(w: World, p: Player, types: list[str]) -> Skill:
+    best_t = max(types, key=lambda t: p.skills.get(w.basics[t], 0))
+    return w.skills[w.basics[best_t]]
+
+
 @command("learn", "学", "学习", "请教", help="向师父或教头学武功，例如「学 基本剑法 10」或「学 基本剑法 挂机」")
 def learn(g: Game, args: list[str]) -> None:
     p = g.player
     times, name = _study_args(args)
+    teacher = None
     skill = g.find_skill(name)
+    if skill is None:
+        tokens = name.split()
+        if len(tokens) >= 2 and (picked := _match_teacher(g, tokens[0])):
+            teacher = picked
+            skill = g.find_skill(" ".join(tokens[1:]))
     if skill is None:
         g.say("学什么？例如：学 基本剑法 10（或：学 基本剑法 挂机）", "warn")
         return
-    teachers = [m for m in g.mobs_here() if skill.id in m.npc.teaches]
+    if teacher is not None:
+        teachers = [teacher] if skill.id in teacher.npc.teaches else []
+    else:
+        teachers = [m for m in g.mobs_here() if skill.id in m.npc.teaches]
     if not teachers:
-        g.say(f"这里没有人能教你「{skill.name}」。", "warn")
+        g.say(f"{teacher.name}教不了你「{skill.name}」。" if teacher else f"这里没有人能教你「{skill.name}」。", "warn")
         return
     eligible = [m for m in teachers if can_teach(g, m, skill.id)]
     if eligible:
@@ -290,7 +312,7 @@ def learn(g: Game, args: list[str]) -> None:
         g.say(said(t.name, t.npc.verb, refuse), "say")
         return
     if times is None:
-        _start_training(g, "learn", skill.id, f"向{t.name}学习「{skill.name}」")
+        _start_training(g, "learn", skill.id, f"向{t.name}学习「{skill.name}」", teacher=t.iid)
         return
     before = p.skills.get(skill.id, 0)
     done, reason = _study(g, skill, times, t.skills.get(skill.id, 0),
@@ -307,8 +329,9 @@ def learn(g: Game, args: list[str]) -> None:
 def read(g: Game, args: list[str]) -> None:
     p = g.player
     times, name = _study_args(args)
-    book = g.find_item(p.inventory, name) if name else None
-    if book is None or book.kind != "book":
+    books = {i: n for i, n in p.inventory.items() if g.world.items[i].kind == "book"}
+    book = g.find_item(books, name) if name else None
+    if book is None:
         g.say("你身上没有这样的秘籍。", "warn")
         return
     if book.need and not g.check(book.need):
@@ -354,7 +377,7 @@ def practice(g: Game, args: list[str]) -> None:
     if times is None:
         _start_training(g, "practice", skill.id, f"练习「{skill.name}」")
         return
-    basic = w.skills[w.basics[types[0]]]
+    basic = _practice_basic(w, p, types)
     basic_lv = p.skills.get(basic.id, 0)
     before, done, reason = p.skills[skill.id], 0, ""
     for _ in range(times):
@@ -498,11 +521,12 @@ def stop_meditation(g: Game, reason: str = "") -> None:
     g.med_gain = 0
 
 
-def _start_training(g: Game, mode: str, target: str, label: str) -> None:
+def _start_training(g: Game, mode: str, target: str, label: str, teacher: str = "") -> None:
     if g.fighting:
         g.say("战斗中没法挂机修习！", "warn")
         return
     g.training = (mode, target)
+    g.train_teacher = teacher
     g.say(f"你开始挂机{label}——精神足够时会自动修习，直至上限或潜能用尽。（点「停止挂机」或任意行动即可停止）", "dim")
     train_tick(g)
 
@@ -542,7 +566,11 @@ def train_tick(g: Game) -> None:
     p, w = g.player, g.world
     if mode == "learn":
         skill = w.skills[target]
-        teachers = [m for m in g.mobs_here() if can_teach(g, m, target)]
+        if g.train_teacher:
+            m = g.mobs.get(g.train_teacher)
+            teachers = [m] if m is not None and m.room == p.room and g.present(m) and can_teach(g, m, target) else []
+        else:
+            teachers = [m for m in g.mobs_here() if can_teach(g, m, target)]
         if not teachers:
             stop_training(g, f"这里已经没有人能教你「{skill.name}」了。")
             return
@@ -571,7 +599,7 @@ def train_tick(g: Game) -> None:
             p.meditating = False
             g.med_gain = 0
             g.say(f"内力已复，继续挂机练习「{skill.name}」……", "dim")
-        basic = w.skills[w.basics[types[0]]]
+        basic = _practice_basic(w, p, types)
         basic_lv = p.skills.get(basic.id, 0)
         before = p.skills[target]
         stop_reason = ""
@@ -609,6 +637,7 @@ def stop_training(g: Game, reason: str = "") -> None:
         return
     mode, target = g.training
     g.training = None
+    g.train_teacher = ""
     w, p = g.world, g.player
     skill = w.skills[w.items[target].skill] if mode == "read" else w.skills[target]
     prefix = f"{reason}" if reason else ""

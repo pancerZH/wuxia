@@ -5,7 +5,7 @@ from pathlib import Path
 from wuxia.engine.commands import parse
 from wuxia.engine.save import load_player, save_player
 
-from .helpers import make_game, texts
+from .helpers import WORLD, make_game, texts
 
 
 class ParseTest(unittest.TestCase):
@@ -120,6 +120,44 @@ class ItemTest(unittest.TestCase):
         self.assertEqual(g.player.money, 12)
         g.player.inventory["token"] = 1
         self.assertIn("不敢收", texts(g.do("卖 云岫令")))
+
+    def test_inventory_commands_filter_by_valid_item_kind(self):
+        # Unworn bamboo_sword precedes worn qingfeng_sword; sword precedes sword manual
+        g = make_game(
+            inventory={"bamboo_sword": 1, "qingfeng_sword": 1, "longguang_book": 1},
+            weapon="qingfeng_sword", pot=20, exp=5000,
+        )
+        out = texts(g.do("卸下 剑"))
+        self.assertIn("你卸下了青锋剑", out)
+        self.assertEqual(g.player.weapon, "")
+        out = texts(g.do("研读 剑 1"))
+        self.assertIn("研读了 1 遍", out)
+        # Book precedes weapon -> wield still finds the weapon
+        g2 = make_game(inventory={"longguang_book": 1, "bamboo_sword": 1})
+        out = texts(g2.do("装备 剑"))
+        self.assertIn("竹剑", out)
+        self.assertEqual(g2.player.weapon, "bamboo_sword")
+
+    def test_practice_uses_highest_enabled_basic_regardless_of_dict_order(self):
+        # parry appears before sword in p.enabled, but basic_sword (30) > basic_parry (5)
+        g = make_game(
+            skills={"basic_parry": 5, "basic_sword": 30, "yunxiu_sword": 10},
+            enabled={"parry": "yunxiu_sword", "sword": "yunxiu_sword"},
+            exp=50000, neili=100, max_neili=100,
+        )
+        out = texts(g.do("练 云岫剑法 1"))
+        self.assertIn("练了 1 遍", out)
+        self.assertNotIn("基本招架", out)
+
+    def test_goto_duplicate_room_name_leaves_current_room(self):
+        # yunxiu has two rooms named 塔林 (e.g. dj_pagoda and another)
+        talin = [r.id for r in WORLD.rooms.values() if r.name == "塔林"]
+        self.assertEqual(len(talin), 2)
+        g = make_game(room=talin[0])
+        # Mark every room visited and make sure pathing can test leaving current room
+        g.player.visited = list(WORLD.rooms)
+        out = texts(g.do("去往 塔林"))
+        self.assertNotIn("你就在「塔林」", out)
 
 
 class TalkTest(unittest.TestCase):

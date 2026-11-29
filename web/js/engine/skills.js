@@ -219,17 +219,38 @@ export function canTeach(g, m, skillId) {
     && (!n.sect || g.player.sect === n.sect);
 }
 
+function matchTeacher(g, token) {
+  const here = g.mobsHere().filter((m) => m.npc.teaches.length);
+  return here.find((m) => [m.iid, m.npc.id, m.name].includes(token) || (m.npc.title && token === m.npc.title))
+    ?? here.find((m) => token && (m.name.includes(token) || m.npc.title.includes(token))) ?? null;
+}
+
+const practiceBasic = (w, p, types) => w.skills[w.basics[maxBy(types, (t) => get(p.skills, w.basics[t], 0))]];
+
 command(["learn", "学", "学习", "请教"], (g, args) => {
   const p = g.player;
   const [times, name] = studyArgs(args);
-  const skill = g.findSkill(name);
+  let teacher = null;
+  let skill = g.findSkill(name);
+  if (!skill) {
+    const tokens = name.trim().split(/\s+/).filter(Boolean);
+    if (tokens.length >= 2) {
+      const picked = matchTeacher(g, tokens[0]);
+      if (picked) {
+        teacher = picked;
+        skill = g.findSkill(tokens.slice(1).join(" "));
+      }
+    }
+  }
   if (!skill) {
     g.say("学什么？例如：学 基本剑法 10（或：学 基本剑法 挂机）", "warn");
     return;
   }
-  const teachers = g.mobsHere().filter((m) => m.npc.teaches.includes(skill.id));
+  const teachers = teacher
+    ? (teacher.npc.teaches.includes(skill.id) ? [teacher] : [])
+    : g.mobsHere().filter((m) => m.npc.teaches.includes(skill.id));
   if (!teachers.length) {
-    g.say(`这里没有人能教你「${skill.name}」。`, "warn");
+    g.say(teacher ? `${teacher.name}教不了你「${skill.name}」。` : `这里没有人能教你「${skill.name}」。`, "warn");
     return;
   }
   const eligible = teachers.filter((m) => canTeach(g, m, skill.id));
@@ -254,7 +275,7 @@ command(["learn", "学", "学习", "请教"], (g, args) => {
     return;
   }
   if (times === null) {
-    startTraining(g, "learn", skill.id, `向${t.name}学习「${skill.name}」`);
+    startTraining(g, "learn", skill.id, `向${t.name}学习「${skill.name}」`, t.iid);
     return;
   }
   const before = get(p.skills, skill.id, 0);
@@ -271,8 +292,9 @@ command(["learn", "学", "学习", "请教"], (g, args) => {
 command(["read", "study", "研读", "读"], (g, args) => {
   const p = g.player;
   const [times, name] = studyArgs(args);
-  const book = name ? g.findItem(p.inventory, name) : null;
-  if (!book || book.kind !== "book") {
+  const books = Object.fromEntries(Object.entries(p.inventory).filter(([i]) => g.world.items[i].kind === "book"));
+  const book = name ? g.findItem(books, name) : null;
+  if (!book) {
     g.say("你身上没有这样的秘籍。", "warn");
     return;
   }
@@ -325,7 +347,7 @@ command(["practice", "练", "练习"], (g, args) => {
     startTraining(g, "practice", skill.id, `练习「${skill.name}」`);
     return;
   }
-  const basic = w.skills[w.basics[types[0]]];
+  const basic = practiceBasic(w, p, types);
   const basicLv = get(p.skills, basic.id, 0);
   const before = p.skills[skill.id];
   let done = 0, reason = "";
@@ -471,12 +493,13 @@ export function stopMeditation(g, reason = "") {
   g.med_gain = 0;
 }
 
-function startTraining(g, mode, target, label) {
+function startTraining(g, mode, target, label, teacher = "") {
   if (g.fighting.length) {
     g.say("战斗中没法挂机修习！", "warn");
     return;
   }
   g.training = [mode, target];
+  g.train_teacher = teacher;
   g.say(`你开始挂机${label}——精神足够时会自动修习，直至上限或潜能用尽。（点「停止挂机」或任意行动即可停止）`, "dim");
   trainTick(g);
 }
@@ -508,7 +531,13 @@ export function trainTick(g) {
   const p = g.player, w = g.world;
   if (mode === "learn") {
     const skill = w.skills[target];
-    const teachers = g.mobsHere().filter((m) => canTeach(g, m, target));
+    let teachers;
+    if (g.train_teacher) {
+      const m = g.mobs[g.train_teacher];
+      teachers = m && m.room === p.room && g.present(m) && canTeach(g, m, target) ? [m] : [];
+    } else {
+      teachers = g.mobsHere().filter((m) => canTeach(g, m, target));
+    }
     if (!teachers.length) {
       stopTraining(g, `这里已经没有人能教你「${skill.name}」了。`);
       return;
@@ -540,7 +569,7 @@ export function trainTick(g) {
       g.med_gain = 0;
       g.say(`内力已复，继续挂机练习「${skill.name}」……`, "dim");
     }
-    const basic = w.skills[w.basics[types[0]]];
+    const basic = practiceBasic(w, p, types);
     const basicLv = get(p.skills, basic.id, 0);
     const before = p.skills[target];
     let stopReason = "";
@@ -573,6 +602,7 @@ export function stopTraining(g, reason = "") {
   if (!g.training) return;
   const [mode, target] = g.training;
   g.training = null;
+  g.train_teacher = "";
   const w = g.world, p = g.player;
   const skill = mode === "read" ? w.skills[w.items[target].skill] : w.skills[target];
   g.say(`${reason}挂机修习结束，${levelText(p, skill)}`, reason ? "warn" : "dim");

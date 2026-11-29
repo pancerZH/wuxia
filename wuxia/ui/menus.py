@@ -153,10 +153,11 @@ def learn_menu(g: Game, iid: str) -> Menu | None:
         s = w.skills[sid]
         mine, theirs = p.skills.get(sid, 0), m.skills.get(sid, 0)
         if g.check(m.npc.teach_needs.get(sid, [])):
-            auto = run("stop", "停止挂机") if g.training == ("learn", sid) else run(f"learn {sid} auto", "挂机学")
-            actions = f"{run(f'learn {sid} 1', '学 1 次')} {run(f'learn {sid} 10', '学 10 次')} {auto}"
+            learning_here = g.training == ("learn", sid) and (not g.train_teacher or g.train_teacher == iid)
+            auto = run("stop", "停止挂机") if learning_here else run(f"learn {iid} {sid} auto", "挂机学")
+            actions = f"{run(f'learn {iid} {sid} 1', '学 1 次')} {run(f'learn {iid} {sid} 10', '学 10 次')} {auto}"
         else:
-            actions = f"[dim]（未达传授条件）[/] {run(f'learn {sid} 1', '请教')}"
+            actions = f"[dim]（未达传授条件）[/] {run(f'learn {iid} {sid} 1', '请教')}"
         lines.append(f"{pad(escape(s.name), 10)} {mine:>3} / {theirs:<3} 级  {actions}")
     return Menu(f"向{m.name}学艺", "\n".join(lines))
 

@@ -436,26 +436,33 @@ class TeachAndBookGatesTest(unittest.TestCase):
         self.assertIsNone(g.training)
         # Menu shows locked hint for hanxing_palm but normal buttons for basic_unarmed
         master_iid = next(m.iid for m in g.mobs_here() if m.npc.id == "sect_master")
+        other_iid = next(m.iid for m in g.mobs_here() if m.npc.id == "other_master")
         menu = learn_menu(g, master_iid)
         self.assertIn("（未达传授条件）", menu.body)
-        self.assertIn("learn basic_unarmed auto", menu.body)
-        self.assertNotIn("learn hanxing_palm auto", menu.body)
+        self.assertIn(f"learn {master_iid} basic_unarmed auto", menu.body)
+        self.assertNotIn(f"learn {master_iid} hanxing_palm auto", menu.body)
+        # Explicit teacher targeting refuses from that specific teacher instead of picking sect_master
+        out = texts(g.do(f"learn {other_iid} hanxing_palm 1"))
+        self.assertIn("外门教头摇头道", out)
+        self.assertIn("并非本门弟子", out)
         # Satisfy both skill and merit conditions
         g.player.skills["basic_unarmed"] = 20
         g.do("问 林长老 功勋")
         self.assertEqual(g.player.vars["merit"], 10)
         menu = learn_menu(g, master_iid)
         self.assertNotIn("（未达传授条件）", menu.body)
-        self.assertIn("learn hanxing_palm auto", menu.body)
-        out = texts(g.do("学 寒星掌 1"))
+        self.assertIn(f"learn {master_iid} hanxing_palm auto", menu.body)
+        out = texts(g.do(f"learn {master_iid} hanxing_palm 1"))
         self.assertIn("请教了 1 次「寒星掌」", out)
         # Auto-learn stops safely if condition is lost mid-training
-        g.do("学 寒星掌 挂机")
+        g.do(f"learn {master_iid} hanxing_palm auto")
         self.assertEqual(g.training, ("learn", "hanxing_palm"))
+        self.assertEqual(g.train_teacher, master_iid)
         g.player.vars["merit"] = 0
         out = texts(g.tick())
         self.assertIn("这里已经没有人能教你「寒星掌」了", out)
         self.assertIsNone(g.training)
+        self.assertEqual(g.train_teacher, "")
 
     def test_book_need_blocks_read_auto_read_and_updates_item_menu(self):
         g = self.make(skills={"basic_force": 15}, attrs={"str": 15, "con": 15, "dex": 15, "int": 18})

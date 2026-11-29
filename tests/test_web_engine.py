@@ -119,6 +119,39 @@ class WebEngineTest(unittest.TestCase):
             g.do(cmd)
         self.replay([rec.finish()])
 
+    def test_multi_target_fixes_match_js(self):
+        # 1. Multi-teacher targeting in duanfu bj_inn (3 sect masters sharing basic_force)
+        p_bj = ch4_game(sect="taiyue", room="bj_inn", pot=30, exp=50000).player
+        rec_teach = Recorder("bj_inn_teachers", "duanfu", p_bj, 13)
+        g = rec_teach.start(DUANFU)
+        hua = next(m for m in g.mobs_here() if m.npc.id == "huajiuniang_bj")
+        su = next(m for m in g.mobs_here() if m.npc.id == "suchenzhou_bj")
+        for cmd in [
+            f"learn {hua.iid} basic_force 1",
+            f"learn {su.iid} basic_force 1",
+            f"learn {su.iid} basic_force auto",
+        ]:
+            g.do(cmd)
+        g.tick()
+        g.do("stop")
+
+        # 2. Practice dict order, filtered unwield/read, and no-arg perform fallback in yunxiu
+        p_yx = make_game(
+            room="wild_road", sect="yunxiu",
+            inventory={"bamboo_sword": 1, "qingfeng_sword": 1, "longguang_book": 1},
+            weapon="qingfeng_sword",
+            skills={"basic_parry": 5, "basic_sword": 30, "yunxiu_sword": 15, "basic_force": 30, "guiyuan": 30},
+            enabled={"parry": "yunxiu_sword", "sword": "yunxiu_sword", "force": "guiyuan"},
+            exp=50000, pot=20, hp=60, neili=200, max_neili=200,
+        ).player
+        rec_yx = Recorder("yunxiu_target_fixes", "yunxiu", p_yx, 17)
+        g2 = rec_yx.start(WORLD)
+        rabbit = next(m for m in g2.mobs_here() if m.npc.id == "rabbit")
+        for cmd in ["练 云岫剑法 1", "研读 剑 1", f"kill {rabbit.iid}", "绝招", "绝招", "flee", "卸下 剑"]:
+            g2.do(cmd)
+
+        self.replay([rec_teach.finish(), rec_yx.finish()])
+
     def test_fuxue_chapters_played_at_random(self):
         starts = {
             "p0": lambda: fuxue_game(),

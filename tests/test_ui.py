@@ -95,7 +95,7 @@ class UITest(unittest.IsolatedAsyncioTestCase):
             self.assertIsInstance(app.screen, MenuScreen)
             await pilot.click(button(app.screen, "学艺…"))
             await pilot.pause()
-            pos = find_link(app, "screen.run('learn basic_sword 10')")
+            pos = find_link(app, "screen.run('learn coach#1 basic_sword 10')")
             self.assertIsNotNone(pos)
             await pilot.click(offset=pos)
             await pilot.pause()
@@ -120,7 +120,7 @@ class UITest(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(str(app.screen.query_one("#menu-feedback").content).count("王教头说道"), 2)
             await pilot.click(button(app.screen, "学艺…"))
             await pilot.pause()
-            self.assertIsNotNone(find_link(app, "screen.run('learn basic_sword 1')"))
+            self.assertIsNotNone(find_link(app, "screen.run('learn coach#1 basic_sword 1')"))
 
     async def test_replies_are_buttons_in_the_ask_menu(self):
         flags = ["ch3_done", "ch4_messenger", "ch4_gate", "ch4_abbot", "ch4_lamp_a", "ch4_lamp_b"]

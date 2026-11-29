@@ -78,10 +78,12 @@ def _revive(g: Game, a: Actor) -> None:
 def _effects_round(g: Game, a: Actor) -> None:
     """Harmful states bite at the start of each round, then every state wears off a little."""
     w = g.world
-    if (dmg := sum(w.effects[e].dot * n for e, (n, _) in a.effects.items())):
+    dots = [(w.effects[e], w.effects[e].dot * n) for e, (n, _) in a.effects.items() if w.effects[e].dot > 0]
+    if dots:
+        dmg = sum(d for _, d in dots)
         a.hp -= dmg
-        text = next((w.effects[e].tick_text for e in a.effects if w.effects[e].tick_text), "$N伤势发作")
-        g.say(fmt(g, text, a, a) + f"。（气血 -{dmg}）", "combat")
+        text = "；".join(fmt(g, ef.tick_text or "$N伤势发作", a, a) for ef, _ in dots)
+        g.say(text + f"。（气血 -{dmg}）", "combat")
         _revive(g, a)
     a.effects = {e: [n, r - 1] for e, (n, r) in a.effects.items() if r > 1}
 
@@ -329,8 +331,11 @@ def perform(g: Game, args: list[str]) -> None:
     p = g.player
     choices = usable_performs(g)
     token = " ".join(args)
-    skill = next((s for s in choices if token in (s.id, s.name, s.perform.name)), None) if token \
-        else (choices[0] if choices else None)
+    if token:
+        skill = next((s for s in choices if token in (s.id, s.name, s.perform.name)), None)
+    else:
+        skill = next((s for s in choices if not p.cooldowns.get(s.id) and p.neili >= s.perform.cost),
+                     choices[0] if choices else None)
     if skill is None:
         g.say("你现在没有可以施展的绝招。" if not g.fighting else "你现在用不出这样的绝招。", "warn")
         return

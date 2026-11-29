@@ -104,6 +104,7 @@ export class Game {
     this.med_gain = 0;
     this.med_idle = false;   // this sitting began full at the cap: it lasts until the player acts
     this.training = null;    // ["learn"|"read"|"practice", skill_or_item_id]
+    this.train_teacher = ""; // iid of the teacher when auto-learning
     this.progress = this.questProgress();
     this.choice = null;      // ["mob"|"prop", ref, replies] waiting for an answer
   }
@@ -583,8 +584,10 @@ command(["goto", "去往", "前往", "去"], (g, args) => {
     g.say("你正在战斗中，脱不开身！想走就先「逃跑」。", "warn");
     return;
   }
-  const dest = p.visited.find((r) => name === r || name === w.rooms[r].name)
-    ?? p.visited.find((r) => name && w.rooms[r].name.includes(name)) ?? null;
+  let matches = p.visited.filter((r) => name === r);
+  if (!matches.length) matches = p.visited.filter((r) => name === w.rooms[r].name);
+  if (!matches.length && name) matches = p.visited.filter((r) => w.rooms[r].name.includes(name));
+  const dest = matches.find((r) => r !== p.room) ?? matches[0] ?? null;
   if (dest === null) {
     g.say(name ? "你没去过这个地方。" : "你要去哪里？", "warn");
     return;
@@ -750,8 +753,9 @@ command(["drop", "丢", "丢弃"], (g, args) => {
 
 command(["wield", "equip", "wear", "装备", "穿"], (g, args) => {
   const p = g.player;
-  const it = args.length ? g.findItem(p.inventory, args.join(" ")) : null;
-  if (!it || !["weapon", "armor"].includes(it.kind)) {
+  const gear = Object.fromEntries(Object.entries(p.inventory).filter(([i]) => ["weapon", "armor"].includes(g.world.items[i].kind)));
+  const it = args.length ? g.findItem(gear, args.join(" ")) : null;
+  if (!it) {
     g.say("你身上没有可以装备的这样东西。", "warn");
     return;
   }
@@ -766,8 +770,9 @@ command(["wield", "equip", "wear", "装备", "穿"], (g, args) => {
 
 command(["unwield", "unequip", "卸下", "脱"], (g, args) => {
   const p = g.player;
-  const it = args.length ? g.findItem(p.inventory, args.join(" ")) : null;
-  if (!it || (it.id !== p.weapon && it.id !== p.armor)) {
+  const worn = Object.fromEntries(Object.entries(p.inventory).filter(([i]) => i === p.weapon || i === p.armor));
+  const it = args.length ? g.findItem(worn, args.join(" ")) : null;
+  if (!it) {
     g.say("你并没有装备这样东西。", "warn");
     return;
   }
@@ -778,8 +783,9 @@ command(["unwield", "unequip", "卸下", "脱"], (g, args) => {
 
 command(["eat", "use", "服用", "吃", "喝", "用"], (g, args) => {
   const p = g.player;
-  const it = args.length ? g.findItem(p.inventory, args.join(" ")) : null;
-  if (!it || it.kind !== "drug") {
+  const drugs = Object.fromEntries(Object.entries(p.inventory).filter(([i]) => g.world.items[i].kind === "drug"));
+  const it = args.length ? g.findItem(drugs, args.join(" ")) : null;
+  if (!it) {
     g.say("你身上没有能吃的这样东西。", "warn");
     return;
   }
@@ -806,8 +812,9 @@ command(["open", "打开", "拆开"], (g, args) => {
   const p = g.player;
   let n;
   [n, args] = splitCount(args, 9999);
-  const it = args.length ? g.findItem(p.inventory, args.join(" ")) : null;
-  if (!it || !it.money) {
+  const pouches = Object.fromEntries(Object.entries(p.inventory).filter(([i]) => g.world.items[i].money));
+  const it = args.length ? g.findItem(pouches, args.join(" ")) : null;
+  if (!it) {
     g.say("你身上没有能打开的这样东西。", "warn");
     return;
   }

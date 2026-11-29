@@ -74,11 +74,14 @@ function revive(g, a) {
 /** Harmful states bite at the start of each round, then every state wears off a little. */
 function effectsRound(g, a) {
   const w = g.world;
-  const dmg = Object.entries(a.effects).reduce((s, [e, [n]]) => s + w.effects[e].dot * n, 0);
-  if (dmg) {
+  const dots = Object.entries(a.effects)
+    .map(([e, [n]]) => [w.effects[e], w.effects[e].dot * n])
+    .filter(([ef]) => ef.dot > 0);
+  if (dots.length) {
+    const dmg = dots.reduce((s, [, d]) => s + d, 0);
     a.hp -= dmg;
-    const text = Object.keys(a.effects).map((e) => w.effects[e].tick_text).find(Boolean) ?? "$N伤势发作";
-    g.say(fmt(g, text, a, a) + `。（气血 -${dmg}）`, "combat");
+    const text = dots.map(([ef]) => fmt(g, ef.tick_text || "$N伤势发作", a, a)).join("；");
+    g.say(text + `。（气血 -${dmg}）`, "combat");
     revive(g, a);
   }
   a.effects = Object.fromEntries(Object.entries(a.effects).filter(([, [, r]]) => r > 1).map(([e, [n, r]]) => [e, [n, r - 1]]));
@@ -335,7 +338,9 @@ command(["perform", "pfm", "绝招"], (g, args) => {
   const p = g.player;
   const choices = usablePerforms(g);
   const token = args.join(" ");
-  const skill = token ? choices.find((s) => [s.id, s.name, s.perform.name].includes(token)) ?? null : choices[0] ?? null;
+  const skill = token
+    ? choices.find((s) => [s.id, s.name, s.perform.name].includes(token)) ?? null
+    : choices.find((s) => !get(p.cooldowns, s.id, 0) && p.neili >= s.perform.cost) ?? choices[0] ?? null;
   if (!skill) {
     g.say(!g.fighting.length ? "你现在没有可以施展的绝招。" : "你现在用不出这样的绝招。", "warn");
     return;

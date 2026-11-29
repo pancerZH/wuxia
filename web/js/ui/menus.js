@@ -122,10 +122,11 @@ export function learnMenu(g, iid) {
     const skillNeed = m.npc.teach_needs ? get(m.npc.teach_needs, sid, []) : [];
     let actions;
     if (g.check(skillNeed)) {
-      const auto = training(g, "learn", sid) ? run("stop", "停止挂机") : run(`learn ${sid} auto`, "挂机学");
-      actions = `${run(`learn ${sid} 1`, "学 1 次")} ${run(`learn ${sid} 10`, "学 10 次")} ${auto}`;
+      const learningHere = training(g, "learn", sid) && (!g.train_teacher || g.train_teacher === iid);
+      const auto = learningHere ? run("stop", "停止挂机") : run(`learn ${iid} ${sid} auto`, "挂机学");
+      actions = `${run(`learn ${iid} ${sid} 1`, "学 1 次")} ${run(`learn ${iid} ${sid} 10`, "学 10 次")} ${auto}`;
     } else {
-      actions = `<span class="dim">（未达传授条件）</span> ${run(`learn ${sid} 1`, "请教")}`;
+      actions = `<span class="dim">（未达传授条件）</span> ${run(`learn ${iid} ${sid} 1`, "请教")}`;
     }
     return `<tr><td>${esc(s.name)}</td><td class="num">${get(p.skills, sid, 0)} / ${get(m.skills, sid, 0)} 级</td><td>${actions}</td></tr>`;
   });

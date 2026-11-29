@@ -175,6 +175,24 @@ class PerformTest(unittest.TestCase):
         g.do("卸下 青锋剑")
         self.assertIn("回风掌", texts(g.do("绝招 流云掌")))
 
+    def test_no_arg_perform_picks_ready_skill_when_first_is_on_cooldown(self):
+        g = self.sect_player(hp=50)
+        g.do(f"kill {mob(g, 'rabbit').iid}")
+        g.player.cooldowns["yunxiu_sword"] = 3
+        out = texts(g.do("绝招"))
+        self.assertIn("吐岚纳翠", out)
+
+    def test_multi_dot_effects_report_every_tick_text(self):
+        from .test_fuxue_p0_ch1 import fuxue_game
+        g = fuxue_game(room="qs_mountain_path", hp=500, max_hp=500)
+        wolf = next(m for m in g.mobs_here() if m.npc.can_fight)
+        g.do(f"kill {wolf.iid}")
+        g.player.effects = {"bleed": [1, 2], "venom": [1, 2]}
+        out = texts(g.tick())
+        self.assertIn("血流不止", out)
+        self.assertIn("蛇毒又深了一分", out)
+        self.assertIn("气血 -15", out)
+
 
 class FightGainTest(unittest.TestCase):
     """Fighting trains the arts in use and their basic skills; performs by hand train more."""

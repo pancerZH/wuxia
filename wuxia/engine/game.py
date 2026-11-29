@@ -85,6 +85,7 @@ class Game:
         self.med_gain = 0
         self.med_idle = False      # this sitting began full at the cap: it lasts until the player acts
         self.training: tuple[str, str] | None = None   # ("learn"|"read"|"practice", skill_or_item_id)
+        self.train_teacher = ""                        # iid of the teacher when auto-learning
         self.progress = self.quest_progress()
         self.choice: tuple[str, str, list[Topic]] | None = None   # ("mob"|"prop", ref, replies) waiting for an answer
 
@@ -545,8 +546,10 @@ def goto(g: Game, args: list[str]) -> None:
     if g.fighting:
         g.say("你正在战斗中，脱不开身！想走就先「逃跑」。", "warn")
         return
-    dest = next((r for r in p.visited if name in (r, w.rooms[r].name)), None) \
-        or next((r for r in p.visited if name and name in w.rooms[r].name), None)
+    matches = ([r for r in p.visited if name == r]
+               or [r for r in p.visited if name == w.rooms[r].name]
+               or [r for r in p.visited if name and name in w.rooms[r].name])
+    dest = next((r for r in matches if r != p.room), matches[0] if matches else None)
     if dest is None:
         g.say("你没去过这个地方。" if name else "你要去哪里？", "warn")
         return
@@ -713,8 +716,9 @@ def drop(g: Game, args: list[str]) -> None:
 @command("wield", "equip", "wear", "装备", "穿", help="装备兵器或护具")
 def wield(g: Game, args: list[str]) -> None:
     p = g.player
-    it = g.find_item(p.inventory, " ".join(args)) if args else None
-    if it is None or it.kind not in ("weapon", "armor"):
+    gear = {i: n for i, n in p.inventory.items() if g.world.items[i].kind in ("weapon", "armor")}
+    it = g.find_item(gear, " ".join(args)) if args else None
+    if it is None:
         g.say("你身上没有可以装备的这样东西。", "warn")
         return
     if it.kind == "weapon":
@@ -728,8 +732,9 @@ def wield(g: Game, args: list[str]) -> None:
 @command("unwield", "unequip", "卸下", "脱", help="卸下兵器或护具")
 def unwield(g: Game, args: list[str]) -> None:
     p = g.player
-    it = g.find_item(p.inventory, " ".join(args)) if args else None
-    if it is None or it.id not in (p.weapon, p.armor):
+    worn = {i: n for i, n in p.inventory.items() if i in (p.weapon, p.armor)}
+    it = g.find_item(worn, " ".join(args)) if args else None
+    if it is None:
         g.say("你并没有装备这样东西。", "warn")
         return
     if p.weapon == it.id:
@@ -742,8 +747,9 @@ def unwield(g: Game, args: list[str]) -> None:
 @command("eat", "use", "服用", "吃", "喝", "用", help="服用药品或食物")
 def eat(g: Game, args: list[str]) -> None:
     p = g.player
-    it = g.find_item(p.inventory, " ".join(args)) if args else None
-    if it is None or it.kind != "drug":
+    drugs = {i: n for i, n in p.inventory.items() if g.world.items[i].kind == "drug"}
+    it = g.find_item(drugs, " ".join(args)) if args else None
+    if it is None:
         g.say("你身上没有能吃的这样东西。", "warn")
         return
     g.remove_item(it.id)
@@ -765,8 +771,9 @@ def eat(g: Game, args: list[str]) -> None:
 def open_(g: Game, args: list[str]) -> None:
     p = g.player
     n, args = split_count(args, limit=9999)
-    it = g.find_item(p.inventory, " ".join(args)) if args else None
-    if it is None or not it.money:
+    pouches = {i: c for i, c in p.inventory.items() if g.world.items[i].money}
+    it = g.find_item(pouches, " ".join(args)) if args else None
+    if it is None:
         g.say("你身上没有能打开的这样东西。", "warn")
         return
     n = min(n, p.inventory[it.id])
