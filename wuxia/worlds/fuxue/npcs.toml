@@ -134,7 +134,7 @@ can_fight = true
 exp = 28
 pot = 15
 respawn = 30
-loot = [{ item = "wolf_pelt", chance = 0.65 }]
+loot = [{ item = "wolf_pelt", chance = 0.65 }, { item = "wolf_tooth_gloves", chance = 0.04 }]
 moves = [
   { name = "扑咬", text = "$N低吼一声，猛扑向$n的$l", power = 13 },
   { name = "爪撕", text = "$N前爪带风，狠抓向$n的$l", power = 12 },
@@ -906,7 +906,7 @@ exp = 140
 pot = 75
 money = 30
 respawn = 45
-loot = [{ item = "silver_pouch", chance = 0.5 }, { item = "jinchuang", chance = 0.35 }]
+loot = [{ item = "silver_pouch", chance = 0.5 }, { item = "jinchuang", chance = 0.35 }, { item = "snake_blade", chance = 0.06 }]
 talk = ["奉柳将军军令，闲杂人等不得擅闯卧虎涧大营！"]
 
 [snake_sentry_a]
@@ -926,7 +926,7 @@ exp = 150
 pot = 80
 money = 35
 respawn = 45
-loot = [{ item = "silver_pouch", chance = 0.5 }, { item = "jinchuang", chance = 0.35 }]
+loot = [{ item = "silver_pouch", chance = 0.5 }, { item = "jinchuang", chance = 0.35 }, { item = "snake_blade", chance = 0.06 }]
 talk = ["哪儿来的探子，敢闯柳将军前营？弟兄们并肩子上！"]
 
 [snake_sentry_b]
@@ -947,7 +947,7 @@ exp = 150
 pot = 80
 money = 35
 respawn = 45
-loot = [{ item = "silver_pouch", chance = 0.5 }, { item = "dry_ration", chance = 0.4 }]
+loot = [{ item = "silver_pouch", chance = 0.5 }, { item = "dry_ration", chance = 0.4 }, { item = "snake_blade", chance = 0.06 }]
 talk = ["站住！前营重地，擅闯者格杀勿论！"]
 
 [snake_guard_cell]
@@ -1400,7 +1400,7 @@ exp = 320
 pot = 170
 money = 55
 respawn = 50
-loot = [{ item = "silver_pouch", chance = 0.5 }, { item = "jiuzhuan_dan", chance = 0.25 }]
+loot = [{ item = "silver_pouch", chance = 0.5 }, { item = "jiuzhuan_dan", chance = 0.25 }, { item = "snake_gall", chance = 0.05 }]
 talk = ["敌袭！列阵迎敌，休放此人进中营！"]
 
 [island_guard_b]
@@ -1421,6 +1421,7 @@ exp = 320
 pot = 170
 money = 55
 respawn = 50
+loot = [{ item = "silver_pouch", chance = 0.45 }, { item = "snake_gall", chance = 0.05 }]
 talk = ["柳将军有令，擅登孤岛者格杀勿论！"]
 
 [island_sword_a]
@@ -1441,6 +1442,7 @@ exp = 380
 pot = 200
 money = 65
 respawn = 55
+loot = [{ item = "silver_pouch", chance = 0.5 }, { item = "snake_gall", chance = 0.07 }, { item = "shuichan_vest", chance = 0.05 }]
 talk = ["敢闯蛇阵中营？尝尝咱们的毒剑合击！"]
 
 [island_sword_b]
@@ -1462,6 +1464,7 @@ exp = 380
 pot = 200
 money = 65
 respawn = 55
+loot = [{ item = "silver_pouch", chance = 0.5 }, { item = "snake_gall", chance = 0.07 }, { item = "shuichan_vest", chance = 0.05 }]
 talk = ["听鼓声合围！别让敌人靠近点将台！"]
 
 [island_drummer]
@@ -1786,6 +1789,7 @@ exp = 860
 pot = 450
 money = 160
 respawn = 15
+loot = [{ item = "yan_night_blade", chance = 0.07 }, { item = "mind_jade_dew", chance = 0.07 }]
 talk = [
   { need = ["!item:gudeng_manual"], text = "（冷冷抬眼）鬼市赌坊不赌银子，只赌刀下活命。赢了我，桌上的《孤灯夜行刀谱》归你。" },
   { need = ["item:gudeng_manual"], text = "（抿了口冷酒）《孤灯夜行刀》重在出奇不意，好生练罢。" },
@@ -1920,7 +1924,7 @@ exp = 520
 pot = 270
 money = 85
 respawn = 55
-loot = [{ item = "baidu_pill", chance = 0.25 }, { item = "silver_pouch", chance = 0.5 }]
+loot = [{ item = "baidu_pill", chance = 0.25 }, { item = "silver_pouch", chance = 0.5 }, { item = "mind_jade_dew", chance = 0.05 }]
 talk = ["擅闯养蛊暗径者，拿来喂金蚕再好不过！"]
 
 [bug_cultist_b]
@@ -1941,6 +1945,7 @@ exp = 520
 pot = 270
 money = 85
 respawn = 55
+loot = [{ item = "silver_pouch", chance = 0.45 }, { item = "mind_jade_dew", chance = 0.05 }]
 talk = ["留下来当蛊肥罢！"]
 
 [bug_keeper]
@@ -1982,7 +1987,7 @@ exp = 580
 pot = 300
 money = 95
 respawn = 60
-loot = [{ item = "jiuzhuan_dan", chance = 0.25 }, { item = "silver_pouch", chance = 0.5 }]
+loot = [{ item = "jiuzhuan_dan", chance = 0.25 }, { item = "silver_pouch", chance = 0.5 }, { item = "blackwater_gloves", chance = 0.06 }, { item = "heishui_mail", chance = 0.05 }]
 talk = ["虫金刚铁殿在此，找死的尽管往上撞！"]
 
 [iron_guard_b]
@@ -2004,6 +2009,7 @@ exp = 580
 pot = 300
 money = 95
 respawn = 60
+loot = [{ item = "silver_pouch", chance = 0.45 }, { item = "blackwater_gloves", chance = 0.06 }, { item = "heishui_mail", chance = 0.05 }]
 talk = ["连咱们兄弟都过不去，还想见金刚大爷？"]
 
 [tie_jiatuo]
@@ -2039,3 +2045,241 @@ apply = [{ effect = "bug_broken", stacks = 2 }]
 need = ["has:ch3_shatter_powder"]
 text = "$N抢先扬手撒出姜晚舟配制的「破甲寒硝散」，极寒硝粉遇上$n燥热的横练真气嗤嗤作响，$n护体金身顿时脆裂露出破绽！"
 apply = [{ effect = "armor_shatter", stacks = 2 }]
+
+# ============================================================
+# 各章常驻练级、切磋与稀有机会怪（第一至三章）
+# ============================================================
+
+# ---------- 第一章 · 寒松北坡常驻与稀有怪 ----------
+
+[snow_outlaw]
+name = "雪道流寇"
+title = "雪岭散匪"
+desc = "一名裹着破羊皮袄、腰挎厚背刀的游散山匪，借着风雪在松坡一带寻机劫道。"
+attrs = { str = 17, con = 16, dex = 16, int = 9 }
+hp = 230
+neili = 90
+weapon = "iron_blade"
+armor = "cloth_armor"
+skills = { basic_blade = 28, xinglu_blade = 26, basic_dodge = 24, basic_parry = 24, basic_force = 22 }
+enabled = { blade = "xinglu_blade", parry = "xinglu_blade" }
+can_fight = true
+exp = 165
+pot = 90
+money = 32
+respawn = 20
+loot = [
+  { item = "silver_pouch", chance = 0.45 },
+  { item = "jinchuang", chance = 0.3 },
+  { item = "snake_blade", chance = 0.06 },
+]
+talk = ["风雪天里赶路还敢往北坡钻？识相的趁早滚远些！"]
+
+[snow_bear]
+name = "雪岭苍熊"
+desc = "一头肩背覆满冰霜的庞大苍熊，双掌如蒲扇般厚实，偶尔下山在寒松林间觅食。"
+chance = 0.3
+attrs = { str = 21, con = 22, dex = 14, int = 4 }
+hp = 360
+skills = { basic_unarmed = 30, basic_dodge = 20, basic_parry = 26 }
+can_fight = true
+exp = 240
+pot = 130
+respawn = 45
+arrive = "松林深处传来一阵沉重踩雪声，$N摇晃着庞大身躯踱了出来。"
+loot = [
+  { item = "wolf_pelt", chance = 0.7 },
+  { item = "bear_gall", chance = 0.09 },
+  { item = "wolf_tooth_gloves", chance = 0.08 },
+]
+moves = [
+  { name = "铁掌横拍", text = "$N人立而起，右掌带着呼啸寒风拍向$n的$l", power = 26 },
+  { name = "猛撞", text = "$N低头一声沉吼，铁山般撞向$n的$l", power = 24 },
+]
+
+# ---------- 第二章 · 姑苏武社切磋与太湖芦湾常驻/稀有怪 ----------
+
+[suzhou_swordsman]
+name = "陆青云"
+title = "姑苏游侠"
+desc = "一名三十来岁的青衫剑客，神态从容俊朗，正站在青石院中以木桩试剑，见人来便微笑拱手。"
+attrs = { str = 20, con = 20, dex = 22, int = 18 }
+hp = 620
+neili = 300
+weapon = "suzhou_sword"
+armor = "suzhou_armor"
+skills = { basic_sword = 48, shuanglin_sword = 48, basic_force = 46, suxia_force = 44, basic_dodge = 48, shuyu_step = 46, basic_parry = 48 }
+enabled = { sword = "shuanglin_sword", parry = "shuanglin_sword", force = "suxia_force", dodge = "shuyu_step" }
+can_fight = true
+flee_at = 0.2
+exp = 420
+pot = 225
+respawn = 12
+loot = [
+  { item = "jiuzhuan_dan", chance = 0.2 },
+  { item = "taihu_lotus", chance = 0.06 },
+  { item = "suzhou_rare_sword", chance = 0.07 },
+]
+talk = [
+  "（拱手一笑）阁下脚步沉稳，可是同道中人？若想活动筋骨，随时可以切磋几招。",
+  "江南剑路讲求轻灵绵密，遇上硬桥硬马的对手，切记不可一味硬拼。",
+]
+defeat = "$N剑尖一垂收势入鞘，朗声笑道：「好俊的功夫！阁下承让了。」"
+
+[[suzhou_swordsman.ask."切磋"]]
+text = "（含笑按住剑柄）点到即止，不伤和气。阁下准备好了便请出手。"
+
+[[suzhou_swordsman.ask."切磋".replies]]
+label = "请赐教！"
+fight = true
+text = "（长剑出鞘如一泓秋水）请！"
+
+[[suzhou_swordsman.ask."切磋".replies]]
+label = "改日再来讨教。"
+text = "（拱手还礼）随时恭候阁下大驾。"
+
+[taihu_pirate_a]
+name = "太湖水寇"
+title = "芦湾散匪"
+desc = "一名赤脚系短打、挎着单刀的太湖水贼，正蹲在旧渔船旁磨刀。"
+attrs = { str = 19, con = 19, dex = 20, int = 11 }
+hp = 460
+neili = 200
+weapon = "suzhou_blade"
+armor = "winter_mail"
+skills = { basic_blade = 43, shunfeng_blade = 42, basic_force = 40, basic_dodge = 42, basic_parry = 41 }
+enabled = { blade = "shunfeng_blade", parry = "shunfeng_blade" }
+can_fight = true
+exp = 310
+pot = 165
+money = 52
+respawn = 20
+loot = [
+  { item = "silver_pouch", chance = 0.45 },
+  { item = "jiuzhuan_dan", chance = 0.2 },
+  { item = "taihu_lotus", chance = 0.05 },
+]
+talk = ["太湖芦湾是咱们弟兄晒网的地界，少来碍眼！"]
+
+[taihu_pirate_b]
+name = "太湖水手"
+title = "芦湾悍匪"
+desc = "一名满臂旧疤的健壮水贼，手里拄着铁箍长棍，在浅滩石块间来回巡看。"
+attrs = { str = 20, con = 20, dex = 19, int = 11 }
+hp = 490
+neili = 210
+weapon = "suzhou_staff"
+armor = "winter_mail"
+skills = { basic_staff = 45, chenggao_staff = 43, basic_force = 42, basic_dodge = 41, basic_parry = 43 }
+enabled = { staff = "chenggao_staff", parry = "chenggao_staff" }
+can_fight = true
+exp = 335
+pot = 180
+money = 58
+respawn = 22
+loot = [
+  { item = "silver_pouch", chance = 0.45 },
+  { item = "dahuan_san", chance = 0.2 },
+  { item = "shuichan_vest", chance = 0.05 },
+]
+talk = ["看什么看？没见过太湖上讨饭吃的好汉？"]
+
+[taihu_blackloach]
+name = "浪里黑鳅"
+title = "太湖水寇头目"
+desc = "一名皮肤黝黑精瘦、身披紧身水靠的凶悍头目，腰悬碧蓝雁翎刀，行踪飘忽，偶尔才会摇着快舟在芦湾靠岸分赃。"
+chance = 0.3
+attrs = { str = 22, con = 21, dex = 23, int = 14 }
+hp = 720
+neili = 340
+weapon = "biyue_blade"
+armor = "shuichan_vest"
+skills = { basic_blade = 51, pilang_blade = 50, basic_force = 48, zhenchuan_force = 48, basic_dodge = 50, luebo_step = 50, basic_parry = 49 }
+enabled = { blade = "pilang_blade", parry = "pilang_blade", force = "zhenchuan_force", dodge = "luebo_step" }
+can_fight = true
+exp = 580
+pot = 310
+money = 120
+respawn = 55
+arrive = "芦苇丛里忽然滑出一叶细长快舟，$N纵身跃上石滩，冷冷扫了四周一眼。"
+loot = [
+  { item = "silver_pouch", chance = 0.8 },
+  { item = "taihu_lotus", chance = 0.09 },
+  { item = "shuichan_vest", chance = 0.09 },
+  { item = "biyue_blade", chance = 0.08 },
+]
+talk = ["哼，连青蛇岛的人都不敢轻易动老子这片芦湾，阁下倒是好胆色！"]
+
+# ---------- 第三章 · 运河古道常驻与稀有怪 ----------
+
+[canal_raider_a]
+name = "运河漕匪"
+title = "截漕散匪"
+desc = "一名披着黑油布短褂的运河悍匪，手里拎着大刀，在搁浅漕船残骸边游荡。"
+attrs = { str = 22, con = 22, dex = 21, int = 12 }
+hp = 740
+neili = 320
+weapon = "huaiyin_blade"
+armor = "suzhou_armor"
+skills = { basic_blade = 57, pilang_blade = 55, basic_force = 54, zhenchuan_force = 52, basic_dodge = 53, basic_parry = 55 }
+enabled = { blade = "pilang_blade", parry = "pilang_blade", force = "zhenchuan_force" }
+can_fight = true
+exp = 540
+pot = 285
+money = 88
+respawn = 22
+loot = [
+  { item = "silver_pouch", chance = 0.5 },
+  { item = "jiuzhuan_dan", chance = 0.22 },
+  { item = "canal_ginseng", chance = 0.05 },
+]
+talk = ["大运河如今乱成一锅粥，过路的肥羊可真不少！"]
+
+[canal_raider_b]
+name = "运河水鬼"
+title = "暗流悍匪"
+desc = "一名戴着斗笠、指节套着乌铁护手的阴冷匪徒，常趁秋雾在运河古道截杀落单脚夫。"
+attrs = { str = 22, con = 21, dex = 23, int = 14 }
+hp = 760
+neili = 340
+weapon = "huaiyin_gloves"
+armor = "suzhou_armor"
+skills = { basic_unarmed = 59, cuogu_hand = 57, basic_force = 56, hanming_force = 54, basic_dodge = 57, anchao_step = 55, basic_parry = 56 }
+enabled = { unarmed = "cuogu_hand", parry = "cuogu_hand", force = "hanming_force", dodge = "anchao_step" }
+can_fight = true
+exp = 570
+pot = 300
+money = 95
+respawn = 24
+loot = [
+  { item = "silver_pouch", chance = 0.5 },
+  { item = "baidu_pill", chance = 0.2 },
+  { item = "heishui_mail", chance = 0.05 },
+]
+talk = ["嘿嘿，秋风冷得很，不如把包袱留下暖暖手？"]
+
+[canal_pole_king]
+name = "铁篙王"
+title = "大河独霸"
+desc = "一名须发皆白却筋骨如铁的魁梧老匪，肩扛一根乌沉沉的玄铁重棍，常在大运河上下流窜劫船，难得现身岸边。"
+chance = 0.3
+attrs = { str = 26, con = 26, dex = 22, int = 15 }
+hp = 1260
+neili = 480
+weapon = "river_iron_staff"
+armor = "heishui_mail"
+skills = { basic_staff = 65, hanyue_staff = 64, basic_force = 63, jincan_force = 62, basic_dodge = 60, luebo_step = 60, basic_parry = 63 }
+enabled = { staff = "hanyue_staff", parry = "hanyue_staff", force = "jincan_force", dodge = "luebo_step" }
+can_fight = true
+exp = 920
+pot = 480
+money = 185
+respawn = 60
+arrive = "运河泥滩上传来铁棍顿地的闷响，$N扛着乌沉重棍大步走了过来。"
+loot = [
+  { item = "silver_pouch", chance = 0.85 },
+  { item = "canal_ginseng", chance = 0.09 },
+  { item = "heishui_mail", chance = 0.08 },
+  { item = "river_iron_staff", chance = 0.09 },
+]
+talk = ["（铁棍往泥地一顿）虫金刚占黑水滩，老子占这百里运河古道——不服的尽管上来接三棍！"]

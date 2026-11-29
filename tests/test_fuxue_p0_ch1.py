@@ -387,6 +387,7 @@ class FuxueChapter1Test(unittest.TestCase):
         self.assertIn("old_escort_badge", g.player.inventory)
 
         # Fight Chen Fu in main hall: both weak entries trigger on enter
+        g.player.hp, g.player.neili = g.player.max_hp, g.player.max_neili
         g.do("北")
         # Front camp sentry_a is still down (respawn=45), so go straight east to main hall
         enter_out = texts(g.do("东"))

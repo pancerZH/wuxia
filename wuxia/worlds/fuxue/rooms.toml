@@ -233,7 +233,7 @@ name = "寒松北坡"
 area = "风雪驿道"
 desc = "古松挂雪、山风如刀，松针覆盖的山坡上留着几串极轻极浅的足印，一路延伸向北边的山神庙。"
 exits = { south = "ch1_snow_road", north = "ch1_old_shrine" }
-npcs = ["mountain_wolf", "hu_qingyan"]
+npcs = ["mountain_wolf", "snow_outlaw", "snow_bear", "hu_qingyan"]
 
 [ch1_old_shrine]
 name = "北坡山神庙"
@@ -388,8 +388,15 @@ exits = { north = "ch1_south_pass", south = "ch2_suzhou_gate" }
 [ch2_suzhou_gate]
 name = "姑苏北门"
 area = "姑苏城"
-desc = "青砖城门下往来行商络绎，几名提剑挎刀的武林人神色凝重地盯着城外方向。往南入平江水街，往东一条碎石山径直通翠微山庄。"
-exits = { north = "ch2_suzhou_road", south = "ch2_canal_street", east = "ch2_cuiwei_gate" }
+desc = "青砖城门下往来行商络绎，几名提剑挎刀的武林人神色凝重地盯着城外方向。西边青石小院是江湖人切磋的姑苏武社，往南入平江水街，往东一条碎石山径直通翠微山庄。"
+exits = { north = "ch2_suzhou_road", south = "ch2_canal_street", east = "ch2_cuiwei_gate", west = "ch2_martial_court" }
+
+[ch2_martial_court]
+name = "姑苏武社"
+area = "姑苏城"
+desc = "姑苏城北一处清幽青石小院，院中摆着木桩与兵器架，墙角几株春梅吐露暗香，常有江南游侠与镖师在此以武会友。"
+exits = { east = "ch2_suzhou_gate" }
+npcs = ["suzhou_swordsman"]
 
 [ch2_canal_street]
 name = "平江水街"
@@ -540,10 +547,17 @@ text = "你胡乱掰了掰青铜鹤首，底座纹丝不动，似乎得先细查
 [ch2_taihu_dock]
 name = "太湖渔埠"
 area = "太湖孤岛"
-desc = "烟波浩渺的太湖岸边，几条乌篷渔船系在湿滑木桩上。南面湖雾深处隐约可见一座孤岛轮廓，西边一条堤岸官道沿大运河蜿蜒向西。"
-exits = { north = "ch2_market", south = "ch2_island_shore", west = "ch3_canal_road" }
+desc = "烟波浩渺的太湖岸边，几条乌篷渔船系在湿滑木桩上。东边一片半人高的太湖芦湾水草丰茂，南面湖雾深处隐约可见一座孤岛轮廓，西边一条堤岸官道沿大运河蜿蜒向西。"
+exits = { north = "ch2_market", east = "ch2_reed_cove", south = "ch2_island_shore", west = "ch3_canal_road" }
 npcs = ["taihu_ferryman"]
 locks = { south = { need = ["ch2_island_route"], text = "湖面雾重浪急，老渔翁摆手道：「南边孤岛如今盘踞着凶徒，不知航道可不敢胡乱划过去。」" }, west = { need = ["ch2_done"], text = "姑苏翠微一案与太湖蛇祸尚未了结，眼下还不是西进淮阴的时候。" } }
+
+[ch2_reed_cove]
+name = "太湖芦湾"
+area = "太湖孤岛"
+desc = "太湖东岸一处僻静的芦苇浅湾，几条旧渔船半掩在摇曳的芦荡间，岸边碎石滩上晒着鱼网与水靠，常有游散太湖水寇在此落脚。"
+exits = { west = "ch2_taihu_dock" }
+npcs = ["taihu_pirate_a", "taihu_pirate_b", "taihu_blackloach"]
 
 [ch2_island_shore]
 name = "青蛇岛滩"
@@ -634,6 +648,7 @@ name = "运河古道"
 area = "淮阴漕港"
 desc = "秋霜压低了运河岸边一望无际的芦苇，几具烧成炭黑的漕船龙骨搁浅在泥滩上，西边便是漕运重镇淮阴水关。"
 exits = { east = "ch2_taihu_dock", west = "ch3_huaiyin_gate" }
+npcs = ["canal_raider_a", "canal_raider_b", "canal_pole_king"]
 
 [ch3_huaiyin_gate]
 name = "淮阴漕关"

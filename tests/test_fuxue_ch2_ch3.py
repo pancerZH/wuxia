@@ -493,6 +493,45 @@ class FuxueChapter3Test(unittest.TestCase):
         self.assertIn("孤灯夜行刀谱", out)
         self.assertIn("gudeng_manual", g.player.inventory)
 
+    def test_grinding_spots_rare_spawns_and_hidden_drops_across_ch1_to_ch3(self):
+        # Ch2 reed cove is reachable from ch2_taihu_dock BEFORE unlocking the island AND stays populated after boss
+        g = ch2_game(room="ch2_taihu_dock", flags=["ch1_done", "ch2_spring"])
+        g.do("东")
+        self.assertEqual(g.player.room, "ch2_reed_cove")
+        self.assertFalse(g.fighting)  # non-aggressive grinding spot
+        self.assertTrue({"taihu_pirate_a", "taihu_pirate_b"}.issubset({m.npc.id for m in g.mobs_here()}))
+
+        # Ch2 martial court sparring via Topic.fight yields cleanly at flee_at
+        g.player.room = "ch2_suzhou_gate"
+        g.do("西")
+        self.assertEqual(g.player.room, "ch2_martial_court")
+        g.do("问 陆青云 切磋")
+        g.do("答 1")
+        self.assertTrue(g.fighting)
+        out = fight_out(g)
+        self.assertIn("承让了", out)
+
+        # Post-boss Ch2 reed cove & Ch3 canal road remain non-aggressive permanent grinding zones
+        g_post = ch2_game(room="ch2_reed_cove", flags=["ch1_done", "ch2_spring", "kill:liu_qinglin", "ch2_done"])
+        self.assertTrue({"taihu_pirate_a", "taihu_pirate_b"}.issubset({m.npc.id for m in g_post.mobs_here()}))
+        g3 = ch3_game(room="ch3_canal_road", flags=["ch1_done", "ch2_done", "ch3_autumn", "kill:tie_jiatuo", "ch3_done"])
+        self.assertFalse(g3.fighting)
+        self.assertTrue({"canal_raider_a", "canal_raider_b"}.issubset({m.npc.id for m in g3.mobs_here()}))
+
+        # Each chapter 1..3 has a chance<1 rare encounter mob and rare (<0.1) drops including permanent stat pills
+        for rare_id in ("snow_bear", "taihu_blackloach", "canal_pole_king"):
+            npc = FUXUE.npcs[rare_id]
+            self.assertLess(npc.chance, 1.0)
+            self.assertFalse(npc.once)
+            self.assertTrue(any(p < 0.1 for _, p in npc.loot))
+
+        # Eating a permanent attribute pill raises the attribute permanently
+        before_dex = g.player.attrs["dex"]
+        g.add_item("taihu_lotus")
+        out = texts(g.do("服用 太湖碧莲子"))
+        self.assertIn("身法 +1", out)
+        self.assertEqual(g.player.attrs["dex"], before_dex + 1)
+
 
 if __name__ == "__main__":
     unittest.main()

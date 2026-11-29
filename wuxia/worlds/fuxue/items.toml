@@ -542,3 +542,112 @@ name = "门派真传令"
 kind = "misc"
 desc = "斩杀虫金刚立下大功后由本门尊长亲赐的令牌，凭此令待入冬回山开坛，即可正式请授本门一流绝学。"
 unique = true
+
+# ============================================================
+# 隐藏掉落 · 永久灵药与稀有装备（第一至三章）
+# ============================================================
+
+[bear_gall]
+name = "雪岭熊胆"
+kind = "drug"
+desc = "寒松深雪中苍熊所结的赤金熊胆，苦香扑鼻，服下可壮筋骨、添膂力。"
+hp = 80
+attrs = { str = 1 }
+value = 120
+
+[taihu_lotus]
+name = "太湖碧莲子"
+kind = "drug"
+desc = "生于太湖深湾冷泉边的碧色老莲子，入口甘凉轻灵，能令身法更添一分迅捷。"
+hp = 120
+neili = 120
+attrs = { dex = 1 }
+value = 160
+
+[snake_gall]
+name = "青蛇灵胆"
+kind = "drug"
+desc = "以百草药酒泡制过的青蛇内胆，虽微带苦腥却大补元气、解毒固本。"
+hp = 100
+cures = ["venom"]
+attrs = { con = 1 }
+value = 160
+
+[canal_ginseng]
+name = "百年寒参露"
+kind = "drug"
+desc = "北运河暗船里夹带的辽东老山参原露，药力醇厚绵长，服之根骨益固。"
+hp = 180
+neili = 180
+attrs = { con = 1 }
+value = 220
+
+[mind_jade_dew]
+name = "清心玄露"
+kind = "drug"
+desc = "以雪莲与空青石精炼的清心灵露，滴入口中灵台清明，悟性顿增。"
+neili = 200
+attrs = { int = 1 }
+value = 240
+
+[wolf_tooth_gloves]
+name = "霜狼骨刺套"
+kind = "weapon"
+desc = "以雪原老狼獠牙与熟皮铆成的搏击指套，挥拳带风，颇具锋芒。"
+skill_type = "unarmed"
+damage = 18
+value = 120
+
+[suzhou_rare_sword]
+name = "听雨青锋剑"
+kind = "weapon"
+desc = "江南铸剑老铺秘制的秋水长剑，剑身清鸣如雨，轻灵胜过寻常官造。"
+skill_type = "sword"
+damage = 31
+value = 340
+
+[biyue_blade]
+name = "碧水雁翎刀"
+kind = "weapon"
+desc = "太湖悍匪从官船劫来的精钢雁翎刀，刃口泛着冷蓝波纹，劈砍极沉。"
+skill_type = "blade"
+damage = 31
+value = 340
+
+[shuichan_vest]
+name = "玄鳞水靠"
+kind = "armor"
+desc = "以韧牛皮夹细铁鳞缝制的江南水战紧身甲，既不碍身法又极耐刀剑。"
+defense = 19
+value = 360
+
+[river_iron_staff]
+name = "沉沙玄铁棍"
+kind = "weapon"
+desc = "由大运河底捞出的古沉铁回炉锻就的重棍，分量惊人，扫中即伤筋动骨。"
+skill_type = "staff"
+damage = 37
+value = 520
+
+[blackwater_gloves]
+name = "黑水玄钢爪"
+kind = "weapon"
+desc = "以百炼乌钢打造的五指铁爪，指尖寒光凛凛，擅破护体硬功。"
+skill_type = "unarmed"
+damage = 37
+value = 520
+
+[yan_night_blade]
+name = "孤灯残月刀"
+kind = "weapon"
+desc = "严三刀年轻时用旧的一口窄背冷刀，刃窄锋利，出鞘几乎不见寒光。"
+skill_type = "blade"
+damage = 37
+value = 520
+
+[heishui_mail]
+name = "黑水玄铁护心甲"
+kind = "armor"
+desc = "黑水重甲卫私藏的精锻铁心甲，护住前胸后背要害，沉稳异常。"
+defense = 24
+value = 540
