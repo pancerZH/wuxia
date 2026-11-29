@@ -241,3 +241,173 @@ stages = [
   { level = 80, name = "照寒潭", desc = "气息沉如寒潭，招架拆解皆能多见几分先机。", traits = { evade = 0.05, guard = 0.06 } },
   { level = 100, name = "不冻泉", desc = "冰层之下自有活泉，气血内力浑然一体。", traits = { hp_bonus = 12, neili_bonus = 12 } },
 ]
+
+# 第一章：三派二流武学与江湖二流散学
+
+# 靖安司二流
+
+[shuangtai_blade]
+name = "霜台刀"
+grade = 2
+types = ["blade", "parry"]
+desc = "靖安司镇西分司传下的二流刀法，取御史霜台肃杀之意，刀势沉冷、专破防身硬功。"
+parry_text = "$N横刀截锋，以「霜台刀」的凛冽刀意震偏了来招"
+moves = [
+  { name = "秋肃凝霜", text = "$N沉腕横切，一招「秋肃凝霜」，$w带起一片白光扫向$n的$l", power = 35 },
+  { name = "寒铁断案", text = "$N跨步下压，一招「寒铁断案」，$w直劈$n的$l", power = 38 },
+  { name = "霜飞铁衣", text = "$N反腕撩刀，一招「霜飞铁衣」，寒气逼向$n的$l", power = 39 },
+  { name = "直笔诛邪", text = "$N纵身前斩，一招「直笔诛邪」，$w势若雷霆劈落$n的$l", power = 42 },
+]
+perform = { name = "霜台问斩", text = "$N目不斜视，手中$w连斩两记「霜台问斩」，刀锋如寒霜压顶！", cost = 55, cooldown = 5, hits = 2, mult = 1.25, apply = [{ effect = "bleed", stacks = 2 }, { effect = "flaw", stacks = 1 }] }
+stages = [
+  { level = 20, name = "寒霜", desc = "刀风透骨，出刀易在对手身上留下寒意。", on_hit = [{ effect = "frost", chance = 0.25 }] },
+  { level = 40, name = "断狱", desc = "招招不留退路，正中要害的机会大增。", traits = { crit = 0.08, power = 0.05 } },
+  { level = 60, name = "铁面", desc = "以刀代法，守则稳如铁壁，攻则破甲透骨。", traits = { guard = 0.06, crit = 0.06 } },
+  { level = 80, name = "霜威", desc = "刀意未落，已令对手步法迟滞。", traits = { power = 0.08 }, on_hit = [{ effect = "flaw", chance = 0.3 }] },
+  { level = 100, name = "秋官无私", desc = "刀过留霜，浑然无私念。", traits = { power = 0.1, crit = 0.06 } },
+]
+
+[liulv_force]
+name = "六律功"
+grade = 2
+types = ["force"]
+desc = "边军旧时吹律听风演出的内功心法，气脉循六律周流，既稳气血又善卸力。"
+growth = { hp = 10, neili = 13 }
+perform = { name = "律吕调阳", text = "$N吐纳成韵，一式「律吕调阳」，五脏真气顺势归位！", cost = 40, cooldown = 6, heal_pct = 20, neili_pct = 15 }
+stages = [
+  { level = 20, name = "听风", desc = "气脉如律，听声辨位更为敏锐。", traits = { evade = 0.04, neili_regen = 3 } },
+  { level = 40, name = "金石", desc = "内劲沉如钟磬，受击时可化去几分暗劲。", traits = { guard = 0.07, hp_bonus = 6 } },
+  { level = 60, name = "鸣律", desc = "真气自成护体之势，久战不乏。", traits = { absorb = 0.16, neili_bonus = 8 } },
+  { level = 80, name = "大吕", desc = "气血愈发充沛，寻常重击难动根基。", traits = { hp_bonus = 10, guard = 0.06 } },
+  { level = 100, name = "六律同春", desc = "呼吸合于四时，气海绵长不绝。", traits = { neili_regen = 5, absorb = 0.1 } },
+]
+
+# 太岳剑宗二流
+
+[tingxue_sword]
+name = "听雪剑"
+grade = 2
+types = ["sword", "parry"]
+desc = "太岳剑宗中坚剑法，剑招清寂如深山听雪，落剑无声，寒意却已浸透衣衫。"
+parry_text = "$N剑光轻洒如飘雪，以「听雪剑」绵密封住了来袭"
+moves = [
+  { name = "冷雪沾衣", text = "$N剑势轻飘，一招「冷雪沾衣」，$w悄无声息点向$n的$l", power = 35 },
+  { name = "寒声折竹", text = "$N手腕骤折，一招「寒声折竹」，$w斜削$n的$l", power = 38 },
+  { name = "空山独钓", text = "$N收步引剑，一招「空山独钓」，剑尖直取$n的$l", power = 40 },
+  { name = "雪落千峰", text = "$N长剑抖出数朵剑花，一招「雪落千峰」，罩向$n的$l", power = 42 },
+]
+perform = { name = "孤松听雪", text = "$N剑意沉静，$w连递三记「孤松听雪」，寒光如雪片扑面！", cost = 55, cooldown = 5, hits = 3, mult = 0.92, apply = [{ effect = "frost", stacks = 2 }] }
+stages = [
+  { level = 20, name = "落雪", desc = "剑气清寒，命中时常带霜意。", on_hit = [{ effect = "frost", chance = 0.3 }] },
+  { level = 40, name = "寒声", desc = "攻守转换如雪落无声，闪避与暴击俱佳。", traits = { evade = 0.05, crit = 0.06 } },
+  { level = 60, name = "独钓", desc = "越是在险境，剑路越稳。", traits = { guard = 0.06, power = 0.06 } },
+  { level = 80, name = "千峰素", desc = "一剑既出，满眼清光难辨虚实。", traits = { crit = 0.08, evade = 0.05 } },
+  { level = 100, name = "听雪忘言", desc = "剑意澄澈无碍，出招浑然天成。", traits = { power = 0.1, guard = 0.05 } },
+]
+
+[chengming_force]
+name = "澄明心法"
+grade = 2
+types = ["force"]
+desc = "太岳剑宗内门心法，讲究心如秋水、一念澄明，最善化去外邪与杂念。"
+growth = { hp = 9, neili = 14 }
+perform = { name = "冰心澄明", text = "$N气沉灵台，默运「澄明心法」，胸中浊气尽散，真气豁然通透！", cost = 40, cooldown = 6, heal_pct = 20, cleanse = true }
+stages = [
+  { level = 20, name = "照水", desc = "真气清澈流转，每回合自然回气。", traits = { neili_regen = 4 } },
+  { level = 40, name = "澄怀", desc = "心神不动，内力护体更为稳健。", traits = { absorb = 0.15, neili_bonus = 8 } },
+  { level = 60, name = "玉壶", desc = "气血内力相济，久战仍能保住后劲。", traits = { hp_bonus = 10, neili_regen = 4 } },
+  { level = 80, name = "见素", desc = "运功御敌，减伤与回气俱进。", traits = { guard = 0.06, absorb = 0.1 } },
+  { level = 100, name = "灵台澄明", desc = "万念归寂，气海宽广如渊。", traits = { hp_bonus = 10, neili_bonus = 12 } },
+]
+
+# 黑沙帮二流
+
+[chensha_palm]
+name = "沉沙掌"
+grade = 2
+types = ["unarmed", "parry"]
+desc = "黑沙帮镇帮二流掌法，掌风初看平缓，触体却如流沙下陷、暗劲层层叠进，防不胜防。"
+parry_text = "$N沉肩化掌，以「沉沙掌」将对手的劲道尽数吞入掌心"
+moves = [
+  { name = "流沙暗涌", text = "$N双掌虚实相生，一招「流沙暗涌」，悄然印向$n的$l", power = 36 },
+  { name = "沙丘压顶", text = "$N跃步沉掌，一招「沙丘压顶」，挟着闷雷般掌风拍向$n的$l", power = 39 },
+  { name = "折戟沉沙", text = "$N翻掌扣切，一招「折戟沉沙」，直震$n的$l", power = 41 },
+  { name = "瀚海倒卷", text = "$N双袖鼓风，一招「瀚海倒卷」，连绵掌影罩向$n的$l", power = 43 },
+]
+perform = { name = "大漠沉沙", text = "$N低喝一声，双掌连环推出，一式「大漠沉沙」暗劲滚滚压向对手！", cost = 55, cooldown = 5, hits = 2, mult = 1.3, apply = [{ effect = "flaw", stacks = 2 }] }
+stages = [
+  { level = 20, name = "沉沙", desc = "暗劲透骨，极易打乱对手架势。", on_hit = [{ effect = "flaw", chance = 0.35 }] },
+  { level = 40, name = "暗流", desc = "出掌越发沉狠，暴击与威力俱增。", traits = { power = 0.07, crit = 0.06 } },
+  { level = 60, name = "折戟", desc = "正面硬撼兵刃亦不落半点下风。", traits = { guard = 0.06, power = 0.06 } },
+  { level = 80, name = "陷阵", desc = "掌势如流沙合围，破绽叠得更深。", traits = { crit = 0.08 }, on_hit = [{ effect = "flaw", chance = 0.3 }] },
+  { level = 100, name = "瀚海无涯", desc = "举手投足皆带大漠沉雄之势。", traits = { power = 0.12, guard = 0.05 } },
+]
+
+[taying_step]
+name = "踏影行"
+grade = 2
+types = ["dodge"]
+desc = "黑沙帮夜探暗巷练就的二流身法，借着灯影与墙角折身换位，最善避实击虚。"
+dodge_text = "$N身形一折，竟贴着地面灯影滑开数尺，叫人抓不住半点衣角。"
+stages = [
+  { level = 20, name = "逐影", desc = "步履轻捷，闪避几率显著提升。", traits = { evade = 0.08 } },
+  { level = 40, name = "掠檐", desc = "借势绕到对手侧翼，出招更易寻到要害。", traits = { evade = 0.06, crit = 0.05 } },
+  { level = 60, name = "无声", desc = "落地无声，进退自如。", traits = { evade = 0.07 } },
+  { level = 80, name = "分影", desc = "身形晃动间如分出虚影，极难被锁定。", traits = { evade = 0.06, crit = 0.05 } },
+  { level = 100, name = "影去无痕", desc = "人影一闪即逝，几近来去自由。", traits = { evade = 0.08 } },
+]
+
+# 江湖二流散学（所有门派均可习得）
+
+[hengjiang_staff]
+name = "横江棍"
+grade = 2
+types = ["staff", "parry"]
+desc = "运河老船帮传下的二流棍法，本是撑篙搏浪演化而来，力沉势猛、横扫千军。"
+parry_text = "$N斜架长棍，以「横江棍」借力拨开了来势"
+moves = [
+  { name = "怒涛拍岸", text = "$N双手抡棍，一招「怒涛拍岸」，$w横扫$n的$l", power = 36 },
+  { name = "铁篙撑浪", text = "$N拧身送棍，一招「铁篙撑浪」，$w直捣$n的$l", power = 39 },
+  { name = "断水截流", text = "$N由上往下疾劈，一招「断水截流」，砸向$n的$l", power = 41 },
+]
+perform = { name = "横江断浪", text = "$N大喝一声，双手舞动$w如长龙翻江，一记「横江断浪」重重扫出！", cost = 50, cooldown = 5, mult = 2.15, stun = 1, apply = [{ effect = "flaw", stacks = 1 }] }
+stages = [
+  { level = 20, name = "破浪", desc = "棍势刚猛，压得对手喘不过气。", traits = { power = 0.06 } },
+  { level = 40, name = "截流", desc = "以长棍护住周身，攻防一体。", traits = { guard = 0.07 } },
+  { level = 60, name = "奔流", desc = "力贯棍梢，命中易击出破绽。", traits = { crit = 0.06 }, on_hit = [{ effect = "flaw", chance = 0.25 }] },
+  { level = 80, name = "横江", desc = "一棍横扫，气象宏阔。", traits = { power = 0.08, guard = 0.05 } },
+  { level = 100, name = "江海无拘", desc = "棍随浪起，刚柔并济。", traits = { power = 0.1 } },
+]
+
+[yufeng_step]
+name = "御风步"
+grade = 2
+types = ["dodge"]
+desc = "江湖上流传甚广的二流轻功，讲究顺风借势、长途奔袭不竭，三教九流皆爱修习。"
+dodge_text = "$N足尖轻点，身形借风飘出半丈，堪堪躲过。"
+perform = { name = "乘风而起", text = "$N深提一口真气，施展「乘风而起」，步法顿时轻灵了数分！", cost = 30, cooldown = 5, heal = 15, apply = [{ effect = "nimble", stacks = 3, on_self = true }] }
+stages = [
+  { level = 20, name = "随风", desc = "脚步轻快，更难被击中。", traits = { evade = 0.07 } },
+  { level = 40, name = "凌虚", desc = "腾挪愈发敏捷，危急时总能抢先半步。", traits = { evade = 0.07 } },
+  { level = 60, name = "乘风", desc = "身形如鸿毛随风，游刃有余。", traits = { evade = 0.07, guard = 0.04 } },
+  { level = 80, name = "御气", desc = "轻功与内息相融，久战步法不乱。", traits = { evade = 0.06, neili_regen = 2 } },
+  { level = 100, name = "扶摇直上", desc = "步法已入化境，来去如风。", traits = { evade = 0.08 } },
+]
+
+# 第一章敌方武功（墨鸦专用）
+
+[moyu_hand]
+name = "墨羽刺"
+grade = 2
+types = ["unarmed", "parry"]
+desc = "兵部暗卫「墨鸦」一脉的阴毒近身术，指间藏针、招招直取咽喉耳后，出手极快。"
+parry_text = "$N袖口一卷，阴冷地格开了这一招"
+moves = [
+  { name = "寒鸦掠影", text = "$N袖底寒光一闪，一招「寒鸦掠影」，直刺$n的$l", power = 35 },
+  { name = "无声点血", text = "$N指尖如铁针疾点，一招「无声点血」，戳向$n的$l", power = 38 },
+  { name = "夜鸦啄目", text = "$N身形忽矮，一招「夜鸦啄目」，毒辣地袭向$n的$l", power = 40 },
+]
+perform = { name = "暗羽夺命", text = "$N冷笑一声，袖中黑羽齐飞，一招「暗羽夺命」连点三处死穴！", cost = 50, cooldown = 5, hits = 3, mult = 0.9, apply = [{ effect = "bleed", stacks = 2 }] }
+stages = [
+  { level = 30, name = "见血", desc = "阴毒狠辣，极易造成流血。", on_hit = [{ effect = "bleed", chance = 0.35 }] },
+]

@@ -208,8 +208,9 @@ npcs = ["coach"]
 [fl_square]
 name = "风陵南市"
 area = "风陵镇"
-desc = "镇南一块开阔的集市，三面旗号分明：西边青砖大门挂着靖安司的玄铁牌匾；东边素墙青瓦，是太岳剑宗设在边镇的外院；正南一面黑底金边马旗迎风猎猎，那是黑沙帮的马场。东南方通往凉州城的官道被大雪封着，商队都还没起程。"
-exits = { north = "fl_street", west = "fl_jingan", east = "fl_taiyue", south = "fl_heisha" }
+desc = "镇南一块开阔的集市，三面旗号分明：西边青砖大门挂着靖安司的玄铁牌匾；东边素墙青瓦，是太岳剑宗设在边镇的外院；正南一面黑底金边马旗迎风猎猎，那是黑沙帮的马场。东南方一条官道蜿蜒入关，直通凉州城。"
+exits = { north = "fl_street", west = "fl_jingan", east = "fl_taiyue", south = "fl_heisha", southeast = "lz_road" }
+locks = { southeast = { need = ["p0_done"], text = "往东南去凉州城的官道风雪正急，先在风陵镇站稳脚跟、向师父交代完虎符的事再南下不迟。" } }
 
 [fl_jingan]
 name = "靖安司风陵分署"
@@ -231,3 +232,287 @@ area = "风陵镇"
 desc = "宽阔的土围子里拴着二十来匹神骏的河西马，火堆旁烤着整羊，几个敞着怀的江湖汉子大碗喝酒、大声说笑，浑不把公门规矩放在眼里。"
 exits = { north = "fl_square" }
 npcs = ["huajiuniang", "heisha_broker"]
+
+# 第一章 · 驿馆迷局：凉州官道、凉州城、官驿密室与城南废盐仓（22 房）
+
+[lz_road]
+name = "凉州官道"
+area = "凉州城外"
+desc = "风陵镇南下凉州的官道，两旁白杨落尽了叶子。一路上常见骑快马的公差与形迹可疑的带刀客擦肩而过。"
+exits = { northwest = "fl_square", south = "lz_north_gate" }
+npcs = ["road_scout"]
+
+[lz_north_gate]
+name = "凉州北门"
+area = "凉州"
+desc = "凉州城的北城门，高大的青砖城墙下站着两排佩刀官差，盘查来往行人比往日严了不少。西边一街之隔便是靖安司凉州分司，往南直入凉州长街。"
+exits = { north = "lz_road", south = "lz_street", west = "lz_jingan" }
+npcs = ["lz_gate_guard"]
+
+[lz_jingan]
+name = "靖安司凉州分司"
+area = "凉州"
+desc = "一座戒备森严的青砖衙署，檐下挂着玄铁靖安牌。正堂两侧分坐两拨人马：萧烈带着镇西旧部沉默擦刀，副使严恪则端坐高案后头，目光阴冷地翻着官驿送来的封存文书。"
+exits = { east = "lz_north_gate" }
+npcs = ["xiaolie_lz", "yanke"]
+
+[lz_street]
+name = "凉州长街"
+area = "凉州"
+desc = "凉州城的主干大道，青石板宽阔平直。西北方是戒备森严的凉州官驿，东北边是书香沉沉的文渊书院；往西是热闹杂乱的西市，往东是铁坊酒肆林立的东市，正南直通凉州南门。"
+exits = { north = "lz_north_gate", west = "lz_west", east = "lz_east", south = "lz_south_gate", northwest = "lz_post_gate", northeast = "lz_academy" }
+
+[lz_academy]
+name = "文渊书院"
+area = "凉州"
+desc = "一座古柏森森的清雅书院，堂前挂着「春秋直笔」的木匾。周文远生前常来此与老山长对弈论史，如今院里却显得格外冷清。"
+exits = { southwest = "lz_street" }
+npcs = ["xuyanzhi"]
+
+[[lz_academy.objects]]
+id = "academy_stele"
+name = "春秋直笔碑"
+desc = "书院院中立着一块古碑，刻着历代边关直臣名录，字里行间透着凛然剑意。"
+
+[[lz_academy.objects.actions."研读"]]
+need = ["!ch1_stele_read", "attr:int>=20"]
+sets = ["ch1_stele_read"]
+changes = { chivalry = 1 }
+text = "你凝神细读碑文，只觉铁画银钩间藏着一股宁折不弯的气度，胸中烦郁一扫而空，对行侠仗义又多了一分笃定。"
+
+[[lz_academy.objects.actions."研读"]]
+need = ["!ch1_stele_read"]
+sets = ["ch1_stele_read"]
+text = "碑上刻着「直笔书史，宁折不弯」八字，字迹苍劲有力。"
+
+[[lz_academy.objects.actions."研读"]]
+text = "古碑静静立在柏树下。"
+
+[lz_west]
+name = "凉州西市"
+area = "凉州"
+desc = "西市挤满了驼队、茶栈和杂货摊。北边挂着黑沙灯笼的是黑沙帮在凉州的茶栈，西头拐进去是阴暗潮湿的鬼市暗巷，南边飘着药香的是回春医馆。"
+exits = { east = "lz_street", north = "lz_heisha", west = "lz_alley", south = "lz_pharmacy" }
+
+[lz_heisha]
+name = "黑沙茶栈"
+area = "凉州"
+desc = "表面上是一间专供马帮歇脚的粗茶栈，柜台后头却直通黑沙帮的情报暗房。花九娘已先一步南下坐镇这里。"
+exits = { south = "lz_west" }
+npcs = ["huajiuniang_lz", "heisha_scout"]
+
+[lz_pharmacy]
+name = "回春医馆"
+area = "凉州"
+desc = "凉州城里手艺最好的医馆，药柜直顶房梁，后堂摆着几张干净木榻，专门收治重伤的江湖客。"
+exits = { north = "lz_west" }
+npcs = ["lz_doctor"]
+
+[lz_alley]
+name = "鬼市暗巷"
+area = "凉州"
+desc = "一条终年晒不到太阳的窄巷，青苔爬满墙根，卖违禁货物的暗市小贩总爱蹲在墙角。巷子北头有一座荒废的小院。"
+exits = { east = "lz_west", north = "lz_hideout" }
+npcs = ["husan"]
+locks = { north = { need = ["ch1_orphan_heard"], text = "北头那座荒院破败不堪，木门反扣着，眼下不知里面藏着什么人。" } }
+
+[lz_hideout]
+name = "西市荒院"
+area = "凉州"
+desc = "荒草齐腰的破败小院，堂屋门板半掩，几个面目阴鸷的公差正堵在门口搜人。"
+exits = { south = "lz_alley" }
+npcs = ["yan_thug_a", "yan_thug_b", "zhou_waner"]
+
+[lz_east]
+name = "凉州东市"
+area = "凉州"
+desc = "东市宽敞规整，北边炭火冲天的是凉州最有名的百炼铁坊，东边酒旗招展的是凉州酒肆，南边青松掩映着太岳剑宗的凉州别院。"
+exits = { west = "lz_street", north = "lz_smithy", east = "lz_tavern", south = "lz_taiyue" }
+
+[lz_smithy]
+name = "百炼铁坊"
+area = "凉州"
+desc = "火炉烧得通红，兵器架上寒光闪闪——寒铁刀、青霜剑、镔铁棍、精钢护手一应俱全。"
+exits = { south = "lz_east" }
+npcs = ["lz_smith"]
+
+[lz_tavern]
+name = "凉州酒肆"
+area = "凉州"
+desc = "热闹喧哗的二层酒肆，满屋都是凉州烧刀子的烈酒气味。靠窗角落里坐着一个独臂老汉，正自顾自喝闷酒。"
+exits = { west = "lz_east" }
+npcs = ["lz_barkeep", "weidadao"]
+
+[lz_taiyue]
+name = "太岳别院"
+area = "凉州"
+desc = "青砖黛瓦的清净别院，院中一株老松与风陵外院一般无二。苏沉舟长老已先期南下凉州，正负手在阶前等候消息。"
+exits = { north = "lz_east" }
+npcs = ["suchenzhou_lz", "taiyue_guard"]
+
+# 凉州官驿（核心探案舞台：正门 / 后巷暗渠双路切入）
+
+[lz_post_gate]
+name = "凉州官驿门前"
+area = "凉州"
+desc = "朱漆大门紧闭，门前拉起了封条，两名全副武装的官驿校尉横刀而立。西边一条湿漉漉的窄巷绕到了官驿后墙。"
+exits = { southeast = "lz_street", north = "lz_post_hall", west = "lz_post_lane" }
+npcs = ["post_officer"]
+locks = { north = { need = ["ch1_post_front"], text = "守门校尉横刀拦住你：「严副使下令封馆，外人不得擅入！」" } }
+
+[lz_post_lane]
+name = "官驿后巷"
+area = "凉州"
+desc = "官驿后墙外的阴湿窄巷，没人巡逻。墙根底下嵌着一道生锈的排水铁栅，正好通向官驿后院。"
+exits = { east = "lz_post_gate", north = "lz_post_hall" }
+locks = { north = { need = ["ch1_canal_open"], hidden = true } }
+
+[[lz_post_lane.objects]]
+id = "iron_grate"
+name = "排水铁栅"
+desc = "嵌在砖墙根下的老旧铁栅栏，卡扣藏在青苔底下，极难察觉。"
+
+[[lz_post_lane.objects.actions."撬开暗栅"]]
+need = ["ch1_canal_open"]
+text = "铁栅已经撬开，钻进去就能直通官驿大堂一侧。"
+
+[[lz_post_lane.objects.actions."撬开暗栅"]]
+need = ["has:canal_map"]
+sets = ["ch1_canal_open", "ch1_post_open"]
+text = "你照着《官驿暗渠图》上的红点摸到青苔下的暗扣，轻轻一拨，铁栅竟无声滑开，露出一条直通官驿内部的暗渠！"
+
+[[lz_post_lane.objects.actions."撬开暗栅"]]
+need = ["attr:dex>=20"]
+sets = ["ch1_canal_open", "ch1_post_open"]
+text = "你身法灵巧，借着短刃一点点拨开了锈死的暗扣，铁栅悄然松开，正好够一人钻进官驿！"
+
+[[lz_post_lane.objects.actions."撬开暗栅"]]
+text = "铁栅卡扣藏得极深，生拉硬拽只会惊动里头的官差（需要《官驿暗渠图》或足够高的身法）。"
+
+[lz_post_hall]
+name = "官驿大堂"
+area = "凉州"
+desc = "官驿大堂里烛火昏黄，空气里透着一股压抑的死气。东侧是一间堆满马牌文书的卷宗房，正北楼梯上去便是昨夜出事的上房密室。"
+exits = { south = "lz_post_gate", west = "lz_post_lane", east = "lz_post_archive", north = "lz_inn_room" }
+npcs = ["post_clerk"]
+locks = { west = { need = ["ch1_canal_open"], hidden = true } }
+
+[lz_post_archive]
+name = "官驿卷宗房"
+area = "凉州"
+desc = "狭长的屋子里立着四排柏木架，密密麻麻码着凉州官驿近月的马牌出入底簿，墙角却有一只刚烧过半截纸灰的铜盆。"
+exits = { west = "lz_post_hall" }
+
+[[lz_post_archive.objects]]
+id = "ledger_shelf"
+name = "马牌底簿"
+desc = "官驿记录官马与密使出入的蓝皮底簿，最近一页被人撕去了一角。"
+
+[[lz_post_archive.objects.actions."翻查"]]
+need = ["ch1_clue_body", "ch1_clue_lamp", "!ch1_vault_clue"]
+sets = ["ch1_vault_clue"]
+text = "你一页页翻过近十日的马牌记录，手指猛地停在昨夜三更那一栏：「无号快马两匹，持兵部腰牌入驿，亥时出城南，往废盐仓去。」——而十日前霜降前夜，竟然也有一笔一模一样的兵部无号快马记录！灭口死士「墨鸦」，八成就藏在城南废盐仓！"
+
+[[lz_post_archive.objects.actions."翻查"]]
+need = ["ch1_vault_clue"]
+text = "底簿上清清楚楚记着昨夜持兵部腰牌的快马去了城南废盐仓。"
+
+[[lz_post_archive.objects.actions."翻查"]]
+text = "底簿密密麻麻记着几百条驿马往来，眼下还没摸清密室里的线索，一时看不出哪一条有问题（先去北边上房密室细查现场）。"
+
+[lz_inn_room]
+name = "官驿上房密室"
+area = "凉州"
+desc = "房内门闩完好，窗户紧闭。凉州推官周文远伏在紫檀书案上，案面用血歪歪斜斜写着四个字：「符在灯下」。桌角立着一盏青铜烛台，窗棂外雪光微亮。"
+exits = { south = "lz_post_hall" }
+
+[[lz_inn_room.objects]]
+id = "zhou_body"
+name = "周推官遗体"
+desc = "周文远身穿青色官袍，脸色乌青，右手死死指向桌角那盏青铜烛台。"
+
+[[lz_inn_room.objects.actions."验尸"]]
+need = ["!ch1_clue_body"]
+sets = ["ch1_clue_body"]
+text = "你细细检视周文远遗体：颈间毫无勒痕，唇边也无服毒焦黑，拨开耳后发丝，却赫然露出一枚细如牛毛的乌青针孔！这绝非严恪口中的「畏罪自尽」，而是高手近身以毒针毙命！"
+
+[[lz_inn_room.objects.actions."验尸"]]
+text = "耳后那枚乌青针孔铁证如山——周文远死于暗杀，绝非自尽。"
+
+[[lz_inn_room.objects]]
+id = "bronze_lamp"
+name = "青铜烛台"
+desc = "一盏沉甸甸的莲花青铜烛台，烛泪早已凝固，底座边缘似乎有一条极细的接缝。"
+
+[[lz_inn_room.objects.actions."拆看灯座"]]
+need = ["!ch1_clue_lamp", "attr:int>=19"]
+sets = ["ch1_clue_lamp"]
+gives = ["wax_seal"]
+text = "「符在灯下」——你一眼看穿烛台底座的暗榫，逆旋半圈，底部咔哒弹开！里面藏着半枚封蜡的兵部私印蜡丸，隐约刻着一个端正的「韩」字，还卷着一页《霜降密信》的抄录！"
+
+[[lz_inn_room.objects.actions."拆看灯座"]]
+need = ["!ch1_clue_lamp", "ch1_clue_body"]
+sets = ["ch1_clue_lamp"]
+gives = ["wax_seal"]
+text = "顺着周推官手指的方向，你反复摩挲烛台底座，终于摸到暗扣拧开底部：里头藏着一枚刻着「韩」字的兵部私印蜡丸，还夹着一页《霜降密信》抄录！"
+
+[[lz_inn_room.objects.actions."拆看灯座"]]
+need = ["ch1_clue_lamp"]
+text = "青铜烛台的暗格已经空了，里面的兵部私印蜡丸已被你收好。"
+
+[[lz_inn_room.objects.actions."拆看灯座"]]
+text = "你转了转烛台，底座严丝合缝，一时摸不着门道（不妨先细细验尸，或凭更高悟性参详）。"
+
+[[lz_inn_room.objects]]
+id = "window_latch"
+name = "雕花木窗"
+desc = "一扇从里面扣死的雕花木窗，窗纸完整无损。"
+
+[[lz_inn_room.objects.actions."查验窗棂"]]
+need = ["!ch1_clue_window"]
+sets = ["ch1_clue_window"]
+text = "你凑近窗闩细看，插销上方竟留着一道极细的蚕丝勒痕，窗缝外还挂着半片乌黑的鸦羽！原来凶手行凶后从窗口掠出，再用细丝从屋脊外拉上插销，伪造出密室自尽的假象！"
+
+[[lz_inn_room.objects.actions."查验窗棂"]]
+text = "窗闩上的丝线勒痕与那片黑羽，正好戳破了密室的障眼法。"
+
+# 城南废盐仓（第一章练级点 + 决战地库）
+
+[lz_south_gate]
+name = "凉州南门"
+area = "凉州"
+desc = "凉州城的南城门，出城往南便是荒废多年的官办旧盐仓，平日荒无人烟。"
+exits = { north = "lz_street", south = "lz_salt_yard" }
+
+[lz_salt_yard]
+name = "废盐仓外院"
+area = "凉州城外"
+desc = "高墙坍塌了一角，院里堆着发黑的旧盐袋和破木车。几名袖口隐着黑线的带刀汉子在院里来回巡逻，正南一扇厚重的包铁木门通往盐仓地库。"
+exits = { north = "lz_south_gate", south = "lz_salt_vault" }
+npcs = ["salt_guard", "salt_guard"]
+locks = { south = { need = ["ch1_vault_clue"], text = "地库铁门从里面闩着，没查清马牌底簿前，还不知里头藏着什么人。" } }
+
+[lz_salt_vault]
+name = "废盐仓地库"
+area = "凉州城外"
+desc = "阴冷宽阔的地下盐库，地面泛着一层白森森的盐霜。角落堆着几只漆黑木箱，阴影里立着一道披黑氅的瘦削人影。"
+exits = { north = "lz_salt_yard" }
+npcs = ["moya"]
+
+[[lz_salt_vault.objects]]
+id = "salt_chest"
+name = "盐霜木箱"
+desc = "一只半埋在盐堆里的旧木箱，箱盖沾着运河船帮的漆印。"
+
+[[lz_salt_vault.objects.actions."打开"]]
+need = ["kill:moya", "!ch1_got_hengjiang"]
+sets = ["ch1_got_hengjiang"]
+gives = ["hengjiang_manual"]
+text = "你撬开木箱，底层油布里竟裹着一本旧《横江棍谱》，看来是当年运河船帮押盐时留下的。"
+
+[[lz_salt_vault.objects.actions."打开"]]
+need = ["ch1_got_hengjiang"]
+text = "木箱里只剩些潮湿发硬的粗盐块。"
+
+[[lz_salt_vault.objects.actions."打开"]]
+text = "眼下地库里杀机四伏，先解决了墨鸦再翻箱子不迟！"

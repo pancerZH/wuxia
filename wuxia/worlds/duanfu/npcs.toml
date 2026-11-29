@@ -202,6 +202,7 @@ title = "靖安司镇西指挥使"
 desc = "一位四十出头的冷面汉子，玄色飞鱼服洗得有些发白，左手常按在雁翎刀柄上，目光如刀锋般锐利。"
 sect = "jingan"
 master = true
+away = ["ch1_arrived"]
 requires_item = "bandit_badge"
 gift = "jingan_blade"
 accept_text = "手底下有股狠劲，也没吓破胆。从今日起，你便是我靖安司外勤密探。记住：公门办事，只认铁证，不认眼泪。"
@@ -256,6 +257,7 @@ title = "太岳剑宗执剑长老"
 desc = "一位五十上下的青衫剑客，眉目刚正，腰悬一柄古朴长剑，站姿如岳松般挺拔。"
 sect = "taiyue"
 master = true
+away = ["ch1_arrived"]
 requires_item = "sword_pass"
 gift = "taiyue_sword"
 accept_text = "剑招虽还稚嫩，骨子里却有一股不肯屈服的正气。从今日起，你便是我太岳剑宗弟子。切记：剑在手中，正道在心。"
@@ -321,6 +323,7 @@ title = "黑沙帮帮主"
 desc = "一个三十来岁的英气女子，披着赤狐大氅，腰缠铁鞭，手里端着一只粗瓷酒碗，笑起来眼角带着几分狡黠与狠辣。"
 sect = "heisha"
 master = true
+away = ["ch1_arrived"]
 requires_item = "old_horse_tag"
 gift = "heisha_staff"
 accept_text = "（一把接过旧马牌攥在掌心，把酒碗摔在地上）好小子，够胆也够细心！从今儿起你就是我黑沙帮的兄弟——官府不敢查的账，咱们自己去掀！"
@@ -386,3 +389,493 @@ text = "（凑近半步，低声道）看你是个不怕事的狠角色，白送
 
 [[heisha_broker.ask."凉州"]]
 text = "凉州城的消息可贵着呢。等你闯出点风声、或者成了帮里人再说吧。"
+
+# ==============================================================================
+# 第一章 · 驿馆迷局：凉州城、官驿、书院、西市与城南废盐仓
+# ==============================================================================
+
+[road_scout]
+name = "兵部暗探"
+desc = "一个扮作商旅的精瘦汉子，马鞍底下却暗藏短刀，眼神阴鸷地打量着过路行人。"
+attrs = { str = 21, con = 20, dex = 22, int = 14 }
+hp = 260
+neili = 120
+weapon = "iron_blade"
+skills = { basic_blade = 30, yanling_blade = 20, basic_dodge = 24, basic_parry = 24, basic_force = 24 }
+enabled = { blade = "yanling_blade", parry = "yanling_blade" }
+can_fight = true
+exp = 130
+pot = 55
+money = 45
+respawn = 35
+loot = [{ item = "silver_pouch", chance = 0.45 }, { item = "jinchuang", chance = 0.25 }]
+talk = ["看什么看？官道上少管闲事。"]
+
+[lz_gate_guard]
+name = "凉州城门官差"
+desc = "两名腰佩雁翎刀的城防差役，正挨个核查进城行人的路引。"
+talk = [
+  { need = ["var:heat>=3"], text = "（脸色一沉，横刀上前）你小子面生得紧，风声里传的可是你？在凉州城里给我安分点！" },
+  { need = ["!var:heat>=3"], text = "进城快走，凉州官驿出了人命案，这两日全城戒严。" },
+]
+
+[lz_gate_guard.ask]
+"官驿" = "昨夜凉州推官周文远死在官驿上房里。严副使已经下令封馆，谁也不许靠近。往南进长街再拐西北就是官驿。"
+"周文远" = "就是十天前拟定黑水堡陆氏罪状的那位周推官。好端端的人怎么突然就死了……啧，咱小卒可不敢乱说。"
+
+# 凉州三派师父（转场自风陵镇，避免分身，并教授本派二流武学）
+
+[xiaolie_lz]
+name = "萧烈"
+title = "靖安司镇西指挥使"
+desc = "萧烈一身风霜未洗，坐在偏案后默默擦拭雁翎刀，冷眼看着高案后的副使严恪。"
+sect = "jingan"
+need = ["ch1_arrived"]
+teaches = ["shuangtai_blade", "liulv_force", "yanling_blade", "suowan_hand", "tieyi_force", "basic_blade", "basic_unarmed", "basic_parry", "basic_force", "basic_dodge"]
+skills = { shuangtai_blade = 70, liulv_force = 70, yanling_blade = 50, suowan_hand = 50, tieyi_force = 50, basic_blade = 70, basic_unarmed = 70, basic_parry = 70, basic_force = 70, basic_dodge = 65 }
+talk = [
+  { need = ["!sect:jingan"], text = "（微微颔首）你也到凉州了？周文远死得太巧，严恪急着封馆烧卷，手脚不干净。" },
+  { need = ["sect:jingan", "!ch1_done"], text = "严恪虽占着高案，可镇西分司的弟兄认我的腰牌。凭你靖安司身份，正大光明进官驿查案，本官替你顶着。" },
+  { need = ["sect:jingan", "ch1_done"], text = "墨鸦密令指向太岳秋霜剑会。霜台刀与六律功好生练熟，关内水深，莫丢了性命。" },
+]
+
+[[xiaolie_lz.ask."官驿"]]
+need = ["sect:jingan"]
+text = "官驿门口的校尉是镇西旧部，你直接亮出靖安司身份便可进门查案。严恪要毁证据，动作要快。"
+
+[[xiaolie_lz.ask."官驿"]]
+text = "官驿被严恪封了。你既非靖安司的人，正门怕是进不去，另想法子吧。"
+
+[[xiaolie_lz.ask."真笔迹"]]
+need = ["has:true_draft", "!ch1_draft_shown"]
+sets = ["ch1_draft_shown"]
+changes = { favor_xiao = 1 }
+text = "（接过周文远的真笔迹底稿，目光如炬，良久低声道）……果然是兵部密使胁迫代拟！这份底稿你自己贴身收好，等到了京城御前，这就是捅穿韩牧之的铁证！"
+
+[[xiaolie_lz.ask."密令"]]
+need = ["ch1_done", "sect:jingan"]
+text = "太岳秋霜剑会在即，兵部特使也会露面。本官已替你备好暗探随行名额，等你整备妥当便东赴太岳。"
+
+[[xiaolie_lz.ask."密令"]]
+need = ["sect:jingan", "has:crow_order", "has:wax_seal"]
+sets = ["ch1_done"]
+changes = { favor_xiao = 1 }
+note = "【第一章 · 驿馆迷局 完】"
+text = "（萧烈并排摊开「韩」字兵部蜡丸与墨鸦密令，眼底寒光一闪）……韩牧之的私印、兵部死士墨鸦、再加上直指「太岳秋霜剑会」的续约密函——全连上了！周文远死前留的「符在灯下」，就是让我们顺藤摸瓜。严恪那条走狗翻不起大浪，真正的重头戏在太岳山。本官这就授你本司二流绝学「霜台刀」与「六律功」，下一站，太岳剑会！"
+
+[[xiaolie_lz.ask."密令"]]
+need = ["sect:jingan"]
+text = "查清官驿密室，拿下灭口凶手，拿到实据再来复命。"
+
+[yanke]
+name = "严恪"
+title = "靖安司副使"
+desc = "一个面皮白净、留着三绺短须的中年官吏，穿着崭新的锦绣飞鱼服，手里把玩着一枚玉扳指，眼神阴鸷。"
+need = ["ch1_arrived"]
+once = true
+attrs = { str = 30, con = 28, dex = 30, int = 26 }
+hp = 950
+neili = 450
+weapon = "hantie_blade"
+armor = "chain_armor"
+skills = { basic_blade = 54, shuangtai_blade = 42, basic_dodge = 46, basic_parry = 46, basic_force = 46 }
+enabled = { blade = "shuangtai_blade", parry = "shuangtai_blade" }
+can_fight = true
+flee_at = 0.5
+exp = 900
+pot = 350
+money = 200
+talk = [
+  { need = ["!ch1_yanke_confront"], text = "（冷笑一声）周文远畏罪自尽，案子本副使已经结了。闲杂人等少在凉州生事！" },
+  { need = ["ch1_yanke_confront"], text = "（按住刀柄，面色铁青）放肆！你真敢在靖安司公堂动本副使？！" },
+]
+last_words = "$N捂着渗血的左肩连退数步，又惊又怒：「反了！反了！你一个陆家余孽，敢动兵部韩尚书的人——！」"
+defeat = "$N眼见抵挡不住，甩出两枚烟丸仓皇退入后堂，只留下一声尖厉的嘶吼：「你等着！到了太岳剑会，有你死无葬身之地！」"
+
+[[yanke.weak]]
+need = ["has:true_draft"]
+text = "你冷笑一声，将周文远的《真笔迹底稿》扬在公堂之上。$n瞳孔骤缩，气势顿时矮了三分！"
+apply = [{ effect = "distracted", stacks = 2 }]
+
+[[yanke.ask."周文远"]]
+need = ["ch1_yanke_confront"]
+text = "多说无益！既然你不知死活，就休怪本副使以谋逆罪格杀勿论！（他已拔刀戒备，随时可以「动手」！）"
+
+[[yanke.ask."周文远"]]
+need = ["has:wax_seal"]
+text = "（瞥见你手中的兵部「韩」字蜡丸，脸色微变，随即强作镇定冷哼道）区区一枚来路不明的假印，也敢在公堂上污蔑朝廷重臣？韩尚书为北疆换来五年太平，岂容你一个江湖草莽坏了朝廷体面！识相的立刻把蜡丸交出来，本副使还能饶你不死。"
+
+[[yanke.ask."周文远".replies]]
+label = "朝廷体面？拿忠良的血擦鞋罢了——今天你这官帽，我偏要掀！"
+sets = ["ch1_yanke_confront"]
+changes = { chivalry = 2, heat = 2 }
+text = "（严恪气得浑身发抖，霍然拔出腰间寒铁刀）好大的狗胆！竟然连韩尚书都敢顶撞！来啊，既然你不要命，本副使今日就替兵部清理门户！"
+
+[[yanke.ask."周文远".replies]]
+label = "这笔账先记下，太岳剑会再跟你们一起算。"
+text = "（严恪阴测测一笑，收起杀意）算你识相。滚吧！"
+
+[[yanke.ask."周文远"]]
+text = "周推官勾结黑水堡余党，昨夜在官驿悬梁畏罪自尽，铁案如山，再敢多嘴便以同党论处！"
+
+[suchenzhou_lz]
+name = "苏沉舟"
+title = "太岳剑宗执剑长老"
+desc = "苏沉舟负手立在别院松下，神色凝重，眼底满是山雨欲来的忧虑。"
+sect = "taiyue"
+need = ["ch1_arrived"]
+teaches = ["tingxue_sword", "chengming_force", "songfeng_sword", "yangqi_force", "basic_sword", "basic_parry", "basic_dodge", "basic_force"]
+skills = { tingxue_sword = 70, chengming_force = 70, songfeng_sword = 50, yangqi_force = 50, basic_sword = 70, basic_parry = 70, basic_dodge = 65, basic_force = 70 }
+talk = [
+  { need = ["!sect:taiyue"], text = "少侠在凉州查案务必小心，官驿内外眼线极多。" },
+  { need = ["sect:taiyue", "!ch1_done"], text = "官驿被严恪封了，硬闯非正道所为。东北边的文渊书院老山长许砚之与周文远是莫逆之交，你以我太岳弟子名分前去拜访，必有门路。" },
+  { need = ["sect:taiyue", "ch1_done"], text = "听雪剑与澄明心法勤加参悟。回太岳山后，无论查出什么真相，莫忘剑心澄明。" },
+]
+
+[[suchenzhou_lz.ask."官驿"]]
+need = ["sect:taiyue"]
+text = "去凉州长街东北方的文渊书院拜见许砚之老山长。凭太岳剑宗名帖与书院作保，官驿守卫绝不敢挡你。"
+
+[[suchenzhou_lz.ask."密令"]]
+need = ["ch1_done", "sect:taiyue"]
+text = "秋霜剑会就在下月。老夫会先回山探听虚实，你练好听雪剑与澄明心法，随后上太岳山会合。"
+
+[[suchenzhou_lz.ask."密令"]]
+need = ["sect:taiyue", "has:crow_order", "has:wax_seal"]
+sets = ["ch1_done"]
+changes = { favor_su = 1 }
+note = "【第一章 · 驿馆迷局 完】"
+text = "（苏沉舟盯着墨鸦密令上「东赴太岳秋霜剑会，护送续约密函」十二个字，脸色瞬间褪尽血色，握剑的手微微发颤）……竟是真的冲着我太岳秋霜剑会而来！兵部尚书韩牧之的私印、灭口死士、再加上霜降前掌门师兄秘密北上……（他闭眼长叹，再睁眼时目光已如寒铁般坚定）若真是师门出了大逆不道之举，苏某纵死也要替天下剑客讨个说法！二流剑法「听雪剑」与「澄明心法」老夫已倾囊相授，下一站，太岳剑会！"
+
+[[suchenzhou_lz.ask."密令"]]
+need = ["sect:taiyue"]
+text = "先查清官驿密室与灭口凶手，拿到铁证再来与老夫商议。"
+
+[taiyue_guard]
+name = "太岳剑侍"
+desc = "两名白衣青带的太岳剑宗门人，持剑守在别院廊下。"
+sect = "taiyue"
+need = ["ch1_arrived"]
+talk = ["听说下个月本宗就要办五年一度的「秋霜剑会」了，连朝廷都要派特使来赠匾呢！"]
+
+[huajiuniang_lz]
+name = "花九娘"
+title = "黑沙帮帮主"
+desc = "花九娘褪了赤狐大氅，换了一身利落的皂色劲装，翘着腿坐在茶栈后堂嗑瓜子。"
+sect = "heisha"
+need = ["ch1_arrived"]
+teaches = ["chensha_palm", "taying_step", "pingsha_palm", "juanfeng_staff", "xifeng_force", "shaxing_step", "basic_unarmed", "basic_staff", "basic_dodge", "basic_parry", "basic_force"]
+skills = { chensha_palm = 70, taying_step = 70, pingsha_palm = 50, juanfeng_staff = 50, xifeng_force = 50, shaxing_step = 50, basic_unarmed = 70, basic_staff = 70, basic_dodge = 70, basic_parry = 65, basic_force = 70 }
+talk = [
+  { need = ["!sect:heisha"], text = "哟，别派的小兄弟也摸到西市来了？喝茶可以，偷听机密可要留手指头。" },
+  { need = ["sect:heisha", "!ch1_done"], text = "蠢货才从官驿正门往里撞！找老娘拿了《官驿暗渠图》，从官驿后巷排水铁栅钻进去，神不知鬼不觉。" },
+  { need = ["sect:heisha", "ch1_done"], text = "沉沙掌与踏影行练熟了，下回混进太岳山藏剑阁，顺手把那帮老道士的剑谱也抄几页回来！" },
+]
+
+[[huajiuniang_lz.ask."拳掌"]]
+need = ["sect:heisha", "item:heisha_gloves"]
+text = "平沙掌打底、沉沙掌压阵，护手戴稳了，别让人小瞧了黑沙帮的掌法。"
+
+[[huajiuniang_lz.ask."拳掌"]]
+need = ["sect:heisha"]
+gives = ["heisha_gloves"]
+text = "（笑着扔过来一副暗铁护手）风陵镇忘了找老娘要？拿去戴上！黑沙帮的「沉沙掌」配上这副铁护手，一掌下去能把锁子甲震裂。"
+
+[[huajiuniang_lz.ask."暗渠图"]]
+need = ["sect:heisha", "item:canal_map"]
+text = "暗渠图已经给你了。官驿门前西边那条后巷里，青苔底下藏着铁栅暗扣，撬开就能直通官驿大堂。"
+
+[[huajiuniang_lz.ask."暗渠图"]]
+need = ["sect:heisha"]
+gives = ["canal_map"]
+text = "（从茶罐底下抽出一张油纸图拍在桌上）诺，凉州官驿的地下暗渠图，帮里弟兄上个月才摸清的。从官驿西边后巷的排水铁栅钻进去，不用惊动门口那帮蠢狗。"
+
+[[huajiuniang_lz.ask."密令"]]
+need = ["ch1_done", "sect:heisha"]
+text = "太岳秋霜剑会热闹得很，老娘已经打点好运酒的车队，等你整备好了就混上太岳山！"
+
+[[huajiuniang_lz.ask."密令"]]
+need = ["sect:heisha", "has:crow_order", "has:wax_seal"]
+sets = ["ch1_done"]
+changes = { favor_hua = 1 }
+note = "【第一章 · 驿馆迷局 完】"
+text = "（花九娘把兵部「韩」字蜡丸往空中一抛再接住，笑得眉眼森冷）好家伙，兵部尚书韩牧之、灭口死士墨鸦，全凑到太岳山的「秋霜剑会」去了！我大哥那条命，果然就断在这帮冠冕堂皇的大人物手里！（她抬手拍拍你的肩）干得漂亮！黑沙帮压箱底的二流绝学「沉沙掌」和「踏影行」，老娘这就敞开了教你。练好了，咱们一起去掀太岳剑会！"
+
+[[huajiuniang_lz.ask."密令"]]
+need = ["sect:heisha"]
+text = "官驿的底还没摸干净呢，拿到真家伙再来跟老娘喝庆功酒。"
+
+[heisha_scout]
+name = "黑沙暗桩"
+desc = "一个扮作茶房伙计的精干汉子，袖口挽得极紧。"
+need = ["ch1_arrived"]
+talk = [
+  "西市鬼市暗巷里有个胡三爷，手头路子野得很，知道不少官府里的脏事。",
+  { need = ["sect:heisha"], text = "帮主在里头等你呢，进官驿的暗渠图她早备好了。" },
+]
+
+# 凉州官驿、书院、西市、东市关键 NPC
+
+[xuyanzhi]
+name = "许砚之"
+title = "文渊书院山长"
+desc = "一位满头银发、气度儒雅的老者，正对着一盘残棋黯然神伤。"
+talk = [
+  "周文远生前最爱说「宁折不弯」，怎么可能畏罪自尽……",
+  { need = ["ch1_orphan_saved"], text = "婉儿那孩子已经平安送出城去了。少侠大义，老朽代周兄谢过！" },
+]
+
+[[xuyanzhi.ask."官驿"]]
+need = ["item:academy_letter"]
+text = "书院荐信老朽已经写给你了，拿到官驿正门给守门校尉看便是。"
+
+[[xuyanzhi.ask."官驿"]]
+need = ["sect:taiyue"]
+gives = ["academy_letter"]
+text = "（听闻你是太岳剑宗苏沉舟长老门下，眼中一亮，提笔写下一封朱印拜帖）太岳剑宗向来主持公道！周兄绝不可能自尽，这封《书院荐信》你拿去——严恪虽霸道，却不敢当众驳我文渊书院与太岳剑宗的面子，凭此信足可进官驿吊唁查验！"
+
+[[xuyanzhi.ask."官驿"]]
+need = ["var:chivalry>=2"]
+gives = ["academy_letter"]
+text = "（上下打量你片刻，缓缓点头）老朽听闻你在风陵镇的行事，是个有血性的义士。这封《书院荐信》交给你，替周兄去官驿查个水落石出！"
+
+[[xuyanzhi.ask."官驿"]]
+text = "（摇头叹息）官驿如今杀机四伏，阁下若非太岳剑宗名门弟子或素有侠义之名，老朽实在不便冒然举荐。"
+
+[[xuyanzhi.ask."周婉儿"]]
+need = ["ch1_orphan_saved"]
+text = "婉儿已安然脱险，多亏了你。"
+
+[[xuyanzhi.ask."周婉儿"]]
+sets = ["ch1_orphan_heard"]
+text = "（压低声音，神色焦急）周兄唯一的女儿婉儿，昨夜逃出来后躲进了西市鬼市暗巷北头的荒院里。听说严恪派了鹰犬正在四处搜她，少侠若有余力，求你赶去救她一命！"
+
+[post_officer]
+name = "守门校尉"
+desc = "一名披甲持刀的官驿守卫，脸色阴沉地盯着门前。"
+talk = [
+  { need = ["!ch1_post_front"], text = "严副使有令，官驿封馆期间，闲人一律不许入内！" },
+  { need = ["ch1_post_front"], text = "里头冷清得很，请自便吧。" },
+]
+
+[[post_officer.ask."查案"]]
+need = ["ch1_post_front"]
+text = "门已经为你开了，请进吧。"
+
+[[post_officer.ask."查案"]]
+need = ["sect:jingan"]
+sets = ["ch1_post_front", "ch1_post_open"]
+text = "（看清你的靖安司腰牌，神色一松，侧身让开半步）原来是萧指挥使麾下的弟兄！严副使虽下了封条，萧大人交代过不能拦自己人——里头请，上房密室和东侧卷宗房都还没动过。"
+
+[[post_officer.ask."查案"]]
+need = ["has:academy_letter"]
+takes = ["academy_letter"]
+sets = ["ch1_post_front", "ch1_post_open"]
+text = "（接过文渊书院老山长的朱印荐信，不敢怠慢，抱拳让开了路）既是许老山长作保来吊唁周推官，末将不敢阻拦。请进吧，只莫要惊动了严副使。"
+
+[[post_officer.ask."查案"]]
+text = "（冷冷一挥手）没有靖安司腰牌，也没有本地名宿作保，谁也别想迈进官驿半步！"
+
+[post_clerk]
+name = "官驿驿丞"
+desc = "一个吓得面如土色的中年驿丞，缩在柜台后头不住擦冷汗。"
+talk = ["造孽啊……周推官明明睡前还叫人添过灯油，怎么天一亮就没气了……"]
+
+[post_clerk.ask]
+"密室" = "昨夜二更过后，我听见上房屋顶瓦片轻轻响了一声，还当是野猫。早上推门时，门闩从里头插得死死的，窗户也没破……严副使一到就说是自尽，不许我们多问。"
+"马牌" = "东边卷宗房架子上摆着官驿的马牌底簿。昨夜三更确实有两匹不挂官号的快马持兵部腰牌出过驿站，严副使刚才正准备叫人把底簿全烧了呢！"
+
+[husan]
+name = "胡三爷"
+title = "鬼市小贩"
+desc = "一个披着破羊皮袄的独眼矮汉，缩在暗巷墙角，身前一块油布摊着几件见不得光的好东西。"
+sells = ["yufeng_manual", "iron_knuckles", "cold_powder"]
+talk = [
+  "好东西不问来路，买完快走。",
+  { need = ["var:heat>=2"], text = "（独眼里闪过一丝精光）嘿，官府风声都在传你呢？敢跟公门叫板的主儿，三爷最乐意做你的生意。" },
+]
+
+[[husan.ask."荒院"]]
+need = ["ch1_orphan_saved"]
+text = "北头那院子已经空了，严恪那几个蠢差役栽在你手里啦？痛快！"
+
+[[husan.ask."荒院"]]
+sets = ["ch1_orphan_heard"]
+text = "（压低嗓门）北头荒院里藏着周推官家的千金，刚才我看见严恪手下两个恶差提着铁链摸进去了。你要管这闲事，动作可得快些！"
+
+[[husan.ask."墨鸦"]]
+need = ["ch1_moya_weak"]
+text = "记住了：墨鸦出招专靠袖底藏针，起手先压他右腕，他那三招毒刺就废了一半。"
+
+[[husan.ask."墨鸦"]]
+need = ["sect:heisha"]
+sets = ["ch1_moya_weak"]
+text = "（见你是黑沙帮自己人，压低声音道）兵部养的那只「墨鸦」我打过交道——那厮右腕有旧伤，使「墨羽刺」前肩头必先微沉半寸。你只要紧盯他右腕发力，保准破了他的快招！"
+
+[[husan.ask."墨鸦"]]
+need = ["var:heat>=2"]
+sets = ["ch1_moya_weak"]
+text = "（冲你竖了个大拇指）风声这么紧还敢在凉州硬查兵部，三爷敬你一条汉子！白送你一条保命消息：那死士「墨鸦」右腕受过箭伤，发暗针前肩头会沉半寸，盯死他右腕就能破他的招！"
+
+[[husan.ask."墨鸦"]]
+text = "兵部死士的底细可值钱得很——除非你是黑沙帮自己人，或者在凉州闯出点风声，否则三爷不敢乱卖。"
+
+[yan_thug_a]
+name = "严府鹰犬"
+desc = "一个凶神恶煞的便衣公差，手里提着一根铁链，袖口藏着短刀。"
+once = true
+attrs = { str = 22, con = 22, dex = 22, int = 12 }
+hp = 300
+neili = 120
+weapon = "iron_blade"
+skills = { basic_blade = 34, yanling_blade = 24, basic_dodge = 26, basic_parry = 26, basic_force = 24 }
+enabled = { blade = "yanling_blade", parry = "yanling_blade" }
+can_fight = true
+aggressive = true
+greet = "$N恶狠狠地拦在门前：「哪里来的野狗，敢坏严副使的好事！」"
+exp = 160
+pot = 70
+money = 50
+
+[yan_thug_b]
+name = "鹰犬头目"
+desc = "严恪手下的心腹差役头目，面带刀疤，一身狠辣气息。"
+once = true
+attrs = { str = 25, con = 24, dex = 24, int = 14 }
+hp = 420
+neili = 180
+weapon = "iron_blade"
+armor = "hide_armor"
+skills = { basic_blade = 40, shuangtai_blade = 26, basic_dodge = 32, basic_parry = 32, basic_force = 30 }
+enabled = { blade = "shuangtai_blade", parry = "shuangtai_blade" }
+can_fight = true
+aggressive = true
+greet = "$N冷笑着拔刀上步：「抓了这丫头回去领赏，顺带把你一块做了！」"
+last_words = "$N倒在地上，咬牙切齿道：「严副使……不会放过你的……」"
+exp = 260
+pot = 110
+money = 85
+
+[zhou_waner]
+name = "周婉儿"
+title = "周推官之女"
+desc = "一个十七八岁的素衣姑娘，瑟缩在屋角，怀里死死抱着一只油布包，眼睛红肿却强忍着没哭。"
+away = ["ch1_orphan_saved"]
+talk = [
+  { need = ["!kill:yan_thug_b"], text = "（惊恐地往墙角缩去）别过来……" },
+  { need = ["kill:yan_thug_b"], text = "（松了口气，眼泪一下子涌了出来）多谢恩公救命之恩！" },
+]
+
+[[zhou_waner.ask."底稿"]]
+need = ["kill:yan_thug_b"]
+sets = ["ch1_orphan_saved"]
+gives = ["true_draft"]
+changes = { chivalry = 2 }
+text = "（周婉儿郑重取出怀里的油布包，双手递给你，朝你盈盈拜下）这是爹爹遇害前夜悄悄塞给我的《真笔迹底稿》！爹爹说，陆守备是顶天立地的忠臣，那份「通敌罪状」是京城兵部派人拿全家性命逼他写的。爹爹不敢害人，临死前把真底稿按了血印藏下来……恩公，求你替陆将军、也替我爹讨回公道！（她说完便按文渊书院老山长的安排，悄然离开荒院避祸去了。）"
+
+[[zhou_waner.ask."底稿"]]
+text = "外头还有恶差堵着门，请恩公先击退他们！"
+
+[lz_smith]
+name = "铁坊掌柜"
+desc = "一个满臂肌肉的铁匠大汉，擦着刚出炉的寒铁长刀与精钢护手。"
+sells = ["hantie_blade", "qingshuang_sword", "bintie_staff", "steel_gloves", "chain_armor"]
+talk = ["祁连寒铁打的家伙，不管使刀、使剑、使棍还是使拳掌，我这儿都备齐了！"]
+
+[lz_doctor]
+name = "医馆掌柜"
+desc = "一位温和的中年大夫，正细心碾着药材。"
+sells = ["jinchuang", "huiqi", "cold_powder", "zijin_dan"]
+talk = ["紫金丹是本馆招牌，危急时气血内力一起补，走江湖的客官都常备几瓶。"]
+
+[lz_barkeep]
+name = "酒肆掌柜"
+desc = "一个圆脸红鼻头的掌柜，手里提着一大坛凉州烧刀子。"
+sells = ["lz_liquor", "dry_ration"]
+talk = ["来碗凉州烧刀子！角落里那位魏老卒天天喝这个，脾气倔得像头牛。"]
+
+[weidadao]
+name = "魏大刀"
+title = "断臂老卒"
+desc = "一个左袖空荡荡的五十岁老汉，满脸风霜，独自靠窗喝着闷酒，腰里还别着半截残刀。"
+teaches = ["basic_blade", "basic_unarmed", "basic_staff", "basic_parry", "basic_force", "basic_dodge", "shubian_blade"]
+skills = { basic_blade = 55, basic_unarmed = 55, basic_staff = 55, basic_parry = 55, basic_force = 55, basic_dodge = 55, shubian_blade = 50 }
+price = 2
+talk = [
+  "（闷了一口烧刀子）黑水堡那三千弟兄，老子当年还跟他们一块扛过木头修城墙……谁他娘的说陆铮通敌，老子劈了他！",
+  "想学点实打实的基本功夫？给两两酒钱，老汉把军中底子教给你。",
+]
+
+[[weidadao.ask."烧刀子"]]
+need = ["ch1_wei_drink"]
+text = "（哈哈大笑）好小子，这碗酒老汉记着！想练基本功或者戍边刀，随时找老汉。"
+
+[[weidadao.ask."烧刀子"]]
+need = ["has:lz_liquor"]
+takes = ["lz_liquor"]
+sets = ["ch1_wei_drink"]
+changes = { chivalry = 1 }
+text = "（接过凉州烧刀子仰脖灌了一大口，抹着嘴角长叹）痛快！小兄弟，我看你眼神里有股陆家人的硬气——悄悄告诉你，城南那座废盐仓早年荒着，这十来天夜里却总有黑衣人牵着无号快马进出。你若要去，记得多带些紫金丹！"
+
+[[weidadao.ask."烧刀子"]]
+text = "（晃了晃空碗）酒肆掌柜那儿就有凉州烧刀子，请老汉喝一碗，老汉陪你聊聊凉州的怪事。"
+
+# 城南废盐仓敌人与第一章 Boss「墨鸦」
+
+[salt_guard]
+name = "盐仓暗桩"
+desc = "一个身着灰黑短打的冷漠汉子，腰间挂着钢刀，在发黑的盐袋间警惕地巡视。"
+attrs = { str = 24, con = 24, dex = 24, int = 14 }
+hp = 420
+neili = 180
+weapon = "iron_blade"
+skills = { basic_blade = 42, yanling_blade = 30, basic_dodge = 34, basic_parry = 34, basic_force = 32 }
+enabled = { blade = "yanling_blade", parry = "yanling_blade" }
+can_fight = true
+aggressive = true
+greet = "$N从盐堆后头闪身而出，冷喝道：「什么人敢闯兵部重地？拿命来！」"
+exp = 210
+pot = 85
+money = 65
+respawn = 40
+loot = [{ item = "silver_pouch", chance = 0.4 }, { item = "jinchuang", chance = 0.25 }]
+
+[moya]
+name = "墨鸦"
+title = "兵部死士"
+desc = "一个披着鸦黑大氅的瘦削男子，脸色惨白，双手戴着一副铸着鸦羽的乌黑玄铁护手，指缝间隐隐寒光闪烁。"
+need = ["ch1_vault_clue"]
+once = true
+attrs = { str = 32, con = 30, dex = 34, int = 24 }
+hp = 1250
+neili = 600
+weapon = "crow_gloves"
+armor = "chain_armor"
+skills = { basic_unarmed = 58, moyu_hand = 48, basic_dodge = 52, basic_parry = 50, basic_force = 50 }
+enabled = { unarmed = "moyu_hand", parry = "moyu_hand" }
+can_fight = true
+aggressive = true
+greet = "$N缓缓转过身，黑氅无风自动，沙哑笑道：「能从官驿密室一路摸到这儿，倒比周文远那老书生难缠些。可惜，知道了韩尚书的名字，今晚就别想活着出凉州了！」"
+last_words = "$N单膝跪倒在盐霜里，咳出一口黑血，惨笑道：「杀了我又怎样……太岳秋霜剑会……续约密函早已在路上了……你斗不过朝廷的……」"
+exp = 1600
+pot = 600
+money = 350
+loot = [
+  { item = "crow_gloves", chance = 1.0 },
+  { item = "crow_order", chance = 1.0 },
+]
+
+[[moya.weak]]
+need = ["ch1_clue_window"]
+text = "你早已从官驿窗棂上的丝痕与黑羽看破了他的手法，一上来便封死了他袖底飞针的角度！$n眼神一寒，攻势顿时滞了一分。"
+apply = [{ effect = "flaw", stacks = 2 }]
+
+[[moya.weak]]
+need = ["ch1_orphan_saved"]
+text = "你冷声喝道：「周推官的真笔迹底稿已经送到安全处了，你灭口灭了个空！」$n脸色骤变，心神顿时乱了半分。"
+apply = [{ effect = "distracted", stacks = 2 }]
+
+[[moya.weak]]
+need = ["ch1_moya_weak"]
+text = "你记起胡三爷透出的隐秘，紧盯$n右腕旧伤抢先压制，逼得他发不出十成快招！"
+apply = [{ effect = "flaw", stacks = 1 }]

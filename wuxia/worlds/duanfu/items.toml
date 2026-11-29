@@ -204,3 +204,122 @@ name = "北狄商队腰牌"
 kind = "misc"
 desc = "汉人通译陈平临走前留给你的骨质腰牌，刻着塞外互市商队的暗记。他说日后到了运河鬼市，亮出此牌或许能救命。"
 unique = true
+
+# 第一章：凉州城与官驿迷局
+
+# 装备梯度（四种兵器含护手 + 护甲）
+
+[hantie_blade]
+name = "寒铁刀"
+kind = "weapon"
+desc = "凉州百炼铁坊用祁连寒铁打的长刀，刃口泛青，沉重锋利。"
+skill_type = "blade"
+damage = 19
+value = 320
+
+[qingshuang_sword]
+name = "青霜剑"
+kind = "weapon"
+desc = "百炼青钢铸就的长剑，挥动时隐有霜色寒光。"
+skill_type = "sword"
+damage = 19
+value = 320
+
+[bintie_staff]
+name = "镔铁棍"
+kind = "weapon"
+desc = "一根沉甸甸的乌黑镔铁长棍，打在甲胄上也能震伤筋骨。"
+skill_type = "staff"
+damage = 19
+value = 300
+
+[steel_gloves]
+name = "精钢护手"
+kind = "weapon"
+desc = "百炼铁坊为掌法高手定制的护手，指背嵌着细密精钢鳞片，轻巧又狠辣。"
+skill_type = "unarmed"
+damage = 19
+value = 320
+
+[crow_gloves]
+name = "玄铁鸦羽护手"
+kind = "weapon"
+desc = "兵部暗卫「墨鸦」贴身戴的乌黑玄铁护手，腕口铸着一对收拢的鸦羽，冰冷沉手。"
+skill_type = "unarmed"
+damage = 22
+unique = true
+
+[chain_armor]
+name = "锁子软甲"
+kind = "armor"
+desc = "上千枚细密铁环扣成的内衬软甲，穿在衣里毫不显眼，却极耐刀剑劈砍。"
+defense = 13
+value = 380
+
+# 丹药
+
+[zijin_dan]
+name = "紫金丹"
+kind = "drug"
+desc = "凉州回春医馆秘制的上品丹药，气血内力一并大补。"
+hp = 160
+neili = 110
+value = 95
+
+[lz_liquor]
+name = "凉州烧刀子"
+kind = "drug"
+desc = "凉州酒肆烈得烧喉咙的好酒，一口下去豪气顿生。"
+hp = 70
+neili = 40
+value = 14
+
+# 秘籍
+
+[hengjiang_manual]
+name = "横江棍谱"
+kind = "book"
+desc = "藏在城南废盐仓暗箱里的一本旧棍谱，纸页沾着盐霜，招式却大开大合，力沉千钧。"
+skill = "hengjiang_staff"
+cap = 65
+unique = true
+
+[yufeng_manual]
+name = "御风步图"
+kind = "book"
+desc = "一卷发黄的绢帛步法图，画着迎风腾跃的身形，落款早已模糊。"
+skill = "yufeng_step"
+cap = 65
+value = 360
+
+# 第一章剧情证物
+
+[academy_letter]
+name = "书院荐信"
+kind = "misc"
+desc = "文渊书院老山长许砚之亲笔写就的拜帖，盖着书院朱印。凭此信与太岳剑宗名分，官驿守卫不敢阻拦。"
+unique = true
+
+[canal_map]
+name = "官驿暗渠图"
+kind = "misc"
+desc = "黑沙帮摸清的凉州官驿地下排水图，红笔标着后巷排水铁栅的机关位置。"
+unique = true
+
+[wax_seal]
+name = "兵部私印蜡丸"
+kind = "misc"
+desc = "藏在周文远房中青铜烛台暗格里的半枚蜡丸，里面封着半方兵部私印，刻着一个端正的「韩」字，并附着一页《霜降密信》抄录。"
+unique = true
+
+[true_draft]
+name = "真笔迹底稿"
+kind = "misc"
+desc = "周文远冒死藏给女儿周婉儿的真正奏稿底本，上面清楚写着「陆铮无通敌实据，罪状乃兵部密使胁迫代拟」，落款按着鲜红指印。"
+unique = true
+
+[crow_order]
+name = "墨鸦密令"
+kind = "misc"
+desc = "从死士「墨鸦」身上搜出的玄纸密令：「凉州周文远既除，即刻东赴太岳秋霜剑会，护送续约密函，不得有误。」落款处压着兵部暗记。"
+unique = true

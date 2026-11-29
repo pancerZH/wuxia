@@ -15,7 +15,7 @@ start_money = 40
 start_pot = 180
 start_items = ["dry_ration", "dry_ration", "jinchuang"]
 
-area_respawn = { "黑水堡" = "fl_inn", "塞外官道" = "fl_inn", "风陵镇" = "fl_inn" }
+area_respawn = { "黑水堡" = "fl_inn", "塞外官道" = "fl_inn", "风陵镇" = "fl_inn", "凉州" = "lz_pharmacy", "凉州城外" = "lz_pharmacy" }
 
 grades = [
   { name = "入门" },
@@ -94,7 +94,59 @@ steps = [
   { text = "单凭一人之力查不清黑水堡这桩血案。去风陵南市走访靖安司（官）、太岳剑宗（正）或黑沙帮（黑），打听他们的入门规矩。", done = ["p0_met_master"] },
   { text = "按规矩拿到投名状并拜入其中一家，随后把从黑水堡带出的左半块玄铁虎符拿给师父看看。", done = ["p0_done"] },
 ]
-end = "霜降之夜的迷雾刚掀开一角，线索直指凉州城。往后的路还长。（序章完，第一章敬请期待）"
+end = "霜降之夜的迷雾刚掀开一角，线索直指凉州城。往东南走官道，南下凉州。"
+
+[[quests]]
+id = "ch1_liangzhou"
+title = "南下凉州"
+exp = 400
+pot = 180
+money = 80
+start = ["p0_done"]
+steps = [
+  { text = "风陵南市东南的官道已经通了。南下前往凉州城，查一查起草陆家罪状的推官周文远。", done = ["event:ch1_arrived"] },
+]
+
+[[quests]]
+id = "ch1_mystery"
+title = "驿馆迷局"
+exp = 1800
+pot = 700
+money = 350
+start = ["event:ch1_arrived"]
+steps = [
+  { text = "周文远昨夜暴毙在戒备森严的凉州官驿密室，副使严恪已下令封馆。按你所在门派的路数想办法进官驿查验（靖安司可走正门，太岳剑宗可去文渊书院求荐，黑沙帮可去黑沙茶栈拿暗渠图）。", done = ["ch1_post_open"] },
+  { text = "进入官驿上房密室，细查周推官遗体、青铜烛台与雕花木窗，戳穿「畏罪自尽」的谎言。", done = ["ch1_clue_body", "ch1_clue_lamp"] },
+  { text = "密室里的血字与兵部蜡丸指向灭口死士「墨鸦」。去卷宗房查马牌底簿，摸清凶手藏身之处。", done = ["ch1_vault_clue"] },
+  { text = "出凉州南门，杀进城南废盐仓地库，拿下灭口死士「墨鸦」！", done = ["kill:moya"] },
+  { text = "带着墨鸦密令与兵部蜡丸，回本派在凉州的落脚处见师父复命（也可先去凉州靖安司当面质问严恪）。", done = ["ch1_done"] },
+]
+end = "兵部私印、伪造罪状、黑羽死士——所有的线头都指向即将开幕的「太岳秋霜剑会」。（第一章完，第二章敬请期待）"
+
+[[quests]]
+id = "ch1_orphan"
+title = "推官遗孤"
+exp = 1000
+pot = 400
+money = 180
+start = ["ch1_orphan_heard"]
+steps = [
+  { text = "周文远的女儿周婉儿躲在西市荒院里，严恪的人正四处搜捕她。赶去救下她。", done = ["kill:yan_thug_b"] },
+  { text = "安抚周婉儿，问问她父亲临死前有没有留下什么东西。", done = ["ch1_orphan_saved"] },
+]
+end = "周婉儿把父亲藏下的《真笔迹底稿》托付给了你，已由可信之人护送出城。"
+
+[[quests]]
+id = "ch1_yanke"
+title = "当堂质问"
+exp = 900
+pot = 350
+money = 150
+start = ["ch1_yanke_confront"]
+steps = [
+  { text = "严恪拿朝廷体面与韩尚书压你闭嘴。既然撕破了脸，便教训教训这个兵部鹰犬！", done = ["kill:yanke"] },
+]
+end = "严恪狼狈退走，凉州官场一时震动，你的风声也传进了京城。"
 
 [[quests]]
 id = "p0_interp"
@@ -143,3 +195,18 @@ need = ["p0_mud_clue"]
 gives = ["yinbing_manual"]
 pot = 200
 text = "你在冰冷的烽燧台旁盘膝调息，北风如刀割面，胸中却翻涌着难以平息的郁火。一冷一热在丹田相激，忽然想起石碑后夹缝里藏着的一卷油纸——伸手摸去，竟是陆铮生前留下的《饮冰诀》手抄本：「朝受命而夕饮冰，心愈热，气愈冷。」"
+
+# 第一章事件
+
+[events.ch1_arrived]
+room = "lz_north_gate"
+title = ""
+sets = ["ch1_arrived"]
+text = "凉州高大的青砖城墙横亘眼前，城门口却气氛肃杀，穿飞鱼服的公差来回盘查。茶摊边有人压低声音议论：「听说了吗？起草陆家罪状的周推官，昨夜死在官驿密室里了，死前还在桌上用血写了四个字——『符在灯下』！」"
+
+[events.ch1_canal_sneak]
+room = "lz_post_hall"
+title = ""
+need = ["ch1_canal_open", "!ch1_post_front"]
+sets = ["ch1_post_open"]
+text = "你从后院暗渠无声翻进官驿天井，避开了正门守卫的耳目，悄然摸到了官驿大堂一侧。"
