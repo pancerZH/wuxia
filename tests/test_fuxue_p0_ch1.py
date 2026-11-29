@@ -1,7 +1,9 @@
 """Prologue 「初踏风尘」 and Chapter 1 「立身之功」 of the third world pack 《千山覆雪》 (wuxia/worlds/fuxue)."""
 
 import random
+import tempfile
 import unittest
+from pathlib import Path
 
 from wuxia.engine import Game, load_world, new_player
 from wuxia.engine.skills import refresh
@@ -67,6 +69,66 @@ class FuxuePrologueTest(unittest.TestCase):
         g.set_flag("p0_done")
         self.assertNotIn("yan_qinghe", [m.npc.id for m in g.mobs_here()])
 
+    def test_town_first_and_early_apprenticeship_still_require_both_encounters(self):
+        g = fuxue_game(skills={"basic_unarmed": 35, "basic_dodge": 35, "basic_parry": 35})
+        for cmd in ["东", "东", "北", "问 迎风掌柜 门派"]:
+            g.do(cmd)
+        self.assertEqual(g.progress["p0_arrival"], 0)
+        self.assertNotIn("p0_sect", g.progress)
+        self.assertEqual(g.player.exp, 0)
+        for cmd in ["南", "东", "北", "问 林鹤年 拜师", "北", "杀 竹林窃贼"]:
+            g.do(cmd)
+        fight_out(g)
+        for cmd in ["南", "拜师 林鹤年", "南", "西", "西", "西", "北", "北", "调查 负伤信使"]:
+            g.do(cmd)
+        fight_out(g)
+        self.assertEqual(g.player.sect, "qixia")
+        # The player walks past Yan and tries to hand over the page first.
+        for cmd in ["南", "南", "东", "东", "东", "北", "问 林鹤年 残页"]:
+            g.do(cmd)
+        self.assertIn("chiyuan_page", g.player.inventory)
+        self.assertNotIn("p0_done", g.player.flags)
+        for cmd in ["南", "西", "西", "西", "北", "北", "问 晏清河 谢恩", "南", "南"]:
+            g.do(cmd)
+        self.assertEqual(g.progress["p0_arrival"], 0)
+        g.do("问 老茶博士 茶钱")
+        self.assertIsNone(g.find_mob("泼皮张五"))
+        g.do("问 孟疏桐 解围")
+        self.assertIn("p0_helped_meng", g.player.flags)
+        for cmd in ["东", "东", "北", "南", "东", "北", "问 林鹤年 残页", "南", "东南"]:
+            g.do(cmd)
+        self.assertEqual(g.progress["p0_arrival"], 3)
+        self.assertIn("ch1_winter", g.player.flags)
+
+    def test_cangming_can_hear_the_runaway_and_return_with_or_without_him(self):
+        for reply, flag, verdict in [(1, "cm_spared_runaway", "船为止"), (2, "cm_runaway_returned", "守一个月水门")]:
+            with self.subTest(reply=reply):
+                g = fuxue_game(room="cm_hall")
+                for cmd in ["问 花见愁 拜师", "北", "西", "问 叛教逃奴 玄铁令", f"答 {reply}"]:
+                    g.do(cmd)
+                self.assertIn(flag, g.player.flags)
+                self.assertNotIn("kill:cm_traitor", g.player.flags)
+                self.assertIsNone(g.find_mob("叛教逃奴"))
+                for cmd in ["东", "南", "拜师 花见愁"]:
+                    g.do(cmd)
+                self.assertEqual(g.player.sect, "cangming")
+                self.assertIn(verdict, texts(g.do("问 花见愁 逃奴")))
+
+    def test_missing_unique_items_from_older_saves_can_be_recovered_once(self):
+        cases = [
+            ("qx_bamboo", "qx_raider", "栖霞青玉剑穗", "qx_sword_tassel"),
+            ("zh_dock", "zh_pirate", "镇河水运筹牌", "zh_tally"),
+            ("cm_den", "cm_traitor", "沧溟玄铁令", "cm_iron_token"),
+            ("ch1_main_hall", "chen_fu", "椅边密信", "gorge_secret_letter"),
+        ]
+        for room, foe, prop, item in cases:
+            with self.subTest(room=room):
+                g = fuxue_game(room=room, flags=[f"kill:{foe}"])
+                g.do(f"调查 {prop}")
+                self.assertEqual(g.player.inventory[item], 1)
+                self.assertIsNone(g.find_prop(prop))
+                self.assertIsNone(g.find_mob(foe))
+
     def test_mouse_immortal_expose_and_ration_trade(self):
         # High int exposes Mouse Immortal for free
         clever = fuxue_game(room="qs_square", attrs={"str": 15, "con": 15, "dex": 15, "int": 18})
@@ -122,8 +184,8 @@ class FuxueThreeSectsAndGatesTest(unittest.TestCase):
         g.player.room = trial_room
         g.do(f"杀 {trial_mob}")
         fight_out(g)
-        g.do(f"get {token}")
         self.assertIn(token, g.player.inventory)
+        self.assertNotIn(token, g.ground_here())
 
         g.player.room = hall
         out = texts(g.do(f"拜师 {master_name}"))
@@ -334,7 +396,9 @@ class FuxueChapter1Test(unittest.TestCase):
         g.do("动手")
         out = fight_out(g)
         self.assertIn("kill:chen_fu", g.player.flags)
-        for iid in ("gorge_secret_letter", "bilin_manual", "gorge_armor"):
+        self.assertEqual(g.player.inventory["gorge_secret_letter"], 1)
+        self.assertNotIn("gorge_secret_letter", g.ground_here())
+        for iid in ("bilin_manual", "gorge_armor"):
             g.do(f"get {iid}")
             self.assertIn(iid, g.player.inventory)
 
@@ -350,6 +414,11 @@ class FuxueChapter1Test(unittest.TestCase):
         self.assertIn("研读了 1 遍", out)
         self.assertIn("bilin_sword", g.player.skills)
 
+        with tempfile.TemporaryDirectory() as tmp:
+            g.save_path = Path(tmp) / "game.json"
+            g.do("存档 1")
+            self.assertIn("已读取", texts(g.do("读档 1")))
+        self.assertEqual(g.player.inventory["gorge_secret_letter"], 1)
         # Return to master Lin Henian -> completes ch1_done and unlocks south pass
         g.player.room = "qx_yard"
         out = texts(g.do("问 林鹤年 密信"))
@@ -360,6 +429,31 @@ class FuxueChapter1Test(unittest.TestCase):
         g.player.room = "ch1_main_hall"
         g.do("东")
         self.assertEqual(g.player.room, "ch1_south_pass")
+
+    def test_reporting_before_rescue_leaves_the_case_open_in_all_sects(self):
+        for sect, master, hall, letter in [
+            ("qixia", "林鹤年", "qx_yard", "yan_commend_letter"),
+            ("zhenhe", "戚铁山", "zh_yard", "yan_commend_letter"),
+            ("cangming", "花见愁", "cm_hall", "yan_censure_letter"),
+        ]:
+            with self.subTest(sect=sect):
+                g = fuxue_game(room=hall, sect=sect, inventory={"gorge_secret_letter": 1},
+                               flags=["p0_done", "ch1_winter", "kill:chen_fu", "kill:snake_guard_cell"])
+                g.do(f"问 {master} 密信")
+                self.assertIn("ch1_reported_letter", g.player.flags)
+                self.assertNotIn("ch1_done", g.player.flags)
+                self.assertIn("gorge_secret_letter", g.player.inventory)
+                self.assertIn("师父追问", texts(g.do("任务")))
+                g.player.room = "ch1_cell"
+                self.assertIn("赶回去", texts(g.do("问 被困商旅与同门 松绑")))
+                self.assertNotIn("ch1_knows_chenfu_flaw", g.player.flags)
+                g.player.room = hall
+                g.do(f"问 {master} 密信")
+                self.assertIn("ch1_done", g.player.flags)
+                self.assertNotIn("gorge_secret_letter", g.player.inventory)
+                self.assertIn(letter, g.player.inventory)
+                if sect == "cangming":
+                    self.assertIn("暂免清剿", texts(g.do("看 玉衡峰手谕")))
 
     def test_large_sidequest_forge_ch1_and_minor_sidequests(self):
         # 1. Cold-iron forge arc (ch1): save Ouye Heng, get antidote from Jiang Wanzhou, claim map + weapon
@@ -431,7 +525,9 @@ class FuxueChapter1Test(unittest.TestCase):
             enabled={"unarmed": "hanya_hand", "parry": "hanya_hand"},
             weapon="cangming_gloves", inventory={"cangming_gloves": 1},
         )
-        g_fight.do("杀 胡轻烟")
+        g_fight.do("问 胡轻烟 锦囊")
+        g_fight.do("答 1")
+        self.assertIn("hu_qingyan#1", g_fight.fighting)
         out = fight_out(g_fight)
         self.assertIn("燕子三抄水图谱", out)
         self.assertIn("merchant_pouch", g_fight.player.inventory)

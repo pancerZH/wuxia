@@ -92,9 +92,18 @@ exp = 450
 pot = 240
 money = 60
 steps = [
-  { text = "官道茶肆里有两个恶霸正围着一名寒酸书生吆喝，先瞧瞧是怎么回事，再往北边的荒山破庙或东边的青石镇走走。", done = ["p0_helped_meng"] },
-  { text = "听茶肆里的议论，北边荒山破庙今早似乎有人逃了进去。往北去山道看看，或许能撞上什么端倪。", done = ["p0_temple_done"] },
-  { text = "破庙一场风波惊险万分，幸得前辈高人顺手相助。先往东进青石镇的迎风客栈落脚，向掌柜打听打听如今镇上几家门派的动静。", done = ["p0_heard_sects"] },
+  { done = ["p0_helped_meng"], text = [
+    { need = ["p0_bully_beaten"], text = "泼皮已散，茶肆里的书生正起身作揖。过去问问他方才的事。" },
+    { text = "官道茶肆里有两个恶霸正围着一名寒酸书生吆喝，先问问书生是怎么回事。" },
+  ] },
+  { done = ["p0_helped_meng", "p0_temple_done"], text = [
+    { need = ["p0_assassin_beaten"], text = "出手相助的青衫老人仍在荒山破庙，向他道谢，问问残页该如何安置。" },
+    { text = "听茶肆里的议论，今早有个带血的人上了北山。沿山道去破庙看看。" },
+  ] },
+  { done = ["p0_heard_sects"], text = [
+    { need = ["ask:innkeeper:门派"], text = "北山事了，回青石镇的迎风客栈歇脚。掌柜先前指过东街三家的门路。" },
+    { text = "破庙一场风波幸得前辈相助。经茶肆往东进镇，在迎风客栈找掌柜打听门派的动静。" },
+  ] },
 ]
 
 [[quests]]
@@ -106,7 +115,11 @@ money = 100
 start = ["p0_heard_sects"]
 steps = [
   { text = "青石东街聚集着三方人马：北边栖霞外院（正道剑宗）、东边镇河分堂（中立刀棍）、南边幽暗长巷深处的沧溟暗堂（江湖异派）。去走动走动，选定你想投靠的门派并打听入门规矩。", done = ["p0_met_master"] },
-  { text = "按所选门派的规矩完成入门试炼并正式拜师，再把破庙里捡到的残页拿给师父瞧瞧。", done = ["p0_done"] },
+  { done = ["p0_done"], text = [
+    { need = ["!p0_helped_meng"], text = "官道茶肆里的书生还等着解围。回去看看他，再料理师门的事。" },
+    { need = ["!p0_temple_done"], text = "北山破庙里还有一桩未了的事。沿茶肆北边的山道回去，弄清信使的遭遇，向出手相助的老人问个明白。" },
+    { text = "按门规取回信物，正式拜师。入门后，把破庙里得到的残页拿给师父细看。" },
+  ] },
 ]
 end = "第一年深秋将尽，你总算在江湖里有了立足之处。入冬的寒风已从东南驿道吹来，不妨去青石东街东南方的风雪驿道走一遭。"
 
@@ -122,13 +135,22 @@ start = ["p0_done"]
 steps = [
   { text = "第一年入冬了，东南方的风雪驿道刚刚传回急报。沿青石东街东南出镇，去十里风雪驿查探究竟出了什么乱子。", done = ["ch1_heard_raid"] },
   { done = ["ch1_camp_scouted"], text = [
-    { need = ["sect:qixia"], text = "一伙打着青蛇旗号的匪徒在卧虎涧劫了过冬寒衣与商货，还伤了咱们外院护送的弟子。去东边的卧虎涧摸清虚实，留意后寨动静。" },
+    { need = ["kill:chen_fu", "!ch1_camp_scouted"], text = "你从前营直取破殿，越过了后寨。" },
+    { need = ["sect:qixia"], text = "一伙打着青蛇旗号的匪徒在卧虎涧劫了过冬寒衣与商货，还有押车的外院弟子下落不明。去驿站以东的卧虎涧找人，查清匪首陈蝮的底细。" },
     { need = ["sect:zhenhe"], text = "一伙打着青蛇旗号的匪徒在卧虎涧劫了镇河帮的冬衣镖车。去东边的卧虎涧探明虚实，看看这伙人的底细。" },
     { need = ["sect:cangming"], text = "一伙打着青蛇旗号的悍匪在卧虎涧截走了暗堂过冬的秘货，还四处放话挑衅。去东边的卧虎涧查清来路，别落了暗堂脸面。" },
     { text = "去十里风雪驿东边的卧虎涧探查那伙青蛇匪徒的虚实，摸清后寨动静。" },
   ] },
-  { text = "卧虎涧后寨的底细已经摸清，聚义破殿里坐着匪首「青蛇先锋」陈蝮。此人剑法阴毒、乃实打实的武林好手，极难对付，做好周全准备再杀进破殿。", done = ["kill:chen_fu"] },
-  { text = "陈蝮已伏诛，从他身上和后寨起获的密信透着古怪。带着密信回青石镇向师父复命，了结这桩入冬大案。", done = ["ch1_done"] },
+  { done = ["kill:chen_fu"], text = [
+    { need = ["kill:chen_fu"], text = "破殿前的柳字旗已倒，青蛇先锋陈蝮伏诛。" },
+    { text = "后寨已探过，聚义破殿里还有匪首陈蝮。他那口短剑淬过蛇毒，进殿前须有应对。" },
+  ] },
+  { done = ["ch1_done"], text = [
+    { need = ["!item:gorge_secret_letter"], text = "陈蝮已伏诛，交椅旁还留着一封盖有白玉印的密信。拾回来交给师父。" },
+    { need = ["ch1_prisoners_freed"], text = "俘虏已经脱身。带陈蝮身上的白玉印密信回青石镇，向师父回报人货的下落。" },
+    { need = ["ch1_reported_letter"], text = "师父追问押车人的下落。回卧虎涧，在前营南边的柴房找人，再回师门复命。" },
+    { text = "陈蝮已伏诛。前营南边还关着押车的人；你也可以先带白玉印密信回师门报讯。" },
+  ] },
 ]
 end = "第一年寒冬渐深，你凭卧虎涧一战立下了真正的立身之功，名声也初传乡里。密信里提到的「来春姑苏」，正等着来年开春去揭开。"
 
@@ -161,7 +183,7 @@ pot = 420
 money = 120
 start = ["sq_forge_met"]
 steps = [
-  { text = "寒潭残炉废院里，两名青蛇打手正逼问断指老匠的下落与图纸。先替老匠解围。", done = ["kill:forge_thug_a", "kill:forge_thug_b"] },
+  { text = "寒潭残炉废院里，两名青蛇打手正把断指老匠逼在炉边，向他索要图纸。先替老匠解围。", done = ["kill:forge_thug_a", "kill:forge_thug_b"] },
   { text = "老匠欧冶衡中了阴冷蛇毒，寻常金创药压不住。回青石镇晚舟药摊找姜晚舟配一剂解毒药带回来。", done = ["sq_forge_ch1_done"] },
 ]
 end = "欧冶衡转危为安，将《残炉图》郑重托付于你。他言道，若来日能寻齐「玄冰陨铁」与「地火玄砂」，定亲手为你重燃古炉、铸就镇世神兵。"
@@ -194,6 +216,14 @@ end = "老镖师见镖牌失而复得，眼眶微红，把压箱底的半本《�
 
 # ---------- 奇遇与剧情事件 ----------
 
+[events.p0_return_to_inn]
+room = "qs_inn"
+on = "enter"
+need = ["ask:innkeeper:门派", "p0_temple_done", "p0_helped_meng", "!p0_heard_sects"]
+sets = ["p0_heard_sects"]
+title = ""
+text = "掌柜认出你，掀起柜边的布帘，让你把沾了山泥的外衣烘一烘。先前打听到的几家门路，这时都记得清楚了。"
+
 [events.p0_bully_cleared]
 room = "qs_teahouse"
 on = "won"
@@ -201,7 +231,7 @@ need = ["kill:road_bully_a", "kill:road_bully_b"]
 sets = ["p0_bully_beaten"]
 changes = { alignment = 1 }
 title = ""
-text = "两个恶霸鼻青脸肿地爬起来，骂骂咧咧地逃往东边镇口。桌角那名寒酸书生攥着豁口钝剑喘了口气，连忙走过来作揖道谢。"
+text = "两个恶霸捂着脸，相互搀扶着逃往东边镇口。桌角那名寒酸书生攥着豁口钝剑喘了口气，连忙走过来作揖道谢。"
 
 [events.p0_temple_ambush]
 room = "qs_old_temple"
@@ -285,6 +315,31 @@ room = "ch1_main_hall"
 on = "won"
 need = ["kill:chen_fu"]
 sets = ["ch1_boss_beaten"]
+gives = ["gorge_secret_letter"]
 changes = { renown = 5 }
 title = ""
-text = "「青蛇先锋」陈蝮仰面摔在虎皮交椅旁，眼中满是不甘。你从他怀里摸出一封火漆犹温的密信，信纸角落压着一枚淡白玉印，只写着寥寥数语：「冬雪搅动青石三派足矣，切莫恋战。来春姑苏，柳将军自有大买卖。」"
+text = "「青蛇先锋」陈蝮仰面摔在虎皮交椅旁，眼中满是不甘。你从他怀里摸出一封带着体温的密信，信纸角落压着一枚淡白玉印，只写着寥寥数语：「冬雪搅动青石三派足矣，切莫恋战。来春姑苏，柳将军自有大买卖。」你割断门前旗绳，柳字旗落进雪里。"
+
+[events.qx_raider_token]
+room = "qx_bamboo"
+on = "won"
+need = ["kill:qx_raider", "!item:qx_sword_tassel"]
+gives = ["qx_sword_tassel"]
+title = ""
+text = "你从竹枝上解下青玉剑穗，收进衣襟。"
+
+[events.zh_pirate_token]
+room = "zh_dock"
+on = "won"
+need = ["kill:zh_pirate", "!item:zh_tally"]
+gives = ["zh_tally"]
+title = ""
+text = "你赶在筹牌滑进河里前一脚踩住，俯身拾起，用袖口擦净了泥。"
+
+[events.cm_traitor_token]
+room = "cm_den"
+on = "won"
+need = ["kill:cm_traitor", "!item:cm_iron_token"]
+gives = ["cm_iron_token"]
+title = ""
+text = "暗堂门人循声赶来，把落败的逃奴带回堂里听问。你从砖缝里拾起玄铁令，抹净上头的灰。"

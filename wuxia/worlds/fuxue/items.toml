@@ -215,7 +215,7 @@ need_text = "残谱上的剑路蜿蜒诡谲、全凭极快身法与纯熟剑基�
 [chiyuan_page]
 name = "赤渊旧录残页"
 kind = "misc"
-desc = "从荒山破庙重伤信使怀里取出的半页焦黄残纸，隐约写着「赤渊旧事未绝，玉衡之下尚有暗雪」，落款已残破难辨。"
+desc = "从荒山破庙重伤信使怀里取出的半页焦黄残纸，隐约写着「赤渊渡口，旧册尚存」，落款已残破难辨。"
 unique = true
 
 [qx_sword_tassel]
@@ -239,7 +239,7 @@ unique = true
 [ouye_antidote]
 name = "七草清蛇散"
 kind = "misc"
-desc = "姜晚舟连夜现配的解毒药包，药香苦烈，专拔阴冷蛇毒。"
+desc = "姜晚舟从炉旁药匣里取的救急散，纸包上写着七味药名，专拔阴冷蛇毒。"
 unique = true
 
 [furnace_map]
@@ -269,5 +269,11 @@ unique = true
 [yan_commend_letter]
 name = "玉衡老人手书"
 kind = "misc"
-desc = "一封墨香清雅的素笺，字迹温润有力，是玉衡老人晏清河寄给师门的嘉许之信，夸你少年英气、堪当大任。"
+desc = "玉衡峰寄给师门的素笺，落款是晏清河。右下角写着十里驿的名字，墨迹比落款浅些。"
+unique = true
+
+[yan_censure_letter]
+name = "玉衡峰手谕"
+kind = "misc"
+desc = "素笺上写着「念尔虽入异途，除匪有功，暂免清剿」。那个「暂」字墨色格外重。落款是晏清河。"
 unique = true

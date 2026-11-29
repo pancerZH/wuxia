@@ -28,7 +28,7 @@ npcs = ["temple_assassin", "yan_qinghe"]
 [[qs_old_temple.objects]]
 id = "wounded_courier"
 name = "负伤信使"
-desc = "一名身穿灰布短打的信使靠在神龛下，早已气息微弱，右手却死死攥着衣襟。"
+desc = "一名身穿灰布短打的信使靠在神龛下，半张脸埋在干草里，看不清还有没有呼吸。一只手紧紧攥着衣襟。"
 away = ["p0_found_page"]
 
 [[qs_old_temple.objects.actions."查看"]]
@@ -92,7 +92,7 @@ name = "青石东街"
 area = "青石镇"
 desc = "青石镇东头最安静也最暗流涌动的一条长街。北边竹墙高耸处是栖霞剑宗外院，东边靠水码头挂着镇河帮大旗，南边一条阴冷窄巷深不见底；东南方的石板路直通镇外官道。"
 exits = { west = "qs_square", north = "qx_yard", east = "zh_yard", south = "cm_alley", southeast = "ch1_snow_road" }
-locks = { southeast = { need = ["p0_done"], text = "你尚未在青石镇拜入师门安身立命，眼下贸然离开太早了些。" } }
+locks = { southeast = { need = ["p0_done"], text = "镇外驿道还封着。且把青石镇和北山破庙的事料理妥当，再向师父请行。" } }
 
 # ---------- 栖霞外院（正道剑宗）----------
 
@@ -109,6 +109,16 @@ area = "栖霞外院"
 desc = "大片修长苍翠的寒竹迎风摇曳，沙沙作响，竹叶落满青苔石径，隐约可见几道凌厉剑痕刻在老竹干上。"
 exits = { south = "qx_yard" }
 npcs = ["qx_raider"]
+
+[[qx_bamboo.objects]]
+id = "qx_raider_lost_token"
+name = "栖霞青玉剑穗"
+desc = "竹枝间缠着一截青丝，尾端坠着玉珠。"
+need = ["kill:qx_raider", "!item:qx_sword_tassel"]
+
+[[qx_bamboo.objects.actions."拾回"]]
+gives = ["qx_sword_tassel"]
+text = "青玉剑穗还挂在一枝折断的寒竹上。你把它摘下收好。"
 
 [[qx_bamboo.objects]]
 id = "bamboo_stone"
@@ -147,6 +157,16 @@ desc = "几艘木头漕船拴在泥岸木桩上随波轻晃，芦苇荡风声呼
 exits = { west = "zh_yard" }
 npcs = ["zh_pirate", "old_boatman"]
 
+[[zh_dock.objects]]
+id = "zh_pirate_lost_token"
+name = "镇河水运筹牌"
+desc = "泥岸上露出一小截刻着白浪纹的铁木。"
+need = ["kill:zh_pirate", "!item:zh_tally"]
+
+[[zh_dock.objects.actions."拾回"]]
+gives = ["zh_tally"]
+text = "你拨开河滩的烂泥，摸到了那块铁木筹牌。"
+
 [zh_ring]
 name = "镇河校场"
 area = "镇河分堂"
@@ -168,6 +188,16 @@ area = "沧溟暗堂"
 desc = "一处荒废杂乱的酒肆后院，碎坛烂柴堆在墙角，院墙低矮极便翻越。"
 exits = { east = "cm_alley" }
 npcs = ["cm_traitor"]
+
+[[cm_den.objects]]
+id = "cm_traitor_lost_token"
+name = "沧溟玄铁令"
+desc = "碎砖间露出半个刻在黑铁上的「幽」字。"
+need = ["kill:cm_traitor", "!item:cm_iron_token"]
+
+[[cm_den.objects.actions."拾回"]]
+gives = ["cm_iron_token"]
+text = "玄铁令卡在墙脚的碎砖之间。你俯身把它拾了起来。"
 
 [cm_hall]
 name = "沧溟暗堂"
@@ -269,25 +299,35 @@ npcs = ["snake_sentry_a", "snake_sentry_b"]
 [ch1_cell]
 name = "柴房囚笼"
 area = "卧虎涧"
-desc = "阴暗潮湿的木栅柴房，弥漫着霉草与血腥味，几名负伤的过路商旅、镖师和遭伏被擒的各派同门正被反绑在柱子上。"
+desc = "阴暗潮湿的木栅柴房，弥漫着霉草与血腥味，木柱上留着绳索磨出的白痕，门边散着几团沾血的稻草。"
 exits = { north = "ch1_gorge_camp" }
 npcs = ["snake_guard_cell", "captive_disciple"]
 
 [ch1_back_camp]
 name = "后寨粮囤"
 area = "卧虎涧"
-desc = "堆满劫来冬衣车与粮袋的后寨空地，角落并排码着几只涂满黑漆、散发刺鼻腥气的毒药木桶，旁边的破木案上还压着一只铁皮账箱。"
+desc = "后寨空地上留着深深的车辙，几排粮架后有一条能通车的山道。破木案上压着一只铁皮账箱，案旁雪地染着黑斑，弥漫着刺鼻的腥气。"
 exits = { west = "ch1_cliff_path", south = "ch1_gorge_camp" }
+
+[[ch1_back_camp.objects]]
+id = "winter_carts"
+name = "被劫的镖车"
+desc = "几辆镖车挤在粮架后，湿棉絮从破开的包袱里露出来。"
+away = ["kill:chen_fu", "ch1_prisoners_freed"]
+
+[[ch1_back_camp.objects.actions."查看"]]
+text = "你翻起油布，底下还有封绳完好的木箱。车辙一直拖到柴房外的山道上。"
 
 [[ch1_back_camp.objects]]
 id = "poison_barrels"
 name = "毒药木桶"
 desc = "几只浸满刺鼻腥臭毒液的木桶，桶旁还堆着浸了松油的干柴。"
+need = ["!kill:chen_fu"]
 away = ["ch1_poison_burned"]
 
 [[ch1_back_camp.objects.actions."引燃"]]
 sets = ["ch1_poison_burned", "ch1_camp_scouted"]
-text = "你打着火折子点燃松油干柴，轰的一声，毒药桶腾起滚滚刺鼻浓烟，前营一名哨卒慌忙奔来救火，浓烟更顺着凛冽北风直灌进东边的聚义破殿！陈蝮的药瘴这下要反噬自家了。"
+text = "你点燃桶边的松油干柴，前营传来一阵救火的呼喊。浓烟更顺着凛冽北风直灌进东边的聚义破殿！陈蝮的药瘴这下要反噬自家了。"
 
 [[ch1_back_camp.objects]]
 id = "iron_ledger_box"
@@ -310,6 +350,16 @@ desc = "一座破旧山神大殿改装成的匪寨中堂，正中摆着一张铺
 exits = { west = "ch1_gorge_camp", east = "ch1_south_pass" }
 npcs = ["chen_fu"]
 locks = { east = { need = ["ch1_done"], text = "卧虎涧之事尚未向师父复命，等来春开拔前再南下不迟。" } }
+
+[[ch1_main_hall.objects]]
+id = "fallen_letter"
+name = "椅边密信"
+desc = "太师椅脚边露出一角白玉印封。"
+need = ["kill:chen_fu", "!item:gorge_secret_letter", "!ch1_done"]
+
+[[ch1_main_hall.objects.actions."拾回"]]
+gives = ["gorge_secret_letter"]
+text = "你从虎皮交椅底下拾回那封密信，把印着「来春姑苏」的信纸收好。"
 
 [ch1_south_pass]
 name = "南下古道口"

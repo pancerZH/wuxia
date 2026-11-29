@@ -319,6 +319,9 @@ class Game:
         if (opts := self.replies()):
             self.say("你可以回答（输入「答 1」，或点菜单里的按钮）：　"
                      + "　".join(f"{i}.{r.label}" for i, r in enumerate(opts, 1)), "room")
+        self.fighting = [iid for iid in self.fighting if self.present(self.mobs[iid])]
+        if not self.fighting:
+            self.held = False
         if (appeared := [m for m in self.mobs_here() if m.iid not in before]):
             combat.on_enter(self, appeared)
 
@@ -331,6 +334,8 @@ class Game:
                 self.say(f"你把{self.world.items[iid].name}交给了{m.name}。", "dim")
         self.say(said(m.name, m.npc.verb, t.text), "say")
         self._finish_topic(t, m.name, ("mob", m.iid))
+        if t.fight:
+            combat.kill(self, [m.iid])
 
     def interact(self, pr: Prop, t: Topic) -> None:
         """Act on room object pr with outcome t."""

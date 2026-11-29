@@ -356,6 +356,8 @@ export class Game {
       this.say("你可以回答（输入「答 1」，或点菜单里的按钮）：　"
         + opts.map((r, i) => `${i + 1}.${r.label}`).join("　"), "room");
     }
+    this.fighting = this.fighting.filter((iid) => this.present(this.mobs[iid]));
+    if (!this.fighting.length) this.held = false;
     const appeared = this.mobsHere().filter((m) => !before.has(m.iid));
     if (appeared.length) combat.onEnter(this, appeared);
   }
@@ -370,6 +372,7 @@ export class Game {
     }
     this.say(said(m.name, m.npc.verb, t.text), "say");
     this.finishTopic(t, m.name, ["mob", m.iid]);
+    if (t.fight) COMMANDS.kill(this, [m.iid]);
   }
 
   /** Act on room object pr with outcome t. */

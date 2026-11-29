@@ -9,9 +9,16 @@ name = "老茶博士"
 desc = "一个腰系蓝布围裙的瘦老头，正拎着长嘴铜壶缩在柜台后，眼神不时往墙角那桌瞟。"
 talk = [
   "客官喝茶趁热，秋风起了，山道上不太平。",
-  { need = ["!p0_helped_meng"], text = "那两个地痞是镇口常来混饭的泼皮，欺负个穷书生算什么本事……" },
+  { need = ["!p0_bully_beaten", "!ch1_winter"], text = "那两个地痞是镇口常来混饭的泼皮，欺负个穷书生算什么本事……" },
   { need = ["p0_helped_meng", "!p0_temple_done"], text = "今早天蒙蒙亮，老汉瞧见个浑身带血的汉子一瘸一拐往北边破庙钻去了。" },
 ]
+
+[[tea_waiter.ask."茶钱"]]
+need = ["!p0_bully_beaten", "!kill:road_bully_a", "!kill:road_bully_b", "!ch1_winter"]
+sets = ["p0_bully_beaten"]
+changes = { alignment = 1 }
+text = "（把茶壶往桌上一顿）两文一碗，三碗六文，这位客人早付清了。张五、李二，你们再伸手，我就把上回赊的账一并算算！"
+note = "茶客们都转过头来。张五看了李二一眼，两人讪讪地溜出茶棚。书生拾起钝剑，向你长揖到地。"
 
 [[tea_waiter.ask."破庙"]]
 text = "往北走一里枯林山道就是荒山破庙。今早我见个负伤的信使慌慌张张躲进去了，后来又有几个黑衣汉子追着血迹上了山。客官若是过去，千万当心。"
@@ -23,7 +30,7 @@ text = "往东出茶肆便是青石镇。镇里迎风客栈最热闹，三教九
 name = "泼皮张五"
 title = "镇口恶霸"
 desc = "一个歪戴布帽的瘦猴汉子，手里拎根枣木棒，正冲桌角那寒酸书生吆五喝六。"
-need = ["!p0_helped_meng"]
+need = ["!p0_helped_meng", "!p0_bully_beaten", "!ch1_winter"]
 once = true
 attrs = { str = 11, con = 11, dex = 11, int = 8 }
 hp = 55
@@ -33,7 +40,7 @@ exp = 30
 pot = 18
 money = 12
 talk = ["穷酸秀才，欠老子兄弟的茶钱还不拿那口破剑抵账？"]
-last_words = "$N捂着青肿的腮帮子连滚带爬：「点子扎手！撤！」"
+defeat = "$N捂着青肿的腮帮子退到茶棚边，再不敢上前。"
 moves = [
   { name = "挥棒", text = "$N胡乱抡起枣木棒砸向$n的$l", power = 9 },
   { name = "踹脚", text = "$N飞起一脚往$n的$l踹来", power = 8 },
@@ -43,7 +50,7 @@ moves = [
 name = "泼皮李二"
 title = "镇口恶霸"
 desc = "一个膀粗腰圆的街头混混，横在长凳前拦着书生不让走。"
-need = ["!p0_helped_meng"]
+need = ["!p0_helped_meng", "!p0_bully_beaten", "!ch1_winter"]
 once = true
 attrs = { str = 12, con = 12, dex = 10, int = 7 }
 hp = 62
@@ -53,7 +60,7 @@ exp = 32
 pot = 18
 money = 12
 talk = ["哪儿来的外乡人，少管闲事！"]
-last_words = "$N哎哟一声摔出茶棚：「爷爷饶命，小的这就滚！」"
+defeat = "$N一屁股跌坐在门槛上，抱起脑袋直讨饶。"
 moves = [
   { name = "闷拳", text = "$N抡起砂锅大的拳头捣向$n的$l", power = 10 },
   { name = "撞肩", text = "$N低头蛮横地朝$n的$l撞来", power = 9 },
@@ -70,14 +77,20 @@ talk = [
 ]
 
 [[meng_shutong.ask."解围"]]
+need = ["p0_bully_beaten", "p0_found_page", "!p0_helped_meng"]
+sets = ["p0_helped_meng"]
+changes = { favor_meng = 2, alignment = 1 }
+text = "（用袖口拭了拭钝剑）阁下从北山过来，衣上血迹都没干，还肯为我停步。孟疏桐记下这份情了。我打算进镇找份护院差事，往后若遇着人受欺负，也好有胆气开口。"
+
+[[meng_shutong.ask."解围"]]
 need = ["p0_bully_beaten", "!p0_helped_meng"]
 sets = ["p0_helped_meng"]
 changes = { favor_meng = 2, alignment = 1 }
-text = "（羞愧地笑了笑）让阁下见笑了。在下本想来青石镇寻个门派或镖局学艺，谁知连两个地痞都应付不来。刚才见那两个泼皮嘀咕，说北边荒山破庙今早钻进了带血的人，阁下若是前去，还请多加小心。将来你我都在江湖里讨生活，后会有期！"
+text = "（羞愧地笑了笑）让阁下见笑了。在下本想来青石镇寻个门派或镖局学艺，谁知连两个地痞都应付不来。我来时见山道上落着血点，一路往北边破庙去了。阁下走那条道可要当心。将来你我都在江湖里讨生活，后会有期！"
 
 [[meng_shutong.ask."解围"]]
 need = ["!p0_bully_beaten"]
-text = "（压低声音）这两个泼皮讹我二两银子，若阁下肯出手赶走他们，或是帮我周旋一二，孟某感激不尽。"
+text = "（压低声音）这两个泼皮讹我二两银子，若阁下肯出手赶走他们，或是请茶博士当面算清这笔账，孟某感激不尽。"
 
 [[meng_shutong.ask."玉衡老人"]]
 text = "（眼中满是憧憬）玉衡老人晏前辈啊！三十年前赤渊旧乱，便是晏前辈振臂一呼、率正道平息魔患，换来这三十年江湖太平。读罢江湖志，哪一个少年不想做那样堂堂正正的侠客？"
@@ -92,7 +105,8 @@ title = "见习护院"
 desc = "孟疏桐已换上一身利落的灰布短打，眉宇间褪去了几分酸腐书生气，摊开的掌心磨出了一层厚实的新茧，腰间换了柄结实的铁剑。"
 need = ["ch1_winter"]
 talk = [
-  "（爽朗一笑，招手示意）恩公！入冬寒气重，快坐下喝碗温黄酒暖暖身子！",
+  { need = ["p0_helped_meng"], text = "（爽朗一笑，招手示意）恩公！入冬寒气重，快坐下喝碗温黄酒暖暖身子！" },
+  { need = ["!p0_helped_meng"], text = "（把靠炉的长凳让出半边）在下孟疏桐，在商行当护院。外头冷，同坐一会儿？" },
   { need = ["ch1_done"], text = "（端起酒碗一饮而尽）听说阁下在卧虎涧斩了青蛇先锋，如今青石镇茶楼酒肆都在传你的名字！我也得抓紧练剑，免得来年开春去江南时，连给阁下打下手都不配。" },
 ]
 
@@ -100,7 +114,7 @@ talk = [
 need = ["!meng_w1_drink"]
 sets = ["meng_w1_drink"]
 changes = { favor_meng = 2 }
-text = "（抬起磨出厚茧的手笑了笑）托阁下当日点醒，我没再去空谈文章，先在镇上商行当了见习护院，天天跟着老镖师站桩劈木桩，如今总算不会拔剑手抖了。听说来年开春商队要去姑苏，我已报了名，到时候说不定还能在江南再遇阁下！"
+text = "（抬起磨出厚茧的手笑了笑）前阵子我把那几本文章收进箱底，在镇上商行当了见习护院，天天跟着老镖师站桩劈木桩，如今总算不会拔剑手抖了。听说来年开春商队要去姑苏，我已报了名，到时候说不定还能在江南再遇阁下！"
 
 [[meng_shutong_w1.ask."近况"]]
 need = ["meng_w1_drink"]
@@ -158,7 +172,7 @@ talk = ["（微微颔首，语气温和）小友年纪轻轻，临危不乱，�
 need = ["!p0_temple_done"]
 sets = ["p0_temple_done"]
 changes = { renown = 1 }
-text = "（轻笑摆手）举手之劳，何足挂齿。老夫姓晏，山野散人罢了，恰好游历路过青石镇。方才那些鼠辈行事鬼祟，小友手里的残页既沾了人命，单凭一人之力绝难护得周全。东边青石镇正有三家江湖势力招收弟子，你不妨择一投身、打牢根基，再把这残页交予将来师父细查。"
+text = "（轻笑摆手）举手之劳，何足挂齿。老夫姓晏，今日行经青石镇。他们追的是这页纸。小友收好，请一位信得过的师长看看。若尚无师承，东边青石镇正有三家收徒，迎风客栈的掌柜认得路。"
 note = "晏清河又轻轻拍了拍你的肩：「江湖风雪大，立身先立心。他日若逢解不开的难处，玉衡峰上的热茶永远为小友留着。」"
 
 [[yan_qinghe.ask."谢恩"]]
@@ -166,7 +180,7 @@ need = ["p0_temple_done"]
 text = "（含笑拱手）老夫在此略歇片刻便要继续云游。小友趁天色尚早，往东进青石镇安顿罢。"
 
 [[yan_qinghe.ask."残页"]]
-text = "（目光掠过残页，神色依旧平和温雅，眼底深处却极淡地掠过一丝幽微）赤渊已是三十年前的旧灰了，偏总有人想翻出旧纸生事。小友莫要轻信纸上片言只语，且先寻个稳妥师门安身立命罢。"
+text = "（侧过身，替你挡住穿堂的风）赤渊已是三十年前的旧灰了。这纸一折就碎，小友且收好。若寻得同册的另一页，看看两处笔迹能否合上。"
 
 # ---------- 序章 · 青石镇街市 ----------
 
@@ -210,7 +224,7 @@ text = "（冷哼一声）早猜到那老滑头留不住——刚落第一场霜
 need = ["sq_forge_thugs_cleared", "!sq_forge_ch1_done", "!item:ouye_antidote"]
 gives = ["ouye_antidote"]
 changes = { favor_jiang = 2 }
-text = "（听完你形容欧冶衡肩头青紫发黑的毒状，脸色顿时一凝）寻常山匪哪弄得到这种阴寒入骨的蛇毒？这分明是南边毒草配寒水炼的秘方……（转身利落抓药包好递给你）这包「七草清蛇散」你快马送去寒潭废院，晚半个时辰人就没救了。诊金回头再算，救人要紧！"
+text = "（听完你形容欧冶衡肩头青紫发黑的毒状，脸色顿时一凝）寻常山匪哪弄得到这种阴寒入骨的蛇毒？这分明是南边毒草配寒水炼的秘方……（掀开炉边药匣，拣出一包折得方正的药散）幸好我今晨碾好了「七草清蛇散」。你快送去寒潭废院，先拿温水送服一半，等他缓过气，再服余下的。诊金回头再算，救人要紧！"
 
 [[jiang_wanzhou.ask."解毒"]]
 need = ["sq_forge_ch1_done"]
@@ -242,7 +256,7 @@ changes = { renown = 1 }
 text = "（脸色微变，随即干笑两声拱手）哎哟，这位小友好毒的眼力！行行行，算老耗今天看走了眼，不要你干粮也不收银子，白送你一句真话交个朋友——北边破庙今早钻进个带血的跑腿；另外入冬前后，有条爱摆排场的青皮长虫正往东南卧虎涧挪窝呢。记住老子叫钱老耗，来日有好买卖别忘了找我！"
 
 [[mouse_immortal.ask."天机".replies]]
-label = "递给他一块干粮，听听这风声。"
+label = "这块胡饼给你，挑件要紧的说。"
 need = ["has:dry_ration"]
 takes = ["dry_ration"]
 sets = ["p0_mouse_dealt", "p0_mouse_paid"]
@@ -266,7 +280,16 @@ talk = [
 ]
 
 [[innkeeper.ask."门派"]]
+need = ["p0_helped_meng", "p0_temple_done"]
 sets = ["p0_heard_sects"]
+text = "（拿湿布在柜上画了个十字）沿东街走，北边竹墙里是栖霞外院，河埠上是镇河分堂。沧溟教藏得深，从南边窄巷进去才见得到门。三家的门你都能敲，肯把后背交给谁，得你自己拿主意。"
+
+[[innkeeper.ask."门派"]]
+need = ["p0_done"]
+sets = ["p0_heard_sects"]
+text = "（给你斟茶）东街三家的门路，想必你比我还熟。"
+
+[[innkeeper.ask."门派"]]
 text = "（擦了擦手，压低些声音）眼下青石东街正聚着三路人马。往北是正道名门「栖霞剑宗」的外院，规矩清贵，使一手好剑；往东靠水码头是「镇河帮」的分堂，跑船走镖的豪爽汉子，刀棍横练都扎实；至于往南那条幽暗长巷深处……（神色一敛，点到为止）住着「沧溟教」的人，外头骂他们魔教，可人家三十年前也曾是响当当的门户，门下拳脚身法狠辣得很。客官想投哪家，自己去东街走一遭便知。"
 
 [[innkeeper.ask."风声"]]
@@ -321,7 +344,7 @@ sets = ["p0_met_master"]
 text = "栖霞剑宗收徒重品行与胆识。昨日一伙山贼潜入北边剑竹林，抢走了外院信物「栖霞青玉剑穗」。你若能去北边剑竹林将剑穗夺回，我便收你入门。"
 
 [[lin_henian.ask."残页"]]
-need = ["sect:qixia", "has:chiyuan_page", "!p0_done"]
+need = ["sect:qixia", "has:chiyuan_page", "p0_temple_done", "p0_helped_meng", "p0_heard_sects", "!p0_done"]
 takes = ["chiyuan_page"]
 sets = ["p0_done"]
 changes = { merit = 4, renown = 1 }
@@ -332,12 +355,17 @@ need = ["sect:qixia", "p0_done", "!ch1_done"]
 text = "一则去东边青石剑坪找沈青砚过招考校，验一验你的剑基；二则去东南十里风雪驿查清卧虎涧青蛇匪徒劫掠寒衣一案，救出被困同门、拿下匪首，便算你立下大功。"
 
 [[lin_henian.ask."密信"]]
-need = ["sect:qixia", "has:gorge_secret_letter", "!ch1_done"]
+need = ["sect:qixia", "has:gorge_secret_letter", "!ch1_prisoners_freed", "!ch1_done"]
+sets = ["ch1_reported_letter"]
+text = "押车的人呢？我叫那几个孩子护送寒衣下山，总得把他们接回家。你先收好信，去前营南边的柴房看看。我这就备车。"
+
+[[lin_henian.ask."密信"]]
+need = ["sect:qixia", "has:gorge_secret_letter", "ch1_prisoners_freed", "!ch1_done"]
 takes = ["gorge_secret_letter"]
 sets = ["ch1_done"]
 gives = ["yan_commend_letter"]
 changes = { merit = 6, renown = 4, alignment = 1 }
-text = "（拆阅白玉印密信，神色凝重良久）好一个「来春姑苏，柳将军自有大买卖」——看来那自号「蛇将军」的恶人已在暗中串联江南！你孤身破卧虎涧、斩陈蝮，立下如此大功，实乃本门之幸。恰逢玉衡老人晏前辈昨夜寄来亲笔嘉许手书，点名赞你少年英气，一并交你收好。待来年开春雪融，师门便派你南下姑苏查清这桩暗潮！"
+text = "（展开密信）押车的弟子回来了，说是你割的绳子。寒衣也点过了，够各家过冬。信里这句「来春姑苏」，你记着，雪融便动身。这里还有晏前辈给你的手书，昨夜送到，夸的是你在十里驿除匪的事。"
 
 [[lin_henian.ask."解救同门"]]
 need = ["sect:qixia", "ch1_prisoners_freed", "!ch1_merit_prisoners"]
@@ -359,9 +387,8 @@ can_fight = true
 exp = 80
 pot = 45
 money = 20
-loot = [{ item = "qx_sword_tassel", chance = 1.0 }]
 talk = ["栖霞剑宗的物件又怎样？进了爷爷手里就是爷爷的！"]
-last_words = "$N惨叫一声滚进竹丛，青玉剑穗啪嗒掉在地上。"
+last_words = "$N惨叫一声滚进竹丛，竹枝勾住了腰间的青玉剑穗。"
 
 [shen_qingyan]
 name = "沈青砚"
@@ -431,7 +458,7 @@ gives = ["zhenhe_staff"]
 text = "（咧嘴一笑，从兵器架抽出一根乌铁箍长棍递给你）爱使棍？好！这根「铁箍撑篙棍」拿去使，咱们镇河帮刀棍并重，绝不亏待自家人。"
 
 [[qi_tieshan.ask."残页"]]
-need = ["sect:zhenhe", "has:chiyuan_page", "!p0_done"]
+need = ["sect:zhenhe", "has:chiyuan_page", "p0_temple_done", "p0_helped_meng", "p0_heard_sects", "!p0_done"]
 takes = ["chiyuan_page"]
 sets = ["p0_done"]
 changes = { merit = 4, renown = 1 }
@@ -442,12 +469,17 @@ need = ["sect:zhenhe", "p0_done", "!ch1_done"]
 text = "两桩事：先去北边镇河校场和老周头过两招，过了考校才有资格学二流功夫；再往东南去十里风雪驿和卧虎涧，把劫走咱们冬衣镖车的青蛇匪首脑袋拧下来！"
 
 [[qi_tieshan.ask."密信"]]
-need = ["sect:zhenhe", "has:gorge_secret_letter", "!ch1_done"]
+need = ["sect:zhenhe", "has:gorge_secret_letter", "!ch1_prisoners_freed", "!ch1_done"]
+sets = ["ch1_reported_letter"]
+text = "信能等。跟镖车出去的那几口人呢？你回前营南边柴房接人，我让车把式在涧外候着。"
+
+[[qi_tieshan.ask."密信"]]
+need = ["sect:zhenhe", "has:gorge_secret_letter", "ch1_prisoners_freed", "!ch1_done"]
 takes = ["gorge_secret_letter"]
 sets = ["ch1_done"]
 gives = ["yan_commend_letter"]
 changes = { merit = 6, renown = 4, alignment = 1 }
-text = "（拍案大骂）娘的！怪不得这帮杂碎敢截镇河帮的镖，原来是那个滚刀肉「蛇将军」背后收了黑银在搅局！这一仗干得漂亮，帮中大功记你头上！说来也巧，玉衡老人晏前辈派人送了封手书来夸你仗义除匪，老子一并转交给你。来年开春运河化冰，咱们往姑苏查查这白玉印究竟是谁的银子！"
+text = "（把密信按在舆图上）弟兄们把头一车冬衣送回驿站了，说是你开的柴房门。这碗酒老子欠你的！瞧这印，柳将军背后还有出银子的人。开春咱们往姑苏走水路，查他的账。对了，昨夜玉衡峰送来一封手书，夸你除匪。收好了。"
 
 [[qi_tieshan.ask."解救同门"]]
 need = ["sect:zhenhe", "ch1_prisoners_freed", "!ch1_merit_prisoners"]
@@ -469,7 +501,6 @@ can_fight = true
 exp = 82
 pot = 45
 money = 22
-loot = [{ item = "zh_tally", chance = 1.0 }]
 talk = ["镇河帮的筹牌？有本事自己从爷爷腰里来拿！"]
 last_words = "$N噗通栽倒在泥滩上，铁木筹牌滚落脚边。"
 
@@ -478,7 +509,7 @@ name = "渡口老船夫"
 desc = "一个蓑衣披肩的白须船老汉，手里拄着一根磨得油亮的齐眉短棍，在码头石墩上抽旱烟。"
 skills = { qimei_staff = 32, basic_staff = 25 }
 teaches = ["qimei_staff"]
-teach_need = ["p0_heard_sects"]
+teach_need = ["ask:innkeeper:门派"]
 price = 2
 talk = ["大运河上讨生活，没根齐眉短棍傍身可不行。想学？给两文酒钱老汉便教你。"]
 
@@ -540,32 +571,55 @@ text = "（挑眉淡笑）你既端了镇河帮的饭碗，便好好替戚铁山
 [[hua_jianchou.ask."拜师"]]
 need = ["!sect:qixia", "!sect:zhenhe", "!sect:cangming"]
 sets = ["p0_met_master"]
-text = "外头那些名门正派骂我们沧溟魔教，你倒敢孤身摸进这条暗巷？既想入教，西边黑店后院藏着个卷走「沧溟玄铁令」的叛徒，把令牌带回来见我，我便认你做门人。"
+text = "外头那些名门正派骂我们沧溟魔教，你倒敢孤身摸进这条暗巷？既想入教，回巷口往西，那黑店后院藏着个卷走「沧溟玄铁令」的门人。问清他拿令做了什么，再把令带回来。你怎么办这桩事，我自会看。"
+
+[[hua_jianchou.ask."逃奴"]]
+need = ["sect:cangming", "cm_spared_runaway"]
+text = "（拨了拨玄铁令上的断绳）墙根下捡的？有意思。昨夜水门没丢一件货，只少了一条载病人的小船。这本账，我便记到船为止。"
+
+[[hua_jianchou.ask."逃奴"]]
+need = ["sect:cangming", "cm_runaway_returned"]
+text = "人来过了，门也是他亲口认的。我罚他守一个月水门。他既知道夜半求医的滋味，下回有人来敲，至少晓得先问一句。"
+
+[[hua_jianchou.ask."逃奴"]]
+need = ["sect:cangming", "kill:cm_traitor"]
+text = "（收起供状）他认了，偷令开水门，是为送他妹子出城求医。令归了堂，人也肯担责。这件事就到我手上为止。"
 
 [[hua_jianchou.ask."残页"]]
-need = ["sect:cangming", "has:chiyuan_page", "!p0_done"]
+need = ["sect:cangming", "has:chiyuan_page", "p0_temple_done", "p0_helped_meng", "p0_heard_sects", "!p0_done"]
 takes = ["chiyuan_page"]
 sets = ["p0_done"]
 changes = { merit = 4, renown = 1 }
-text = "（接过残页，冷艳眉眼骤然沉了下来）赤渊旧录……呵呵，玉衡老人那老狐狸竟还假惺惺救了你？三十年前赤渊那笔血债，迟早要算清楚。你把这残页交回暗堂，记你头功！入冬寒风起了，东南风雪驿道有人截了暗堂过冬秘货，练熟《寒鸦手》便去替我把场子找回来。"
+text = "（接过残页，冷艳眉眼骤然沉了下来）赤渊旧录……当年领人上赤渊的，就是这位晏前辈。外头都记得他何日凯旋，我们记的是山下哪几家从此没再开过门。你把这残页交回暗堂，记你头功！入冬寒风起了，东南风雪驿道有人截了暗堂过冬秘货，练熟《寒鸦手》便去替我把场子找回来。"
 
 [[hua_jianchou.ask."差事"]]
 need = ["sect:cangming", "p0_done", "!ch1_done"]
 text = "一、去东边血台找殷九过招，赢了便算过了血台考校；二、去东南卧虎涧把那伙狂妄的青蛇匪徒连根拔起，看看究竟是谁敢动沧溟教的东西。"
 
 [[hua_jianchou.ask."密信"]]
-need = ["sect:cangming", "has:gorge_secret_letter", "!ch1_done"]
+need = ["sect:cangming", "has:gorge_secret_letter", "!ch1_prisoners_freed", "!ch1_done"]
+sets = ["ch1_reported_letter"]
+text = "信上的字跑不了。暗堂派去探路的人呢？活口都关在前营南边柴房。把人领回来，才有人能认出我们的货。"
+
+[[hua_jianchou.ask."密信"]]
+need = ["sect:cangming", "has:gorge_secret_letter", "ch1_prisoners_freed", "!ch1_done"]
 takes = ["gorge_secret_letter"]
 sets = ["ch1_done"]
-gives = ["yan_commend_letter"]
+gives = ["yan_censure_letter"]
 changes = { merit = 6, renown = 4 }
-text = "（盯着白玉印冷笑不止）柳青鳞那条疯蛇，背后竟也有金主牵线，还点名搅动青石三派……有意思。更可笑的是，玉衡峰昨夜竟递了封冠冕堂皇的素笺过来，说什么「念尔虽入异途，除匪有功，暂免清剿」——哼，好大的慈悲！这信你收着当个笑话看。你立下大功，二流武学尽可放手来学；来年开春，随我南下姑苏会会那条蛇！"
+text = "（盯着白玉印冷笑不止）探路的人回来了，亲手验过货封。柴房里其余的人，你也一并放了？这份功劳我记下了。柳青鳞敢动三家货，原来有金主。开春你随我去姑苏会会他。还有一封，昨夜玉衡峰递来的，说什么「念尔虽入异途，除匪有功，暂免清剿」——哼，好大的慈悲！收着吧，看看这是谁的江湖。"
+
+[[hua_jianchou.ask."玉衡手书"]]
+need = ["sect:cangming", "ch1_done", "has:yan_commend_letter", "!item:yan_censure_letter"]
+takes = ["yan_commend_letter"]
+gives = ["yan_censure_letter"]
+text = "（抖开旧信封，把里面的手谕展平）看这个「暂」字。他倒还当清剿暗堂是自己一句话的事。收好，留着这张纸。"
 
 [[hua_jianchou.ask."解救同门"]]
 need = ["sect:cangming", "ch1_prisoners_freed", "!ch1_merit_prisoners"]
 sets = ["ch1_merit_prisoners"]
 changes = { merit = 4 }
-text = "（略微颔首）顺手放了卧虎涧柴房里的活口，还套出了青蛇匪徒的虚实，算你机灵。记你一份教中功勋。"
+text = "（略微颔首）暗堂派出去的人能活着回来，是你开的柴房门。记你一份教中功勋。"
 
 [cm_traitor]
 name = "叛教逃奴"
@@ -580,9 +634,28 @@ can_fight = true
 exp = 82
 pot = 45
 money = 22
-loot = [{ item = "cm_iron_token", chance = 1.0 }]
 talk = ["别过来！花见愁派你来追杀我的？大不了鱼死网破！"]
-last_words = "$N闷哼一声倒地，玄铁令当啷滚了出来。"
+flee_at = 0.2
+defeat = "$N踉跄着扶住墙，低头认输，玄铁令当啷滚进砖缝。"
+
+[[cm_traitor.ask."玄铁令"]]
+need = ["ask:hua_jianchou:拜师", "!item:cm_iron_token", "!sect:qixia", "!sect:zhenhe", "!sect:cangming"]
+text = "（攥着令牌，指节发白）我妹子咳了三天，守门的不肯放人。昨夜我偷令开了水门，送她上了渡船。她蒙着眼走的，什么都没瞧见。门是我开的，账别算到她头上。"
+
+[[cm_traitor.ask."玄铁令".replies]]
+label = "令给我。我只说令是从墙根下找回来的。"
+sets = ["cm_spared_runaway"]
+gives = ["cm_iron_token"]
+changes = { alignment = 1 }
+text = "（把令牌放在墙头，朝河埠那边望了一眼）往后谁问，我都没见过你。"
+note = "你取下令牌，听着墙外的脚步声跑远。"
+
+[[cm_traitor.ask."玄铁令".replies]]
+label = "令我替你交。你跟我回暗堂，把开门的缘由当面说清。"
+sets = ["cm_runaway_returned"]
+gives = ["cm_iron_token"]
+text = "（解下令绳递过来）好。我自己去说。"
+note = "你陪他走到巷口。守门人认出了他，引他进堂听问，留下你持令去见花护法。"
 
 [yin_jiu]
 name = "殷九"
@@ -624,7 +697,7 @@ text = "（咬牙叹道）昨夜大雪，我们押着冬衣与三派的货物路
 [[injured_escort.ask."镖牌"]]
 need = ["ch1_heard_raid", "!sq_escort_started"]
 sets = ["sq_escort_started"]
-text = "（眼眶发红）老汉逃命时把顺风镖局传下来的「旧铜镖牌」掉在卧虎涧柴房了。少侠若能顺手寻回来，老汉把压箱底的一本《行路刀谱》双手奉上！"
+text = "（眼眶发红）老汉从柴房后窗爬出去逃命，把顺风镖局传下来的「旧铜镖牌」掉在卧虎涧柴房了。少侠若能顺手寻回来，老汉把压箱底的一本《行路刀谱》双手奉上！"
 
 [[injured_escort.ask."镖牌"]]
 need = ["has:old_escort_badge", "!sq_escort_done"]
@@ -680,10 +753,11 @@ text = "（龇牙咧嘴揉着肩头，乖乖递上锦囊与一张旧麻纸）算
 
 [[hu_qingyan.ask."锦囊"]]
 need = ["!kill:hu_qingyan"]
-text = "（嬉皮笑脸）想要锦囊？先看看你手底下的轻功和拳脚抓不抓得住我再说！或者……你若肯私分一半货银，咱们哥俩各走各路？"
+text = "（嬉皮笑脸）想要锦囊？先看看你手底下的轻功和拳脚抓不抓得住我再说！或者……你若肯私分一半货银，你我各走各路？"
 
 [[hu_qingyan.ask."锦囊".replies]]
 label = "少废话，乖乖吃我一招！"
+fight = true
 text = "（怪笑一声跃开半步）好哇，那就手底下见真章！"
 
 [[hu_qingyan.ask."锦囊".replies]]
@@ -814,6 +888,7 @@ text = "（目光沉痛）三十年前赤渊动荡，我的亲师弟勾结外人
 # ---------- 卧虎涧匪寨 ----------
 
 [snake_sentry_gate]
+need = ["!kill:chen_fu"]
 name = "青蛇巡哨"
 title = "蛇卫喽啰"
 desc = "一名披着破甲、模仿边军在涧口放风的山匪，手里握着厚背铁刀，眼神警惕地盯着官道来人。"
@@ -833,6 +908,7 @@ loot = [{ item = "silver_pouch", chance = 0.5 }, { item = "jinchuang", chance = 
 talk = ["奉柳将军军令，闲杂人等不得擅闯卧虎涧大营！"]
 
 [snake_sentry_a]
+need = ["!kill:chen_fu"]
 name = "青蛇哨卒甲"
 title = "蛇卫喽啰"
 desc = "一个歪披破甲、守在中军木帐前的山匪，见生面孔闯入立刻厉声喝骂、拔刀扑上。"
@@ -852,6 +928,7 @@ loot = [{ item = "silver_pouch", chance = 0.5 }, { item = "jinchuang", chance = 
 talk = ["哪儿来的探子，敢闯柳将军前营？弟兄们并肩子上！"]
 
 [snake_sentry_b]
+need = ["!kill:chen_fu"]
 name = "青蛇哨卒乙"
 title = "蛇卫喽啰"
 desc = "另一名提刀巡营的青蛇恶匪，与同伴背靠背守着前营通道。"
@@ -893,41 +970,52 @@ last_words = "$N闷哼一声摔倒在柴堆里，铁钥匙滑了出去。"
 
 [captive_disciple]
 name = "被困商旅与同门"
-desc = "柴房里捆着几名满身伤痕的过路商旅、镖师，人群中还夹着一名同样挂彩的本门同门，见到你满眼希冀。"
+desc = "柴房里捆着几名满身伤痕的过路商旅、镖师，人群中还夹着一名同样挂彩的本门弟子，见到你满眼希冀。"
 need = ["!ch1_prisoners_freed"]
-talk = ["少侠快替我们松绑！陈蝮那厮就在东边聚义破殿里，我们偷听到他剑法极依赖毒烟助势！"]
+talk = [
+  { need = ["!kill:chen_fu"], text = "少侠快替我们松绑！陈蝮就在东边破殿，我们见过他是怎么使剑的！" },
+  { need = ["kill:chen_fu"], text = "外头好一阵没动静了。少侠，门口那串钥匙可在？" },
+]
+
+[[captive_disciple.ask."松绑"]]
+need = ["kill:chen_fu", "kill:snake_guard_cell", "!ch1_prisoners_freed"]
+sets = ["ch1_prisoners_freed"]
+gives = ["old_escort_badge"]
+changes = { renown = 2, alignment = 2 }
+text = "（里一名镖师等你割开绳子，揉了揉手腕）陈蝮已经伏诛了？好！劳烦把这块老镖牌捎给十里驿的老镖头。我认得货上的封记，这就领大伙儿把后寨的车赶回去。"
+note = "你扶起最后一名伤者。到了后寨，本门同伴在车上清出一个位置，等人坐稳，这才抖开缰绳。"
 
 [[captive_disciple.ask."松绑"]]
 need = ["sect:qixia", "kill:snake_guard_cell", "!ch1_prisoners_freed"]
 sets = ["ch1_prisoners_freed", "ch1_knows_chenfu_flaw"]
 gives = ["old_escort_badge"]
 changes = { renown = 2, alignment = 2 }
-text = "（人群里一名青竹道袍沾满血污的栖霞外院弟子松开麻绳，连声拱手）多亏同门赶来搭救！我随冬衣车护行时中了埋伏，和这些商旅镖师一并被捆进了柴房。（身旁镖师顺手递来一块旧铜镖牌）这块镖牌是十里驿老镖头的命根子，劳烦带还给他。另外务必小心——陈蝮使的《碧鳞剑》专攻下三路、极忌对手先破他下盘步法；后寨粮囤里还藏着他调配的毒药桶，若能一把火烧了，定能叫他阵脚大乱！"
+text = "（里一名栖霞外院弟子等你割断麻绳，连忙拱手）多亏同门赶来搭救！我随冬衣车护行时中了埋伏，和这些商旅镖师一并被捆进了柴房。（身旁镖师顺手递来一块旧铜镖牌）这块镖牌是十里驿老镖头的命根子，劳烦带还给他。另外务必小心——陈蝮使的《碧鳞剑》专攻下三路、极忌对手先破他下盘步法。我们先把伤者带回驿站，等你拔了柳字旗，再带脚夫回来拉车。"
 
 [[captive_disciple.ask."松绑"]]
 need = ["sect:zhenhe", "kill:snake_guard_cell", "!ch1_prisoners_freed"]
 sets = ["ch1_prisoners_freed", "ch1_knows_chenfu_flaw"]
 gives = ["old_escort_badge"]
 changes = { renown = 2, alignment = 2 }
-text = "（一名满脸淤青的镇河帮押镖同门挣开麻绳，长舒一口气）总算盼来自家人了！咱们押冬衣镖车过涧口时遭了黑手，连同几名过路商旅一块儿被关在这里。（递来一块旧铜镖牌）这是十里驿老镖头的命根子，你先带还给他。另外小心东边破殿的陈蝮——他《碧鳞剑》专攻下盘、最怕被人抢先截断步法，后寨还堆着他的毒药桶，一把火烧了最解气！"
+text = "（里一名镇河帮押镖同门等你割断绳结，长舒一口气）总算盼来自家人了！咱们押冬衣镖车过涧口时遭了黑手，连同几名过路商旅一块儿被关在这里。（递来一块旧铜镖牌）这是十里驿老镖头的命根子，你先带还给他。另外小心东边破殿的陈蝮——他《碧鳞剑》专攻下盘、最怕被人抢先截断步法。我认得冬衣车上的绳结，等旗子一倒，就带驿站的人回来赶车。"
 
 [[captive_disciple.ask."松绑"]]
 need = ["sect:cangming", "kill:snake_guard_cell", "!ch1_prisoners_freed"]
 sets = ["ch1_prisoners_freed", "ch1_knows_chenfu_flaw"]
 gives = ["old_escort_badge"]
 changes = { renown = 2, alignment = 2 }
-text = "（角落里一名暗中收起玄铁腰牌的沧溟暗堂同门冷笑松绳）总算来了个自己人！我奉命摸这伙青蛇匪徒的底细，不料踩了毒烟，跟这帮倒霉商旅一并被捆在柴房。（顺手丢给你一块同屋镖师托付的旧铜镖牌）这牌子据说是十里驿老镖头的，你看着办。东边破殿那陈蝮的《碧鳞剑》专缠下盘、极忌被先破步法，后寨毒药桶若烧起来，够他喝一壶！"
+text = "（里一名沧溟暗堂弟子等你割开绳结，悄悄收起腰牌）总算来了个自己人！我奉命摸这伙青蛇匪徒的底细，不料踩了毒烟，跟这帮倒霉商旅一并被捆在柴房。（顺手丢给你一块同屋镖师托付的旧铜镖牌）这牌子据说是十里驿老镖头的，你看着办。东边破殿那陈蝮的《碧鳞剑》专缠下盘、极忌被先破步法。我先送伤者出涧。等柳字旗一落，我就领人把货接回来。"
 
 [[captive_disciple.ask."松绑"]]
 need = ["kill:snake_guard_cell", "!ch1_prisoners_freed"]
 sets = ["ch1_prisoners_freed", "ch1_knows_chenfu_flaw"]
 gives = ["old_escort_badge"]
 changes = { renown = 2, alignment = 2 }
-text = "（众人千恩万谢地解开绳索，一名镖师顺手递给你一块旧铜镖牌）多谢恩公搭救！这块旧铜镖牌是十里驿老镖头的命根子，劳烦带还给他。另外务必小心——陈蝮使的《碧鳞剑》专攻下三路、极忌对手先破他下盘步法；后寨粮囤里还藏着他调配的毒药桶，若能一把火烧了，定能叫他阵脚大乱！"
+text = "（众人千恩万谢地解开绳索，一名镖师顺手递给你一块旧铜镖牌）多谢恩公搭救！这块旧铜镖牌是十里驿老镖头的命根子，劳烦带还给他。另外务必小心——陈蝮使的《碧鳞剑》专攻下三路、极忌对手先破他下盘步法。我们先把伤者带回驿站，等你拔了柳字旗，再带脚夫回来拉车。"
 
 [[captive_disciple.ask."松绑"]]
 need = ["!kill:snake_guard_cell"]
-text = "（压低声音）先放倒门口那独眼看守，不然他一喊，整个寨子都围过来了！"
+text = "（压低声音）先放倒门口那独眼看守。钥匙在他腰上！"
 
 [chen_fu]
 name = "陈蝮"
@@ -947,7 +1035,6 @@ exp = 480
 pot = 260
 money = 120
 loot = [
-  { item = "gorge_secret_letter", chance = 1.0 },
   { item = "bilin_manual", chance = 1.0 },
   { item = "gorge_armor", chance = 1.0 },
 ]

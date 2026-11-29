@@ -272,11 +272,13 @@ def check_world(w: World) -> list[str]:
             elif body not in set_flags:
                 p.append(f"{where}: flag '{c}' is never set")
 
-    def check_topics(todo: list[tuple[str, Topic, bool]]):
+    def check_topics(todo: list[tuple[str, Topic, bool]], can_fight: bool = False):
         while todo:
             where, v, reply = todo.pop()
             todo += [(f"{where} reply {r.label!r}", r, True) for r in v.replies]
             conds(where, v.need)
+            if v.fight and not can_fight:
+                p.append(f"{where}: fight requires dialogue with a fightable NPC")
             if reply and not v.label:
                 p.append(f"{where}: a reply needs a label")
             for iid in v.gives:
@@ -312,9 +314,8 @@ def check_world(w: World) -> list[str]:
             conds(f"npc {n.id} weak", wk.need)
         for look in n.looks:
             conds(f"npc {n.id} looks", look.need)
-        todo = [(f"npc {n.id} talk", v, False) for v in n.talk]
-        todo += [(f"npc {n.id} topic {t}", v, False) for t, vs in n.ask.items() for v in vs]
-        check_topics(todo)
+        check_topics([(f"npc {n.id} talk", v, False) for v in n.talk])
+        check_topics([(f"npc {n.id} topic {t}", v, False) for t, vs in n.ask.items() for v in vs], n.can_fight)
     for r in w.rooms.values():
         for d, lock in r.locks.items():
             if d not in r.exits:

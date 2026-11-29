@@ -135,6 +135,7 @@ class Topic:
     label: str = ""                                      # a reply: what the player says
     replies: list[Topic] = field(default_factory=list)
     grants: dict[str, int] = field(default_factory=dict)  # arts passed on (传功): skill id -> level
+    fight: bool = False                                  # challenge the speaking NPC immediately
 
 
 @dataclass

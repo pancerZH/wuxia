@@ -83,6 +83,21 @@ class WebEngineTest(unittest.TestCase):
         bot.chapter2()
         self.replay([rec.finish()])
 
+    def test_fuxue_thief_challenge_and_runaway_settlement(self):
+        traces = []
+        for room, flags, actions in [
+            ("ch1_pine_slope", ["sq_thief_started"], ["问 胡轻烟 锦囊", "答 1"]),
+            ("cm_hall", [], ["问 花见愁 拜师", "北", "西", "杀 叛教逃奴", "问 叛教逃奴 玄铁令", "答 2"]),
+        ]:
+            rec = Recorder(room, "fuxue", fuxue_game(room=room, flags=flags).player, 7)
+            g = rec.start(FUXUE)
+            for cmd in actions:
+                g.do(cmd)
+            self.assertEqual(bool(g.fighting), room == "ch1_pine_slope")
+            g.tick()
+            traces.append(rec.finish())
+        self.replay(traces)
+
     def test_fuxue_chapters_played_at_random(self):
         starts = {
             "p0": lambda: fuxue_game(),
