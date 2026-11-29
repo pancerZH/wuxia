@@ -77,6 +77,7 @@ class Game:
         self.last_room = player.room       # where fleeing runs back to
         self.med_gain = 0
         self.med_idle = False      # this sitting began full at the cap: it lasts until the player acts
+        self.training: tuple[str, str] | None = None   # ("learn"|"read"|"practice", skill_or_item_id)
         self.out: list[Msg] = []
         self.progress = self.quest_progress()
         self.choice: tuple[str, str, list[Topic]] | None = None   # ("mob"|"prop", ref, replies) waiting for an answer
@@ -92,6 +93,8 @@ class Game:
         else:
             if self.player.meditating and verb not in PASSIVE:
                 skills.stop_meditation(self)
+            if self.training and verb not in PASSIVE:
+                skills.stop_training(self)
             COMMANDS[verb](self, args)
         self._visit()
         self._quest_news()
@@ -114,6 +117,8 @@ class Game:
             actor.cooldowns = {k: v - 1 for k, v in actor.cooldowns.items() if v > 1}
         if (regen := skills.neili_regen(self.world, p)):
             p.neili = max(0, min(p.max_neili, p.neili + regen))
+        if self.training and not self.fighting:
+            skills.train_tick(self)
         for m in self.mobs.values():
             if not m.alive and not m.npc.once:
                 m.respawn_in -= 1

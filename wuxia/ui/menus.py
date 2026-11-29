@@ -146,8 +146,9 @@ def learn_menu(g: Game, iid: str) -> Menu | None:
     for sid in m.npc.teaches:
         s = w.skills[sid]
         mine, theirs = p.skills.get(sid, 0), m.skills.get(sid, 0)
+        auto = run("stop", "停止挂机") if g.training == ("learn", sid) else run(f"learn {sid} auto", "挂机学")
         lines.append(f"{pad(escape(s.name), 10)} {mine:>3} / {theirs:<3} 级  "
-                     f"{run(f'learn {sid} 1', '学 1 次')} {run(f'learn {sid} 10', '学 10 次')}")
+                     f"{run(f'learn {sid} 1', '学 1 次')} {run(f'learn {sid} 10', '学 10 次')} {auto}")
     return Menu(f"向{m.name}学艺", "\n".join(lines))
 
 
@@ -188,6 +189,10 @@ def item_menu(g: Game, item_id: str) -> Menu | None:
     if it.kind == "book":
         opts += [Option("研读 1 遍", f"read {item_id} 1", stay=True),
                  Option("研读 10 遍", f"read {item_id} 10", stay=True)]
+        if g.training == ("read", item_id):
+            opts.append(Option("停止挂机", "stop", stay=True, variant="warning"))
+        else:
+            opts.append(Option("挂机研读", f"read {item_id} auto", stay=True, variant="primary"))
     if not it.unique:
         opts.append(Option("丢掉", f"drop {item_id}", variant="error"))
     body = escape(g.describe_item(it)) + f"\n\n你有 {p.inventory[item_id]} 件。"
@@ -232,6 +237,10 @@ def skill_menu(g: Game, skill_id: str) -> Menu | None:
         if skill_id in p.enabled.values():
             opts += [Option("练习 1 遍", f"practice {skill_id} 1", stay=True),
                      Option("练习 10 遍", f"practice {skill_id} 10", stay=True)]
+            if g.training == ("practice", skill_id):
+                opts.append(Option("停止挂机", "stop", stay=True, variant="warning"))
+            else:
+                opts.append(Option("挂机练习", f"practice {skill_id} auto", stay=True, variant="primary"))
         if s.perform and s.perform.self_only and skill_id in p.enabled.values():
             opts.append(Option(f"施展「{s.perform.name}」", f"perform {skill_id}", stay=True, variant="success"))
     return Menu(s.name, "\n".join(lines), opts)

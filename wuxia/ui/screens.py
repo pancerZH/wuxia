@@ -120,9 +120,11 @@ class MenuScreen(ModalScreen):
         for box in self.query("#menu-feedback-box"):
             box.scroll_end(animate=False)
 
-    def refresh_body(self) -> None:
-        """Show changed numbers (e.g. 精神 coming back); a change of buttons waits for the
-        player's next action, so a tick never rebuilds the menu under the mouse."""
+    def refresh_body(self, msgs: list[Msg] = ()) -> None:
+        """Show changed numbers (e.g. 精神 coming back, auto-training progress); a change of
+        buttons waits for the player's next action, so a tick never rebuilds under the mouse."""
+        if msgs:
+            self.feedback = (self.feedback + list(msgs))[-FEEDBACK_LINES:]
         self._update(self.build())
 
     def on_mount(self) -> None:

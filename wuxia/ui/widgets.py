@@ -12,7 +12,7 @@ from textual.widgets import Button, Static
 from ..engine import Game, Msg
 from ..engine.game import quest_log
 from ..engine.model import ATTRS, DIRECTIONS
-from ..engine.skills import attr, need_for
+from ..engine.skills import attr, need_for, training_status
 from .menus import grade_label, link, type_summary
 
 STYLES = {"info": "", "room": "bold", "say": "cyan", "combat": "", "gain": "bold yellow",
@@ -97,6 +97,8 @@ class StatusPanel(Static):
         ]
         if p.meditating:
             lines.append("[dodgerblue]正在打坐运功……[/]")
+        if (train := training_status(g)):
+            lines.append(f"[green]{escape(train)}[/]")
         lines.append(effects_line(g, p))
         for iid in g.fighting:
             m = g.mobs[iid]
@@ -189,6 +191,7 @@ class ActionBar(Horizontal):
         with Horizontal(id="peace"):
             yield Button("观察", id="act-look", compact=True)
             yield Button("打坐", id="act-meditate", compact=True)
+            yield Button("停止挂机", id="act-stop", compact=True, variant="warning")
             yield Button("去往", id="act-travel", compact=True)
             yield Button("存档", id="act-save", compact=True)
             yield Button("帮助", id="act-help", compact=True)
@@ -202,4 +205,5 @@ class ActionBar(Horizontal):
         fighting = bool(g.fighting)
         self.query_one("#peace").display = not fighting
         self.query_one("#war").display = fighting
+        self.query_one("#act-stop").display = bool(g.training)
         self.query_one("#act-kill").display = g.held      # a story fight waits for the first blow

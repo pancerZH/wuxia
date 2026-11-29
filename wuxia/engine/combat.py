@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 from .commands import command
 from .model import Actor, Apply, Mob, Skill
 from .skills import (FIGHT_SHARE, PERFORM_SHARE, active_skill, attack_type, attr, eff, fight_gain, refresh,
-                     stop_meditation, trait, unlocked)
+                     stop_meditation, stop_training, trait, unlocked)
 
 if TYPE_CHECKING:
     from .game import Game
@@ -280,6 +280,8 @@ def on_enter(g: Game, mobs: list[Mob]) -> None:
     for m in sorted(attackers, key=lambda m: m.max_hp):     # the small fry first, the leader speaks last
         if g.player.meditating:
             stop_meditation(g)
+        if g.training:
+            stop_training(g)
         g.say(fmt(g, m.npc.greet or "$N一言不发，向$n扑了过来！", m, g.player), "combat")
         engage(g, m)
     g.fighting = before + [m.iid for m in attackers]       # yet the leader is the one you face

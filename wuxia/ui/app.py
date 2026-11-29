@@ -108,7 +108,7 @@ class WuxiaApp(App):
         self.query_one(LogView).add(msgs)
         self.refresh_all()
         if isinstance(self.screen, MenuScreen):
-            self.screen.refresh_body()       # e.g. 精神 coming back while learning
+            self.screen.refresh_body(msgs)   # e.g. 精神 coming back or auto-training progress
 
     def autosave(self) -> None:
         """Save the player after every command, every few ticks, on quit and after a crash."""

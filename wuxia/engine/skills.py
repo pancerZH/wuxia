@@ -201,9 +201,22 @@ def fight_gain(g: Game, types: list[str], share: float) -> None:
                 g.say(f"你在实战中对「{s.name}」有了新的领悟，升到了 {p.skills[s.id]} 级！", "gain")
 
 
+AUTO_WORDS = {"auto", "挂机", "自动"}
+AUTO_BATCH = 10
+
+
 def _count(args: list[str]) -> tuple[int, str]:
     n, rest = split_count(args, MAX_REPEAT)
     return n, " ".join(rest)
+
+
+def _study_args(args: list[str]) -> tuple[int | None, str]:
+    """Return (None, name) when 'auto'/'挂机'/'自动' is given, else (times, name)."""
+    if len(args) >= 2 and args[-1].lower() in AUTO_WORDS:
+        return None, " ".join(args[:-1])
+    if len(args) >= 2 and args[0].lower() in AUTO_WORDS:
+        return None, " ".join(args[1:])
+    return _count(args)
 
 
 def _study(g: Game, skill: Skill, times: int, limit: int, limit_text: str, money: int = 0) -> tuple[int, str]:
@@ -238,13 +251,13 @@ def _level_text(p: Player, skill: Skill) -> str:
     return f"「{skill.name}」现在是 {p.skills.get(skill.id, 0)} 级。"
 
 
-@command("learn", "学", "学习", "请教", help="向师父或教头学武功，例如「学 基本剑法 10」")
+@command("learn", "学", "学习", "请教", help="向师父或教头学武功，例如「学 基本剑法 10」或「学 基本剑法 挂机」")
 def learn(g: Game, args: list[str]) -> None:
     p = g.player
-    times, name = _count(args)
+    times, name = _study_args(args)
     skill = g.find_skill(name)
     if skill is None:
-        g.say("学什么？例如：学 基本剑法 10", "warn")
+        g.say("学什么？例如：学 基本剑法 10（或：学 基本剑法 挂机）", "warn")
         return
     teachers = [m for m in g.mobs_here() if skill.id in m.npc.teaches]
     if not teachers:
@@ -257,6 +270,9 @@ def learn(g: Game, args: list[str]) -> None:
     if t.npc.sect and p.sect != t.npc.sect:
         g.say(f"{t.name}摇头道：「你并非本门弟子，本门功夫不能外传。」", "say")
         return
+    if times is None:
+        _start_training(g, "learn", skill.id, f"向{t.name}学习「{skill.name}」")
+        return
     before = p.skills.get(skill.id, 0)
     done, reason = _study(g, skill, times, t.skills.get(skill.id, 0),
                           f"{t.name}的「{skill.name}」你已学得差不多了，往后要靠自己领悟。", t.npc.price)
@@ -268,15 +284,18 @@ def learn(g: Game, args: list[str]) -> None:
         g.say(reason, "warn")
 
 
-@command("read", "study", "研读", "读", help="研读秘籍，例如「研读 刀谱 10」")
+@command("read", "study", "研读", "读", help="研读秘籍，例如「研读 刀谱 10」或「研读 刀谱 挂机」")
 def read(g: Game, args: list[str]) -> None:
     p = g.player
-    times, name = _count(args)
+    times, name = _study_args(args)
     book = g.find_item(p.inventory, name) if name else None
     if book is None or book.kind != "book":
         g.say("你身上没有这样的秘籍。", "warn")
         return
     skill = g.world.skills[book.skill]
+    if times is None:
+        _start_training(g, "read", book.id, f"研读《{book.name}》")
+        return
     before = p.skills.get(skill.id, 0)
     done, reason = _study(g, skill, times, book.cap, f"《{book.name}》上的东西你都已经领会了。")
     if done:
@@ -295,10 +314,10 @@ def resolve_skill(g: Game, token: str) -> Skill | None:
     return g.find_skill(token)
 
 
-@command("practice", "练", "练习", help="练习已激发的武学，例如「练 剑法 10」")
+@command("practice", "练", "练习", help="练习已激发的武学，例如「练 剑法 10」或「练 剑法 挂机」")
 def practice(g: Game, args: list[str]) -> None:
     p, w = g.player, g.world
-    times, name = _count(args)
+    times, name = _study_args(args)
     skill = resolve_skill(g, name)
     if skill is None or skill.id not in p.skills:
         g.say("你不会这门武功。", "warn")
@@ -309,6 +328,9 @@ def practice(g: Game, args: list[str]) -> None:
     types = [t for t, s in p.enabled.items() if s == skill.id]
     if not types:
         g.say(f"你得先把「{skill.name}」激发了才能练习。", "warn")
+        return
+    if times is None:
+        _start_training(g, "practice", skill.id, f"练习「{skill.name}」")
         return
     basic = w.skills[w.basics[types[0]]]
     basic_lv = p.skills.get(basic.id, 0)
@@ -452,3 +474,132 @@ def stop_meditation(g: Game, reason: str = "") -> None:
     gain = f"内力上限增加了 {g.med_gain} 点。" if g.med_gain else ""
     g.say(f"{reason}你缓缓收功，站了起来。{gain}", "gain" if gain else "dim")
     g.med_gain = 0
+
+
+def _start_training(g: Game, mode: str, target: str, label: str) -> None:
+    if g.fighting:
+        g.say("战斗中没法挂机修习！", "warn")
+        return
+    g.training = (mode, target)
+    g.say(f"你开始挂机{label}——精神足够时会自动修习，直至上限或潜能用尽。（点「停止挂机」或任意行动即可停止）", "dim")
+    train_tick(g)
+
+
+def _auto_study(g: Game, skill: Skill, limit: int, limit_text: str, money: int, verb: str) -> None:
+    p = g.player
+    before = p.skills.get(skill.id, 0)
+    stop_reason = ""
+    for _ in range(AUTO_BATCH):
+        lv = p.skills.get(skill.id, 0)
+        if lv >= limit:
+            stop_reason = limit_text
+        elif lv >= exp_cap(p.exp):
+            stop_reason = "你的实战经验不足，再学下去也领悟不了，先去江湖上历练历练吧。"
+        elif p.pot < LEARN_POT:
+            stop_reason = "你的潜能已经用完了，去江湖上多打几架，自然会有新的体会。"
+        elif p.money < money:
+            stop_reason = "你身上的银两不够付学费了。"
+        elif p.jing < LEARN_JING:
+            break
+        if stop_reason:
+            break
+        p.jing -= LEARN_JING
+        p.pot -= LEARN_POT
+        p.money -= money
+        improve(g, skill, learn_gain(g.world, p, g.rng))
+    if p.skills.get(skill.id, 0) > before:
+        g.say(f"挂机{verb}：「{skill.name}」升到了 {p.skills[skill.id]} 级！", "gain")
+    if stop_reason:
+        stop_training(g, stop_reason)
+
+
+def train_tick(g: Game) -> None:
+    if not g.training:
+        return
+    mode, target = g.training
+    p, w = g.player, g.world
+    if mode == "learn":
+        skill = w.skills[target]
+        teachers = [m for m in g.mobs_here()
+                    if target in m.npc.teaches and g.check(m.npc.teach_need)
+                    and (not m.npc.sect or p.sect == m.npc.sect)]
+        if not teachers:
+            stop_training(g, f"这里已经没有人能教你「{skill.name}」了。")
+            return
+        t = teachers[0]
+        _auto_study(g, skill, t.skills.get(target, 0),
+                    f"{t.name}的「{skill.name}」你已学得差不多了，往后要靠自己领悟。", t.npc.price, "学习")
+    elif mode == "read":
+        if not p.inventory.get(target) or target not in w.items or w.items[target].kind != "book":
+            stop_training(g, "你身上已经没有那本秘籍了。")
+            return
+        book = w.items[target]
+        _auto_study(g, w.skills[book.skill], book.cap, f"《{book.name}》上的东西你都已经领会了。", 0, "研读")
+    elif mode == "practice":
+        skill = w.skills[target]
+        types = [t for t, s in p.enabled.items() if s == target]
+        if target not in p.skills or not types:
+            stop_training(g, f"你已经不再激发「{skill.name}」。")
+            return
+        basic = w.skills[w.basics[types[0]]]
+        basic_lv = p.skills.get(basic.id, 0)
+        before = p.skills[target]
+        stop_reason = ""
+        for _ in range(AUTO_BATCH):
+            lv = p.skills[target]
+            if lv >= basic_lv:
+                stop_reason = f"你的「{basic.name}」火候不够，再练「{skill.name}」也难有进境。"
+            elif lv >= exp_cap(p.exp):
+                stop_reason = "你的实战经验不足，练来练去总是不得要领。"
+            elif p.neili < PRACTICE_NEILI and neili_regen(w, p) <= 0:
+                stop_reason = "你的内力不够，练不下去了。打坐可以恢复内力。"
+            elif p.jing < PRACTICE_JING or p.neili < PRACTICE_NEILI:
+                break
+            if stop_reason:
+                break
+            p.jing -= PRACTICE_JING
+            p.neili -= PRACTICE_NEILI
+            improve(g, skill, 2 + basic_lv // 4 + g.rng.randint(0, 2))
+        if p.skills[target] > before:
+            g.say(f"挂机练习：「{skill.name}」升到了 {p.skills[target]} 级！", "gain")
+        if stop_reason:
+            stop_training(g, stop_reason)
+
+
+def stop_training(g: Game, reason: str = "") -> None:
+    if not g.training:
+        return
+    mode, target = g.training
+    g.training = None
+    w, p = g.world, g.player
+    skill = w.skills[w.items[target].skill] if mode == "read" else w.skills[target]
+    prefix = f"{reason}" if reason else ""
+    g.say(f"{prefix}挂机修习结束，{_level_text(p, skill)}", "warn" if reason else "dim")
+
+
+def training_status(g: Game) -> str:
+    if not g.training:
+        return ""
+    mode, target = g.training
+    w, p = g.world, g.player
+    if mode == "read":
+        book = w.items[target]
+        skill = w.skills[book.skill]
+        return f"正在挂机研读《{book.name}》（{p.skills.get(skill.id, 0)}/{book.cap} 级）……"
+    skill = w.skills[target]
+    lv = p.skills.get(target, 0)
+    verb = "学习" if mode == "learn" else "练习"
+    return f"正在挂机{verb}「{skill.name}」（{lv} 级）……"
+
+
+@command("stop", "停", "停止", "收功", help="停止当前的挂机修习或打坐", passive=True)
+def stop_cmd(g: Game, args: list[str]) -> None:
+    stopped = False
+    if g.training:
+        stop_training(g)
+        stopped = True
+    if g.player.meditating:
+        stop_meditation(g)
+        stopped = True
+    if not stopped:
+        g.say("你眼下没有在打坐或挂机修习。", "dim")
