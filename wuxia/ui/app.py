@@ -158,6 +158,8 @@ class WuxiaApp(App):
             self.push_screen(MenuScreen(lambda: menus.drug_menu(g)))
         elif action == "travel":
             self.push_screen(MenuScreen(lambda: menus.travel_menu(g)))
+        elif action == "save":
+            self.push_screen(MenuScreen(lambda: menus.save_menu(g)))
         else:
             self.run_command(action)
         self.query_one("#cmd", Input).focus()

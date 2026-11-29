@@ -10,6 +10,7 @@ from textual.markup import escape
 
 from ..engine import Game
 from ..engine.combat import usable_performs
+from ..engine.save import SAVE_SLOTS, slot_path, slot_summary
 from ..engine.loader import TRAITS
 from ..engine.model import Apply, Effect, Perform, World
 from ..engine.skills import eff, need_for
@@ -277,6 +278,27 @@ def drug_menu(g: Game) -> Menu:
     drugs = [(w.items[i], n) for i, n in p.inventory.items() if w.items[i].kind == "drug"]
     return Menu("服药", "" if drugs else "你身上没有药。",
                 [Option(f"{it.name} ×{n}", f"eat {it.id}", variant="success") for it, n in drugs])
+
+
+def save_menu(g: Game) -> Menu:
+    """Manual save/load slots (1..SAVE_SLOTS) alongside automatic saving."""
+    if g.save_path is None:
+        return Menu("存/读档", "没有设置存档位置。")
+    lines = [
+        f"当前：[b]{escape(g.player.name)}[/b] · {escape(g.room.name)} · 经验 {g.player.exp}  "
+        f"{run('save', '快速存档')}",
+        "[dim]重要抉择前可先存入手动存档位，随时读取体验不同路线与结局。[/]",
+        "",
+    ]
+    for slot in range(1, SAVE_SLOTS + 1):
+        info = slot_summary(slot_path(g.save_path, slot), g.world)
+        save_btn = run(f"save {slot}", "存入")
+        if info:
+            load_btn = f"[@click=screen.leave('load {slot}')][b]读取[/b][/]"
+            lines.append(f"[b]存档位 {slot}[/b]  {escape(info)}  {save_btn} {load_btn}")
+        else:
+            lines.append(f"[b]存档位 {slot}[/b]  [dim]（空）[/]  {save_btn}")
+    return Menu("存/读档", "\n".join(lines))
 
 
 def type_summary(g: Game) -> str:

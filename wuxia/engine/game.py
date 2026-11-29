@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .commands import COMMANDS, DIR_ALIASES, HELP, PASSIVE, command, parse, split_count
 from .model import ATTRS, DIRECTIONS, Item, Mob, Player, Prop, Skill, Step, Topic, World, split_cmp
-from .save import save_player
+from .save import SAVE_SLOTS, load_player, save_player, slot_path
 from .text import said, speech
 
 _CMP = {
@@ -52,9 +52,16 @@ def spawn(world: World, npc_id: str, iid: str, room: str) -> Mob:
 class Game:
     def __init__(self, world: World, player: Player, rng: random.Random | None = None,
                  save_path: Path | None = None):
-        self.world, self.player = world, player
+        self.world = world
         self.rng = rng or random.Random()
         self.save_path = save_path
+        self.out: list[Msg] = []
+        self.reload(player)
+
+    def reload(self, player: Player) -> None:
+        """Reset the world around `player` (used on startup and when loading a save slot)."""
+        world = self.world
+        self.player = player
         self.mobs: dict[str, Mob] = {}
         seen: Counter[str] = Counter()
         for room in world.rooms.values():
@@ -78,7 +85,6 @@ class Game:
         self.med_gain = 0
         self.med_idle = False      # this sitting began full at the cap: it lasts until the player acts
         self.training: tuple[str, str] | None = None   # ("learn"|"read"|"practice", skill_or_item_id)
-        self.out: list[Msg] = []
         self.progress = self.quest_progress()
         self.choice: tuple[str, str, list[Topic]] | None = None   # ("mob"|"prop", ref, replies) waiting for an answer
 
@@ -608,13 +614,50 @@ def help_(g: Game, args: list[str]) -> None:
         g.say(f"  {names} — {text}", "dim")
 
 
-@command("save", "存档", help="保存进度", passive=True)
+def _parse_slot(args: list[str]) -> int | None:
+    if not args:
+        return None
+    if args[0].isdigit() and 1 <= int(args[0]) <= SAVE_SLOTS:
+        return int(args[0])
+    return 0
+
+
+@command("save", "存档", help=f"保存进度，或指定存档位（如「存档 1」～「存档 {SAVE_SLOTS}」）", passive=True)
 def save(g: Game, args: list[str]) -> None:
     if g.save_path is None:
         g.say("没有设置存档位置。", "warn")
         return
+    slot = _parse_slot(args)
+    if slot == 0:
+        g.say(f"存档位请填 1 到 {SAVE_SLOTS}。", "warn")
+        return
+    if slot is None:
+        save_player(g.player, g.save_path)
+        g.say("进度已保存。", "gain")
+        return
+    save_player(g.player, slot_path(g.save_path, slot))
+    g.say(f"进度已存入存档位 {slot}（{g.room.name}）。", "gain")
+
+
+@command("load", "读档", help=f"读取手动存档位（如「读档 1」～「读档 {SAVE_SLOTS}」）")
+def load_cmd(g: Game, args: list[str]) -> None:
+    if g.save_path is None:
+        g.say("没有设置存档位置。", "warn")
+        return
+    slot = _parse_slot(args)
+    if not slot:
+        g.say(f"要读取哪个存档位？例如：读档 1（1～{SAVE_SLOTS}）", "warn")
+        return
+    path = slot_path(g.save_path, slot)
+    if not path.exists():
+        g.say(f"存档位 {slot} 还是空的。", "warn")
+        return
+    player = load_player(path)
+    skills.refresh(g.world, player)
+    g.reload(player)
     save_player(g.player, g.save_path)
-    g.say("进度已保存。", "gain")
+    g.say(f"已读取存档位 {slot}，回到「{g.room.name}」。", "gain")
+    look(g, [])
 
 
 # ---------- items ----------

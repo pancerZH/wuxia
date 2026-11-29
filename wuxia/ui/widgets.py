@@ -199,7 +199,7 @@ class ActionBar(Horizontal):
             yield Button("打坐", id="act-meditate", compact=True)
             yield Button("停止挂机", id="act-stop", compact=True, variant="warning")
             yield Button("去往", id="act-travel", compact=True)
-            yield Button("存档", id="act-save", compact=True)
+            yield Button("存/读档", id="act-save", compact=True)
             yield Button("帮助", id="act-help", compact=True)
         with Horizontal(id="war"):
             yield Button("动手", id="act-kill", compact=True, variant="primary")
