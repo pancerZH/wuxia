@@ -807,10 +807,29 @@ text = "（目光沉痛）三十年前赤渊动荡，我的亲师弟勾结外人
 
 # ---------- 卧虎涧匪寨 ----------
 
-[snake_sentry_a]
-name = "青蛇哨卒"
+[snake_sentry_gate]
+name = "青蛇巡哨"
 title = "蛇卫喽啰"
-desc = "一个歪披破甲、模仿边军站岗的山匪，手里握着厚背铁刀，正缩着脖子哈气。"
+desc = "一名披着破甲、模仿边军在涧口放风的山匪，手里握着厚背铁刀，眼神警惕地盯着官道来人。"
+attrs = { str = 16, con = 15, dex = 15, int = 9 }
+hp = 190
+neili = 70
+weapon = "iron_blade"
+armor = "cloth_armor"
+skills = { basic_blade = 24, basic_dodge = 20, basic_parry = 20, basic_force = 18 }
+can_fight = true
+aggressive = true
+exp = 140
+pot = 75
+money = 30
+respawn = 45
+loot = [{ item = "silver_pouch", chance = 0.5 }, { item = "jinchuang", chance = 0.35 }]
+talk = ["奉柳将军军令，闲杂人等不得擅闯卧虎涧大营！"]
+
+[snake_sentry_a]
+name = "青蛇哨卒甲"
+title = "蛇卫喽啰"
+desc = "一个歪披破甲、守在中军木帐前的山匪，见生面孔闯入立刻厉声喝骂、拔刀扑上。"
 attrs = { str = 16, con = 16, dex = 15, int = 9 }
 hp = 210
 neili = 80
@@ -818,12 +837,33 @@ weapon = "iron_blade"
 armor = "cloth_armor"
 skills = { basic_blade = 26, basic_dodge = 20, basic_parry = 22, basic_force = 20 }
 can_fight = true
+aggressive = true
 exp = 150
 pot = 80
 money = 35
 respawn = 45
 loot = [{ item = "silver_pouch", chance = 0.5 }, { item = "jinchuang", chance = 0.35 }]
-talk = ["奉柳将军军令，闲杂人等不得擅闯卧虎涧大营！"]
+talk = ["哪儿来的探子，敢闯柳将军前营？弟兄们并肩子上！"]
+
+[snake_sentry_b]
+name = "青蛇哨卒乙"
+title = "蛇卫喽啰"
+desc = "另一名提刀巡营的青蛇恶匪，与同伴背靠背守着前营通道。"
+away = ["ch1_poison_burned"]
+attrs = { str = 16, con = 15, dex = 16, int = 9 }
+hp = 200
+neili = 80
+weapon = "iron_blade"
+armor = "cloth_armor"
+skills = { basic_blade = 25, basic_dodge = 21, basic_parry = 21, basic_force = 20 }
+can_fight = true
+aggressive = true
+exp = 150
+pot = 80
+money = 35
+respawn = 45
+loot = [{ item = "silver_pouch", chance = 0.5 }, { item = "dry_ration", chance = 0.4 }]
+talk = ["站住！前营重地，擅闯者格杀勿论！"]
 
 [snake_guard_cell]
 name = "柴房看守"

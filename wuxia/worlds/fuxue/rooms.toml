@@ -231,7 +231,7 @@ name = "卧虎涧口"
 area = "卧虎涧"
 desc = "两道陡峭雪崖夹出一线咽喉谷口，拒马横陈，寨门高挑着一面绣着吐信青蛇的「柳字先锋旗」。北边陡崖乱石间隐约藏着一条窄得仅容一人侧身的绝壁暗栈。"
 exits = { west = "ch1_post_inn", east = "ch1_gorge_camp", north = "ch1_cliff_path" }
-npcs = ["snake_sentry_a"]
+npcs = ["snake_sentry_gate"]
 locks = { north = { need = ["ch1_cliff_climbed"], text = "北边崖壁覆着薄冰，直接走上去太滑，先细看崖壁找借力处吧。" } }
 
 [[ch1_gorge_entry.objects]]
@@ -264,7 +264,7 @@ name = "匪寨前营"
 area = "卧虎涧"
 desc = "乱石平地上竟然像模像样立起中军木帐与鼓架，几个火堆旁堆着酒坛骨头。北边通往后寨粮囤，南边是锁着木栏的柴房，东边石阶之上便是聚义破殿。"
 exits = { west = "ch1_gorge_entry", north = "ch1_back_camp", south = "ch1_cell", east = "ch1_main_hall" }
-npcs = ["snake_sentry_a"]
+npcs = ["snake_sentry_a", "snake_sentry_b"]
 
 [ch1_cell]
 name = "柴房囚笼"
@@ -287,7 +287,7 @@ away = ["ch1_poison_burned"]
 
 [[ch1_back_camp.objects.actions."引燃"]]
 sets = ["ch1_poison_burned", "ch1_camp_scouted"]
-text = "你打着火折子点燃松油干柴，轰的一声，毒药桶腾起滚滚刺鼻浓烟，顺着凛冽北风直灌进东边的聚义破殿！陈蝮的药瘴这下要反噬自家了。"
+text = "你打着火折子点燃松油干柴，轰的一声，毒药桶腾起滚滚刺鼻浓烟，前营一名哨卒慌忙奔来救火，浓烟更顺着凛冽北风直灌进东边的聚义破殿！陈蝮的药瘴这下要反噬自家了。"
 
 [[ch1_back_camp.objects]]
 id = "iron_ledger_box"

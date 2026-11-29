@@ -294,8 +294,10 @@ class FuxueChapter1Test(unittest.TestCase):
         g.do("问 重伤老镖师 劫案")
         self.assertIn("ch1_heard_raid", g.player.flags)
 
-        # Climb icy cliff into back camp, burn poison barrels, inspect ledger box
+        # Enter gorge entry -> aggressive gate sentry attacks first
         g.do("东")
+        self.assertTrue(g.fighting)
+        fight_out(g)
         self.assertIn("陡峭雪崖", texts(g.do("看")))
         out = texts(g.do("调查 陡峭雪崖"))
         self.assertIn("绝壁暗栈", out)
@@ -307,8 +309,13 @@ class FuxueChapter1Test(unittest.TestCase):
         self.assertIn("ch1_poison_burned", g.player.flags)
         self.assertIn("ch1_camp_scouted", g.player.flags)
 
-        # Free prisoners in cell to learn Chen Fu's flaw and obtain escort badge
+        # Returning down into front camp: burning barrels drew off sentry_b, leaving only sentry_a
         g.do("南")
+        self.assertEqual([m.npc.id for m in g.mobs_here()], ["snake_sentry_a"])
+        self.assertTrue(g.fighting)
+        fight_out(g)
+
+        # Free prisoners in cell to learn Chen Fu's flaw and obtain escort badge
         g.do("南")
         g.do("杀 柴房看守")
         fight_out(g)
@@ -319,6 +326,7 @@ class FuxueChapter1Test(unittest.TestCase):
 
         # Fight Chen Fu in main hall: both weak entries trigger on enter
         g.do("北")
+        # Front camp sentry_a is still down (respawn=45), so go straight east to main hall
         enter_out = texts(g.do("东"))
         self.assertEqual(g.player.room, "ch1_main_hall")
         self.assertIn("药瘴", enter_out)
