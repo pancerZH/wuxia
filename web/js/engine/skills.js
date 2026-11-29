@@ -210,6 +210,15 @@ function study(g, skill, times, limit, limitText, money = 0) {
 
 const levelText = (p, skill) => `「${skill.name}」现在是 ${get(p.skills, skill.id, 0)} 级。`;
 
+export function canTeach(g, m, skillId) {
+  const n = m.npc;
+  const skillNeed = n.teach_needs ? get(n.teach_needs, skillId, []) : [];
+  return n.teaches.includes(skillId)
+    && g.check(n.teach_need)
+    && g.check(skillNeed)
+    && (!n.sect || g.player.sect === n.sect);
+}
+
 command(["learn", "学", "学习", "请教"], (g, args) => {
   const p = g.player;
   const [times, name] = studyArgs(args);
@@ -223,14 +232,25 @@ command(["learn", "学", "学习", "请教"], (g, args) => {
     g.say(`这里没有人能教你「${skill.name}」。`, "warn");
     return;
   }
-  const eligible = teachers.filter((m) => g.check(m.npc.teach_need) && (!m.npc.sect || p.sect === m.npc.sect));
-  const t = eligible.length ? maxBy(eligible, (m) => get(m.skills, skill.id, 0)) : teachers[0];
-  if (!g.check(t.npc.teach_need)) {
-    g.say(said(t.name, t.npc.verb, t.npc.refuse_text || "这门功夫，眼下还不能教你。"), "say");
-    return;
-  }
-  if (t.npc.sect && p.sect !== t.npc.sect) {
-    g.say(`${t.name}摇头道：「你并非本门弟子，本门功夫不能外传。」`, "say");
+  const eligible = teachers.filter((m) => canTeach(g, m, skill.id));
+  let t;
+  if (eligible.length) {
+    t = maxBy(eligible, (m) => get(m.skills, skill.id, 0));
+  } else {
+    const sameSect = teachers.filter((m) => g.check(m.npc.teach_need) && (!m.npc.sect || p.sect === m.npc.sect));
+    t = sameSect.length ? sameSect[0] : teachers[0];
+    if (!g.check(t.npc.teach_need)) {
+      g.say(said(t.name, t.npc.verb, t.npc.refuse_text || "这门功夫，眼下还不能教你。"), "say");
+      return;
+    }
+    if (t.npc.sect && p.sect !== t.npc.sect) {
+      g.say(`${t.name}摇头道：「你并非本门弟子，本门功夫不能外传。」`, "say");
+      return;
+    }
+    const refuse = (t.npc.teach_refuse && get(t.npc.teach_refuse, skill.id, ""))
+      || t.npc.refuse_text
+      || "这门功夫火候或资历未到，眼下还不能教你。";
+    g.say(said(t.name, t.npc.verb, refuse), "say");
     return;
   }
   if (times === null) {
@@ -254,6 +274,10 @@ command(["read", "study", "研读", "读"], (g, args) => {
   const book = name ? g.findItem(p.inventory, name) : null;
   if (!book || book.kind !== "book") {
     g.say("你身上没有这样的秘籍。", "warn");
+    return;
+  }
+  if (book.need?.length && !g.check(book.need)) {
+    g.say(book.need_text || `你翻开《${book.name}》细看，只觉其中法门艰深晦涩，以眼下的火候还参悟不透。`, "warn");
     return;
   }
   const skill = g.world.skills[book.skill];
@@ -484,8 +508,7 @@ export function trainTick(g) {
   const p = g.player, w = g.world;
   if (mode === "learn") {
     const skill = w.skills[target];
-    const teachers = g.mobsHere().filter((m) => m.npc.teaches.includes(target) && g.check(m.npc.teach_need)
-      && (!m.npc.sect || p.sect === m.npc.sect));
+    const teachers = g.mobsHere().filter((m) => canTeach(g, m, target));
     if (!teachers.length) {
       stopTraining(g, `这里已经没有人能教你「${skill.name}」了。`);
       return;
@@ -498,6 +521,10 @@ export function trainTick(g) {
       return;
     }
     const book = w.items[target];
+    if (book.need?.length && !g.check(book.need)) {
+      stopTraining(g, book.need_text || `《${book.name}》太过艰深，眼下参悟不透。`);
+      return;
+    }
     autoStudy(g, w.skills[book.skill], book.cap, `《${book.name}》上的东西你都已经领会了。`, 0, "研读");
   } else if (mode === "practice") {
     const skill = w.skills[target];

@@ -147,9 +147,12 @@ def learn_menu(g: Game, iid: str) -> Menu | None:
     for sid in m.npc.teaches:
         s = w.skills[sid]
         mine, theirs = p.skills.get(sid, 0), m.skills.get(sid, 0)
-        auto = run("stop", "停止挂机") if g.training == ("learn", sid) else run(f"learn {sid} auto", "挂机学")
-        lines.append(f"{pad(escape(s.name), 10)} {mine:>3} / {theirs:<3} 级  "
-                     f"{run(f'learn {sid} 1', '学 1 次')} {run(f'learn {sid} 10', '学 10 次')} {auto}")
+        if g.check(m.npc.teach_needs.get(sid, [])):
+            auto = run("stop", "停止挂机") if g.training == ("learn", sid) else run(f"learn {sid} auto", "挂机学")
+            actions = f"{run(f'learn {sid} 1', '学 1 次')} {run(f'learn {sid} 10', '学 10 次')} {auto}"
+        else:
+            actions = f"[dim]（未达传授条件）[/] {run(f'learn {sid} 1', '请教')}"
+        lines.append(f"{pad(escape(s.name), 10)} {mine:>3} / {theirs:<3} 级  {actions}")
     return Menu(f"向{m.name}学艺", "\n".join(lines))
 
 
@@ -188,12 +191,15 @@ def item_menu(g: Game, item_id: str) -> Menu | None:
         if p.inventory[item_id] > 1:
             opts.append(Option("全部打开", f"open {item_id} {p.inventory[item_id]}", stay=True))
     if it.kind == "book":
-        opts += [Option("研读 1 遍", f"read {item_id} 1", stay=True),
-                 Option("研读 10 遍", f"read {item_id} 10", stay=True)]
-        if g.training == ("read", item_id):
-            opts.append(Option("停止挂机", "stop", stay=True, variant="warning"))
+        if it.need and not g.check(it.need):
+            opts.append(Option("翻阅（火候未到）", f"read {item_id} 1", stay=True))
         else:
-            opts.append(Option("挂机研读", f"read {item_id} auto", stay=True, variant="primary"))
+            opts += [Option("研读 1 遍", f"read {item_id} 1", stay=True),
+                     Option("研读 10 遍", f"read {item_id} 10", stay=True)]
+            if g.training == ("read", item_id):
+                opts.append(Option("停止挂机", "stop", stay=True, variant="warning"))
+            else:
+                opts.append(Option("挂机研读", f"read {item_id} auto", stay=True, variant="primary"))
     if not it.unique:
         opts.append(Option("丢掉", f"drop {item_id}", variant="error"))
     body = escape(g.describe_item(it)) + f"\n\n你有 {p.inventory[item_id]} 件。"

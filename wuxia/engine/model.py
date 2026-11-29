@@ -200,6 +200,8 @@ class Item:
     neili: int = 0
     skill: str = ""    # book: the skill it teaches
     cap: int = 0       # book: highest level it can teach
+    need: list[str] = field(default_factory=list)   # book: conditions required to read it
+    need_text: str = ""                             # book: shown when `need` does not hold
     cures: list[str] = field(default_factory=list)  # drug: states (effect ids) it removes
     attrs: dict[str, int] = field(default_factory=dict)  # drug: permanent attribute gains
     money: int = 0     # silver inside, taken out with 打开 (a purse)
@@ -226,7 +228,9 @@ class NPC:
     verb: str = "说道"                                # how its words are introduced
     ask: dict[str, list[Topic]] = field(default_factory=dict)
     teaches: list[str] = field(default_factory=list)
-    teach_need: list[str] = field(default_factory=list)  # teaches only once these hold (refuse_text otherwise)
+    teach_need: list[str] = field(default_factory=list)               # teaches only once these hold (refuse_text otherwise)
+    teach_needs: dict[str, list[str]] = field(default_factory=dict)   # per-skill conditions on top of teach_need
+    teach_refuse: dict[str, str] = field(default_factory=dict)        # per-skill refusal lines
     price: int = 0                                    # silver per lesson
     sells: list[str] = field(default_factory=list)
     sect: str = ""                                    # teaches only members of this sect

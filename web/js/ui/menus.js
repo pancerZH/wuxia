@@ -119,9 +119,15 @@ export function learnMenu(g, iid) {
   if (m.npc.price) head += `　学费每次 ${m.npc.price} 两`;
   const rows = m.npc.teaches.map((sid) => {
     const s = w.skills[sid];
-    const auto = training(g, "learn", sid) ? run("stop", "停止挂机") : run(`learn ${sid} auto`, "挂机学");
-    return `<tr><td>${esc(s.name)}</td><td class="num">${get(p.skills, sid, 0)} / ${get(m.skills, sid, 0)} 级</td>`
-      + `<td>${run(`learn ${sid} 1`, "学 1 次")} ${run(`learn ${sid} 10`, "学 10 次")} ${auto}</td></tr>`;
+    const skillNeed = m.npc.teach_needs ? get(m.npc.teach_needs, sid, []) : [];
+    let actions;
+    if (g.check(skillNeed)) {
+      const auto = training(g, "learn", sid) ? run("stop", "停止挂机") : run(`learn ${sid} auto`, "挂机学");
+      actions = `${run(`learn ${sid} 1`, "学 1 次")} ${run(`learn ${sid} 10`, "学 10 次")} ${auto}`;
+    } else {
+      actions = `<span class="dim">（未达传授条件）</span> ${run(`learn ${sid} 1`, "请教")}`;
+    }
+    return `<tr><td>${esc(s.name)}</td><td class="num">${get(p.skills, sid, 0)} / ${get(m.skills, sid, 0)} 级</td><td>${actions}</td></tr>`;
   });
   return { title: `向${m.name}学艺`, body: `<p>${head}</p><table class="rows">${rows.join("")}</table>`, options: [] };
 }
@@ -156,9 +162,13 @@ export function itemMenu(g, itemId) {
     if (p.inventory[itemId] > 1) opts.push(option("全部打开", `open ${itemId} ${p.inventory[itemId]}`, { stay: true }));
   }
   if (it.kind === "book") {
-    opts.push(option("研读 1 遍", `read ${itemId} 1`, { stay: true }), option("研读 10 遍", `read ${itemId} 10`, { stay: true }));
-    opts.push(training(g, "read", itemId) ? option("停止挂机", "stop", { stay: true, variant: "warning" })
-      : option("挂机研读", `read ${itemId} auto`, { stay: true, variant: "primary" }));
+    if (it.need?.length && !g.check(it.need)) {
+      opts.push(option("翻阅（火候未到）", `read ${itemId} 1`, { stay: true }));
+    } else {
+      opts.push(option("研读 1 遍", `read ${itemId} 1`, { stay: true }), option("研读 10 遍", `read ${itemId} 10`, { stay: true }));
+      opts.push(training(g, "read", itemId) ? option("停止挂机", "stop", { stay: true, variant: "warning" })
+        : option("挂机研读", `read ${itemId} auto`, { stay: true, variant: "primary" }));
+    }
   }
   if (!it.unique) opts.push(option("丢掉", `drop ${itemId}`, { variant: "danger" }));
   return { title: it.name, body: esc(g.describeItem(it)) + `\n\n你有 ${p.inventory[itemId]} 件。`, options: opts };

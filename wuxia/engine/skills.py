@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 
 from .commands import command, split_count
 from .text import said, speech
-from .model import ATTRS, Actor, Player, Skill, World
+from .model import ATTRS, Actor, Mob, Player, Skill, World
 
 if TYPE_CHECKING:
     from .game import Game
@@ -251,6 +251,15 @@ def _level_text(p: Player, skill: Skill) -> str:
     return f"「{skill.name}」现在是 {p.skills.get(skill.id, 0)} 级。"
 
 
+def can_teach(g: Game, m: Mob, skill_id: str) -> bool:
+    """Whether teacher `m` is willing to teach `skill_id` to the player right now."""
+    n = m.npc
+    return (skill_id in n.teaches
+            and g.check(n.teach_need)
+            and g.check(n.teach_needs.get(skill_id, []))
+            and (not n.sect or g.player.sect == n.sect))
+
+
 @command("learn", "学", "学习", "请教", help="向师父或教头学武功，例如「学 基本剑法 10」或「学 基本剑法 挂机」")
 def learn(g: Game, args: list[str]) -> None:
     p = g.player
@@ -263,14 +272,22 @@ def learn(g: Game, args: list[str]) -> None:
     if not teachers:
         g.say(f"这里没有人能教你「{skill.name}」。", "warn")
         return
-    eligible = [m for m in teachers
-                if g.check(m.npc.teach_need) and (not m.npc.sect or p.sect == m.npc.sect)]
-    t = max(eligible, key=lambda m: m.skills.get(skill.id, 0)) if eligible else teachers[0]
-    if not g.check(t.npc.teach_need):
-        g.say(said(t.name, t.npc.verb, t.npc.refuse_text or "这门功夫，眼下还不能教你。"), "say")
-        return
-    if t.npc.sect and p.sect != t.npc.sect:
-        g.say(f"{t.name}摇头道：「你并非本门弟子，本门功夫不能外传。」", "say")
+    eligible = [m for m in teachers if can_teach(g, m, skill.id)]
+    if eligible:
+        t = max(eligible, key=lambda m: m.skills.get(skill.id, 0))
+    else:
+        same_sect = [m for m in teachers
+                     if g.check(m.npc.teach_need) and (not m.npc.sect or p.sect == m.npc.sect)]
+        t = same_sect[0] if same_sect else teachers[0]
+        if not g.check(t.npc.teach_need):
+            g.say(said(t.name, t.npc.verb, t.npc.refuse_text or "这门功夫，眼下还不能教你。"), "say")
+            return
+        if t.npc.sect and p.sect != t.npc.sect:
+            g.say(f"{t.name}摇头道：「你并非本门弟子，本门功夫不能外传。」", "say")
+            return
+        refuse = (t.npc.teach_refuse.get(skill.id) or t.npc.refuse_text
+                  or "这门功夫火候或资历未到，眼下还不能教你。")
+        g.say(said(t.name, t.npc.verb, refuse), "say")
         return
     if times is None:
         _start_training(g, "learn", skill.id, f"向{t.name}学习「{skill.name}」")
@@ -293,6 +310,9 @@ def read(g: Game, args: list[str]) -> None:
     book = g.find_item(p.inventory, name) if name else None
     if book is None or book.kind != "book":
         g.say("你身上没有这样的秘籍。", "warn")
+        return
+    if book.need and not g.check(book.need):
+        g.say(book.need_text or f"你翻开《{book.name}》细看，只觉其中法门艰深晦涩，以眼下的火候还参悟不透。", "warn")
         return
     skill = g.world.skills[book.skill]
     if times is None:
@@ -522,9 +542,7 @@ def train_tick(g: Game) -> None:
     p, w = g.player, g.world
     if mode == "learn":
         skill = w.skills[target]
-        teachers = [m for m in g.mobs_here()
-                    if target in m.npc.teaches and g.check(m.npc.teach_need)
-                    and (not m.npc.sect or p.sect == m.npc.sect)]
+        teachers = [m for m in g.mobs_here() if can_teach(g, m, target)]
         if not teachers:
             stop_training(g, f"这里已经没有人能教你「{skill.name}」了。")
             return
@@ -536,6 +554,9 @@ def train_tick(g: Game) -> None:
             stop_training(g, "你身上已经没有那本秘籍了。")
             return
         book = w.items[target]
+        if book.need and not g.check(book.need):
+            stop_training(g, book.need_text or f"《{book.name}》太过艰深，眼下参悟不透。")
+            return
         _auto_study(g, w.skills[book.skill], book.cap, f"《{book.name}》上的东西你都已经领会了。", 0, "研读")
     elif mode == "practice":
         skill = w.skills[target]

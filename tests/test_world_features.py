@@ -3,20 +3,25 @@
 import asyncio
 import json
 import random
+import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
 from textual.widgets import Button
 
+from tools.build_web import export
 from wuxia.engine import Game, WorldError, load_world, new_player
 from wuxia.engine.save import load_player, save_player
 from wuxia.ui.app import WuxiaApp
+from wuxia.ui.menus import item_menu, learn_menu
 from wuxia.ui.screens import MenuScreen
 from wuxia.ui.widgets import SkillsView, StatusPanel
 
 from .helpers import texts
 from .test_ui import SIZE, button, find_link, until
+from .webdiff import Recorder
 
 WORLD_TOML = """
 name = "孤山试剑"
@@ -323,6 +328,245 @@ class WorldUITest(unittest.IsolatedAsyncioTestCase):
             self.assertIn("jade_seal", app.game.player.inventory)
             self.assertEqual(app.game.player.vars["chivalry"], -1)
             self.assertIn("-1", str(app.query_one(StatusPanel).content))
+
+
+GATE_WORLD_TOML = WORLD_TOML.replace(
+    'chivalry = "侠义"',
+    'chivalry = "侠义"\nmerit = "门派功勋"',
+) + """
+[sects]
+qixia = "栖霞剑宗"
+other = "外门"
+"""
+
+GATE_SKILLS_TOML = SKILLS_TOML + """
+[hanxing_palm]
+name = "寒星掌"
+types = ["unarmed"]
+grade = 0
+moves = [{ name = "寒星落", text = "$N一掌拍向$n的$l", power = 20 }]
+
+[taisu_force]
+name = "太素心经"
+types = ["force"]
+grade = 0
+"""
+
+GATE_ITEMS_TOML = ITEMS_TOML + """
+[book_taisu]
+name = "太素残卷"
+kind = "book"
+desc = "字迹苍劲的古绢残卷。"
+skill = "taisu_force"
+cap = 60
+unique = true
+need = ["attr:int>=20", "skill:basic_force>=30"]
+need_text = "你细看良久，只觉行气法门艰深晦涩，眼下悟性与内功根基皆不足以参悟。"
+"""
+
+GATE_NPCS_TOML = NPCS_TOML + """
+[sect_master]
+name = "林长老"
+desc = "栖霞传功长老。"
+sect = "qixia"
+skills = { basic_unarmed = 50, hanxing_palm = 60 }
+teaches = ["basic_unarmed", "hanxing_palm"]
+
+[sect_master.teach_needs]
+hanxing_palm = ["var:merit>=10", "skill:basic_unarmed>=20"]
+
+[sect_master.teach_refuse]
+hanxing_palm = "寒星掌乃本门二流武学，须先夯实拳脚根基，再立十点功勋方可传你。"
+
+[other_master]
+name = "外门教头"
+desc = "他派教头。"
+sect = "other"
+skills = { hanxing_palm = 70 }
+teaches = ["hanxing_palm"]
+
+[[sect_master.ask."功勋"]]
+changes = { merit = 10 }
+text = "你立下大功，老夫记你十点门派功勋。"
+"""
+
+GATE_ROOMS_TOML = ROOMS_TOML.replace('npcs = ["elder"]', 'npcs = ["other_master", "sect_master", "elder"]')
+
+
+class TeachAndBookGatesTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.folder = write_world(
+            Path(self.tmp.name),
+            **{
+                "world.toml": GATE_WORLD_TOML,
+                "skills.toml": GATE_SKILLS_TOML,
+                "items.toml": GATE_ITEMS_TOML,
+                "npcs.toml": GATE_NPCS_TOML,
+                "rooms.toml": GATE_ROOMS_TOML,
+            },
+        )
+        self.world = load_world(str(self.folder))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def make(self, **kw) -> Game:
+        attrs = kw.pop("attrs", {"str": 15, "con": 15, "dex": 15, "int": 15})
+        p = new_player(self.world, "试剑者", attrs)
+        p.sect = "qixia"
+        p.exp = 50000
+        p.pot = 200
+        for k, v in kw.items():
+            setattr(p, k, v)
+        return Game(self.world, p, random.Random(0))
+
+    def test_per_skill_teach_needs_refusal_auto_train_and_menu(self):
+        g = self.make(skills={"basic_unarmed": 10})
+        # Basic skill is freely taught
+        out = texts(g.do("学 基本拳脚 1"))
+        self.assertIn("请教了 1 次「基本拳脚」", out)
+        # Per-skill gate prefers the same-sect master's specific refusal over other_master's sect refusal
+        out = texts(g.do("学 寒星掌 1"))
+        self.assertIn("须先夯实拳脚根基，再立十点功勋方可传你", out)
+        self.assertNotIn("并非本门弟子", out)
+        # Auto-learn is also blocked
+        out = texts(g.do("学 寒星掌 挂机"))
+        self.assertIn("须先夯实拳脚根基", out)
+        self.assertIsNone(g.training)
+        # Menu shows locked hint for hanxing_palm but normal buttons for basic_unarmed
+        master_iid = next(m.iid for m in g.mobs_here() if m.npc.id == "sect_master")
+        menu = learn_menu(g, master_iid)
+        self.assertIn("（未达传授条件）", menu.body)
+        self.assertIn("learn basic_unarmed auto", menu.body)
+        self.assertNotIn("learn hanxing_palm auto", menu.body)
+        # Satisfy both skill and merit conditions
+        g.player.skills["basic_unarmed"] = 20
+        g.do("问 林长老 功勋")
+        self.assertEqual(g.player.vars["merit"], 10)
+        menu = learn_menu(g, master_iid)
+        self.assertNotIn("（未达传授条件）", menu.body)
+        self.assertIn("learn hanxing_palm auto", menu.body)
+        out = texts(g.do("学 寒星掌 1"))
+        self.assertIn("请教了 1 次「寒星掌」", out)
+        # Auto-learn stops safely if condition is lost mid-training
+        g.do("学 寒星掌 挂机")
+        self.assertEqual(g.training, ("learn", "hanxing_palm"))
+        g.player.vars["merit"] = 0
+        out = texts(g.tick())
+        self.assertIn("这里已经没有人能教你「寒星掌」了", out)
+        self.assertIsNone(g.training)
+
+    def test_book_need_blocks_read_auto_read_and_updates_item_menu(self):
+        g = self.make(skills={"basic_force": 15}, attrs={"str": 15, "con": 15, "dex": 15, "int": 18})
+        g.add_item("book_taisu")
+        # Blocked on normal read and auto read without spending jing or pot
+        pot_before, jing_before = g.player.pot, g.player.jing
+        out = texts(g.do("研读 太素残卷 1"))
+        self.assertIn("眼下悟性与内功根基皆不足以参悟", out)
+        self.assertEqual((g.player.pot, g.player.jing), (pot_before, jing_before))
+        out = texts(g.do("研读 太素残卷 挂机"))
+        self.assertIn("眼下悟性与内功根基皆不足以参悟", out)
+        self.assertIsNone(g.training)
+        # Item menu shows locked button instead of auto-read
+        menu = item_menu(g, "book_taisu")
+        self.assertEqual([o.label for o in menu.options], ["翻阅（火候未到）"])
+        # Satisfy both int>=20 and basic_force>=30
+        g.player.attrs["int"] = 20
+        g.player.skills["basic_force"] = 30
+        menu = item_menu(g, "book_taisu")
+        self.assertIn("挂机研读", [o.label for o in menu.options])
+        out = texts(g.do("研读 太素残卷 1"))
+        self.assertIn("研读了 1 遍", out)
+        self.assertIn("taisu_force", g.player.skills)
+
+    def test_loader_rejects_bad_teach_needs_and_book_need(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bad_items = GATE_ITEMS_TOML + """
+[bad_misc]
+name = "怪石"
+kind = "misc"
+need = ["var:nope>=1"]
+"""
+            bad_npcs = GATE_NPCS_TOML + """
+[bad_master]
+name = "错教头"
+desc = "测试错误配置。"
+skills = { basic_unarmed = 50 }
+teaches = ["basic_unarmed"]
+
+[bad_master.teach_needs]
+taisu_force = ["var:never_defined>=1"]
+
+[bad_master.teach_refuse]
+no_such_skill = "不存在。"
+"""
+            write_world(
+                Path(tmp),
+                **{
+                    "world.toml": GATE_WORLD_TOML,
+                    "skills.toml": GATE_SKILLS_TOML,
+                    "items.toml": bad_items,
+                    "npcs.toml": bad_npcs,
+                    "rooms.toml": GATE_ROOMS_TOML,
+                },
+            )
+            with self.assertRaises(WorldError) as ctx:
+                load_world(tmp)
+        problems = "\n".join(ctx.exception.problems)
+        self.assertIn("need is only supported on books", problems)
+        self.assertIn("var 'nope'", problems)
+        self.assertIn("which is not in teaches", problems)
+        self.assertIn("var 'never_defined'", problems)
+        self.assertIn("unknown skill 'no_such_skill'", problems)
+
+    @unittest.skipUnless(shutil.which("node"), "the web engine checks need node")
+    def test_js_engine_matches_python_on_teach_and_book_gates(self):
+        data_dir = Path(self.tmp.name) / "webdata"
+        export(str(self.folder), data_dir / "gate.json")
+        p = new_player(self.world, "试剑者", {"str": 15, "con": 15, "dex": 15, "int": 18})
+        p.sect = "qixia"
+        p.exp = 50000
+        p.pot = 200
+        p.skills["basic_unarmed"] = 20
+        p.skills["basic_force"] = 30
+        p.inventory["book_taisu"] = 1
+        rec = Recorder("gate test", "gate", p, 42)
+        g = rec.start(self.world)
+        for cmd in (
+            "学 寒星掌 1",
+            "学 寒星掌 挂机",
+            "问 林长老 功勋",
+            "学 寒星掌 3",
+            "学 寒星掌 挂机",
+            "研读 太素残卷 1",
+            "研读 太素残卷 挂机",
+        ):
+            g.do(cmd)
+            g.tick()
+        # Unlock the book by boosting int via state in a second trace
+        p2 = new_player(self.world, "试剑者", {"str": 15, "con": 15, "dex": 15, "int": 20})
+        p2.sect = "qixia"
+        p2.exp = 50000
+        p2.pot = 200
+        p2.skills["basic_force"] = 30
+        p2.inventory["book_taisu"] = 1
+        rec2 = Recorder("book unlocked", "gate", p2, 43)
+        g2 = rec2.start(self.world)
+        for cmd in ("研读 太素残卷 2", "研读 太素残卷 挂机"):
+            g2.do(cmd)
+            g2.tick()
+        g2.do("停")
+
+        files = []
+        for i, trace in enumerate((rec.finish(), rec2.finish())):
+            path = data_dir / f"trace{i}.json"
+            path.write_text(json.dumps(trace, ensure_ascii=False), encoding="utf-8")
+            files.append(str(path))
+        replay = Path(__file__).resolve().parent.parent / "web" / "test" / "replay.mjs"
+        r = subprocess.run([shutil.which("node"), str(replay), "--data", str(data_dir), *files],
+                           capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
 
 
 if __name__ == "__main__":

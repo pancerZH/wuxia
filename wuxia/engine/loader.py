@@ -202,6 +202,10 @@ def check_world(w: World) -> list[str]:
             p.append(f"{where}: chance must be in (0, 1]")
         for sid in list(n.skills) + n.teaches:
             need(w.skills, sid, where, "skill")
+        for sid in dict.fromkeys([*n.teach_needs, *n.teach_refuse]):
+            need(w.skills, sid, where, "skill")
+            if sid in w.skills and sid not in n.teaches:
+                p.append(f"{where}: teach condition/refuse for '{sid}', which is not in teaches")
         for t, sid in n.enabled.items():
             need(w.skill_types, t, where, "skill type")
             need(w.skills, sid, where, "skill")
@@ -287,10 +291,17 @@ def check_world(w: World) -> list[str]:
             for sid in v.grants:
                 need(w.skills, sid, where, "skill")
 
+    for i in w.items.values():
+        if i.need:
+            conds(f"item {i.id} need", i.need)
+            if i.kind != "book":
+                p.append(f"item {i.id}: need is only supported on books")
     for n in w.npcs.values():
         conds(f"npc {n.id}", n.need)
         conds(f"npc {n.id} away", n.away)
         conds(f"npc {n.id} teach_need", n.teach_need)
+        for sid, need_cond in n.teach_needs.items():
+            conds(f"npc {n.id} teach_needs {sid}", need_cond)
         for item, need_cond in n.loot_need.items():
             conds(f"npc {n.id} loot {item}", need_cond)
         if not 0 <= n.flee_at < 1:
