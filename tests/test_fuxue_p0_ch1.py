@@ -416,6 +416,19 @@ class FuxueChapter1Test(unittest.TestCase):
         self.assertIn("yanzi_manual", g.player.inventory)
         self.assertLess(g.player.vars["alignment"], 2)
 
+        # Fighting Hu Qingyan also awards both items immediately via won-event
+        g_fight = fuxue_game(
+            room="ch1_pine_slope", sect="cangming", flags=["p0_done", "ch1_winter", "sq_thief_started"],
+            skills={"basic_unarmed": 35, "hanya_hand": 32, "basic_dodge": 30, "basic_parry": 30, "basic_force": 30},
+            enabled={"unarmed": "hanya_hand", "parry": "hanya_hand"},
+            weapon="cangming_gloves", inventory={"cangming_gloves": 1},
+        )
+        g_fight.do("杀 胡轻烟")
+        out = fight_out(g_fight)
+        self.assertIn("燕子三抄水图谱", out)
+        self.assertIn("merchant_pouch", g_fight.player.inventory)
+        self.assertIn("yanzi_manual", g_fight.player.inventory)
+
         # Shrine meditation encounter
         g.player.room = "ch1_old_shrine"
         g.rng = Lucky()

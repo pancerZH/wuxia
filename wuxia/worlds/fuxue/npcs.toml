@@ -653,6 +653,7 @@ name = "胡轻烟"
 title = "市井飞贼"
 desc = "一个尖嘴猴腮、身法轻巧的青衣瘦子，正蹲在松树杈下掂量着一只绣花锦囊。"
 need = ["sq_thief_started", "!sq_thief_done"]
+away = ["item:merchant_pouch"]
 attrs = { str = 13, con = 13, dex = 19, int = 14 }
 hp = 165
 neili = 90

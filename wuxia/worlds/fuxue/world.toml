@@ -272,6 +272,14 @@ sets = ["sq_forge_thugs_cleared"]
 title = ""
 text = "两名青蛇打手哀嚎倒地。半塌的古铁炉旁，断指老匠捂着青紫发黑的左肩，喘息微弱：「多谢少侠……这帮畜生剑上抹了阴毒，老朽怕是撑不住了……」"
 
+[events.ch1_thief_beaten]
+room = "ch1_pine_slope"
+on = "won"
+need = ["kill:hu_qingyan", "!item:merchant_pouch"]
+gives = ["merchant_pouch", "yanzi_manual"]
+title = ""
+text = "胡轻烟揉着发酸的肩头连连告饶，识时务地把「绣花锦囊」连同一张画满步法落脚点的《燕子三抄水图谱》一起抛进你怀里，脚底抹油一溜烟蹿进了松林深处。"
+
 [events.ch1_chenfu_defeated]
 room = "ch1_main_hall"
 on = "won"
