@@ -411,3 +411,106 @@ perform = { name = "暗羽夺命", text = "$N冷笑一声，袖中黑羽齐飞�
 stages = [
   { level = 30, name = "见血", desc = "阴毒狠辣，极易造成流血。", on_hit = [{ effect = "bleed", chance = 0.35 }] },
 ]
+
+# 第一章扩展：江湖散学与奇遇武学（人人可学）
+
+[kaishan_fist]
+name = "开山拳"
+grade = 1
+types = ["unarmed", "parry"]
+desc = "关西镖行流传极广的刚猛拳法，讲究借步发力，一拳砸下去势如开山裂石。"
+parry_text = "$N双臂如铁闸合拢，以「开山拳」硬生生架开了来势"
+moves = [
+  { name = "劈山手", text = "$N沉肩抡拳，一招「劈山手」，照着$n的$l狠砸下去", power = 24 },
+  { name = "撞石肘", text = "$N欺身顶肘，一招「撞石肘」，重重撞向$n的$l", power = 26 },
+  { name = "搬山倒海", text = "$N双拳合砸，一招「搬山倒海」，势沉如铁轰向$n的$l", power = 29 },
+]
+perform = { name = "崩山劲", text = "$N大喝一声，双足踏地，一式「崩山劲」携着闷雷般的拳风砸出！", cost = 35, cooldown = 4, mult = 1.9, stun = 1 }
+stages = [
+  { level = 30, name = "裂石", desc = "拳劲透体三分，打在护甲上也能震伤筋骨。", traits = { power = 0.06 } },
+]
+
+[caoshangfei]
+name = "草上飞"
+grade = 1
+types = ["dodge"]
+desc = "绿林好汉压箱底的赶路轻功，身法轻俏，奔走荒原草莽如履平地。"
+dodge_text = "$N身子一轻，贴着地面掠出数尺，正是绿林「草上飞」。"
+stages = [
+  { level = 30, name = "踏草无痕", desc = "落步轻灵迅捷，极难被对手缠住。", traits = { evade = 0.07 } },
+]
+
+[fenshui_sword]
+name = "分水剑"
+grade = 2
+types = ["sword", "parry"]
+desc = "走水路的剑客创出的二流剑法，剑锋走偏锋奇路，轻捷如快舟分水、专攻空门。"
+parry_text = "$N斜剑一分，以「分水剑」顺势划开了来招"
+moves = [
+  { name = "轻舟破浪", text = "$N手腕疾抖，一招「轻舟破浪」，$w贴着缝隙刺向$n的$l", power = 35 },
+  { name = "急流断木", text = "$N横剑斜削，一招「急流断木」，削向$n的$l", power = 38 },
+  { name = "白练分江", text = "$N剑光如白练一闪，一招「白练分江」，直切$n的$l", power = 40 },
+]
+perform = { name = "分水三刺", text = "$N身形前掠，手中$w连刺三剑，正是「分水三刺」！", cost = 50, cooldown = 5, hits = 3, mult = 0.88, apply = [{ effect = "flaw", stacks = 2 }] }
+stages = [
+  { level = 20, name = "破浪", desc = "出剑灵巧刁钻，容易挑开对手门户。", on_hit = [{ effect = "flaw", chance = 0.3 }] },
+  { level = 40, name = "分流", desc = "闪避与反击浑然一体。", traits = { evade = 0.05, crit = 0.05 } },
+  { level = 60, name = "断水", desc = "剑气清冽，快得令对手来不及收招。", traits = { power = 0.07, crit = 0.06 } },
+  { level = 80, name = "江阔", desc = "剑路愈宽，攻守从容。", traits = { guard = 0.05, evade = 0.05 } },
+  { level = 100, name = "水落石出", desc = "招招直指破绽，毫无虚招。", traits = { power = 0.1, crit = 0.06 } },
+]
+
+[pozhen_blade]
+name = "破阵刀"
+grade = 2
+types = ["blade", "parry"]
+desc = "北疆老兵在死人堆里磨出的二流战刀法，不讲雅致，只讲一刀劈开重甲、杀出一条血路。"
+parry_text = "$N暴喝一声，横刀硬架，以「破阵刀」震得对手虎口发麻"
+moves = [
+  { name = "铁骑踏营", text = "$N大步压进，一招「铁骑踏营」，$w携万钧之势劈向$n的$l", power = 37 },
+  { name = "斩旗夺关", text = "$N双手抡圆，一招「斩旗夺关」，$w斜砍$n的$l", power = 40 },
+  { name = "血战沙场", text = "$N不顾空门，一招「血战沙场」，$w狠辣地抹向$n的$l", power = 42 },
+]
+perform = { name = "孤军破阵", text = "$N双眼圆睁，手中$w狂风般连斩两刀，正是老卒绝技「孤军破阵」！", cost = 55, cooldown = 5, hits = 2, mult = 1.28, apply = [{ effect = "bleed", stacks = 2 }] }
+stages = [
+  { level = 20, name = "陷阵", desc = "刀势凶悍，极易劈裂护甲见血。", on_hit = [{ effect = "bleed", chance = 0.3 }] },
+  { level = 40, name = "死战", desc = "招式威力与暴击大增。", traits = { power = 0.08, crit = 0.06 } },
+  { level = 60, name = "铁壁", desc = "越战越稳，身经百战不怯重围。", traits = { guard = 0.07 } },
+  { level = 80, name = "斩将", desc = "刀锋所指，专取敌首要害。", traits = { crit = 0.08, power = 0.06 } },
+  { level = 100, name = "百战余生", desc = "一刀劈出，自带沙场铁血威压。", traits = { power = 0.12 } },
+]
+
+[chansi_hand]
+name = "缠丝手"
+grade = 2
+types = ["unarmed", "parry"]
+desc = "江湖偏门二流拳掌功夫，十指柔若缠丝、劲力却阴狠如铁钩，贴身缠斗令对手寸步难行。"
+parry_text = "$N十指如丝一卷一缠，以「缠丝手」卸去了对手大半力道"
+moves = [
+  { name = "抽丝剥茧", text = "$N指掌翻飞，一招「抽丝剥茧」，顺着空隙扣向$n的$l", power = 35 },
+  { name = "柔丝锁喉", text = "$N身子贴近，一招「柔丝锁喉」，五指刁钻地抓向$n的$l", power = 38 },
+  { name = "千丝缚虎", text = "$N双掌交缠如网，一招「千丝缚虎」，封向$n的$l", power = 41 },
+]
+perform = { name = "缠丝断筋", text = "$N十指连弹，一式「缠丝断筋」如跗骨之蛆连扣两下！", cost = 50, cooldown = 5, hits = 2, mult = 1.2, stun = 1, apply = [{ effect = "flaw", stacks = 2 }, { effect = "bleed", stacks = 1 }] }
+stages = [
+  { level = 20, name = "缠丝", desc = "贴身纠缠，极易扯出对手破绽。", on_hit = [{ effect = "flaw", chance = 0.35 }] },
+  { level = 40, name = "寸劲", desc = "近身发力又快又狠。", traits = { crit = 0.07, evade = 0.05 } },
+  { level = 60, name = "锁脉", desc = "指掌带血，伤敌筋骨。", on_hit = [{ effect = "bleed", chance = 0.3 }] },
+  { level = 80, name = "织网", desc = "周身护持严密，招架借力极顺。", traits = { guard = 0.06, power = 0.07 } },
+  { level = 100, name = "千丝无解", desc = "柔中藏刚，一沾即溃。", traits = { power = 0.1, crit = 0.06 } },
+]
+
+[guixi_force]
+name = "龟息功"
+grade = 2
+types = ["force"]
+desc = "道家与隐士流传的二流吐纳内功，闭气凝神、生机内敛，最重延年益寿与浑厚气血。"
+growth = { hp = 12, neili = 12 }
+perform = { name = "玄龟吐纳", text = "$N收息归元，运起「龟息功」，浑身气血徐徐回涌，外伤渐稳。", cost = 35, cooldown = 6, heal_pct = 24 }
+stages = [
+  { level = 20, name = "胎息", desc = "气血根基格外深厚。", traits = { hp_bonus = 10 } },
+  { level = 40, name = "潜渊", desc = "内息蛰伏，受击时大幅减伤。", traits = { guard = 0.08, neili_regen = 3 } },
+  { level = 60, name = "龟甲", desc = "真气外护如玄甲，极耐耗战。", traits = { absorb = 0.18, hp_bonus = 8 } },
+  { level = 80, name = "长息", desc = "每回合回气不绝，愈战愈韧。", traits = { neili_regen = 5, guard = 0.05 } },
+  { level = 100, name = "返璞归真", desc = "危急关头一息尚存，便能绝处逢生。", traits = { revive = 0.25 } },
+]

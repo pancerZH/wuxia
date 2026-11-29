@@ -689,7 +689,7 @@ talk = ["造孽啊……周推官明明睡前还叫人添过灯油，怎么天�
 name = "胡三爷"
 title = "鬼市小贩"
 desc = "一个披着破羊皮袄的独眼矮汉，缩在暗巷墙角，身前一块油布摊着几件见不得光的好东西。"
-sells = ["yufeng_manual", "iron_knuckles", "cold_powder"]
+sells = ["yufeng_manual", "chansi_manual", "iron_knuckles", "cold_powder"]
 talk = [
   "好东西不问来路，买完快走。",
   { need = ["var:heat>=2"], text = "（独眼里闪过一丝精光）嘿，官府风声都在传你呢？敢跟公门叫板的主儿，三爷最乐意做你的生意。" },
@@ -814,8 +814,9 @@ text = "（哈哈大笑）好小子，这碗酒老汉记着！想练基本功或
 need = ["has:lz_liquor"]
 takes = ["lz_liquor"]
 sets = ["ch1_wei_drink"]
+gives = ["pozhen_manual"]
 changes = { chivalry = 1 }
-text = "（接过凉州烧刀子仰脖灌了一大口，抹着嘴角长叹）痛快！小兄弟，我看你眼神里有股陆家人的硬气——悄悄告诉你，城南那座废盐仓早年荒着，这十来天夜里却总有黑衣人牵着无号快马进出。你若要去，记得多带些紫金丹！"
+text = "（接过凉州烧刀子仰脖灌了一大口，抹着嘴角长叹）痛快！小兄弟，我看你眼神里有股陆家人的硬气——悄悄告诉你，城南那座废盐仓早年荒着，这十来天夜里却总有黑衣人牵着无号快马进出。（他从怀里摸出一本油汗浸黑的旧刀谱拍给你）老汉断了左臂，这本军中《破阵刀谱》留着也是吃灰，拿去练吧！"
 
 [[weidadao.ask."烧刀子"]]
 text = "（晃了晃空碗）酒肆掌柜那儿就有凉州烧刀子，请老汉喝一碗，老汉陪你聊聊凉州的怪事。"
@@ -879,3 +880,40 @@ apply = [{ effect = "distracted", stacks = 2 }]
 need = ["ch1_moya_weak"]
 text = "你记起胡三爷透出的隐秘，紧盯$n右腕旧伤抢先压制，逼得他发不出十成快招！"
 apply = [{ effect = "flaw", stacks = 1 }]
+
+[lz_bookseller]
+name = "书铺掌柜"
+desc = "一个戴着铜框老花镜的老秀才，正慢悠悠地给一本泛黄的拳谱浆糊补页。"
+sells = ["kaishan_manual", "caoshangfei_manual", "fenshui_manual"]
+talk = [
+  "客官看书？经史子集在前头，江湖客留下的拳谱、剑谱和步法图在里架。",
+  "那本《分水剑谱》是一位江南落魄剑客典当的，可惜老朽不会武功，放在店里白糟蹋了。",
+]
+
+[duanjiu]
+name = "段九"
+title = "铁手阎罗"
+desc = "一个枯瘦如柴的中年汉子，十指修长发青，蹲在官道边的老白杨下把玩着两颗铁胆，眼神阴冷。"
+chance = 0.35
+respawn = 60
+arrive = "白杨林里传来两声清脆的铁胆碰撞声，$N阴恻恻地踱了出来，扫了官道一眼。"
+attrs = { str = 28, con = 26, dex = 30, int = 18 }
+hp = 820
+neili = 400
+weapon = "iron_knuckles"
+skills = { basic_unarmed = 52, chansi_hand = 42, basic_dodge = 46, basic_parry = 46, basic_force = 44 }
+enabled = { unarmed = "chansi_hand", parry = "chansi_hand" }
+can_fight = true
+talk = [
+  "（铁胆在指间转得飞快）看什么看？想试试段某的缠丝手？",
+  "凉州城里官差闹得凶，官道上倒清净，正适合做无本买卖。",
+]
+last_words = "$N捂着断腕瘫坐在树根下，嘶声道：「好俊的功夫……怀里的东西，你拿去便是……」"
+exp = 520
+pot = 210
+money = 160
+loot = [
+  { item = "chansi_manual", chance = 0.35 },
+  { item = "zijin_dan", chance = 0.4 },
+  { item = "silver_pouch", chance = 0.6 },
+]

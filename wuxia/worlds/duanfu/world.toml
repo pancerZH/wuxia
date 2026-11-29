@@ -210,3 +210,12 @@ title = ""
 need = ["ch1_canal_open", "!ch1_post_front"]
 sets = ["ch1_post_open"]
 text = "你从后院暗渠无声翻进官驿天井，避开了正门守卫的耳目，悄然摸到了官驿大堂一侧。"
+
+[events.ch1_guixi]
+room = "lz_academy"
+on = "meditate"
+chance = 0.08
+need = ["ch1_stele_read"]
+gives = ["guixi_manual"]
+pot = 250
+text = "你在春秋直笔碑下盘膝吐纳，柏影摇曳间心息渐沉，呼吸慢得几近无声。睁眼时瞥见碑座青苔下露出一角油布，抽出竟是一卷前人藏下的《龟息功残卷》！"

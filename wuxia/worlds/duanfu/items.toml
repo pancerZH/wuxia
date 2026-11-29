@@ -323,3 +323,53 @@ name = "墨鸦密令"
 kind = "misc"
 desc = "从死士「墨鸦」身上搜出的玄纸密令：「凉州周文远既除，即刻东赴太岳秋霜剑会，护送续约密函，不得有误。」落款处压着兵部暗记。"
 unique = true
+
+# 第一章扩展：江湖散学秘籍
+
+[kaishan_manual]
+name = "开山拳谱"
+kind = "book"
+desc = "关西镖局常见的刻本拳谱，纸页虽粗，招式图却画得虎虎生风。"
+skill = "kaishan_fist"
+cap = 45
+value = 90
+
+[caoshangfei_manual]
+name = "草上飞步图"
+kind = "book"
+desc = "一卷卷了边的手绘步法图，画着荒原踏草的步点。"
+skill = "caoshangfei"
+cap = 45
+value = 110
+
+[fenshui_manual]
+name = "分水剑谱"
+kind = "book"
+desc = "一位落魄水路剑客典当在书铺里的剑谱，剑招走偏锋奇路，极见巧思。"
+skill = "fenshui_sword"
+cap = 65
+value = 360
+
+[pozhen_manual]
+name = "破阵刀谱"
+kind = "book"
+desc = "魏大刀贴身藏了二十年的旧军刀谱，纸边满是油汗与血渍，一招一式全是真刀真枪搏出来的。"
+skill = "pozhen_blade"
+cap = 65
+unique = true
+
+[chansi_manual]
+name = "缠丝手谱"
+kind = "book"
+desc = "一本没有署名的薄册子，记着江湖偏门掌法「缠丝手」，贴身纠缠极为毒辣。"
+skill = "chansi_hand"
+cap = 65
+value = 420
+
+[guixi_manual]
+name = "龟息功残卷"
+kind = "book"
+desc = "从文渊书院古碑石缝里悟出的道家吐纳残卷，专讲闭气养血之法。"
+skill = "guixi_force"
+cap = 65
+unique = true

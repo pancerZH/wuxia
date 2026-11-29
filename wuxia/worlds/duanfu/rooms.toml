@@ -240,7 +240,7 @@ name = "凉州官道"
 area = "凉州城外"
 desc = "风陵镇南下凉州的官道，两旁白杨落尽了叶子。一路上常见骑快马的公差与形迹可疑的带刀客擦肩而过。"
 exits = { northwest = "fl_square", south = "lz_north_gate" }
-npcs = ["road_scout"]
+npcs = ["road_scout", "duanjiu"]
 
 [lz_north_gate]
 name = "凉州北门"
@@ -259,8 +259,15 @@ npcs = ["xiaolie_lz", "yanke"]
 [lz_street]
 name = "凉州长街"
 area = "凉州"
-desc = "凉州城的主干大道，青石板宽阔平直。西北方是戒备森严的凉州官驿，东北边是书香沉沉的文渊书院；往西是热闹杂乱的西市，往东是铁坊酒肆林立的东市，正南直通凉州南门。"
-exits = { north = "lz_north_gate", west = "lz_west", east = "lz_east", south = "lz_south_gate", northwest = "lz_post_gate", northeast = "lz_academy" }
+desc = "凉州城的主干大道，青石板宽阔平直。西北方是戒备森严的凉州官驿，东北边是书香沉沉的文渊书院，东南角有一家门脸古旧的西凉书铺；往西是西市，往东是东市，正南直通凉州南门。"
+exits = { north = "lz_north_gate", west = "lz_west", east = "lz_east", south = "lz_south_gate", northwest = "lz_post_gate", northeast = "lz_academy", southeast = "lz_books" }
+
+[lz_books]
+name = "西凉书铺"
+area = "凉州"
+desc = "一间弥漫着旧纸和墨香味的书铺，除了史册诗集，后架角落还收了不少走西口的江湖客典当下来的拳谱、剑谱与步法图。"
+exits = { northwest = "lz_street" }
+npcs = ["lz_bookseller"]
 
 [lz_academy]
 name = "文渊书院"

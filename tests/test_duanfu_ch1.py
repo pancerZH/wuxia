@@ -7,6 +7,7 @@ from wuxia.engine.game import quest_log
 from .helpers import mob, texts
 from .test_chapter5 import fight_out
 from .test_duanfu_p0 import DUANFU, duanfu_game
+from .test_encounters import Lucky
 
 P0_FLAGS = ["p0_tally", "p0_escaped_cellar", "p0_gate_passed", "event:fl_arrived",
             "p0_heard_factions", "p0_met_master", "p0_done"]
@@ -144,6 +145,30 @@ class BossAndFinishTest(unittest.TestCase):
         self.assertTrue(g.met("ch1_done"))
         self.assertEqual(g.player.vars["favor_hua"], 1)
         self.assertTrue(any("驿馆迷局】已完成" in line for line in quest_log(g)))
+
+    def test_wandering_arts_in_liangzhou_books_tavern_and_academy(self):
+        # Bookshop sells 开山拳谱, 草上飞步图, 分水剑谱
+        g = ch1_game("heisha", room="lz_books", money=600)
+        g.do("买 分水剑谱")
+        g.do("买 开山拳谱")
+        self.assertIn("fenshui_manual", g.player.inventory)
+        self.assertIn("kaishan_manual", g.player.inventory)
+        # Treating 魏大刀 to liquor gives 破阵刀谱
+        g.player.room = "lz_tavern"
+        g.add_item("lz_liquor")
+        out = texts(g.do("问 魏大刀 烧刀子"))
+        self.assertIn("破阵刀谱", out)
+        self.assertIn("pozhen_manual", g.player.inventory)
+        # Meditating at 文渊书院 after reading the stele gives 龟息功残卷
+        g.player.room = "lz_academy"
+        g.player.skills["basic_force"] = 20
+        g.player.max_neili, g.player.neili = 100, 0
+        g.do("调查 春秋直笔碑")
+        g.rng = Lucky()
+        g.do("打坐")
+        out = texts(g.tick())
+        self.assertIn("龟息功残卷", out)
+        self.assertIn("guixi_manual", g.player.inventory)
 
 
 if __name__ == "__main__":
