@@ -802,9 +802,10 @@ npcs = ["yuechengjun"]
 [cz_road]
 name = "运河古道"
 area = "运河古道"
-desc = "离开太岳群山，地势渐平，湿冷的水汽顺着秋风扑面而来。古道沿运河堤岸蜿蜒南行，枯苇丛中隐约闪过几道身披玄色雨氅的兵部暗哨身影。"
-exits = { north = "ty_gate", south = "cz_ferry_gate" }
+desc = "离开太岳群山，地势渐平，湿冷的水汽顺着秋风扑面而来。古道沿运河堤岸蜿蜒南行，东侧另有一条青石驰道直指京城方向。"
+exits = { north = "ty_gate", south = "cz_ferry_gate", east = "bj_road" }
 npcs = ["cz_spy_patrol"]
+locks = { east = { need = ["ch3_done"], text = "右半块虎符与沉舟暗市的线索还没查清，眼下孤身上京只怕自投罗网。" } }
 
 [cz_ferry_gate]
 name = "寒江渡口"
@@ -988,3 +989,211 @@ desc = "巨舰深处暖意融融的红木大舱，正中炭盆烧得通红，案
 exits = { south = "cz_dock", north = "cz_hull_tunnel" }
 locks = { north = { need = ["ch3_tunnel_open"], hidden = true } }
 npcs = ["tuobalie", "tuobalie_talk"]
+
+
+# ============================================================
+# 终章：霜降问罪 · 兵部密院（京畿驰道 → 京城 → 兵部密院，共 16 间）
+# ============================================================
+
+[bj_road]
+name = "京畿驰道"
+area = "京畿官道"
+desc = "宽阔笔直的青石御道已被初雪盖上一层薄霜，远处京城巍峨的城垛隐没在铅灰天色里。几名全副武装的京营巡骑策马往来，气氛格外紧绷。"
+exits = { west = "cz_road", east = "bj_south_gate" }
+npcs = ["bj_iron_guard"]
+
+[bj_south_gate]
+name = "宣武南门"
+area = "京城"
+desc = "九丈高的京城南门雄伟森严，城楼上悬着红灯与铁甲卫士。车马往来间，空气里却弥漫着山雨欲来的压抑气息。"
+exits = { west = "bj_road", north = "bj_avenue" }
+npcs = ["bj_gate_officer"]
+
+[bj_avenue]
+name = "朱雀长街"
+area = "京城"
+desc = "京城最宽阔的中轴长街，雪沫子打在青石御道上沙沙作响。西边是栖霞客栈，东边矗立着庄严肃穆的登闻鼓楼，西北是神机铁坊，东北是太和药堂，往北直抵守卫森严的兵部外巷。"
+exits = { south = "bj_south_gate", west = "bj_inn", east = "bj_drum_square", northwest = "bj_smithy", northeast = "bj_pharmacy", north = "bj_alley_hub" }
+npcs = ["bj_townsfolk"]
+
+[bj_inn]
+name = "栖霞客栈"
+area = "京城"
+desc = "朱雀街西侧一座不起眼的清净客栈，二楼雅间早已被各方同道暗中包下。炭盆烧得暖融融的，萧烈、苏沉舟、花九娘皆已先期抵京在此汇合。"
+exits = { east = "bj_avenue" }
+npcs = ["xiaolie_bj", "suchenzhou_bj", "huajiuniang_bj", "shen_medic_bj", "bj_innkeeper"]
+
+[bj_smithy]
+name = "神机铁坊"
+area = "京城"
+desc = "京城名匠暗中经营的秘坊，炉火炽白，满墙俱是仿御前宿卫制式打造的顶阶神兵——破冰御刀、紫霄古剑、镇天蟠龙棍、玄铁镇岳指虎与麒麟金鳞甲寒光逼人。"
+exits = { southeast = "bj_avenue" }
+npcs = ["bj_smith"]
+
+[bj_pharmacy]
+name = "太和药堂"
+area = "京城"
+desc = "百年御药世家开的京城大药堂，架上摆着最顶尖的九霄续命丹与九转还魂丹，专供决死之战前备药。"
+exits = { southwest = "bj_avenue" }
+npcs = ["bj_doctor"]
+
+[bj_drum_square]
+name = "登闻鼓楼"
+area = "京城"
+desc = "朱雀街东侧的高大朱漆楼台，台正中悬着一面一人多高的牛皮巨鼓——这便是惊动御前、可雪天下奇冤的「登闻鼓」。鼓楼北侧青松掩映着一座寂静的忠烈古祠。"
+exits = { west = "bj_avenue", north = "bj_shrine" }
+
+[[bj_drum_square.objects]]
+id = "dengwen_drum"
+name = "登闻鼓"
+desc = "一面朱漆镶铜的巨大牛皮御鼓，鼓槌静静架在鼓旁，积雪落在绷紧的鼓面上发出细微沙沙声。"
+
+[[bj_drum_square.objects.actions."擂响登闻鼓"]]
+need = ["ch4_done"]
+text = "登闻鼓的余音犹在风雪间长久回荡。黑水堡三千忠魂的血仇与冤屈，终于在这片山河下有了交代。"
+
+[[bj_drum_square.objects.actions."擂响登闻鼓"]]
+need = ["ch4_true_ready"]
+sets = ["ch4_done", "ending_true"]
+note = "【隐藏真结局 · 天下无孤城】"
+text = "咚！咚！咚！三通惊雷般的鼓声震透紫禁城风雪！萧烈携铁面御史当朝呈上合而为一的玄铁双符、《霜降密约》《白狼关密函》与《冬至断援密令》，老军医沈青崖泣血作证烽燧灌泥真相，苏沉舟率剑宗清流肃清门户、岳承钧于太岳山巅自废武功谢罪，花九娘的黑沙帮则在城外稳住了流民粮道。天子震怒，韩牧之伏诛，陆铮与黑水堡三千守军追赠忠烈、满门昭雪！来年开春，你携双符北赴草原再会拓跋烈，以光明互市之约取代暗室卖城——从此边关漫天风雪里，再无被权谋抛弃的孤城！"
+
+[[bj_drum_square.objects.actions."擂响登闻鼓"]]
+need = ["ch4_broke_imperial"]
+sets = ["ch4_done", "ending_blood"]
+note = "【结局一 · 血诏昭雪】"
+text = "你满身浴血、一步一步踏上雪阶，抓起沉重鼓槌轰然砸向登闻鼓！咚！咚！咚！震天鼓声惊醒半座京城，密约抄本与冬至断援密令如雪片般洒满朱雀长街！朝野大震，韩牧之伏诛、岳承钧自废武功，陆氏与黑水堡三千英魂终得洗雪千年沉冤！半月之后，北狄主战派果然借机撕约南下，边关狼烟再起，朝野上下非议如潮。你听罢只是默默擦净手中兵刃，披甲跨马出宣武门，迎着漫天朔雪孤身北归——既然亲手掀翻了那张脏桌子，边关再起的刀风血雨，便由你去扛！"
+
+[[bj_drum_square.objects.actions."擂响登闻鼓"]]
+need = ["ch4_defied_han"]
+text = "兵部外巷杀声震天，追兵尚未彻底甩脱，先杀穿重围再回来擂鼓！"
+
+[[bj_drum_square.objects.actions."擂响登闻鼓"]]
+text = "登闻鼓惊动天听，岂容无凭无据贸然敲响？权臣韩牧之犹在兵部密院正堂，先去把这笔血账算个明白。"
+
+[bj_shrine]
+name = "忠烈古祠"
+area = "京城"
+desc = "一座清冷寂静的古旧祠堂，供奉着历代战死北疆的边军无名牌位。殿中立着「北疆忠魂碑」，碑前石案上放着一只古朴的合符供案。"
+exits = { south = "bj_drum_square" }
+
+[[bj_shrine.objects]]
+id = "fallen_monument"
+name = "北疆忠魂碑"
+desc = "一块历经风霜的巨大青石碑，上面密密麻麻刻着北疆阵亡边卒的姓氏，最新一角被人暗中用利刃刻上了「黑水堡三千忠魂」七个血字。"
+
+[[bj_shrine.objects.actions."祭奠参悟"]]
+need = ["item:zhaohanqing_manual"]
+text = "你在北疆忠魂碑前肃立片刻。那门为三千守军立传的绝世武学《照汗青》，早已深深印在你的骨血里。"
+
+[[bj_shrine.objects.actions."祭奠参悟"]]
+need = ["has:left_tally", "has:right_tally"]
+sets = ["ch4_shrine_seen"]
+gives = ["zhaohanqing_manual"]
+text = "你抚过碑上「黑水堡三千忠魂」七个刻痕，十日风雪、孤城焦土、父兄铁骨一一在胸中翻涌！忽然间灵台大明——何必拘泥拳掌刀剑长棍？空手为掌、执器为刃，一腔不屈丹心便是世间至强之招！你提指在袖帛上疾书而成绝世武学《照汗青》残卷！"
+
+[[bj_shrine.objects.actions."祭奠参悟"]]
+sets = ["ch4_shrine_seen"]
+text = "你在碑前默默行了一礼。若能携左右完整的玄铁双符再来此祭奠，或许能有所大悟。"
+
+[[bj_shrine.objects]]
+id = "tally_altar"
+name = "合符供案"
+desc = "忠魂碑前的青石供案，案心凿着一道恰可嵌入玄铁虎符的凹槽。"
+
+[[bj_shrine.objects.actions."合符观心"]]
+need = ["item:shanhe_manual"]
+text = "双符已在供案上合而为一，《山河无尽藏》的绝世心法早融于丹田之中。"
+
+[[bj_shrine.objects.actions."合符观心"]]
+need = ["has:left_tally", "has:right_tally"]
+sets = ["ch4_shrine_seen", "ch4_dual_tally_joined"]
+gives = ["shanhe_manual"]
+text = "你将左右两半玄铁虎符缓缓合于供案凹槽之中——严丝合缝的一瞬，内侧古铭与北疆万里关山之象竟在脑海中豁然贯通！不争一时霸道，而纳山河生机于丹田：你由此悟出绝世内功《山河无尽藏》总纲！"
+
+[[bj_shrine.objects.actions."合符观心"]]
+sets = ["ch4_shrine_seen"]
+text = "案心凹槽空了一半，须凑齐左右两半玄铁虎符方能合符观心。"
+
+[bj_alley_hub]
+name = "兵部外巷"
+area = "京城"
+desc = "一条被高墙夹在中间的深幽石巷，北面朱漆铁钉大门便是戒备森严的兵部密院正门；西侧暗影处堆着几排积雪木桶，隐约遮着一道通往院内的暗渠口。"
+exits = { south = "bj_avenue", north = "bj_ministry_gate", west = "bj_secret_drain" }
+npcs = ["bj_censor_clerk", "bj_imperial_commander", "bj_imperial_elite", "bj_imperial_guard"]
+locks = { north = { need = ["ch4_allies_ready"], text = "密院正门守卫极严，孤身贸然硬闯无异送死——先去西边栖霞客栈与同道商议部署吧。" }, west = { need = ["ch4_secret_tunnel"], hidden = true } }
+
+# 兵部密院（总清算主舞台：正门强攻 / 黑沙暗渠绕后双路切入）
+
+[bj_secret_drain]
+name = "京城暗渠"
+area = "兵部密院"
+desc = "黑沙帮弟兄连夜摸清的地下石砌暗渠，避开了正门铁甲重兵的耳目，往北翻出铁栅便是兵部密院后院梅林。"
+exits = { east = "bj_alley_hub", north = "bj_garden" }
+
+[bj_ministry_gate]
+name = "密院正门"
+area = "兵部密院"
+desc = "高悬「兵部密院」玄铁匾额的重门，两排铁甲卫士横戟而立，火把照得门前积雪亮如白昼。"
+exits = { south = "bj_alley_hub", north = "bj_outer_court" }
+npcs = ["bj_gate_captain", "bj_gate_soldier"]
+
+[bj_outer_court]
+name = "密院前庭"
+area = "兵部密院"
+desc = "宽阔森冷的青石庭院，雪地上留着凌乱的靴印。西侧梅香暗度是后院梅林，东侧紧锁铜门的是密院档库，正北灯火通明的长廊直通兵部尚书所在的正堂。"
+exits = { south = "bj_ministry_gate", west = "bj_garden", east = "bj_archive", north = "bj_hallway" }
+npcs = ["yanke_bj"]
+
+[bj_garden]
+name = "后院梅林"
+area = "兵部密院"
+desc = "一处清幽冷寂的冬梅小院，几树红梅在风雪中傲然绽放。梅下摆着一张素净石桌，上面压着几页未写完的诗稿与粮草算账。"
+exits = { east = "bj_outer_court", south = "bj_secret_drain" }
+locks = { south = { need = ["ch4_secret_tunnel"], hidden = true } }
+
+[[bj_garden.objects]]
+id = "plum_stele"
+name = "落梅石桌"
+desc = "石桌上镇纸压着韩牧之亲笔手书的几张账页与一首未竟残诗，墨迹工整冷硬。"
+
+[[bj_garden.objects.actions."翻看手稿"]]
+text = "账页上密密麻麻记着北疆军饷缺口、流民赈粮与国库亏空，分文未见私贪；残诗末尾只写着两句：「宁负千秋青史骂，暂留九州五年安。」——此人既冷酷又偏执，是真的把自己当成了执棋救世之人。"
+
+[bj_archive]
+name = "密院档库"
+area = "兵部密院"
+desc = "四壁皆是顶天立地的乌木公文档架，空气里飘着松烟墨与火漆的气味。最深处铁皮柜上压着一封标注「冬至绝密」的朱印卷宗。"
+exits = { west = "bj_outer_court" }
+npcs = ["bj_archive_guard"]
+
+[[bj_archive.objects]]
+id = "winter_dossier"
+name = "冬至绝密案卷"
+desc = "锁在档库铁皮柜顶层的朱印密卷，墨迹尚新，盖着兵部尚书私印。"
+
+[[bj_archive.objects.actions."查验案卷"]]
+need = ["item:solstice_order"]
+text = "档库里的《冬至断援密令》已在你怀中，足以当堂戳穿韩牧之「仅此一回」的谎言。"
+
+[[bj_archive.objects.actions."查验案卷"]]
+need = ["kill:bj_archive_guard"]
+gives = ["solstice_order"]
+text = "你撬开铁柜暗锁，抽出那份朱印尚新的《冬至断援密令》！白纸黑字写着「冬至大雪封山之日，缓发白狼关粮草三日」——韩牧之果然早已签好了出卖第二座边城的死刑令！"
+
+[[bj_archive.objects.actions."查验案卷"]]
+text = "档库死士正横刀死死守在铁柜前，得先放倒他才能翻看绝密案卷！"
+
+[bj_hallway]
+name = "霜雪回廊"
+area = "兵部密院"
+desc = "直通密院正堂的朱漆长廊，寒风穿过雕花廊柱呼啸如哭。两名身披金纹暗甲的密院死士静静立在正堂门前，杀气凝若实质。"
+exits = { south = "bj_outer_court", north = "bj_inner_hall" }
+npcs = ["bj_shadow_a", "bj_shadow_b"]
+
+[bj_inner_hall]
+name = "兵部密院正堂"
+area = "兵部密院"
+desc = "朴素得近乎寒酸的巨大官堂，四壁只挂着一幅巨大的北疆边防舆图，案上摆着一盏冷茶与三叠厚厚奏折。兵部尚书韩牧之一袭素净青袍端坐案后，神色沉静如万丈冰渊，仿佛早已料到你会推开这扇门。"
+exits = { south = "bj_hallway" }
+npcs = ["hanmuzhi"]

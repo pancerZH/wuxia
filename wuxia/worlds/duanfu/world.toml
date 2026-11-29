@@ -15,7 +15,7 @@ start_money = 40
 start_pot = 180
 start_items = ["dry_ration", "dry_ration", "jinchuang"]
 
-area_respawn = { "黑水堡" = "fl_inn", "塞外官道" = "fl_inn", "风陵镇" = "fl_inn", "凉州" = "lz_pharmacy", "凉州城外" = "lz_pharmacy", "太岳山道" = "ty_inn", "太岳城" = "ty_inn", "太岳山" = "ty_inn", "运河古道" = "cz_inn", "寒江渡口" = "cz_inn", "沉舟暗市" = "cz_inn" }
+area_respawn = { "黑水堡" = "fl_inn", "塞外官道" = "fl_inn", "风陵镇" = "fl_inn", "凉州" = "lz_pharmacy", "凉州城外" = "lz_pharmacy", "太岳山道" = "ty_inn", "太岳城" = "ty_inn", "太岳山" = "ty_inn", "运河古道" = "cz_inn", "寒江渡口" = "cz_inn", "沉舟暗市" = "cz_inn", "京畿官道" = "bj_inn", "京城" = "bj_inn", "兵部密院" = "bj_inn" }
 
 grades = [
   { name = "入门" },
@@ -191,7 +191,52 @@ steps = [
   { text = "右半块玄铁虎符与《白狼关密函》已在手中。舱外寒江雾里忽然传来嘈杂的呼喝与金铁交击之声，归路恐已生变——尽快撤出沉舟暗市，回寒江渡口见师父！", done = ["ch3_escaped_market"] },
   { text = "带着完整双符与《白狼关密函》，回寒江渡口老街见本派师父，商议下一步。", done = ["ch3_done"] },
 ]
-end = "左右双符终于合一，韩牧之欲在冬至再卖「白狼关」的阴谋彻底败露。终章「霜降问罪 · 兵部密院」，即将开启！（第三章完，终章敬请期待）"
+end = "左右双符终于合一，韩牧之欲在冬至再卖「白狼关」的阴谋彻底败露。从运河古道往东踏上京畿驰道，直赴京城，霜降问罪！"
+
+[[quests]]
+id = "ch4_capital_go"
+title = "北上京城"
+exp = 1200
+pot = 500
+money = 300
+start = ["ch3_done"]
+steps = [
+  { text = "从运河古道往东走京畿驰道，赶在冬至前潜入京城，清算黑水堡血案。", done = ["event:ch4_arrived"] },
+]
+
+[[quests]]
+id = "ch4_reckoning"
+title = "霜降问罪"
+exp = 10000
+pot = 3500
+money = 2000
+start = ["event:ch4_arrived"]
+steps = [
+  { text = "已抵京城。先去朱雀长街西边的栖霞客栈与同道会合商议部署，也可去东边登闻鼓楼北侧的忠烈古祠凭吊北疆英魂。", done = ["ch4_allies_ready"] },
+  { done = ["kill:hanmuzhi"], text = [
+    { need = ["ch4_secret_tunnel"], text = "同道已各就各位，黑沙帮也已摸清密院西侧暗渠。往北进兵部外巷，闯入兵部密院正堂，当面问罪韩牧之！" },
+    "同道已各就各位。往北进兵部外巷，杀进戒备森严的兵部密院正堂，当面问罪韩牧之！",
+  ] },
+  { done = ["ch4_done"], text = [
+    { need = ["ch4_broke_imperial"], text = "重围已破，鼓楼近在咫尺！赶赴朱雀长街东边的登闻鼓楼，亲手擂响登闻鼓！" },
+    { need = ["ch4_defied_han"], text = "密院警钟响彻京城，院外火把通明、铁蹄如雷压境！杀出重围，冲向朱雀长街东边的登闻鼓楼！" },
+    { need = ["ch4_true_ready"], text = "元凶伏法，铁证人证俱全！前往朱雀长街东边的登闻鼓楼，当着京城百姓与清流御史敲响登闻鼓！" },
+    "密院血账已了，这一局终于迎来了终章。",
+  ] },
+]
+end = "霜降血符终有回响，边关英魂不再孤寒。感谢游玩《断符行》！"
+
+[[quests]]
+id = "ch4_shrine_quest"
+title = "合符照心"
+exp = 3000
+pot = 1200
+money = 500
+start = ["ch4_shrine_seen"]
+steps = [
+  { text = "在忠烈古祠的北疆忠魂碑前祭奠陆铮与三千边军，并将左右两半玄铁虎符置于合符供案细细参悟。", done = ["item:zhaohanqing_manual", "item:shanhe_manual"] },
+]
+end = "左右虎符严丝合缝，三千英烈犹在眼前；绝世武学《照汗青》与绝世心法《山河无尽藏》皆已铭刻于心。"
 
 [[quests]]
 id = "ch3_medic"
@@ -417,3 +462,60 @@ title = ""
 need = ["ch3_got_right_tally", "kill:weiwujiu"]
 sets = ["ch3_escaped_market"]
 text = "密院银牌统领魏无咎轰然倒在湿冷的木栈桥上！你擦去兵刃上的寒霜，怀里左右两半玄铁虎符严丝合缝地贴在一处——「丙午·霜降」四字完整重现，兵部暗市的封锁已被彻底撕碎！"
+
+
+# 终章事件与四大结局结算
+
+[events.ch4_arrived]
+room = "bj_south_gate"
+title = ""
+sets = ["ch4_arrived"]
+text = "朔风卷着初雪扑打在宣武南门巍峨的砖城上。京城看似车水马龙、歌舞升平，朱雀长街北头却隐隐透着肃杀之气——兵部密院的朱漆高墙，就在风雪深处。"
+
+[events.ch4_han_defied_won]
+room = "bj_inner_hall"
+on = "won"
+title = ""
+need = ["ch4_defied_han", "kill:hanmuzhi"]
+sets = ["ch4_alarm_breakout"]
+text = "韩牧之终究倒在了沾满茶渍与鲜血的奏折之间，临终仍死死盯着你：「你听见外头的马蹄声了吗……你以为杀了我，就赢了吗？」正堂之外，急促的兵部警钟响彻夜空，无数火把正朝兵部外巷合围而来——冲出去，敲响登闻鼓！"
+
+[events.ch4_imperial_breakout]
+room = "bj_alley_hub"
+on = "won"
+title = ""
+need = ["ch4_defied_han", "kill:hanmuzhi", "kill:bj_imperial_commander"]
+sets = ["ch4_broke_imperial"]
+text = "禁军大统领铁骁轰然倒在雪地里，铁甲重围被你硬生生劈开一条血路！朱雀长街两侧灯火渐亮，惊醒的百姓推开木窗惊骇相望——往南拐东，登闻鼓楼就在眼前！"
+
+[events.ch4_han_true_won]
+room = "bj_inner_hall"
+on = "won"
+title = ""
+need = ["ch4_choice_true", "kill:hanmuzhi"]
+sets = ["ch4_true_ready"]
+text = "韩牧之踉跄跌坐回太师椅上，看着满案铺开的《霜降密约》《白狼关密函》《冬至断援密令》与老军医的证词，久久无言，终是缓缓闭上双眼：「……看来老夫当真算错了一步。若天下真有不用弃城也能守住北疆的法子，便交给你吧。」院外号角长鸣，萧烈与御史台清流已带兵接管密院。去东边登闻鼓楼，亲手为三千英魂敲响清白之鼓！"
+
+[events.ch4_ending_blade]
+room = "bj_inner_hall"
+on = "won"
+title = "结局二 · 孤刃沉沙"
+need = ["ch4_choice_blade", "kill:hanmuzhi"]
+sets = ["ch4_done", "ending_blade"]
+text = "韩牧之伏诛在雪夜寂静的密院正堂中，案头那份冬至断援密令被你投进炭盆化作灰烬。次日京城只传兵部尚书积劳成疾、暴毙府中；北疆五年和议未曾动摇，关内百姓安享太平，而黑水堡陆氏的骂名却仍留在冰冷史册里。风雪拂晓时，你独自揣着合而为一的玄铁虎符走出宣武门，孤身没入茫茫塞外风沙——此心无愧，纵千秋无人知我名。"
+
+[events.ch4_ending_seal]
+room = "bj_inner_hall"
+on = "won"
+title = "结局三 · 封符守局"
+need = ["ch4_choice_seal", "kill:hanmuzhi"]
+sets = ["ch4_done", "ending_seal"]
+text = "兵锋抵在喉间，不可一世的兵部尚书终于低下了高傲的头颅。他在你注视下亲手焚毁《冬至断援密令》，立誓终生绝不再弃半寸边城、暗中厚恤黑水堡遗属。你收起双符与密函隐入京城夜色，咽下私仇，从此成了悬在朝堂与边关暗处的一盏冷灯——只要世上还有权谋算计边卒性命，暗夜里便永远悬着你这一柄未出鞘的断符之刃。"
+
+[events.ch4_ending_brawl]
+room = "bj_inner_hall"
+on = "won"
+title = "结局二 · 孤刃沉沙"
+need = ["!ch4_confronted", "kill:hanmuzhi"]
+sets = ["ch4_confronted", "ch4_choice_blade", "ch4_done", "ending_blade"]
+text = "你懒得再听权臣半句巧辩，在雪夜密院中亲手结果了韩牧之，将冬至断援密令投入炭盆烧作飞灰。次日朝野只知兵部尚书暴毙密院，关内太平依旧，而陆氏父兄的冤屈只留在了少数知情人心里。黎明微雪中，你揣着完整双符悄然离京，孤刃远赴塞外。"

@@ -805,3 +805,42 @@ stages = [
   { level = 80, name = "凌波", desc = "闪避兼顾化劲，遇险从容。", traits = { evade = 0.08, guard = 0.06 } },
   { level = 100, name = "江海一叶", desc = "任他风浪滔天，自如一叶轻舟来去无踪。", traits = { evade = 0.1, crit = 0.06 } },
 ]
+
+
+# 终章：绝世双绝（《照汗青》全系绝世武学 + 《山河无尽藏》绝世心法）
+
+[zhaohanqing]
+name = "照汗青"
+grade = 4
+types = ["unarmed", "blade", "sword", "staff", "parry"]
+desc = "凭吊黑水堡三千忠魂、于北疆忠魂碑前大彻大悟而成的绝世武学。不拘拳掌刀剑长棍，空手为掌、执器为刃，一招一式皆为死战不降的边关将士立传——人生自古谁无死，留取丹心照汗青。"
+parry_text = "$N气势凛然如孤城峙雪，以「照汗青」硬生生托开对手杀招"
+moves = [
+  { name = "孤城照雪", text = "$N沉步如山，一招「孤城照雪」，$w携万丈凛冽正气直取$n的$l", power = 62 },
+  { name = "霜降断符", text = "$N眼神如电，一招「霜降断符」，$w势若霹雳劈向$n的$l", power = 66 },
+  { name = "三千英魂", text = "$N长啸震雪，一招「三千英魂」，$w卷起排山倒海之势压向$n的$l", power = 70 },
+  { name = "丹心照汗青", text = "$N真气贯霄，一招「丹心照汗青」，堂堂正正毫无避让地轰向$n的$l", power = 74 },
+]
+perform = { name = "丹心照汗青", text = "$N眼中似映出黑水堡漫天霜雪，一声清啸，施展绝世杀招「丹心照汗青」，$w连贯三击势不可挡！", cost = 105, cooldown = 6, hits = 3, mult = 1.48, stun = 1, apply = [{ effect = "flaw", stacks = 3 }, { effect = "bleed", stacks = 2 }] }
+stages = [
+  { level = 20, name = "孤城", desc = "起手便带破釜沉舟之势，极易撕开对手防线。", traits = { power = 0.1 }, on_hit = [{ effect = "flaw", chance = 0.35 }] },
+  { level = 40, name = "不屈", desc = "招架浑然天成，越是强敌越难动摇半分。", traits = { guard = 0.1, crit = 0.08 } },
+  { level = 60, name = "铁血", desc = "罡气透入筋骨，招招见血。", traits = { power = 0.12 }, on_hit = [{ effect = "bleed", chance = 0.35 }] },
+  { level = 80, name = "丹心", desc = "攻防圆融无碍，身法亦随正气而动。", traits = { power = 0.12, evade = 0.08, crit = 0.08 } },
+  { level = 100, name = "千秋照汗青", desc = "纵千万人吾往矣，一招既出，乾坤肃清。", traits = { power = 0.16, guard = 0.08, crit = 0.08 } },
+]
+
+[shanhe_force]
+name = "山河无尽藏"
+grade = 4
+types = ["force"]
+desc = "左右玄铁虎符合一之际，观尽北疆大雪与关内烟火悟出的绝世内功。不争霸道一时，而纳山河万象于丹田——真气绵绵如江河不竭，伤毒不侵，绝境之中亦可借天地生机逆转生死。"
+growth = { hp = 24, neili = 22 }
+perform = { name = "山河同春", text = "$N气沉丹田，运起绝世心法「山河无尽藏」，沛然生机奔涌而出，周身创伤与诸般暗损尽数涤清！", cost = 65, cooldown = 5, heal_pct = 35, cleanse = true }
+stages = [
+  { level = 20, name = "合符", desc = "气血与内息根基大涨，如山岳初成。", traits = { hp_bonus = 20, neili_regen = 5 } },
+  { level = 40, name = "关山", desc = "护体真气雄浑厚重，化去强敌重创。", traits = { absorb = 0.18, guard = 0.09 } },
+  { level = 60, name = "万里", desc = "真气催动外功招式，威力与暴击并进。", traits = { power = 0.12, crit = 0.06, neili_regen = 5 } },
+  { level = 80, name = "清风", desc = "内息如万里江河生生不息，久战不竭。", traits = { hp_bonus = 20, absorb = 0.1, evade = 0.06 } },
+  { level = 100, name = "山河无尽藏", desc = "天地山河尽藏于胸，纵逢死劫亦能生生不灭。", traits = { revive = 0.45, power = 0.1, neili_regen = 6 } },
+]

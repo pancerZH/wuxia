@@ -786,3 +786,111 @@ name = "白狼关密函"
 kind = "misc"
 desc = "兵部尚书韩牧之密送北狄主战派的亲笔密函，竟谋划在今年冬至故技重施、再断北疆孤城「白狼关」粮援以换续约！盖着鲜红兵部尚书私印，足以在御前将韩牧之一击毙命。"
 unique = true
+
+
+# 终章：京城与兵部密院
+
+# 京城神机铁坊顶阶装备梯度（40 攻 / 29 防）
+
+[pobing_blade]
+name = "破冰御刀"
+kind = "weapon"
+desc = "京城神机铁坊仿御前宿卫制式私铸的重刀，刀身如秋霜凝雪，锋利无匹。"
+skill_type = "blade"
+damage = 40
+value = 2600
+
+[zixiao_sword]
+name = "紫霄古剑"
+kind = "weapon"
+desc = "百炼陨铁合精钢铸就的名剑，出鞘清吟如龙，剑气直冲紫霄。"
+skill_type = "sword"
+damage = 40
+value = 2600
+
+[zhentian_staff]
+name = "镇天蟠龙棍"
+kind = "weapon"
+desc = "整根玄钢雕铸蟠龙纹的重棍，势沉千钧，一棍扫出犹如雷霆震地。"
+skill_type = "staff"
+damage = 40
+value = 2550
+
+[xuanyuan_gloves]
+name = "玄铁镇岳指虎"
+kind = "weapon"
+desc = "神机铁坊用塞北玄铁精炼而成的顶阶拳掌护手，轻若无物却坚逾精钢，一掌可裂重甲。"
+skill_type = "unarmed"
+damage = 40
+value = 2600
+
+[jinsi_armor]
+name = "麒麟金鳞甲"
+kind = "armor"
+desc = "以千枚玄铁细鳞混织金丝而成的上品内甲，轻便贴身，寻常绝顶兵刃亦难洞穿。"
+defense = 29
+value = 2800
+
+# 终章 Boss 掉落、丹药与银袋
+
+[imperial_gauntlets]
+name = "天策玄金护手"
+kind = "weapon"
+desc = "京城禁军大统领铁骁秘藏的前朝神兵护手，以玄金错嵌山河纹，戴上后掌风如铁骑奔雷。"
+skill_type = "unarmed"
+damage = 43
+unique = true
+
+[bj_gold_pouch]
+name = "京营赏银袋"
+kind = "misc"
+desc = "京营巡骑腰间沉甸甸的锦缎赏银袋，里面装着足色官银与碎金。"
+money = 260
+
+[jiuxiao_dan]
+name = "九霄续命丹"
+kind = "drug"
+desc = "京城太医院秘方流出的稀世大丹，重伤濒死之际一口服下立时气血内力大振。"
+hp = 560
+neili = 380
+value = 420
+
+[bj_imperial_wine]
+name = "京城女儿红"
+kind = "drug"
+desc = "京城老酒坊窖藏二十年的陈酿花雕，温润绵长，饮罢神清气爽。"
+hp = 160
+neili = 120
+value = 55
+
+# 终章绝世秘籍
+
+[zhaohanqing_manual]
+name = "《照汗青》残卷"
+kind = "book"
+desc = "你在北疆忠魂碑前凭吊陆铮与三千英烈时心血翻涌、以掌化剑悟出的一卷绝世武学总纲——拳掌刀剑棍招架五系通用。"
+skill = "zhaohanqing"
+cap = 120
+unique = true
+
+[shanhe_manual]
+name = "《山河无尽藏》总纲"
+kind = "book"
+desc = "左右两半玄铁虎符严丝合缝合于一处时，符内古铭与关山气象相映而悟出的绝世内功心法。"
+skill = "shanhe_force"
+cap = 120
+unique = true
+
+# 终章剧情证物
+
+[solstice_order]
+name = "冬至断援密令"
+kind = "misc"
+desc = "从兵部密院档库暗格搜出的亲笔军令，明明白白写着「冬至大雪封山之日，缓发白狼关粮草三日」，末尾压着兵部尚书韩牧之朱印。"
+unique = true
+
+[han_seal]
+name = "兵部尚书玄印"
+kind = "misc"
+desc = "一方冰冷沉重的乌木尚书私印，曾一印定下黑水堡三千边军生死，如今终于落回公道手中。"
+unique = true

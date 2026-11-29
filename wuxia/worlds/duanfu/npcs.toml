@@ -1608,6 +1608,7 @@ title = "靖安司镇西指挥使"
 desc = "萧烈披着防潮的玄青披风立在窗前，案上摊着一份京城兵部密院的布防图，神色冷峻如铁。"
 sect = "jingan"
 need = ["ch3_arrived"]
+away = ["ch4_arrived"]
 teaches = ["taibai_blade", "yedu_step", "shuangtai_blade", "liulv_force", "yanling_blade", "suowan_hand", "tieyi_force", "basic_blade", "basic_unarmed", "basic_parry", "basic_force", "basic_dodge"]
 skills = { taibai_blade = 105, yedu_step = 105, shuangtai_blade = 95, liulv_force = 95, yanling_blade = 75, suowan_hand = 75, tieyi_force = 75, basic_blade = 105, basic_unarmed = 105, basic_parry = 105, basic_force = 105, basic_dodge = 105 }
 talk = [
@@ -1639,6 +1640,7 @@ title = "黑沙帮帮主"
 desc = "花九娘披着赤色绣金短氅坐在水寨高椅上，手里转着一枚沉舟鬼市的黑铁筹码，笑得飒爽明艳。"
 sect = "heisha"
 need = ["ch3_arrived"]
+away = ["ch4_arrived"]
 teaches = ["guixu_palm", "changyedeng_force", "chensha_palm", "taying_step", "pingsha_palm", "juanfeng_staff", "xifeng_force", "shaxing_step", "basic_unarmed", "basic_staff", "basic_dodge", "basic_parry", "basic_force"]
 skills = { guixu_palm = 105, changyedeng_force = 105, chensha_palm = 95, taying_step = 95, pingsha_palm = 75, juanfeng_staff = 75, xifeng_force = 75, shaxing_step = 75, basic_unarmed = 105, basic_staff = 105, basic_dodge = 105, basic_parry = 105, basic_force = 105 }
 talk = [
@@ -1670,6 +1672,7 @@ title = "太岳剑宗执剑长老"
 desc = "苏沉舟一袭素青旧袍立在江畔松下，剑鞘斑驳却目光如电，身旁静静候着数名不愿同流合污的剑宗清流弟子。"
 sect = "taiyue"
 need = ["ch3_arrived"]
+away = ["ch4_arrived"]
 teaches = ["qingping_sword", "yunqiao_step", "tingxue_sword", "chengming_force", "songfeng_sword", "yangqi_force", "basic_sword", "basic_parry", "basic_dodge", "basic_force"]
 skills = { qingping_sword = 105, yunqiao_step = 105, tingxue_sword = 95, chengming_force = 95, songfeng_sword = 75, yangqi_force = 75, basic_sword = 105, basic_parry = 105, basic_dodge = 105, basic_force = 105 }
 talk = [
@@ -1823,6 +1826,7 @@ defeat = "$N被你震飞手中长刀，重重栽倒在泥水里动弹不得。"
 name = "沈青崖"
 title = "黑水堡老军医"
 desc = "一位须发皆白、瘦骨嶙峋却眼神坚毅的老军医，身上还穿着洗得发白的旧边军褐袍，怀里死死护着一只黑水堡药箱。"
+away = ["ch4_arrived", "saved_medic"]
 talk = [
   { need = ["!kill:cz_spy_a"], text = "（紧握药剪护住药箱，声音颤抖却不退半步）少侠小心！这两个都是兵部密院派来灭口的死士！" },
   { need = ["kill:cz_spy_a", "kill:cz_spy_b", "!saved_medic"], text = "（长跪不起，老泪纵横）多谢恩公救命！老朽乃黑水堡军医沈青崖，有关「黑水堡」霜降夜破城的真正死因，老朽憋在心里十几天，终于等到能听真话的人了！" },
@@ -2017,3 +2021,461 @@ defeat = "$N仰面栽倒在冰冷的栈桥木板上，彻底断了气息。他�
 need = ["saved_medic"]
 text = "你冷喝一声点出老军医沈青崖已脱险、烽燧灌泥铁证全数在握，$n瞳孔骤缩，心中杀机一乱！"
 apply = [{ effect = "distracted", stacks = 2 }]
+
+
+# ============================================================
+# 终章：霜降问罪 · 兵部密院 NPC
+# ============================================================
+
+# 京畿驰道练手强敌
+
+[bj_iron_guard]
+name = "京营巡骑"
+desc = "身披亮银重铠的京城巡防悍骑，手持长刀策马巡视驰道，警惕地盘查南来北往的江湖客。"
+attrs = { str = 44, con = 42, dex = 40, int = 26 }
+hp = 1950
+neili = 840
+weapon = "pobing_blade"
+armor = "wujin_armor"
+skills = { basic_blade = 88, taibai_blade = 82, basic_dodge = 76, basic_parry = 80, basic_force = 78 }
+enabled = { blade = "taibai_blade", parry = "taibai_blade" }
+can_fight = true
+respawn = 3
+exp = 820
+pot = 380
+money = 280
+loot = [
+  { item = "bj_gold_pouch", chance = 0.45 },
+  { item = "jiuxiao_dan", chance = 0.16 },
+]
+talk = ["（勒马横刀，神色倨傲）京畿重地，兵部戒严！闲杂江湖人休得靠近城门！"]
+defeat = "$N被震得连人带马连退十步，惊怒交加地拨转马头疾驰而去。"
+
+# 京城百姓与商铺
+
+[bj_gate_officer]
+name = "宣武门守备"
+desc = "身披铁甲、按剑立在门洞下的中级京官，眉头紧锁地望着北边风雪。"
+talk = [
+  "冬至将近，北边又传来军情吃紧的消息。城里最近不大太平，客官进城后少往朱雀街北头兵部那片凑热闹。",
+]
+
+[bj_townsfolk]
+name = "京城老茶客"
+desc = "缩在棉袍里、端着热茶暖手的老京城，对朝堂巷尾的流言最是敏感。"
+talk = [
+  "嘘……听说御史台几位硬骨头老大人这几日频频私下碰头，好像跟前阵子北疆黑水堡那桩旧案有关。",
+  "东边登闻鼓楼北面有座冷清的忠烈古祠，听说前几日有人偷偷在北疆忠魂碑上添刻了几个血字呢。",
+]
+
+[bj_innkeeper]
+name = "栖霞掌柜"
+desc = "面容沉静的灰衣老掌柜，话不多，却总把客栈里炭火添得最旺。"
+sells = ["bj_imperial_wine", "dry_ration"]
+talk = ["外头雪大，楼上雅间里诸位贵客早已等候多时。喝碗热酒，暖暖筋骨。"]
+
+[bj_smith]
+name = "神机铸师"
+desc = "须发花白却双目炯炯的兵部旧匠，因看不惯朝堂勾当隐居秘坊，专铸绝顶神兵。"
+sells = ["pobing_blade", "zixiao_sword", "zhentian_staff", "xuanyuan_gloves", "jinsi_armor"]
+talk = ["这一墙神兵皆是依前朝御前宿卫古制千锤百炼而成，寻常人给万两黄金也不卖——唯有敢去北头讨公道的人，才配带走它们。"]
+
+[bj_doctor]
+name = "太和老药师"
+desc = "曾供职太医院的白须老医，辞官后在朱雀街开了这座药堂。"
+sells = ["jiuxiao_dan", "jiuzhuan_dan", "huichun_paste", "xuelian_powder"]
+talk = ["九霄续命丹与九转还魂丹皆是救命至宝。雪夜凶险，多备几颗在怀里总归稳妥。"]
+
+# 栖霞客栈：全员同道总集结（转场自沉舟渡，传授武学上限提至 120 级，并决定终章援军）
+
+[xiaolie_bj]
+name = "萧烈"
+title = "靖安司镇西指挥使"
+desc = "萧烈换上了一身洗得发白的旧飞鱼服，腰佩雁翎长刀，神色沉稳如山，案上放着一份刚拟好的弹劾奏疏。"
+sect = "jingan"
+need = ["ch4_arrived"]
+teaches = ["taibai_blade", "yedu_step", "shuangtai_blade", "liulv_force", "yanling_blade", "suowan_hand", "tieyi_force", "basic_blade", "basic_unarmed", "basic_parry", "basic_force", "basic_dodge"]
+skills = { taibai_blade = 120, yedu_step = 120, shuangtai_blade = 105, liulv_force = 105, yanling_blade = 85, suowan_hand = 85, tieyi_force = 85, basic_blade = 120, basic_unarmed = 120, basic_parry = 120, basic_force = 120, basic_dodge = 120 }
+talk = [
+  { need = ["ch4_done"], text = "（长舒一口气，郑重向你抱拳）十余日风雪奔走，终于替陆守备与三千边军讨回了公道。这身官袍，总算没白穿。" },
+  { need = ["ally_xiao"], text = "御史台与镇西旧部已埋伏在朱雀街外。你放心进密院正堂问罪韩牧之，朝堂这一侧本官替你顶住！" },
+  { text = "（抬眼望向你，语气沉凝）冬至将至，白狼关危在旦夕。我们是时候敲定今夜闯兵部密院的部署了。" },
+]
+
+[[xiaolie_bj.ask."会盟"]]
+need = ["ally_xiao"]
+text = "镇西旧部与御史台清流皆已就位，待你一举拿下密院正堂，便即刻入奏御前！"
+
+[[xiaolie_bj.ask."会盟"]]
+need = ["sect:jingan"]
+sets = ["ally_xiao", "ch4_allies_ready"]
+changes = { allies = 1 }
+text = "（缓缓按住腰间官印，眼神决绝）本官已密会御史台三位铁面御史，又调了镇西旧部暗中守在兵部外巷。今夜你闯密院正堂，只要拿住韩牧之，外面便由本官押上官帽替你截断朝堂反扑！另外朱雀街东边忠烈古祠里立着北疆忠魂碑，临战前不妨带着双符去凭吊一回。"
+
+[[xiaolie_bj.ask."会盟"]]
+need = ["var:favor_xiao>=2"]
+sets = ["ally_xiao", "ch4_allies_ready"]
+changes = { allies = 1 }
+text = "（凝视你片刻，终是重重点头，解下官帽放在案上）从凉州真笔迹到太岳、沉舟渡，你一路所为，萧某看在眼里。今夜即便你非靖安司中人，本官也愿押上这顶乌纱与御史台清流替你作保！你闯密院正堂，外头朝堂风浪交给我！"
+
+[[xiaolie_bj.ask."会盟"]]
+sets = ["ch4_allies_ready"]
+text = "（沉默片刻，低声叹息）兵部密院牵动朝局，我与你交情尚浅，实在难以下令让镇西全司跟着冒抄家之险。不过外巷巡防换班的时辰我已托人错开半刻，余下的路，你自己万事小心。"
+
+[suchenzhou_bj]
+name = "苏沉舟"
+title = "太岳剑宗执剑长老"
+desc = "苏沉舟一身素青长袍立在窗畔，霜雪映得两鬓愈发斑白，目光却比任何时候都要清亮坚定。"
+sect = "taiyue"
+need = ["ch4_arrived"]
+teaches = ["qingping_sword", "yunqiao_step", "tingxue_sword", "chengming_force", "songfeng_sword", "yangqi_force", "basic_sword", "basic_parry", "basic_dodge", "basic_force"]
+skills = { qingping_sword = 120, yunqiao_step = 120, tingxue_sword = 105, chengming_force = 105, songfeng_sword = 85, yangqi_force = 85, basic_sword = 120, basic_parry = 120, basic_dodge = 120, basic_force = 120 }
+talk = [
+  { need = ["ch4_done"], text = "（负手望向窗外初霁雪色，轻声道）剑心澄明，不负此生。师兄之过，太岳往后百年自会以清名偿还。" },
+  { need = ["ally_su"], text = "老夫与剑宗清流弟子已守在密院回廊外侧，只等今夜替天下正道洗刷污名！" },
+  { text = "（拱手肃容）既已抵京，今夜便是决断之时。太岳清流弟子俱在城外听候调遣。" },
+]
+
+[[suchenzhou_bj.ask."会盟"]]
+need = ["ally_su"]
+text = "剑宗清流已暗中截住密院外围援兵。进正堂直面韩牧之时，老夫的剑意自会为你压阵！"
+
+[[suchenzhou_bj.ask."会盟"]]
+need = ["sect:taiyue"]
+sets = ["ally_su", "ch4_allies_ready"]
+changes = { allies = 1 }
+text = "（长剑微鸣，神色凛然）师门既曾助纣为虐，便该由我太岳清流亲手斩断这段孽缘！为师已带三十名守正弟子暗伏密院外墙，今夜必替你拖住密院回廊暗卫！去忠烈古祠祭过北疆英魂，便杀进正堂吧！"
+
+[[suchenzhou_bj.ask."会盟"]]
+need = ["var:favor_su>=2"]
+sets = ["ally_su", "ch4_allies_ready"]
+changes = { allies = 1 }
+text = "（目光温和而坚定）二十年前残剑断碑上的旧誓，多亏你帮老夫重新拾起。今夜纵然你非太岳弟子，苏沉舟亦愿率剑宗清流与你并肩，替你牵制密院死士、为韩牧之敲响丧钟！"
+
+[[suchenzhou_bj.ask."会盟"]]
+sets = ["ch4_allies_ready"]
+text = "（轻叹一声）太岳内务未清，老夫眼下实在抽不出多少人手随你强闯密院。但凭你一身武艺与手中铁证，正堂之上未必不能一举压倒韩牧之，切莫轻敌。"
+
+[huajiuniang_bj]
+name = "花九娘"
+title = "黑沙帮帮主"
+desc = "花九娘换了一身利落的墨黑夜行劲装，披着狐裘大氅坐在桌沿，手指轻敲着一张刚画好的京城地下暗渠图。"
+sect = "heisha"
+need = ["ch4_arrived"]
+teaches = ["guixu_palm", "changyedeng_force", "chensha_palm", "taying_step", "pingsha_palm", "juanfeng_staff", "xifeng_force", "shaxing_step", "basic_unarmed", "basic_staff", "basic_dodge", "basic_parry", "basic_force"]
+skills = { guixu_palm = 120, changyedeng_force = 120, chensha_palm = 105, taying_step = 105, pingsha_palm = 85, juanfeng_staff = 85, xifeng_force = 85, shaxing_step = 85, basic_unarmed = 120, basic_staff = 120, basic_dodge = 120, basic_parry = 120, basic_force = 120 }
+talk = [
+  { need = ["ch4_done"], text = "（笑着举杯一饮而尽）痛快！大哥在天之灵总算能瞑目了。以后不管走南闯北，黑沙帮永远是你的后盾！" },
+  { need = ["ally_hua"], text = "兵部外巷西边雪堆后头的暗渠铁栅已经撬松了，绕过正门直接进梅林省得跟那帮铁疙瘩硬耗！" },
+  { text = "（冲你眨眨眼，把一张油纸暗渠图往桌上轻轻一拍）总算到京城啦？今夜掀兵部密院的买卖，咱们先商量商量怎么入局。" },
+]
+
+[[huajiuniang_bj.ask."会盟"]]
+need = ["ally_hua"]
+text = "西侧暗渠口已经替你清干净了，直通兵部密院后院梅林！另外别忘了先去东边忠烈古祠瞧瞧，据说那儿藏着前人留下的大造化。"
+
+[[huajiuniang_bj.ask."会盟"]]
+need = ["sect:heisha"]
+sets = ["ally_hua", "ch4_secret_tunnel", "ch4_allies_ready"]
+changes = { allies = 1 }
+text = "（飒然一笑，拍拍你的肩）自己人还客气什么！帮里弟兄连夜把兵部外巷西侧那道地下暗渠打通了，直接绕开正门重兵钻进后院梅林！老娘也在城外备好了接应车马和粮道人手，今晚咱们放开了手脚大干一场！"
+
+[[huajiuniang_bj.ask."会盟"]]
+need = ["var:favor_hua>=2"]
+sets = ["ally_hua", "ch4_secret_tunnel", "ch4_allies_ready"]
+changes = { allies = 1 }
+text = "（把暗渠图推到你面前，笑得豪气干云）太岳山那本残账，你替老娘找回了我大哥的公道——黑沙帮从不欠人情！兵部外巷西边雪桶后头那条京城暗渠我让人替你撬开了，直通密院后院梅林，省得你一上来就跟正门铁甲死磕！今晚老娘在外头替你兜底！"
+
+[[huajiuniang_bj.ask."会盟"]]
+sets = ["ch4_allies_ready"]
+text = "（耸耸肩笑了笑）京城防务铁桶一般，咱们交情还没深到让老娘把整条京城暗线搭进去的地步。正门虽然硬了点，可凭你的身手硬杀进去也未必拦得住你，好运咯！"
+
+[shen_medic_bj]
+name = "沈青崖"
+title = "黑水堡老军医"
+desc = "从荒苇废舱脱险的白发老军医已安然抵京，正伏在灯下将黑水堡霜降脉案与烽燧灌泥证词装订成册，神色肃穆而平静。"
+need = ["ch4_arrived", "saved_medic"]
+talk = [
+  { need = ["ch4_done"], text = "（老泪纵横，朝北方深深一揖）陆守备，三千弟兄……你们安息吧！" },
+  { text = "（将装订妥当的证词贴身收好）老朽这把老骨头已随萧大人联络的御史备妥了文书。只要今夜拿下韩牧之，沈青崖便亲上朝堂替黑水堡三千弟兄讨个公道！对了，东边忠烈古祠里立着北疆忠魂碑，恩公临行前不妨携双符去拜祭一番。" },
+]
+
+[bj_censor_clerk]
+name = "御史台暗吏"
+desc = "扮作扫雪杂役的清瘦书生，袖口隐约露出御史台铜牌的一角。"
+need = ["ally_xiao"]
+talk = [
+  { need = ["ch4_done"], text = "（含笑拱手）弹劾巨奸、昭雪忠烈，少侠之名必将永载青史！" },
+  { text = "（压低嗓音，手下扫帚不停）萧指挥使与三位御史大人已在朱雀街暗中就位。密院档库里据说还藏着一份今冬绝密案卷，若能一并搜出来，韩尚书便百口莫辩！" },
+]
+
+# 兵部密院守军、宿敌严恪终战、档库与回廊死士
+
+[bj_gate_captain]
+name = "密院前门统领"
+desc = "身披暗金重甲、手持长柄陌刀的兵部亲卫统领，如铁门神般扼守密院正门。"
+once = true
+aggressive = true
+attrs = { str = 45, con = 43, dex = 40, int = 26 }
+hp = 1900
+neili = 850
+weapon = "pobing_blade"
+armor = "jinsi_armor"
+skills = { basic_blade = 88, taibai_blade = 82, basic_dodge = 76, basic_parry = 82, basic_force = 80 }
+enabled = { blade = "taibai_blade", parry = "taibai_blade" }
+can_fight = true
+exp = 960
+pot = 420
+money = 280
+greet = "「何方狂徒，胆敢雪夜强闯兵部密院正门！拿下！」$N大喝一声挥刀劈落！"
+defeat = "$N铁甲崩裂，闷哼一声轰然倒在门前积雪里。"
+
+[bj_gate_soldier]
+name = "密院甲士"
+desc = "训练有素的兵部密院重甲精卒，长刀寒光映雪。"
+once = true
+aggressive = true
+attrs = { str = 41, con = 39, dex = 38, int = 22 }
+hp = 1380
+neili = 620
+weapon = "hanjiang_blade"
+armor = "wujin_armor"
+skills = { basic_blade = 80, pozhen_blade = 76, basic_dodge = 72, basic_parry = 76, basic_force = 74 }
+enabled = { blade = "pozhen_blade", parry = "pozhen_blade" }
+can_fight = true
+exp = 680
+pot = 300
+money = 180
+greet = "$N横刀合围，厉声喝道：「擅闯密院者，格杀勿论！」"
+defeat = "$N长刀脱手飞出，翻滚着倒在石阶旁动弹不得。"
+
+[yanke_bj]
+name = "严恪"
+title = "兵部密院副使"
+desc = "从凉州狼狈逃回京城的严恪如今神情阴鸷扭曲，穿着暗纹飞鱼服堵在密院前庭中央，双眼赤红地死死盯着你。"
+once = true
+aggressive = true
+attrs = { str = 44, con = 42, dex = 43, int = 32 }
+hp = 2300
+neili = 980
+weapon = "pobing_blade"
+armor = "wujin_armor"
+skills = { basic_blade = 90, taibai_blade = 85, basic_dodge = 80, basic_parry = 84, basic_force = 82 }
+enabled = { blade = "taibai_blade", parry = "taibai_blade" }
+can_fight = true
+exp = 1400
+pot = 600
+money = 400
+greet = "「又是你这个阴魂不散的陆家余孽！凉州之辱、太岳之恨，今晚本副使便在密院前庭一并清算！」$N嘶吼一声拔刀疾扑！"
+last_words = "$N捂着喷血的咽喉跪倒在雪地里，仍不甘地嘶声呢喃：「尚书大人……救我……」"
+defeat = "$N瞳孔涣散，重重扑倒在冰冷的青石雪地上，彻底断绝了生机。凉州周文远推官之仇，终于得报！"
+
+[[yanke_bj.weak]]
+need = ["has:true_draft"]
+text = "你冷笑一声，将周文远临死留下的《真笔迹底稿》扬在雪风之中！$n想起凉州公堂的狼狈败逃，心神顿时大乱！"
+apply = [{ effect = "distracted", stacks = 2 }]
+
+[bj_archive_guard]
+name = "档库死士"
+desc = "常年守在密院档库里的无名剑客，青衣蒙面，出手狠辣无声。"
+once = true
+attrs = { str = 44, con = 42, dex = 44, int = 30 }
+hp = 2100
+neili = 920
+weapon = "zixiao_sword"
+armor = "wujin_armor"
+skills = { basic_sword = 90, qingping_sword = 84, basic_dodge = 80, basic_parry = 84, basic_force = 82 }
+enabled = { sword = "qingping_sword", parry = "qingping_sword" }
+can_fight = true
+exp = 1150
+pot = 500
+money = 320
+talk = ["（声音冰冷如铁）冬至绝密案卷，擅近一步者死。"]
+defeat = "$N长剑断成两截，闷哼一声昏死在书架脚下。铁皮柜上的绝密案卷再无人看守！"
+
+[bj_shadow_a]
+name = "金牌暗卫统领"
+desc = "兵部尚书贴身豢养的顶尖金牌暗卫，十指戴着乌黑玄铁指套，杀招招招直取死穴。"
+once = true
+aggressive = true
+attrs = { str = 45, con = 43, dex = 45, int = 32 }
+hp = 2000
+neili = 920
+weapon = "xuanyuan_gloves"
+armor = "jinsi_armor"
+skills = { basic_unarmed = 92, moyu_hand = 86, basic_dodge = 82, basic_parry = 86, basic_force = 84 }
+enabled = { unarmed = "moyu_hand", parry = "moyu_hand" }
+can_fight = true
+exp = 1200
+pot = 520
+money = 320
+greet = "「尚书大人正在正堂静候，先过了我金牌暗卫这一关！」$N双袖寒光暴闪，掠身攻来！"
+defeat = "$N撞碎朱漆廊柱滑落雪地，再也无力阻拦。"
+
+[[bj_shadow_a.weak]]
+need = ["ally_su"]
+text = "墙外忽然传来一声清越如龙的太岳剑啸——苏沉舟率剑宗清流截住了外围援兵！$n闻声心神一凛，阵脚骤乱！"
+apply = [{ effect = "distracted", stacks = 2 }]
+
+[bj_shadow_b]
+name = "金牌暗卫"
+desc = "与统领寸步不离的贴身副卫，刀法阴狠凌厉。"
+once = true
+aggressive = true
+attrs = { str = 42, con = 40, dex = 42, int = 26 }
+hp = 1450
+neili = 680
+weapon = "pobing_blade"
+armor = "wujin_armor"
+skills = { basic_blade = 84, taibai_blade = 80, basic_dodge = 76, basic_parry = 80, basic_force = 78 }
+enabled = { blade = "taibai_blade", parry = "taibai_blade" }
+can_fight = true
+exp = 800
+pot = 360
+money = 220
+greet = "$N身形如鬼魅滑出廊影，长刀斜抹你的退路！"
+defeat = "$N惨哼一声跌落长廊外雪堆里，彻底昏厥。"
+
+# 全书终极 Boss：兵部尚书 · 韩牧之（终极道德绑架 → 四大结局分叉！）
+
+[hanmuzhi]
+name = "韩牧之"
+title = "兵部尚书"
+desc = "一袭洗得发白的素净青袍，面容清癯冷峻，不怒自威。满屋没有半件奢华摆设，唯有壁上北疆舆图与案头三叠染着批红的军机奏折。他既无贪墨之心，却有把三千边军当弃子的铁石冷肠。"
+once = true
+attrs = { str = 46, con = 45, dex = 44, int = 46 }
+hp = 3400
+neili = 1500
+weapon = "pobing_blade"
+armor = "jinsi_armor"
+skills = { basic_blade = 100, taibai_blade = 94, basic_dodge = 86, basic_parry = 94, basic_force = 94 }
+enabled = { blade = "taibai_blade", parry = "taibai_blade" }
+can_fight = true
+exp = 3600
+pot = 1500
+money = 800
+loot = [{ item = "han_seal", chance = 1.0 }]
+talk = [
+  { need = ["!ch4_confronted"], text = "（不疾不徐放下茶盏，目光如冬夜寒潭般平静）陆铮的血脉？你能一路从黑水堡死人堆杀进我兵部密院正堂，倒比岳承钧说的更有几分分量。既然来了，便把你要问的罪状摊开说说吧。" },
+  { need = ["ch4_defied_han"], text = "（嘴角浮起一丝冰冷至极的嘲讽，反手拔出案后御赐长刀）好一个不计后果的江湖草莽！院外警钟已响，今晚老夫便先斩了你，再替大周守这五年太平！" },
+  { need = ["ch4_choice_true"], text = "（目光骤然凝重，缓缓起身抽出案后佩刀）双符、人证、清流、甚至北狄主和派……你竟真织出了另一张网？好，老夫便亲手试一试，你这把理想之刃究竟接不接得住这万里江山的重量！" },
+  { need = ["ch4_choice_seal"], text = "（眼神阴沉如铁，缓缓拔刀）想在暗处拿双符当执灯人压住老夫？先看看你有没有这个本事活着走出正堂！" },
+  { text = "（缓缓拔出案后长刀，神色无悲无喜）既然谈不拢，便以武力决这一局的青史是非吧。" },
+]
+last_words = "$N长刀脱手插进青砖，按着染血的胸口仰天长叹：「……三十年呕心沥血，终究……还是输给了你们这些不肯算账的傻子……」"
+defeat = "$N轰然单膝跪倒在北疆舆图之前，那方曾一印定下三千人生死的《兵部尚书玄印》从其袖间滑落在地。"
+
+[[hanmuzhi.weak]]
+need = ["ally_xiao"]
+text = "密院之外骤然响起御史台铁面弹劾的厉喝，萧烈已率镇西旧部合围街口！$n眉峰微不可察地一沉！"
+apply = [{ effect = "distracted", stacks = 1 }]
+
+[[hanmuzhi.weak]]
+need = ["ally_su"]
+text = "檐外清越剑吟破雪而来，太岳清流已截断密院后援！$n眼神闪过一丝冷意，心气略滞！"
+apply = [{ effect = "distracted", stacks = 1 }]
+
+[[hanmuzhi.weak]]
+need = ["saved_medic"]
+text = "你将老军医沈青崖的血书证词甩在案前，字字直指太医院蒙汗药与烽燧湿泥！$n瞳孔骤缩，气势矮了一截！"
+apply = [{ effect = "distracted", stacks = 1 }]
+
+[[hanmuzhi.weak]]
+need = ["has:solstice_order"]
+text = "你冷笑亮出从档库搜出的《冬至断援密令》，当面戳穿他今冬再卖白狼关的伪善！$n呼吸一窒，露出了破绽！"
+apply = [{ effect = "flaw", stacks = 2 }]
+
+[[hanmuzhi.ask."问罪"]]
+need = ["ch4_confronted"]
+text = "多说无益。是非成败，手底下见真章！"
+
+[[hanmuzhi.ask."问罪"]]
+text = "（从容将三叠朱批奏折推到案沿，语气平静得令人发冷）你恨我绝黑水堡之援、污陆铮以通敌之名。可你不妨看看这三本奏折：北疆五年和议、凉州十万流民赈粮、京畿今冬免征的十万丁壮。国库早已空得见底，北狄十万铁骑压境，不献一座孤城喂饱北狄主战派、不找一个替罪羊平息朝野物议，今冬关内便要流血漂杵！三千边军的清白，值不值这二十万条活命？把双符放在案上，我当今晚一切从未发生；你若执意掀翻这张桌子，边关狼烟再起，天下人咒骂的究竟是我韩牧之，还是你？！"
+
+[[hanmuzhi.ask."问罪".replies]]
+need = ["var:chivalry>=6", "has:right_tally", "saved_medic", "var:allies>=2"]
+label = "少拿苍生压人！今年冬至你还要卖白狼关——铁证、人证、双符互市全都在我手里，不用你的脏买卖，边关照样守得住！"
+sets = ["ch4_choice_true", "ch4_confronted"]
+changes = { chivalry = 3 }
+text = "（你将完整双符、《白狼关密函》与老军医证词一并拍在北疆舆图之上！韩牧之平静如冰的脸色终于彻底变了，缓缓抽出案后佩刀，声音第一次带上了一丝颤意）……你竟连拓跋烈的互市之约、御史台清流与黑水堡人证都聚齐了？！好！若你能凭手中兵刃胜过老夫，便由你去试着走一条不用弃城的绝路！"
+
+[[hanmuzhi.ask."问罪".replies]]
+label = "去你的大局！今冬你不还要卖第二座城白狼关？拿天下人压死人，卖到最后还有哪座城不能卖！边关狼烟起了我提刀去守，今晚这笔血账我掀定了！"
+sets = ["ch4_defied_han", "ch4_confronted"]
+changes = { chivalry = 3, heat = 3 }
+text = "（你一声怒喝震落檐上积雪，一把拂翻案上奏折！韩牧之眸中寒光乍起，伸手猛地扯断案侧铜铃红绳——急促刺耳的兵部警钟瞬间响彻京城雪夜！）冥顽不灵！既然你执意拿二十万百姓陪葬，那便先接老夫御刀，再试试你能不能从京城禁军铁蹄下活着走到登闻鼓楼！"
+
+[[hanmuzhi.ask."问罪".replies]]
+label = "和议我替关内百姓留着，但三千忠魂的血不能白流——今晚你暴病而亡，父兄的骂名我一人背进塞外！"
+sets = ["ch4_choice_blade", "ch4_confronted"]
+text = "（韩牧之微微一怔，眼中竟闪过一丝极淡的敬意，随即缓缓拔刀）……肯留百姓一条生路，又绝不肯放过我这条老命。好一个孤绝侠客！来吧，让我看看你够不够格在雪夜里亲手送我上路！"
+
+[[hanmuzhi.ask."问罪".replies]]
+label = "双符与白狼关密函我全留着。停掉冬至断援，立誓永不再弃边城——从此我在暗处盯着你，再敢卖城，必取你项上人头！"
+sets = ["ch4_choice_seal", "ch4_confronted"]
+text = "（韩牧之凝视你良久，忽然发出一声意味深长的冷笑，缓缓抽出长刀）咽下私仇、甘做暗夜执灯人？这可不是嘴上说说就能当的——先在刀下证明，你真有压得住我兵部尚书的本事！"
+
+# 结局一（掀桌硬刚线）专属高难追杀：京城禁军精锐 3v1 连环死战（兵部外巷）
+
+[bj_imperial_commander]
+name = "铁骁"
+title = "京城禁军大统领"
+desc = "身披玄金重甲、跨下战马口吐白雾的京城禁军第一猛将，听闻兵部警钟率领精锐火速合围兵部外巷，刀势如山崩海啸。"
+need = ["ch4_defied_han", "kill:hanmuzhi"]
+once = true
+aggressive = true
+attrs = { str = 46, con = 44, dex = 42, int = 32 }
+hp = 2400
+neili = 1100
+weapon = "pobing_blade"
+armor = "jinsi_armor"
+skills = { basic_blade = 96, tianlang_blade = 90, basic_dodge = 82, basic_parry = 90, basic_force = 90 }
+enabled = { blade = "tianlang_blade", parry = "tianlang_blade" }
+can_fight = true
+exp = 2800
+pot = 1200
+money = 600
+loot = [{ item = "imperial_gauntlets", chance = 1.0 }]
+greet = "「兵部警钟大作，尚书大人遇刺！京城禁军大统领铁骁奉命封巷——逆贼休想踏出半步！」$N纵步挥刀，带着排山倒海的铁血杀气压来！"
+last_words = "$N捂着裂开的玄金战甲单膝跪地，望向你染血却笔直的背影低叹：「好可怕的战意……连三军禁卫都挡不住你撞鼓鸣冤……」"
+defeat = "$N重刀脱手砸碎青石板，彻底无力再战。一副错金刻纹的《天策玄金护手》从其甲囊中震落雪地。"
+
+[bj_imperial_elite]
+name = "禁军骁骑校尉"
+desc = "铁骁麾下最精锐的御前骁骑校尉，玄甲长刀，结阵封死朱雀街出口。"
+need = ["ch4_defied_han", "kill:hanmuzhi"]
+once = true
+aggressive = true
+attrs = { str = 43, con = 41, dex = 40, int = 24 }
+hp = 1480
+neili = 680
+weapon = "pobing_blade"
+armor = "wujin_armor"
+skills = { basic_blade = 86, pozhen_blade = 82, basic_dodge = 76, basic_parry = 82, basic_force = 80 }
+enabled = { blade = "pozhen_blade", parry = "pozhen_blade" }
+can_fight = true
+exp = 950
+pot = 420
+money = 260
+greet = "$N厉喝一声「结阵拦住他，绝不能让他靠近登闻鼓楼！」，挥刀合围上来！"
+defeat = "$N被你一招震飞头盔，翻倒在雪地里昏死过去。"
+
+[bj_imperial_guard]
+name = "御前带刀侍卫"
+desc = "驰援兵部外巷的御前宿卫，刀法沉稳凶狠，与大统领成掎角之势。"
+need = ["ch4_defied_han", "kill:hanmuzhi"]
+once = true
+aggressive = true
+attrs = { str = 41, con = 39, dex = 40, int = 24 }
+hp = 1250
+neili = 600
+weapon = "hanjiang_blade"
+armor = "xuanlin_armor"
+skills = { basic_blade = 82, shuangtai_blade = 78, basic_dodge = 74, basic_parry = 78, basic_force = 76 }
+enabled = { blade = "shuangtai_blade", parry = "shuangtai_blade" }
+can_fight = true
+exp = 780
+pot = 350
+money = 200
+greet = "$N冷喝一声封住侧翼，长刀直取你肋下要害！"
+defeat = "$N惨哼一声跌进墙根雪堆，再也爬不起来。"
