@@ -110,13 +110,15 @@ def load_world(name_or_path: str = "yunxiu") -> World:
     npcs = {}
     for nid, d in _read(folder, "npcs.toml").items():
         moves = [Move(**m) for m in d.pop("moves", [])]
-        loot = [(x["item"], float(x.get("chance", 1.0))) for x in d.pop("loot", [])]
+        raw_loot = d.pop("loot", [])
+        loot = [(x["item"], float(x.get("chance", 1.0))) for x in raw_loot]
+        loot_need = {x["item"]: x["need"] for x in raw_loot if x.get("need")}
         ask = {topic: _topics(a) for topic, a in d.pop("ask", {}).items()}
         talk = _topics(d.pop("talk", []))
         looks = _topics(d.pop("looks", []))
         weak = [Weak(**{**x, "apply": [Apply(**a) for a in x.get("apply", [])]}) for x in d.pop("weak", [])]
-        if (n := _build(NPC, nid, d, problems, moves=moves, loot=loot, ask=ask, talk=talk, looks=looks, weak=weak,
-                        on_hit=_applies(d, "on_hit"))):
+        if (n := _build(NPC, nid, d, problems, moves=moves, loot=loot, loot_need=loot_need,
+                        ask=ask, talk=talk, looks=looks, weak=weak, on_hit=_applies(d, "on_hit"))):
             npcs[nid] = n
 
     rooms = {}
@@ -289,6 +291,8 @@ def check_world(w: World) -> list[str]:
         conds(f"npc {n.id}", n.need)
         conds(f"npc {n.id} away", n.away)
         conds(f"npc {n.id} teach_need", n.teach_need)
+        for item, need_cond in n.loot_need.items():
+            conds(f"npc {n.id} loot {item}", need_cond)
         if not 0 <= n.flee_at < 1:
             p.append(f"npc {n.id}: flee_at must be in [0, 1)")
         if n.once and any(chance < 1 for _, chance in n.loot):    # one fight, so one roll

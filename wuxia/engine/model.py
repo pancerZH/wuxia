@@ -242,6 +242,7 @@ class NPC:
     pot: int = 0
     money: int = 0
     loot: list[tuple[str, float]] = field(default_factory=list)
+    loot_need: dict[str, list[str]] = field(default_factory=dict)  # optional conditions per loot item
     respawn: int = 30                                 # ticks
     need: list[str] = field(default_factory=list)     # only present while these hold
     away: list[str] = field(default_factory=list)     # absent while all of these hold (e.g. off on a chapter's errand)

@@ -87,13 +87,12 @@ class TaiyueRelocationAndPathsTest(unittest.TestCase):
         g.do("杀 林致远")
         out = fight_out(g)
         self.assertIn("内阁令", out)
-        self.assertIn("寒玉护手", out)
+        self.assertIn("寒玉青霜剑", out)
+        self.assertNotIn("寒玉护手", out)
         g.do("拿 内阁令")
-        g.do("拿 寒玉护手")
+        g.do("拿 寒玉青霜剑")
         self.assertIn("inner_token", g.player.inventory)
-        self.assertIn("hanyu_gloves", g.player.inventory)
-        # Equipping 寒玉护手 uses unarmed wear phrasing
-        self.assertIn("你戴上了寒玉护手", texts(g.do("装备 寒玉护手")))
+        self.assertIn("hanyu_sword", g.player.inventory)
         # Enter 藏剑阁 from front door with 内阁令
         g.do("东")
         self.assertIn("敞开", texts(g.do("问 剑会司礼弟子 藏剑阁")))
@@ -102,6 +101,23 @@ class TaiyueRelocationAndPathsTest(unittest.TestCase):
         out = texts(g.do("调查 掌门密匣"))
         self.assertIn("霜降密约抄本", out)
         self.assertTrue(g.met("ch2_proof"))
+
+        # Verify 黑沙帮 gets 寒玉护手 and 靖安司 gets 寒玉雁翎刀 from the same arena boss
+        for sect, want_id, want_name in [
+            ("heisha", "hanyu_gloves", "寒玉护手"),
+            ("jingan", "hanyu_blade", "寒玉雁翎刀"),
+        ]:
+            g2 = ch2_game(sect, room="ty_arena", flags=["kill:baiqinghan"],
+                          inventory={"xuanyuan_gloves": 1, "jinsi_armor": 1},
+                          weapon="xuanyuan_gloves", armor="jinsi_armor",
+                          attrs={"str": 45, "con": 45, "dex": 40, "int": 30},
+                          skills={"basic_unarmed": 90, "guixu_palm": 85, "basic_dodge": 85, "basic_parry": 85, "basic_force": 85},
+                          enabled={"unarmed": "guixu_palm", "parry": "guixu_palm"})
+            g2.do("杀 林致远")
+            out2 = fight_out(g2)
+            self.assertIn(want_name, out2)
+            g2.do(f"拿 {want_name}")
+            self.assertIn(want_id, g2.player.inventory)
 
     def test_heisha_backpath_cellar_stealing_and_ledger_quest(self):
         g = ch2_game("heisha", room="ty_heisha")

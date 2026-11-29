@@ -249,6 +249,22 @@ skill_type = "unarmed"
 damage = 22
 unique = true
 
+[crow_blade]
+name = "玄铁鸦羽刀"
+kind = "weapon"
+desc = "兵部暗卫「墨鸦」随身秘藏的乌黑雁翎短刀，刀脊铸着暗鸦羽纹，快若黑电。"
+skill_type = "blade"
+damage = 22
+unique = true
+
+[crow_sword]
+name = "玄铁鸦羽剑"
+kind = "weapon"
+desc = "兵部暗卫「墨鸦」随身秘藏的玄铁细剑，剑身乌亮无光，刺出时悄无声息。"
+skill_type = "sword"
+damage = 22
+unique = true
+
 [chain_armor]
 name = "锁子软甲"
 kind = "armor"
@@ -416,6 +432,22 @@ name = "寒玉护手"
 kind = "weapon"
 desc = "秋霜剑会魁首的彩头之一，以塞北寒玉片嵌于玄铁丝网之间，戴上后掌风自带凛冽寒意。"
 skill_type = "unarmed"
+damage = 28
+unique = true
+
+[hanyu_blade]
+name = "寒玉雁翎刀"
+kind = "weapon"
+desc = "秋霜剑会魁首彩头，刀柄嵌塞北寒玉、刃身如秋霜凝雪，挥动间自带清冽刀气。"
+skill_type = "blade"
+damage = 28
+unique = true
+
+[hanyu_sword]
+name = "寒玉青霜剑"
+kind = "weapon"
+desc = "秋霜剑会魁首彩头，剑格镶塞北千年寒玉，出鞘寒芒如雪、轻灵锋锐至极。"
+skill_type = "sword"
 damage = 28
 unique = true
 
@@ -838,6 +870,22 @@ name = "天策玄金护手"
 kind = "weapon"
 desc = "京城禁军大统领铁骁秘藏的前朝神兵护手，以玄金错嵌山河纹，戴上后掌风如铁骑奔雷。"
 skill_type = "unarmed"
+damage = 43
+unique = true
+
+[imperial_blade]
+name = "天策玄金刀"
+kind = "weapon"
+desc = "京城禁军大统领铁骁随身御赐的前朝战刀，玄金错嵌山河纹，刀势霸绝无匹。"
+skill_type = "blade"
+damage = 43
+unique = true
+
+[imperial_sword]
+name = "天策玄金剑"
+kind = "weapon"
+desc = "京城禁军大统领铁骁秘藏的前朝仪剑，玄金铸脊、吹毛断发，剑出如铁马冰河。"
+skill_type = "sword"
 damage = 43
 unique = true
 
