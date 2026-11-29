@@ -196,9 +196,9 @@ end = "左右双符终于合一，韩牧之欲在冬至再卖「白狼关」的�
 [[quests]]
 id = "ch4_capital_go"
 title = "北上京城"
-exp = 1200
-pot = 500
-money = 300
+exp = 6000
+pot = 2500
+money = 600
 start = ["ch3_done"]
 steps = [
   { text = "从运河古道往东走京畿驰道，赶在冬至前潜入京城，清算黑水堡血案。", done = ["event:ch4_arrived"] },
@@ -207,8 +207,8 @@ steps = [
 [[quests]]
 id = "ch4_reckoning"
 title = "霜降问罪"
-exp = 10000
-pot = 3500
+exp = 16000
+pot = 6000
 money = 2000
 start = ["event:ch4_arrived"]
 steps = [
@@ -229,9 +229,9 @@ end = "霜降血符终有回响，边关英魂不再孤寒。感谢游玩《断�
 [[quests]]
 id = "ch4_shrine_quest"
 title = "合符照心"
-exp = 3000
-pot = 1200
-money = 500
+exp = 12000
+pot = 5500
+money = 800
 start = ["ch4_shrine_seen"]
 steps = [
   { text = "在忠烈古祠的北疆忠魂碑前祭奠陆铮与三千边军，并将左右两半玄铁虎符置于合符供案细细参悟。", done = ["item:zhaohanqing_manual", "item:shanhe_manual"] },

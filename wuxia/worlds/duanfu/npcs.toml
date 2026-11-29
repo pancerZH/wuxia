@@ -2041,8 +2041,8 @@ skills = { basic_blade = 88, taibai_blade = 82, basic_dodge = 76, basic_parry = 
 enabled = { blade = "taibai_blade", parry = "taibai_blade" }
 can_fight = true
 respawn = 3
-exp = 820
-pot = 380
+exp = 2400
+pot = 1100
 money = 280
 loot = [
   { item = "bj_gold_pouch", chance = 0.45 },
@@ -2224,8 +2224,8 @@ armor = "jinsi_armor"
 skills = { basic_blade = 88, taibai_blade = 82, basic_dodge = 76, basic_parry = 82, basic_force = 80 }
 enabled = { blade = "taibai_blade", parry = "taibai_blade" }
 can_fight = true
-exp = 960
-pot = 420
+exp = 2600
+pot = 1100
 money = 280
 greet = "「何方狂徒，胆敢雪夜强闯兵部密院正门！拿下！」$N大喝一声挥刀劈落！"
 defeat = "$N铁甲崩裂，闷哼一声轰然倒在门前积雪里。"
@@ -2243,8 +2243,8 @@ armor = "wujin_armor"
 skills = { basic_blade = 80, pozhen_blade = 76, basic_dodge = 72, basic_parry = 76, basic_force = 74 }
 enabled = { blade = "pozhen_blade", parry = "pozhen_blade" }
 can_fight = true
-exp = 680
-pot = 300
+exp = 1800
+pot = 800
 money = 180
 greet = "$N横刀合围，厉声喝道：「擅闯密院者，格杀勿论！」"
 defeat = "$N长刀脱手飞出，翻滚着倒在石阶旁动弹不得。"
@@ -2263,8 +2263,8 @@ armor = "wujin_armor"
 skills = { basic_blade = 90, taibai_blade = 85, basic_dodge = 80, basic_parry = 84, basic_force = 82 }
 enabled = { blade = "taibai_blade", parry = "taibai_blade" }
 can_fight = true
-exp = 1400
-pot = 600
+exp = 5500
+pot = 2200
 money = 400
 greet = "「又是你这个阴魂不散的陆家余孽！凉州之辱、太岳之恨，今晚本副使便在密院前庭一并清算！」$N嘶吼一声拔刀疾扑！"
 last_words = "$N捂着喷血的咽喉跪倒在雪地里，仍不甘地嘶声呢喃：「尚书大人……救我……」"
@@ -2287,8 +2287,8 @@ armor = "wujin_armor"
 skills = { basic_sword = 90, qingping_sword = 84, basic_dodge = 80, basic_parry = 84, basic_force = 82 }
 enabled = { sword = "qingping_sword", parry = "qingping_sword" }
 can_fight = true
-exp = 1150
-pot = 500
+exp = 3800
+pot = 1600
 money = 320
 talk = ["（声音冰冷如铁）冬至绝密案卷，擅近一步者死。"]
 defeat = "$N长剑断成两截，闷哼一声昏死在书架脚下。铁皮柜上的绝密案卷再无人看守！"
@@ -2306,8 +2306,8 @@ armor = "jinsi_armor"
 skills = { basic_unarmed = 92, moyu_hand = 86, basic_dodge = 82, basic_parry = 86, basic_force = 84 }
 enabled = { unarmed = "moyu_hand", parry = "moyu_hand" }
 can_fight = true
-exp = 1200
-pot = 520
+exp = 4500
+pot = 1800
 money = 320
 greet = "「尚书大人正在正堂静候，先过了我金牌暗卫这一关！」$N双袖寒光暴闪，掠身攻来！"
 defeat = "$N撞碎朱漆廊柱滑落雪地，再也无力阻拦。"
@@ -2330,8 +2330,8 @@ armor = "wujin_armor"
 skills = { basic_blade = 84, taibai_blade = 80, basic_dodge = 76, basic_parry = 80, basic_force = 78 }
 enabled = { blade = "taibai_blade", parry = "taibai_blade" }
 can_fight = true
-exp = 800
-pot = 360
+exp = 3000
+pot = 1200
 money = 220
 greet = "$N身形如鬼魅滑出廊影，长刀斜抹你的退路！"
 defeat = "$N惨哼一声跌落长廊外雪堆里，彻底昏厥。"
@@ -2351,8 +2351,8 @@ armor = "jinsi_armor"
 skills = { basic_blade = 100, taibai_blade = 94, basic_dodge = 86, basic_parry = 94, basic_force = 94 }
 enabled = { blade = "taibai_blade", parry = "taibai_blade" }
 can_fight = true
-exp = 3600
-pot = 1500
+exp = 8000
+pot = 3200
 money = 800
 loot = [{ item = "han_seal", chance = 1.0 }]
 talk = [
@@ -2432,8 +2432,8 @@ armor = "jinsi_armor"
 skills = { basic_blade = 96, tianlang_blade = 90, basic_dodge = 82, basic_parry = 90, basic_force = 90 }
 enabled = { blade = "tianlang_blade", parry = "tianlang_blade" }
 can_fight = true
-exp = 2800
-pot = 1200
+exp = 6500
+pot = 2600
 money = 600
 loot = [{ item = "imperial_gauntlets", chance = 1.0 }]
 greet = "「兵部警钟大作，尚书大人遇刺！京城禁军大统领铁骁奉命封巷——逆贼休想踏出半步！」$N纵步挥刀，带着排山倒海的铁血杀气压来！"
