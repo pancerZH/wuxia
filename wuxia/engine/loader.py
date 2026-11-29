@@ -134,7 +134,15 @@ def load_world(name_or_path: str = "yunxiu") -> World:
 
     quests = []
     for q in meta.get("quests", []):
-        steps = [Step(**s) for s in q.pop("steps")]
+        steps = []
+        for s in q.pop("steps"):
+            s = dict(s)
+            raw_text = s.pop("text")
+            if isinstance(raw_text, list):
+                variants = _topics(raw_text)
+                steps.append(Step(**s, text=variants[-1].text if variants else "", variants=variants))
+            else:
+                steps.append(Step(**s, text=raw_text))
         quests.append(Quest(**q, steps=steps))
 
     world = World(
@@ -320,6 +328,8 @@ def check_world(w: World) -> list[str]:
         conds(f"quest {q.id}", q.start)
         for s in q.steps:
             conds(f"quest {q.id}", s.done)
+            for v in s.variants:
+                conds(f"quest {q.id}", v.need)
     def traits(where: str, names):
         for t in names:
             if t not in TRAITS:

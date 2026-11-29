@@ -272,6 +272,17 @@ class YueChengjunClimaxTest(unittest.TestCase):
         g.do("用 冰心雪莲子")
         self.assertEqual(g.player.attrs["int"], before_int + 2)
 
+    def test_quest_step_text_adapts_to_player_sect(self):
+        for sect, want, forbid in [
+            ("taiyue", "登秋霜论剑台", "运酒腰牌"),
+            ("jingan", "随行腰牌", "运酒腰牌"),
+            ("heisha", "运酒腰牌", "随行腰牌"),
+        ]:
+            g = ch2_game(sect, room="ty_street")
+            log = "\n".join(quest_log(g))
+            self.assertIn(want, log)
+            self.assertNotIn(forbid, log)
+
 
 if __name__ == "__main__":
     unittest.main()

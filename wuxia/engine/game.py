@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .commands import COMMANDS, DIR_ALIASES, HELP, PASSIVE, command, parse, split_count
-from .model import ATTRS, DIRECTIONS, Item, Mob, Player, Prop, Skill, Topic, World, split_cmp
+from .model import ATTRS, DIRECTIONS, Item, Mob, Player, Prop, Skill, Step, Topic, World, split_cmp
 from .save import save_player
 from .text import said, speech
 
@@ -370,8 +370,14 @@ class Game:
                 self.say(f"【记事】「{q.title}」完成。" + q.end, "gain")
                 self.reward(q.exp, q.pot, q.money)
             else:
-                self.say(f"【记事】{q.steps[n].text}", "gain")
+                self.say(f"【记事】{self.step_text(q.steps[n])}", "gain")
         self.progress = now
+
+    def step_text(self, s: Step) -> str:
+        for v in s.variants:
+            if self.check(v.need):
+                return v.text
+        return s.text
 
     def ground_here(self) -> dict[str, int]:
         return self.ground.setdefault(self.player.room, {})
@@ -887,8 +893,8 @@ def quest_log(g: Game) -> list[str]:
             continue
         lines.append(f"【{q.title}】")
         # no space after the mark: Rich wraps CJK only at spaces and would strand the mark
-        lines += [f"✓{s.text}" for s in q.steps[:n]]
-        lines.append(f"→{q.steps[n].text}")
+        lines += [f"✓{g.step_text(s)}" for s in q.steps[:n]]
+        lines.append(f"→{g.step_text(q.steps[n])}")
     return lines
 
 

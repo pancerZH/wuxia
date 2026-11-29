@@ -166,6 +166,7 @@ class Event:
 class Step:
     text: str
     done: list[str]
+    variants: list[Topic] = field(default_factory=list)  # conditional texts; first matching wins
 @dataclass
 class Weak:
     """Something the player found out or did beforehand that tells once the fight with an
