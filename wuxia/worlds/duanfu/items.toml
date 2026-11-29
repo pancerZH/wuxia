@@ -66,6 +66,14 @@ skill_type = "staff"
 damage = 16
 unique = true
 
+[heisha_gloves]
+name = "黑沙铁护手"
+kind = "weapon"
+desc = "黑沙帮老铁匠打制的暗铁护手，掌心镂空透气、指节嵌着薄钢片，使起掌法来沉重利落。"
+skill_type = "unarmed"
+damage = 16
+unique = true
+
 [hide_armor]
 name = "熟牛皮甲"
 kind = "armor"

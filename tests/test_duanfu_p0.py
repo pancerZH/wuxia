@@ -144,6 +144,13 @@ class ThreeFactionsTest(unittest.TestCase):
                 self.assertTrue(g.met("p0_done"))
                 self.assertEqual(g.player.vars.get(favor), 1)
                 self.assertTrue(any("孤身借势】已完成" in line for line in quest_log(g)))
+                if sect == "heisha":
+                    self.assertIn("黑沙铁护手", texts(g.do("问 花九娘 拳掌")))
+                    self.assertIn("heisha_gloves", g.player.inventory)
+                    g.do("学 平沙掌 1")
+                    g.do("学 息风诀 1")
+                    self.assertGreater(g.player.skills.get("pingsha_palm", 0), 0)
+                    self.assertGreater(g.player.skills.get("xifeng_force", 0), 0)
 
     def test_taiyue_disciple_sparring_yields_sword_pass(self):
         g = duanfu_game(room="fl_taiyue",

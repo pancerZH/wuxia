@@ -96,6 +96,17 @@ stages = [
   { level = 30, name = "扣关", desc = "出手专寻关节破绽，令对手防不胜防。", on_hit = [{ effect = "flaw", chance = 0.25 }] },
 ]
 
+[tieyi_force]
+name = "铁衣功"
+grade = 1
+types = ["force"]
+desc = "靖安司外勤打底用的硬气功，气血浑厚，抗击打极强。"
+growth = { hp = 8, neili = 10 }
+perform = { name = "铁衣护脉", text = "$N闷哼一声，运起「铁衣功」，筋骨间如披铁甲，气血顿复。", cost = 35, cooldown = 6, heal = 40 }
+stages = [
+  { level = 30, name = "铁骨", desc = "真气贯于筋骨，寻常刀剑难伤根本。", traits = { guard = 0.06, hp_bonus = 5 } },
+]
+
 # 太岳剑宗（正）三流入门
 
 [songfeng_sword]
@@ -127,6 +138,22 @@ stages = [
 
 # 黑沙帮（黑）三流入门
 
+[pingsha_palm]
+name = "平沙掌"
+grade = 1
+types = ["unarmed", "parry"]
+desc = "黑沙帮弟子入门的掌法，掌风沉实如大漠平沙，是日后修习「沉沙掌」「归墟掌」的根基。"
+parry_text = "$N翻掌一推，以「平沙掌」沉稳卸开了来势"
+moves = [
+  { name = "平沙落雁", text = "$N身子一沉，一招「平沙落雁」，右掌斜拍$n的$l", power = 24 },
+  { name = "推沙成丘", text = "$N双掌齐推，一招「推沙成丘」，掌劲滚滚压向$n的$l", power = 27 },
+  { name = "翻浪卷石", text = "$N手腕陡翻，一招「翻浪卷石」，暗劲透向$n的$l", power = 29 },
+]
+perform = { name = "沙海沉潮", text = "$N深吸一口气，双掌叠浪拍出，一式「沙海沉潮」震得砂石飞扬！", cost = 35, cooldown = 4, hits = 2, mult = 1.1, apply = [{ effect = "flaw", stacks = 1 }] }
+stages = [
+  { level = 30, name = "沉劲", desc = "出掌暗含沙沉之劲，越打越重。", traits = { power = 0.06, crit = 0.04 } },
+]
+
 [juanfeng_staff]
 name = "卷风棍"
 grade = 1
@@ -141,6 +168,17 @@ moves = [
 perform = { name = "狂沙裂石", text = "$N喝了一声，双手抡圆长棍，一招「狂沙裂石」挟风砸落！", cost = 35, cooldown = 4, mult = 1.9, apply = [{ effect = "flaw", stacks = 2 }] }
 stages = [
   { level = 30, name = "卷尘", desc = "棍势愈发凌厉，一棍既出，对手难守门户。", traits = { power = 0.06 } },
+]
+
+[xifeng_force]
+name = "息风诀"
+grade = 1
+types = ["force"]
+desc = "黑沙帮在风沙绝境里练出的吐纳心法，屏息凝神、最耐长途奔袭与缠斗。"
+growth = { hp = 7, neili = 11 }
+perform = { name = "屏息聚气", text = "$N闭气凝神，默运「息风诀」，一口清气沉入丹田，伤痛顿时轻了大半。", cost = 35, cooldown = 6, heal = 42 }
+stages = [
+  { level = 30, name = "风定", desc = "气息细长绵密，交手时极易调匀真气。", traits = { neili_regen = 3, evade = 0.04 } },
 ]
 
 [shaxing_step]

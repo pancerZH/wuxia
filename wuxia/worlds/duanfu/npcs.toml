@@ -206,8 +206,8 @@ requires_item = "bandit_badge"
 gift = "jingan_blade"
 accept_text = "手底下有股狠劲，也没吓破胆。从今日起，你便是我靖安司外勤密探。记住：公门办事，只认铁证，不认眼泪。"
 refuse_text = "靖安司不养闲人。古道西边旧烽燧台藏着沙匪斥候，提他的铜耳牌来见我，我再考虑收不收你。"
-teaches = ["yanling_blade", "suowan_hand", "basic_blade", "basic_unarmed", "basic_parry", "basic_force"]
-skills = { yanling_blade = 50, suowan_hand = 50, basic_blade = 50, basic_unarmed = 50, basic_parry = 50, basic_force = 50 }
+teaches = ["yanling_blade", "suowan_hand", "tieyi_force", "basic_blade", "basic_unarmed", "basic_parry", "basic_force"]
+skills = { yanling_blade = 50, suowan_hand = 50, tieyi_force = 50, basic_blade = 50, basic_unarmed = 50, basic_parry = 50, basic_force = 50 }
 talk = [
   { need = ["!sect:jingan"], text = "（抬头冷冷瞥你一眼）有案子就报，没事别在分署晃悠。" },
   { need = ["sect:jingan"], text = "刀要稳，嘴要严。司里人多眼杂，有些话烂在肚子里。" },
@@ -325,16 +325,25 @@ requires_item = "old_horse_tag"
 gift = "heisha_staff"
 accept_text = "（一把接过旧马牌攥在掌心，把酒碗摔在地上）好小子，够胆也够细心！从今儿起你就是我黑沙帮的兄弟——官府不敢查的账，咱们自己去掀！"
 refuse_text = "想进黑沙帮？霜降那夜我大哥在黑水堡外丢了命，他那块「旧马牌」多半还落在了古道西边的旧烽燧台里。帮老娘找回来，老娘就认你这个徒弟。"
-teaches = ["juanfeng_staff", "shaxing_step", "basic_staff", "basic_dodge", "basic_parry", "basic_force"]
-skills = { juanfeng_staff = 50, shaxing_step = 50, basic_staff = 50, basic_dodge = 50, basic_parry = 50, basic_force = 50 }
+teaches = ["pingsha_palm", "juanfeng_staff", "xifeng_force", "shaxing_step", "basic_unarmed", "basic_staff", "basic_dodge", "basic_parry", "basic_force"]
+skills = { pingsha_palm = 50, juanfeng_staff = 50, xifeng_force = 50, shaxing_step = 50, basic_unarmed = 50, basic_staff = 50, basic_dodge = 50, basic_parry = 50, basic_force = 50 }
 talk = [
   { need = ["!sect:heisha"], text = "（眯眼打量你）官府的人还是剑宗的乖徒弟？都不是的话，坐下喝一碗。" },
-  { need = ["sect:heisha"], text = "在咱们黑沙帮，棍子要硬，脚底板要滑——打得过就打，打不过就溜！" },
+  { need = ["sect:heisha"], text = "在咱们黑沙帮，掌法要沉、棍子要硬、脚底板要滑——打得过就打，打不过就溜！" },
 ]
+
+[[huajiuniang.ask."拳掌"]]
+need = ["sect:heisha", "item:heisha_gloves"]
+text = "平沙掌练熟了，往后老娘再传你沉沙掌。护手戴稳了，别丢黑沙帮的脸。"
+
+[[huajiuniang.ask."拳掌"]]
+need = ["sect:heisha"]
+gives = ["heisha_gloves"]
+text = "（眼睛一亮，笑着抛过来一副乌沉沉的护手）好眼光！帮里真正压箱底的功夫本就是掌法——先拿「平沙掌」和「息风诀」打牢底子，这副黑沙铁护手拿去戴上，别说老娘只偏心使棍的。"
 
 [[huajiuniang.ask."拜师"]]
 need = ["sect:heisha"]
-text = "都进了马场还客气什么？卷风棍和沙行步练熟了，往后跑暗线全靠它们保命。"
+text = "都进了马场还客气什么？平沙掌、卷风棍、息风诀和沙行步老娘都能教你，想使拳掌的只管问老娘讨副趁手的护手。"
 
 [[huajiuniang.ask."拜师"]]
 sets = ["p0_met_master"]
