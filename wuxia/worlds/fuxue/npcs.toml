@@ -134,7 +134,7 @@ can_fight = true
 exp = 28
 pot = 15
 respawn = 30
-loot = [{ item = "wolf_pelt", chance = 0.65 }, { item = "wolf_tooth_gloves", chance = 0.04 }]
+loot = [{ item = "wolf_pelt", chance = 0.65 }]
 moves = [
   { name = "扑咬", text = "$N低吼一声，猛扑向$n的$l", power = 13 },
   { name = "爪撕", text = "$N前爪带风，狠抓向$n的$l", power = 12 },
@@ -2072,6 +2072,7 @@ loot = [
   { item = "silver_pouch", chance = 0.45 },
   { item = "jinchuang", chance = 0.3 },
   { item = "snake_blade", chance = 0.06 },
+  { item = "wolf_tooth_gloves", chance = 0.08 },
 ]
 talk = ["风雪天里赶路还敢往北坡钻？识相的趁早滚远些！"]
 
@@ -2088,9 +2089,8 @@ pot = 130
 respawn = 45
 arrive = "松林深处传来一阵沉重踩雪声，$N摇晃着庞大身躯踱了出来。"
 loot = [
-  { item = "wolf_pelt", chance = 0.7 },
+  { item = "bear_pelt", chance = 0.7 },
   { item = "bear_gall", chance = 0.09 },
-  { item = "wolf_tooth_gloves", chance = 0.08 },
 ]
 moves = [
   { name = "铁掌横拍", text = "$N人立而起，右掌带着呼啸寒风拍向$n的$l", power = 26 },

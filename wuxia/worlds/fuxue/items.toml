@@ -178,6 +178,12 @@ kind = "misc"
 desc = "一张厚实的冬狼皮，拿到镇上铺子能卖个好价钱。"
 value = 30
 
+[bear_pelt]
+name = "雪熊皮"
+kind = "misc"
+desc = "一张宽厚密实的雪岭熊皮，御寒极佳，皮货行里颇为抢手。"
+value = 60
+
 # ---------- 秘籍（全面启用秘籍研读门槛 Item.need）----------
 
 [xinglu_manual]
