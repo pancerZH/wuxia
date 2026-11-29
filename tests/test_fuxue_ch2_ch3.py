@@ -210,6 +210,8 @@ class FuxueChapter2Test(unittest.TestCase):
         out = play_fight(g, "shuanglin_sword")
         self.assertIn("kill:liu_qinglin", g.player.flags)
         self.assertIn("ch2_done", g.player.flags)
+        self.assertIn("碧鳞软剑脱手", out)
+        self.assertIn("liu_snake_sword", g.ground_here())
         self.assertIn("jade_dark_token", g.player.inventory)
         self.assertIn("bilin_full_manual", g.player.inventory)
 
@@ -222,6 +224,28 @@ class FuxueChapter2Test(unittest.TestCase):
         self.assertIn("参悟不透", texts(g.do("研读 碧鳞剑全谱 1")))
         g.player.skills["basic_sword"] = 58
         self.assertIn("研读了 1 遍", texts(g.do("研读 碧鳞剑全谱 1")))
+
+    def test_cuiwei_journal_and_ferryman_only_use_discovered_evidence(self):
+        g = ch2_game(room="ch2_cuiwei_gate", sect="cangming")
+        for cmd in ("调查 塌墙破洞", "南", "东"):
+            g.do(cmd)
+        out = texts(g.do("调查 散落账册"))
+        self.assertIn("六口箱子", out)
+        self.assertNotIn("赤渊", out)
+        g.do("北")
+        play_fight(g, "canxing_hand")
+        self.assertIn("等血干了", texts(g.do("调查 血书青砖")))
+        self.assertIn("护院留下了「赤渊」", texts(g.do("记事")))
+        g.player.room = "ch2_taihu_dock"
+        self.assertIn("我闭着眼也摇得进去", texts(g.do("问 太湖老渔翁 渡湖")))
+        g.do("南")
+        self.assertEqual(g.player.room, "ch2_island_shore")
+
+    def test_cargo_inspection_on_return_from_island_only_once(self):
+        g = ch2_game(room="ch2_island_shore", flags=["ch2_spring", "ch2_done", "kill:liu_qinglin"])
+        self.assertIn("六口都是空的", texts(g.do("北")))
+        g.do("北")
+        self.assertNotIn("六口都是空的", texts(g.do("南")))
 
     def test_ch2_guhong_large_sidequest_zither_and_alley(self):
         g = ch2_game(room="ch2_teahouse", sect="cangming")
@@ -285,7 +309,8 @@ class FuxueChapter3Test(unittest.TestCase):
         self.assertIn("meng_shutong_ch3_front", [m.npc.id for m in g.mobs_here()])
         out = play_fight(g, "pilang_blade")
         self.assertIn("ch3_meng_injured", g.player.flags)
-        self.assertIn("左肩骨裂", out)
+        self.assertIn("左肩", out)
+        self.assertIn("两条援船", out)
         self.assertNotIn("meng_shutong_ch3_front", [m.npc.id for m in g.mobs_here()])
 
         # Visit clinic: Meng Shutong is recovering, Jiang Wanzhou gives armor shatter powder
@@ -351,6 +376,38 @@ class FuxueChapter3Test(unittest.TestCase):
         self.assertIn("待入冬北上", out)
         g.do("北")
         self.assertEqual(g.player.room, "ch3_north_pass")
+
+    def test_blackwater_rescue_before_briefing(self):
+        for sect, elder, art in (("qixia", "清衡长老", "shuanglin_sword"),
+                                 ("zhenhe", "雷震川", "pilang_blade"),
+                                 ("cangming", "厉沉舟", "canxing_hand")):
+            with self.subTest(sect=sect):
+                g = ch3_game(sect=sect)
+                self.assertIn("赤脚船工", texts(g.do("西")))
+                self.assertIn("两条援船", play_fight(g, art))
+                g.do("东")
+                out = texts(g.do(f"问 {elder} 局势"))
+                self.assertIn("孟", out)
+                self.assertNotIn("ch3_heard_crisis", g.player.flags)
+                self.assertNotIn("赤脚船工", texts(g.do("西")))
+
+    def test_ghost_market_note_changes_ledger_reading_without_gating_turn_in(self):
+        for visit_market in (False, True):
+            with self.subTest(visit_market=visit_market):
+                g = ch3_game()
+                if visit_market:
+                    g.do("南")
+                    g.do("问 鬼市船夫 暗语")
+                    g.do("南")
+                    self.assertIn("淮字十七", texts(g.do("调查 半张银票")))
+                g.player.room = "ch3_mud_fort"
+                g.do("西")
+                out = play_fight(g, "pilang_blade")
+                self.assertIn("淮字十七", out)
+                self.assertEqual("沉船里那个船工" in out, visit_market)
+                g.player.room = "ch3_warehouse"
+                g.do("问 雷震川 账簿")
+                self.assertIn("zhuan_order", g.player.inventory)
 
     def test_ch3_ghost_ship_mouse_immortal_both_paths_and_yan_sandao(self):
         # 1. Expose Mouse Immortal with furnace_map

@@ -479,7 +479,7 @@ text = "你掀开焦裂的匣盖，里头竟安然躺着一束冰蚕丝绞成的
 [ch2_cuiwei_hall]
 name = "翠微正堂"
 area = "翠微山庄"
-desc = "宽敞雅致的山庄正堂一片狼藉，屏风与梁柱上满是蜿蜒刁钻的细长剑痕。正中一块青砖上留着一道干涸的暗红指印。南边半掩着书房门。"
+desc = "宽敞雅致的山庄正堂一片狼藉，屏风与梁柱上满是蜿蜒刁钻的细长剑痕。一名护院倒在屏风下，左手像是攥着块黑漆腰牌，右手垂在一块血迹斑斑的青砖上。南边半掩着书房门。"
 exits = { west = "ch2_cuiwei_gate", south = "ch2_cuiwei_study" }
 npcs = ["cuiwei_cleaner"]
 
@@ -492,7 +492,7 @@ desc = "正堂青砖上歪歪扭扭用指血划着两个残字，笔划早已干
 need = ["!ch2_blood_checked"]
 sets = ["ch2_blood_checked"]
 changes = { renown = 1 }
-text = "你俯身细辨，砖上血字写的是「赤渊」二字，字尾却生生被一道阴狠软剑划断。再看满堂细窄缠绕的剑痕，绝非沧溟教拳掌路数——分明是有人灭口之后故意嫁祸！"
+text = "你顺着护院的指尖辨出「赤渊」两个字，末笔给剑尖刮去了一半。你蹲到他左手边。沧溟腰牌的断绳看似攥在手里，轻轻一提就离了手，底下掌心的血壳平平整整，连道绳印也没有。这块牌子是等血干了才搁上去的。"
 
 [[ch2_cuiwei_hall.objects.actions."细看"]]
 text = "青砖上的「赤渊」二字血痕犹在，显然与三十年前旧事脱不了干系。"
@@ -511,10 +511,10 @@ desc = "书案底下压着半本烧焦边角的货船交接簿。"
 [[ch2_cuiwei_study.objects.actions."翻阅"]]
 need = ["!ch2_cuiwei_checked"]
 sets = ["ch2_cuiwei_checked"]
-text = "你从焦灰里抽出货船交接簿，末页赫然夹着张被水洇皱的字条：「青蛇旗已占太湖孤岛，翠微旧藏与密镖尽数转运上岛。」"
+text = "交接簿上的箱号一连六个，起运处写着「翠微」，收货处原写「太湖孤岛」。有人拿湿指抹过这四个字，墨渍洇开，纸背上的笔痕还在。"
 
 [[ch2_cuiwei_study.objects.actions."翻阅"]]
-text = "字条上明明白白写着，翠微旧藏与失踪密镖已被转运上了太湖孤岛。"
+text = "你侧过纸页，仍辨得出收货一栏的「太湖孤岛」四字。"
 
 [[ch2_cuiwei_study.objects]]
 id = "bronze_crane_lamp"
@@ -681,8 +681,25 @@ locks = { south = { need = ["ch3_ghost_access"], text = "戴斗笠的撑船人�
 [ch3_sunken_ship]
 name = "鬼市沉船"
 area = "鬼市沉船"
-desc = "一艘半沉在回水湾里的三层巨型废漕船，船舱挑满幽绿灯笼，戴面具的江湖客摩肩接踵。东边骰声喧哗是残舱赌坊，西边铁门半开处是暗舱宝市。"
+desc = "一艘半沉在回水湾里的三层巨型废漕船，船舱挑满幽绿灯笼，戴面具的江湖客摩肩接踵。舱梯边有人托着半张银票，挨个问谁肯兑。东边骰声喧哗是残舱赌坊，西边铁门半开处是暗舱宝市。"
 exits = { north = "ch3_ghost_pier", east = "ch3_gamble_deck", west = "ch3_auction_hold" }
+
+[[ch3_sunken_ship.objects]]
+id = "torn_silver_note"
+name = "半张银票"
+desc = "一个缺了门牙的汉子把半张官银票捏得汗湿，见有人肯看，忙把纸展平。"
+
+[[ch3_sunken_ship.objects.actions."辨认"]]
+need = ["!kill:tie_jiatuo", "!ch3_silver_note_seen"]
+sets = ["ch3_silver_note_seen"]
+text = "残票上只剩「淮字十七」。汉子压着声音道：「替黑水滩的人撑了一夜船。那厮把这半张押给我，说天亮拿钱来赎。你见过另外半张没有？」有人挤过来，他赶紧把票攥回手里。你记下了票号。"
+
+[[ch3_sunken_ship.objects.actions."辨认"]]
+need = ["kill:tie_jiatuo"]
+text = "残票上印着「淮字十七」，恰是黑水账簿上两笔赏银所列的票号。撑船的汉子至今还捏着半张兑不出钱的票。"
+
+[[ch3_sunken_ship.objects.actions."辨认"]]
+text = "仍是「淮字十七」。汉子把半张票折回衣襟里，说这是他那趟船工唯一的凭据。"
 
 [ch3_gamble_deck]
 name = "残舱赌坊"
