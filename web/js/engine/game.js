@@ -338,6 +338,7 @@ export class Game {
   }
 
   finishTopic(t, giver, choiceKey) {
+    const before = new Set(this.mobsHere().map((m) => m.iid));
     for (const flag of t.sets) this.setFlag(flag);
     this.changeVars(t.changes);
     for (const iid of t.gives) {
@@ -355,6 +356,8 @@ export class Game {
       this.say("你可以回答（输入「答 1」，或点菜单里的按钮）：　"
         + opts.map((r, i) => `${i + 1}.${r.label}`).join("　"), "room");
     }
+    const appeared = this.mobsHere().filter((m) => !before.has(m.iid));
+    if (appeared.length) combat.onEnter(this, appeared);
   }
 
   /** m says answer t; whatever it hands over, takes or sets happens. */

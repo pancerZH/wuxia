@@ -302,6 +302,7 @@ class Game:
         self.say("你获得了 " + "、".join(x for x in gains if x) + "。", "gain")
 
     def _finish_topic(self, t: Topic, giver: str, choice_key: tuple[str, str]) -> None:
+        before = {m.iid for m in self.mobs_here()}
         for flag in t.sets:
             self.set_flag(flag)
         self.change_vars(t.changes)
@@ -318,6 +319,8 @@ class Game:
         if (opts := self.replies()):
             self.say("你可以回答（输入「答 1」，或点菜单里的按钮）：　"
                      + "　".join(f"{i}.{r.label}" for i, r in enumerate(opts, 1)), "room")
+        if (appeared := [m for m in self.mobs_here() if m.iid not in before]):
+            combat.on_enter(self, appeared)
 
     def answer(self, m: Mob, t: Topic) -> None:
         """m says answer t; whatever it hands over, takes or sets happens, and its replies

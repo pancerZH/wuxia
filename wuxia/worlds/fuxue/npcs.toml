@@ -128,20 +128,23 @@ moves = [
 [temple_assassin]
 name = "黑衣截杀者"
 title = "暗影死士"
-desc = "一名蒙面黑衣人，手持寒光短刃，正冷冷盯着你手里的焦黄残页，杀气凛然。"
+desc = "一名蒙面黑衣人，臂膀沾着与信使缠斗留下的血迹，手持短刃冷冷盯着你手里的焦黄残页，杀气凛然。"
 need = ["p0_found_page"]
 once = true
 aggressive = true
-attrs = { str = 13, con = 13, dex = 13, int = 10 }
-hp = 88
-weapon = "iron_blade"
-skills = { basic_blade = 12, basic_dodge = 10, basic_parry = 10 }
+attrs = { str = 12, con = 12, dex = 12, int = 10 }
+hp = 72
+skills = { basic_unarmed = 9, basic_dodge = 8, basic_parry = 7 }
 can_fight = true
 exp = 95
 pot = 55
 money = 20
 talk = ["既然拿了不该拿的东西，便留在这里陪葬吧！"]
 last_words = "$N捂着伤口急退两步，朝天吹出一声尖厉骨哨！"
+moves = [
+  { name = "短刃斜刺", text = "$N反握短刃，阴狠地斜刺$n的$l", power = 11 },
+  { name = "抹喉", text = "$N欺身扑上，短刃寒光直抹$n的$l", power = 12 },
+]
 
 [yan_qinghe]
 name = "晏清河"

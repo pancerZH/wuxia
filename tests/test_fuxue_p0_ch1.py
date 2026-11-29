@@ -47,8 +47,12 @@ class FuxuePrologueTest(unittest.TestCase):
         self.assertIn("赤渊旧录残页", out)
         self.assertIn("chiyuan_page", g.player.inventory)
         self.assertIn("p0_found_page", g.player.flags)
+        # Newly appeared aggressive assassin immediately engages (held), blocking plain exit
+        self.assertTrue(g.fighting)
+        self.assertTrue(g.held)
+        self.assertIn("战斗中", texts(g.do("南")))
+        self.assertEqual(g.player.room, "qs_old_temple")
 
-        g.do("杀 黑衣截杀者")
         out = fight_out(g)
         self.assertIn("p0_assassin_beaten", g.player.flags)
         self.assertIn("须发微霜", out)
