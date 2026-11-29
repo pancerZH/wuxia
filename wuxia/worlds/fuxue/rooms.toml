@@ -364,8 +364,8 @@ text = "你从虎皮交椅底下拾回那封密信，把印着「来春姑苏」
 [ch1_south_pass]
 name = "南下古道口"
 area = "风雪驿道"
-desc = "穿过卧虎涧东坡，一块风雪剥蚀的青石界碑立在路口，上书「南通姑苏」。远处群山覆雪，苍茫无际。"
-exits = { west = "ch1_main_hall" }
+desc = "穿过卧虎涧东坡，一块风雪剥蚀的青石界碑立在路口，上书「南通姑苏」。南边雪融泥软，官道蜿蜒没入江南烟雨。"
+exits = { west = "ch1_main_hall", south = "ch2_suzhou_road" }
 
 [[ch1_south_pass.objects]]
 id = "south_milestone"
@@ -373,4 +373,451 @@ name = "姑苏界碑"
 desc = "一块覆着薄雪的官道界碑，指向江南烟雨之地。"
 
 [[ch1_south_pass.objects.actions."远眺"]]
-text = "寒风卷雪掠过界碑。第一年的风雪将尽，第二年春「江南旧影 · 姑苏烟雨城」的大幕正待拉开。"
+text = "向南行去便是江南姑苏。密信里那句「来春姑苏，柳将军自有大买卖」，正待揭晓。"
+
+# ============================================================
+# 第二章 · 江南旧影（第二年 · 春 · 18 房）
+# ============================================================
+
+[ch2_suzhou_road]
+name = "江南烟雨道"
+area = "姑苏城外"
+desc = "青石板官道被春雨洗得发亮，道旁杏花沾露，远望烟雨朦胧处便是姑苏城楼。往北可回风雪驿道，往南直抵姑苏北门。"
+exits = { north = "ch1_south_pass", south = "ch2_suzhou_gate" }
+
+[ch2_suzhou_gate]
+name = "姑苏北门"
+area = "姑苏城"
+desc = "青砖城门下往来行商络绎，几名提剑挎刀的武林人神色凝重地盯着城外方向。往南入平江水街，往东一条碎石山径直通翠微山庄。"
+exits = { north = "ch2_suzhou_road", south = "ch2_canal_street", east = "ch2_cuiwei_gate" }
+
+[ch2_canal_street]
+name = "平江水街"
+area = "姑苏城"
+desc = "枕河而建的青石长街，粉墙黛瓦倒映在微皱春水里，乌篷船咿呀摇过石桥。西边挑着「听雪茶坊」蓝布幡，东边是幽静的乐坊旧巷，南边人声鼎沸处是烟雨坊市。"
+exits = { north = "ch2_suzhou_gate", west = "ch2_teahouse", east = "ch2_music_lane", south = "ch2_market" }
+
+[ch2_teahouse]
+name = "听雪茶坊"
+area = "姑苏城"
+desc = "临水而筑的二层木楼茶坊，窗外细雨敲打荷叶，堂内茶香袅袅，江湖过客三三两两低声交谈。二楼靠窗的偏僻雅座挂着半幅竹帘。"
+exits = { east = "ch2_canal_street" }
+npcs = ["teahouse_owner_ch2", "meng_shutong_ch2", "mouse_ch2"]
+
+[ch2_market]
+name = "烟雨坊市"
+area = "姑苏城"
+desc = "姑苏城最热闹的南市，药材行、兵甲铺、绫罗摊鳞次栉比。西边冷清处是一片荒废多年的旧园，南边穿出城墙便是太湖渔埠。"
+exits = { north = "ch2_canal_street", west = "ch2_old_garden", south = "ch2_taihu_dock" }
+npcs = ["suzhou_merchant", "jiang_wanzhou_ch2"]
+
+[ch2_music_lane]
+name = "乐坊旧巷"
+area = "姑苏城"
+desc = "细雨滴答打在青苔粉墙上，冷清石巷深处不时飘来几声清冷微哑的残琴声。南边拐角黑漆漆的是一条青苔暗巷。"
+exits = { west = "ch2_canal_street", south = "ch2_dark_alley" }
+npcs = ["bai_tingyu"]
+
+[ch2_dark_alley]
+name = "青苔暗巷"
+area = "姑苏城"
+desc = "窄得仅容两人错身的湿冷夹巷，墙根长满滑腻青苔，阳光常年照不进来，墙角隐约有干涸的暗红血点。"
+exits = { north = "ch2_music_lane" }
+npcs = ["alley_breaker"]
+
+[ch2_old_garden]
+name = "城南废园"
+area = "姑苏城"
+desc = "断壁残垣间杂草齐腰，一座半塌的八角水榭孤零零立在荒池中央，雨丝斜斜织成一片灰幕。"
+exits = { east = "ch2_market" }
+npcs = ["garden_killer_a", "garden_killer_b", "blind_musician"]
+
+[ch2_cuiwei_gate]
+name = "翠微庄门"
+area = "翠微山庄"
+desc = "气派的朱漆庄门被人劈裂半边，门楣牌匾歪斜垂落，石狮底座焦黑。庄门正东直入翠微正堂，南边院墙塌了一截缺口通往残园。"
+exits = { west = "ch2_suzhou_gate", east = "ch2_cuiwei_hall", south = "ch2_cuiwei_garden" }
+npcs = ["cuiwei_watch", "zhenhe_clerk_ch2"]
+locks = { east = { need = ["ch2_cuiwei_access"], text = "庄门前的正道执事横剑拦路：「血案现场，闲杂人等不得擅入正堂！」" }, south = { need = ["ch2_garden_gap"], text = "南边院墙塌了一截，杂荆丛生，得先察看墙洞才能钻进去。" } }
+
+[[ch2_cuiwei_gate.objects]]
+id = "broken_wall_gap"
+name = "塌墙破洞"
+desc = "南侧庄墙被火烧塌了一人高的缺口，缠满枯藤湿荆。"
+away = ["ch2_garden_gap"]
+
+[[ch2_cuiwei_gate.objects.actions."拨开钻入"]]
+sets = ["ch2_garden_gap"]
+text = "你拨开湿滑的枯藤荆棘，清出一条容身钻入翠微残园的窄缝。"
+
+[ch2_cuiwei_garden]
+name = "翠微残园"
+area = "翠微山庄"
+desc = "焦木残花散落满地，回廊倒塌半边，青石板缝里渗着暗红雨水。往北可回庄门，往东穿廊便是庄主书房。"
+exits = { north = "ch2_cuiwei_gate", east = "ch2_cuiwei_study" }
+
+[[ch2_cuiwei_garden.objects]]
+id = "venom_traces"
+name = "青紫剑痕"
+desc = "回廊石柱旁几处剑创边缘竟泛着怪异的青紫暗斑，绝非寻常利刃所留。"
+away = ["item:poison_cloth"]
+
+[[ch2_cuiwei_garden.objects.actions."蘸取查验"]]
+gives = ["poison_cloth"]
+text = "你撕下一截衣角，小心翼翼蘸取了剑创边缘那层阴冷苦腥的青紫毒血收好。或许城中烟雨坊市的姜晚舟能验出这毒的来历。"
+
+[[ch2_cuiwei_garden.objects]]
+id = "broken_zither_box"
+name = "焦黑琴匣"
+desc = "回廊残瓦下压着一只烧焦半边的紫檀琴匣。"
+need = ["sq_zither_started", "!item:old_zither_string"]
+
+[[ch2_cuiwei_garden.objects.actions."翻检"]]
+gives = ["old_zither_string"]
+text = "你掀开焦裂的匣盖，里头竟安然躺着一束冰蚕丝绞成的「焦尾旧弦」，丝毫未断。"
+
+[ch2_cuiwei_hall]
+name = "翠微正堂"
+area = "翠微山庄"
+desc = "宽敞雅致的山庄正堂一片狼藉，屏风与梁柱上满是蜿蜒刁钻的细长剑痕。正中一块青砖上留着一道干涸的暗红指印。南边半掩着书房门。"
+exits = { west = "ch2_cuiwei_gate", south = "ch2_cuiwei_study" }
+npcs = ["cuiwei_cleaner"]
+
+[[ch2_cuiwei_hall.objects]]
+id = "blood_tile"
+name = "血书青砖"
+desc = "正堂青砖上歪歪扭扭用指血划着两个残字，笔划早已干褐。"
+
+[[ch2_cuiwei_hall.objects.actions."细看"]]
+need = ["!ch2_blood_checked"]
+sets = ["ch2_blood_checked"]
+changes = { renown = 1 }
+text = "你俯身细辨，砖上血字写的是「赤渊」二字，字尾却生生被一道阴狠软剑划断。再看满堂细窄缠绕的剑痕，绝非沧溟教拳掌路数——分明是有人灭口之后故意嫁祸！"
+
+[[ch2_cuiwei_hall.objects.actions."细看"]]
+text = "青砖上的「赤渊」二字血痕犹在，显然与三十年前旧事脱不了干系。"
+
+[ch2_cuiwei_study]
+name = "庄主书房"
+area = "翠微山庄"
+desc = "书架推倒一片，纸页狼藉满地，墙角孤零零立着一尊一人高的青铜鹤灯。"
+exits = { west = "ch2_cuiwei_garden", north = "ch2_cuiwei_hall" }
+
+[[ch2_cuiwei_study.objects]]
+id = "ledger_pile"
+name = "散落账册"
+desc = "书案底下压着半本烧焦边角的货船交接簿。"
+
+[[ch2_cuiwei_study.objects.actions."翻阅"]]
+need = ["!ch2_cuiwei_checked"]
+sets = ["ch2_cuiwei_checked"]
+text = "你从焦灰里抽出货船交接簿，末页赫然夹着张被水洇皱的字条：「青蛇旗已占太湖孤岛，翠微旧藏与密镖尽数转运上岛。」"
+
+[[ch2_cuiwei_study.objects.actions."翻阅"]]
+text = "字条上明明白白写着，翠微旧藏与失踪密镖已被转运上了太湖孤岛。"
+
+[[ch2_cuiwei_study.objects]]
+id = "bronze_crane_lamp"
+name = "青铜鹤灯"
+desc = "一尊雕工精巧的青铜仙鹤立灯，鹤首微昂，底座接缝处似乎有些松动。"
+away = ["item:taisu_vol1"]
+
+[[ch2_cuiwei_study.objects.actions."转动鹤首"]]
+need = ["attr:int>=19"]
+gives = ["taisu_vol1"]
+changes = { renown = 2 }
+text = "你留心鹤爪踩着的莲瓣方位，顺时针轻转鹤首三寸——咔哒一声轻响，灯座暗格弹开，露出一方防潮油纸包！拆开细看，竟是一卷泛黄古绢——《太素浑天诀 · 上卷》！"
+
+[[ch2_cuiwei_study.objects.actions."转动鹤首"]]
+need = ["ch2_blood_checked"]
+gives = ["taisu_vol1"]
+changes = { renown = 2 }
+text = "你想起正堂血书的蹊跷，细细摸索鹤灯底座，果然按下一处暗榫！灯座弹开，里头藏着一卷泛黄古绢——《太素浑天诀 · 上卷》！"
+
+[[ch2_cuiwei_study.objects.actions."转动鹤首"]]
+text = "你胡乱掰了掰青铜鹤首，底座纹丝不动，似乎得先细查堂中线索或悟出其中机巧。"
+
+[ch2_taihu_dock]
+name = "太湖渔埠"
+area = "太湖孤岛"
+desc = "烟波浩渺的太湖岸边，几条乌篷渔船系在湿滑木桩上。南面湖雾深处隐约可见一座孤岛轮廓，西边一条堤岸官道沿大运河蜿蜒向西。"
+exits = { north = "ch2_market", south = "ch2_island_shore", west = "ch3_canal_road" }
+npcs = ["taihu_ferryman"]
+locks = { south = { need = ["ch2_island_route"], text = "湖面雾重浪急，老渔翁摆手道：「南边孤岛如今盘踞着凶徒，不知航道可不敢胡乱划过去。」" }, west = { need = ["ch2_done"], text = "姑苏翠微一案与太湖蛇祸尚未了结，眼下还不是西进淮阴的时候。" } }
+
+[ch2_island_shore]
+name = "青蛇岛滩"
+area = "太湖孤岛"
+desc = "芦苇茂密、礁石林立的孤岛北岸，滩头高高竖起木栅与吐信青蛇旗。往南直闯蛇阵中营，东边退潮处露出一道湿滑的暗礁浅滩。"
+exits = { north = "ch2_taihu_dock", south = "ch2_island_camp", east = "ch2_reef_path" }
+npcs = ["island_guard_a", "island_guard_b"]
+locks = { east = { need = ["ch2_reef_passed"], text = "东边暗礁遍布、浪打湿滑，贸然涉水极易滑进深潭，得摸清落脚处或凭轻功跃过去。" } }
+
+[[ch2_island_shore.objects]]
+id = "tidal_reefs"
+name = "潮间暗礁"
+desc = "一串半没在湖水里的青黑礁石，延伸向孤岛东侧的鼓台山坡。"
+away = ["ch2_reef_passed"]
+
+[[ch2_island_shore.objects.actions."涉礁绕行"]]
+need = ["ch2_mouse_reef_tip"]
+sets = ["ch2_reef_passed"]
+text = "照着钱老耗画的退潮石印，你踩着水下隐蔽的石脊稳稳踏上了东边暗礁浅滩！"
+
+[[ch2_island_shore.objects.actions."涉礁绕行"]]
+need = ["skill:basic_dodge>=45"]
+sets = ["ch2_reef_passed"]
+text = "你提气纵身，足尖在湿滑礁顶连点几下，轻巧跃上了东边暗礁浅滩！"
+
+[[ch2_island_shore.objects.actions."涉礁绕行"]]
+text = "湖浪拍在青苔礁石上滑不留手，不知暗礁落脚位又无深厚轻功，实在难以硬渡。"
+
+[ch2_reef_path]
+name = "暗礁浅滩"
+area = "太湖孤岛"
+desc = "一条躲在芦苇与乱礁背后的隐蔽水路，潮水拍岸之声掩盖了脚步，往南可直插孤岛东侧的鼓台。"
+exits = { west = "ch2_island_shore", south = "ch2_drum_tower" }
+
+[ch2_island_camp]
+name = "蛇阵中营"
+area = "太湖孤岛"
+desc = "空地上竟煞有介事地立着辕门、鹿角与旗杆，仿佛边军营盘一般。东边高坡上是孤岛鼓台，往南拾级而上便是点将石台。"
+exits = { north = "ch2_island_shore", east = "ch2_drum_tower", south = "ch2_snake_altar" }
+npcs = ["island_sword_a", "island_sword_b"]
+
+[ch2_drum_tower]
+name = "孤岛鼓台"
+area = "太湖孤岛"
+desc = "临湖而筑的木石高台，架着两根粗木柱，居高临下可将整座岛营收入眼底。"
+exits = { north = "ch2_reef_path", west = "ch2_island_camp" }
+npcs = ["island_drummer"]
+
+[[ch2_drum_tower.objects]]
+id = "snake_war_drum"
+name = "青蛇战鼓"
+desc = "一面足有半人高的牛皮大鼓，鼓面涂着一条张牙舞爪的青蛇，正用来号令岛上匪众。"
+need = ["!kill:liu_qinglin"]
+away = ["ch2_drum_smashed"]
+
+[[ch2_drum_tower.objects.actions."劈碎战鼓"]]
+need = ["kill:island_drummer"]
+sets = ["ch2_drum_smashed"]
+changes = { renown = 1 }
+text = "你发力一击劈破牛皮鼓面，闷雷般的爆裂声传遍全岛！下方蛇阵中营顿时人仰马翻，连石台上的柳青鳞都气急败坏地怒喝起来！"
+
+[[ch2_drum_tower.objects.actions."劈碎战鼓"]]
+text = "鼓手正守在鼓架前虎视眈眈，先放倒他再砸鼓！"
+
+[ch2_snake_altar]
+name = "点将石台"
+area = "太湖孤岛"
+desc = "孤岛最高处一方青石筑成的露天高台，风浪拍崖、水雾扑面，台边插着一面猎猎作响的青蛇大纛。"
+exits = { north = "ch2_island_camp" }
+npcs = ["liu_qinglin"]
+
+[[ch2_snake_altar.objects]]
+id = "fallen_jade_token"
+name = "石台白玉暗牌"
+desc = "石阶缝隙间露出半截泛冷光的白玉腰牌。"
+need = ["kill:liu_qinglin", "!item:jade_dark_token"]
+
+[[ch2_snake_altar.objects.actions."拾回"]]
+gives = ["jade_dark_token"]
+text = "你弯腰从石缝里拾起那枚「白玉暗牌」，背面的「淮阴水路 · 铁」五字清晰刺目。"
+
+# ============================================================
+# 第三章 · 血路商道（第二年 · 秋 · 17 房）
+# ============================================================
+
+[ch3_canal_road]
+name = "运河古道"
+area = "淮阴漕港"
+desc = "秋霜压低了运河岸边一望无际的芦苇，几具烧成炭黑的漕船龙骨搁浅在泥滩上，西边便是漕运重镇淮阴水关。"
+exits = { east = "ch2_taihu_dock", west = "ch3_huaiyin_gate" }
+
+[ch3_huaiyin_gate]
+name = "淮阴漕关"
+area = "淮阴漕港"
+desc = "大运河咽喉水关，厚重的铁木闸门高悬半空，岸上挤满等待验货的商船伙计与戒备森严的各派武人。"
+exits = { east = "ch3_canal_road", west = "ch3_port_street" }
+npcs = ["gate_officer_ch3"]
+
+[ch3_port_street]
+name = "漕港长街"
+area = "淮阴漕港"
+desc = "原本繁华的运河码头长街如今半数铺面紧闭，空气里飘着淡淡焦糊与药味。北边搭着一座草席义诊棚，南边是临河客栈，往西直通大河货栈。"
+exits = { east = "ch3_huaiyin_gate", north = "ch3_clinic", south = "ch3_inn", west = "ch3_warehouse" }
+
+[ch3_clinic]
+name = "渡口义诊棚"
+area = "淮阴漕港"
+desc = "几根竹竿撑起的大片草席棚，里头排着十余张草铺，熬药的砂罐咕嘟作响，满棚苦药气味里透着救死扶伤的沉静。"
+exits = { south = "ch3_port_street" }
+npcs = ["jiang_wanzhou_ch3", "meng_shutong_ch3_hurt"]
+
+[ch3_inn]
+name = "临河客栈"
+area = "淮阴漕港"
+desc = "紧挨运河码头的三层老客栈，大堂里灯火微暗，各地行商与跑船好汉围炉压低声音打听漕道消息。"
+exits = { north = "ch3_port_street" }
+npcs = ["huaiyin_trader", "huaiyin_innkeeper"]
+
+[ch3_warehouse]
+name = "大河货栈"
+area = "淮阴漕港"
+desc = "一座高墙大院的漕运巨栈，此刻成了各派驻淮阴商议防务的临时据点。南边小门通往隐蔽的暗流渡口，西边出城直抵黑水滩头，北边覆霜官道指向洛阳寒山。"
+exits = { east = "ch3_port_street", south = "ch3_ghost_pier", west = "ch3_blackwater_bank", north = "ch3_north_pass" }
+npcs = ["qx_elder_ch3", "zh_leader_ch3", "cm_envoy_ch3"]
+locks = { north = { need = ["ch3_done"], text = "淮阴血路商道之事尚未了结，眼下还不能北上寒山。" } }
+
+[ch3_ghost_pier]
+name = "暗流渡口"
+area = "鬼市沉船"
+desc = "芦苇掩映的一截破旧木栈桥，水色发黑、暗流打着旋涡。一条挂着幽绿纸灯的乌篷船静静泊在栈桥旁。"
+exits = { north = "ch3_warehouse", south = "ch3_sunken_ship" }
+npcs = ["ghost_boatman"]
+locks = { south = { need = ["ch3_ghost_access"], text = "戴斗笠的撑船人冷冷瞥了你一眼，纹丝不动——不知鬼市暗语，他是不会开船的。" } }
+
+[ch3_sunken_ship]
+name = "鬼市沉船"
+area = "鬼市沉船"
+desc = "一艘半沉在回水湾里的三层巨型废漕船，船舱挑满幽绿灯笼，戴面具的江湖客摩肩接踵。东边骰声喧哗是残舱赌坊，西边铁门半开处是暗舱宝市。"
+exits = { north = "ch3_ghost_pier", east = "ch3_gamble_deck", west = "ch3_auction_hold" }
+
+[ch3_gamble_deck]
+name = "残舱赌坊"
+area = "鬼市沉船"
+desc = "舱板潮湿发霉，一张厚木大桌孤零零点着一盏惨白油灯。一名独臂冷面的刀客正按刀闭目养神，桌上摆着一册旧刀谱。"
+exits = { west = "ch3_sunken_ship" }
+npcs = ["yan_sandao"]
+
+[ch3_auction_hold]
+name = "暗舱宝市"
+area = "鬼市沉船"
+desc = "光线昏暗的底舱木厅，四周摆满来路不明的古玩奇石与暗器铁盒，几名蒙面买主正围在一个贼眉鼠眼的摊主面前讨价还价。"
+exits = { east = "ch3_sunken_ship" }
+npcs = ["mouse_ch3"]
+
+[ch3_blackwater_bank]
+name = "黑水滩头"
+area = "黑水滩"
+desc = "大片黑泥滩涂长满一人高的枯芦苇，空气中飘着泥腥与血味。往北一条湿滑的芦荡暗径蜿蜒没入泥雾，往西则是木桩林立的黑水土寨。"
+exits = { east = "ch3_warehouse", north = "ch3_reed_maze", west = "ch3_mud_fort" }
+npcs = ["meng_shutong_ch3_front", "bank_raider_a", "bank_raider_b"]
+
+[ch3_reed_maze]
+name = "芦荡暗径"
+area = "黑水滩"
+desc = "齐肩高的枯黄芦苇遮天蔽日，脚下淤泥没踝，几处草丛里散落着诡异的金壳死虫。往西隐约飘来甜腥香火气，往北是一扇嵌在岩壁里的铁门。"
+exits = { south = "ch3_blackwater_bank", west = "ch3_bug_den", north = "ch3_vault_room" }
+npcs = ["bug_cultist_a", "bug_cultist_b"]
+locks = { north = { need = ["ch3_vault_open"], text = "北边岩壁嵌着一扇厚重乌铁门，铁锁锈死，须寻得钥匙或凭惊人膂力震断锁芯。" } }
+
+[[ch3_reed_maze.objects]]
+id = "vault_iron_door"
+name = "私库乌铁门"
+desc = "一扇嵌在黑石崖下的厚重乌铁门，挂着一把拳头大的青铜沉锁。"
+away = ["ch3_vault_open"]
+
+[[ch3_reed_maze.objects.actions."开启"]]
+need = ["has:vault_key"]
+takes = ["vault_key"]
+sets = ["ch3_vault_open"]
+text = "你将铜钥插入锁孔用力一拧，咔嚓一声，沉重的乌铁门缓缓推开！"
+
+[[ch3_reed_maze.objects.actions."开启"]]
+need = ["attr:str>=22"]
+sets = ["ch3_vault_open"]
+text = "你气沉丹田，双掌抵住铜锁猛然发劲，只听崩的一声脆响，厚重锁芯竟被你生生震断，乌铁门轰然洞开！"
+
+[[ch3_reed_maze.objects.actions."开启"]]
+text = "铜锁沉重坚固，没钥匙又缺震断精铁的膂力，一时打不开。"
+
+[ch3_bug_den]
+name = "养蛊泥窟"
+area = "黑水滩"
+desc = "阴湿闷热的地下泥窟，岩壁爬满细小暗纹，正中青石台残留着甜腻刺鼻的诡异药香。往南一条暗道可直出黑水土寨。"
+exits = { east = "ch3_reed_maze", south = "ch3_mud_fort" }
+npcs = ["bug_keeper"]
+
+[[ch3_bug_den.objects]]
+id = "mother_bug_censer"
+name = "母蛊香炉"
+desc = "石台上燃着一只青铜大炉，炉灰里密密麻麻蠕动着数只暗金色母蛊，炉座底下似乎还压着什么金属物。"
+need = ["!kill:tie_jiatuo"]
+away = ["ch3_bug_burned"]
+
+[[ch3_bug_den.objects.actions."捣毁焚烧"]]
+need = ["kill:bug_keeper"]
+sets = ["ch3_bug_burned"]
+gives = ["vault_key"]
+changes = { renown = 2 }
+text = "你一脚踹翻青铜香炉，泼上油灯烈火将暗金母蛊烧作一团黑烟！石殿深处顿时传来铁甲陀一声惊怒交加的闷吼——炉底还滚出一把沾满黑泥的「黑水私库铜钥」，被你顺手拾起。"
+
+[[ch3_bug_den.objects.actions."捣毁焚烧"]]
+text = "养蛊恶徒正死死守在石台前，先放倒他再毁炉！"
+
+[[ch3_bug_den.objects]]
+id = "den_floor_key"
+name = "台底铜钥"
+desc = "冷掉的石台基座缝里卡着一把沉甸甸的铜钥匙。"
+need = ["kill:bug_keeper", "!item:vault_key"]
+
+[[ch3_bug_den.objects.actions."拾取"]]
+gives = ["vault_key"]
+text = "你从石台底座缝隙里抠出了「黑水私库铜钥」。"
+
+[ch3_vault_room]
+name = "黑水私库"
+area = "黑水滩"
+desc = "虫金刚暗中藏匿劫掠金银与秘物的干燥石窟，木架上堆满沾血的镖箱与杂乱典籍。"
+exits = { south = "ch3_reed_maze" }
+
+[[ch3_vault_room.objects]]
+id = "iron_weapon_chest"
+name = "黑铁秘匣"
+desc = "石窟最里头一只上了暗扣的黑铁长匣。"
+away = ["item:hanyue_manual"]
+
+[[ch3_vault_room.objects.actions."打开"]]
+gives = ["hanyue_manual"]
+changes = { renown = 1 }
+text = "你撬开暗扣，匣中赫然躺着一卷绘满刚猛重棍招式的《撼岳棒图谱》，底下还夹着半张未烧尽的官银封条，暗纹竟与卧虎涧白玉印如出一辙！"
+
+[ch3_mud_fort]
+name = "黑水土寨"
+area = "黑水滩"
+desc = "黑泥夯筑的粗犷土寨，铁链拴着几根削尖的原木拒马，西边厚重的铁皮大门之后便是金刚铁殿。"
+exits = { east = "ch3_blackwater_bank", north = "ch3_bug_den", west = "ch3_iron_hall" }
+npcs = ["iron_guard_a", "iron_guard_b"]
+
+[ch3_iron_hall]
+name = "金刚铁殿"
+area = "黑水滩"
+desc = "一座以黑砖熟铁垒砌的森严大厅，地上满是重兵器砸出的深坑，正中一张铸铁大座威严冰冷。"
+exits = { east = "ch3_mud_fort" }
+npcs = ["tie_jiatuo"]
+
+[[ch3_iron_hall.objects]]
+id = "fallen_ledger"
+name = "座旁油布账簿"
+desc = "铸铁大座暗匣敞开着，里头露出一角油布账簿。"
+need = ["kill:tie_jiatuo", "!item:black_silver_ledger", "!ch3_done"]
+
+[[ch3_iron_hall.objects.actions."拾回"]]
+gives = ["black_silver_ledger"]
+text = "你从暗匣里取出那本《黑水黑银账簿》仔细收好。"
+
+[ch3_north_pass]
+name = "北归霜道"
+area = "淮阴漕港"
+desc = "淮阴城北一条寒霜覆地的宽阔驿道，路边青石界碑刻着「北通洛阳寒山」。朔风扑面，第二年的大雪已近在眼前。"
+exits = { south = "ch3_warehouse" }
+
+[[ch3_north_pass.objects]]
+id = "north_milestone"
+name = "寒山界碑"
+desc = "覆满白霜的北上官道界碑，远处山影沉沉。"
+
+[[ch3_north_pass.objects.actions."远眺"]]
+text = "手里的门派真传令微凉沉手，黑银账簿末尾那句「冬月寒山古刹交割」犹在眼前。第四章「雪夜覆巢」的风雪，正待启幕。"

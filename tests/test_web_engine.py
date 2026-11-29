@@ -20,6 +20,7 @@ from .test_duanfu_ch2 import ch2_game
 from .test_duanfu_ch3 import ch3_game
 from .test_duanfu_ch4 import ch4_game, endgame_hero
 from .test_duanfu_p0 import DUANFU, duanfu_game
+from .test_fuxue_ch2_ch3 import ch2_game as fx_ch2_game, ch3_game as fx_ch3_game
 from .test_fuxue_p0_ch1 import FUXUE, fuxue_game
 from .webdiff import Mulberry, Recorder, monkey_trace
 
@@ -113,6 +114,8 @@ class WebEngineTest(unittest.TestCase):
                 enabled={"unarmed": "hanya_hand"}, weapon="cangming_gloves", inventory={"cangming_gloves": 1},
                 exp=40000, pot=150,
             ),
+            "ch2-suzhou": lambda: fx_ch2_game(room="ch2_teahouse", sect="qixia"),
+            "ch3-huaiyin": lambda: fx_ch3_game(room="ch3_warehouse", sect="zhenhe"),
         }
         traces = [monkey_trace(f"fuxue {name} seed {seed}", FUXUE, "fuxue", start().player, seed, 600)
                   for name, start in starts.items() for seed in (1, 2)]

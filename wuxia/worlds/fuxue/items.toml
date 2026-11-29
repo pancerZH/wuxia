@@ -277,3 +277,268 @@ name = "玉衡峰手谕"
 kind = "misc"
 desc = "素笺上写着「念尔虽入异途，除匪有功，暂免清剿」。那个「暂」字墨色格外重。落款是晏清河。"
 unique = true
+
+# ============================================================
+# 第二章（姑苏烟雨城）& 第三章（淮阴漕港）新增物品
+# ============================================================
+
+# ---------- 三阶精良兵刃（姑苏坊市 · 28 伤）----------
+
+[suzhou_sword]
+name = "姑苏秋霜剑"
+kind = "weapon"
+desc = "姑苏铸剑铺精锻的秋水长剑，剑脊微青，挥动时寒光流转。"
+skill_type = "sword"
+damage = 28
+value = 260
+
+[suzhou_blade]
+name = "江南寒月刀"
+kind = "weapon"
+desc = "刃口微弯如冷月的百炼钢刀，轻重得宜、锋利逼人。"
+skill_type = "blade"
+damage = 28
+value = 260
+
+[suzhou_staff]
+name = "太湖铁节棍"
+kind = "weapon"
+desc = "分段镶嵌精钢节环的乌木长棍，敲石有金铁之声。"
+skill_type = "staff"
+damage = 28
+value = 250
+
+[suzhou_gloves]
+name = "烟雨玄钢护手"
+kind = "weapon"
+desc = "以柔韧鲛皮衬玄钢鳞片缝制的护手，灵巧贴手而力道惊人。"
+skill_type = "unarmed"
+damage = 28
+value = 260
+
+# ---------- 四阶精良兵刃（淮阴游商 · 35 伤）----------
+
+[huaiyin_sword]
+name = "淮水青霜剑"
+kind = "weapon"
+desc = "以百炼精钢叠打而成的上等利剑，削铁如泥、剑气清寒。"
+skill_type = "sword"
+damage = 35
+value = 460
+
+[huaiyin_blade]
+name = "大河斩浪刀"
+kind = "weapon"
+desc = "淮阴名匠打制的厚脊长刀，分量沉雄，最宜大开大合劈砍。"
+skill_type = "blade"
+damage = 35
+value = 460
+
+[huaiyin_staff]
+name = "镇漕乌铁棍"
+kind = "weapon"
+desc = "通体乌铁掺熟铜锻就的重棍，非臂力过人者难以挥动自如。"
+skill_type = "staff"
+damage = 35
+value = 450
+
+[huaiyin_gloves]
+name = "玄铁破甲护手"
+kind = "weapon"
+desc = "指节焊有棱角玄铁刺片的重型护手，专破横练硬功。"
+skill_type = "unarmed"
+damage = 35
+value = 460
+
+[liu_snake_sword]
+name = "碧鳞软剑"
+kind = "weapon"
+desc = "「蛇将军」柳青鳞的贴身奇兵，剑身细韧如蛇、微泛青蓝毒泽。"
+skill_type = "sword"
+damage = 32
+unique = true
+
+[tie_iron_club]
+name = "玄铁狼牙棒"
+kind = "weapon"
+desc = "「虫金刚」铁甲陀抡惯的沉重铁棒，棒身满是倒刺与陈年血痂。"
+skill_type = "staff"
+damage = 38
+unique = true
+
+# ---------- 进阶护甲 ----------
+
+[suzhou_armor]
+name = "江南锁子轻甲"
+kind = "armor"
+desc = "以细密精钢环编成的软甲，穿在衣内轻若无物却极能挡刃。"
+defense = 17
+value = 280
+
+[huaiyin_armor]
+name = "玄铁锁子甲"
+kind = "armor"
+desc = "淮阴军器匠暗中流出的双层锁子甲，沉稳厚实。"
+defense = 22
+value = 480
+
+[jincan_armor]
+name = "玄铁金刚铠"
+kind = "armor"
+desc = "从虫金刚铁殿中缴获的暗金重甲，虽略沉却防护惊人。"
+defense = 26
+unique = true
+
+# ---------- 进阶药品 ----------
+
+[jiuzhuan_dan]
+name = "九转金创丹"
+kind = "drug"
+desc = "江南药行秘制的疗伤灵丹，药力醇厚，顷刻止血生肌。"
+hp = 240
+value = 75
+
+[dahuan_san]
+name = "大还回气散"
+kind = "drug"
+desc = "以老山参和伏苓研制的回气散，服下丹田真气立时充盈。"
+neili = 220
+value = 80
+
+[baidu_pill]
+name = "百毒清心丸"
+kind = "drug"
+desc = "姜晚舟游医江南后改良的解毒灵丸，能涤荡蛇毒、止血并稳住心神破绽。"
+hp = 160
+cures = ["venom", "bleed", "flaw"]
+value = 95
+
+# ---------- 第二、三章高门槛秘籍 ----------
+
+[shuyu_manual]
+name = "疏雨行图录"
+kind = "book"
+desc = "白听雨珍藏的江南轻功秘本，以雨点落瓦之势绘出腾挪步位。"
+skill = "shuyu_step"
+cap = 70
+unique = true
+need = ["skill:basic_dodge>=35"]
+need_text = "图录上步点细密如雨，全凭极稳的轻功底子借力，眼下基本轻功尚浅，难以领会。"
+
+[cuogu_manual]
+name = "错骨分筋残册"
+kind = "book"
+desc = "从青苔暗巷凶徒身上搜出的擒拿残册，画满人体骨节拿脉之法。"
+skill = "cuogu_hand"
+cap = 70
+unique = true
+need = ["skill:basic_unarmed>=35"]
+need_text = "残册上尽是寸劲分筋的狠辣手路，你眼下基本拳脚火候未足，强练反伤自家指节。"
+
+[bilin_full_manual]
+name = "碧鳞剑全谱"
+kind = "book"
+desc = "蛇将军柳青鳞贴身收着的完整毒剑谱，比陈蝮那本残抄精深得多。"
+skill = "bilin_sword"
+cap = 75
+unique = true
+need = ["skill:basic_sword>=45", "attr:dex>=19"]
+need_text = "全谱剑势蜿蜒刁钻，极重腕力灵巧与身法迅捷。眼下基本剑法火候或身法仍差一筹，一时参悟不透。"
+
+[gudeng_manual]
+name = "孤灯夜行刀谱"
+kind = "book"
+desc = "严三刀压箱底的刀法秘本，字迹冷峻，记着暗夜夺命的快刀法门。"
+skill = "gudeng_blade"
+cap = 75
+unique = true
+need = ["skill:basic_blade>=40"]
+need_text = "这路夜行刀法重在极快变招，眼下基本刀法尚未纯熟，勉强照练只会自乱阵脚。"
+
+[hanyue_manual]
+name = "撼岳棒图谱"
+kind = "book"
+desc = "黑水私库中藏着的刚猛重棍图谱，招招势若山崩。"
+skill = "hanyue_staff"
+cap = 75
+unique = true
+need = ["skill:basic_staff>=40", "attr:str>=20"]
+need_text = "棒法刚猛沉雄，非膂力过人且基本棍法纯熟者难以催动，眼下尚参悟不透。"
+
+[jincan_manual]
+name = "金蚕甲秘录"
+kind = "book"
+desc = "虫金刚铁甲陀的横练内功心法，去除了养蛊戾气后仍是一门极扎实的护体硬功。"
+skill = "jincan_force"
+cap = 75
+unique = true
+need = ["skill:basic_force>=40", "attr:con>=20"]
+need_text = "这门横练内法行气极重筋骨承受，眼下基本内功或根骨尚欠火候，强行运功恐伤经脉。"
+
+# ---------- 第二、三章剧情信物与跨章伏笔 ----------
+
+[poison_cloth]
+name = "毒血布片"
+kind = "misc"
+desc = "从翠微残园护院伤口处蘸取的青紫毒血布片，散发着阴冷苦腥味。"
+unique = true
+
+[old_zither_string]
+name = "焦尾旧弦"
+kind = "misc"
+desc = "一束以冰蚕丝绞成的古琴弦，浸了些焦灰却丝毫未断。"
+unique = true
+
+[anti_snake_sachet]
+name = "辟蛇香囊"
+kind = "misc"
+desc = "姜晚舟验明蛇毒配方后以七味寒香配成的香囊，佩在腰间能极大克制碧鳞剑的阴寒毒瘴。"
+unique = true
+
+[taisu_vol1]
+name = "太素浑天诀·上卷"
+kind = "misc"
+desc = "从翠微山庄青铜鹤灯暗格里取出的泛黄古绢，字迹遒劲，记载着前朝绝世内功《太素浑天诀》的起手总纲——惜乎残缺中下二卷，眼下尚无法参修。"
+unique = true
+
+[guhong_jade]
+name = "孤鸿玉佩"
+kind = "misc"
+desc = "城南废园盲眼老琴师托付的半块青白古玉，正面刻一只雪中孤鸿，背面蝇头小楷刻着半句诗：「雪满残碑孤亭夜，旧盟血字照寒霜」。"
+unique = true
+
+[jade_dark_token]
+name = "白玉暗牌"
+kind = "misc"
+desc = "蛇将军柳青鳞贴身携带的白玉腰牌，正面无字，背面细刻「淮阴水路 · 铁」五个小字。"
+unique = true
+
+[ch3_shatter_powder]
+name = "破甲寒硝散"
+kind = "misc"
+desc = "姜晚舟查明虫金刚横练软肋后所配的极寒硝粉，临战撒出可令金蚕护体真气骤然脆裂。"
+unique = true
+
+[cold_meteor_iron]
+name = "玄冰陨铁"
+kind = "misc"
+desc = "拳头大小、乌黑沉手且透着彻骨寒意的奇铁，正是欧冶衡《残炉图》上所载的第一味铸兵奇材。"
+unique = true
+
+[vault_key]
+name = "黑水私库铜钥"
+kind = "misc"
+desc = "从养蛊泥窟石台底下摸出的一把沉重铜钥匙，沾满黑泥。"
+unique = true
+
+[black_silver_ledger]
+name = "黑水黑银账簿"
+kind = "misc"
+desc = "铁甲陀私藏的油布账簿，详录近半年正道暗桩与沧溟分舵被袭的赏银流水，竟全出自同一批无名官银票，末页注着：「冬月寒山古刹交割」。"
+unique = true
+
+[zhuan_order]
+name = "门派真传令"
+kind = "misc"
+desc = "斩杀虫金刚立下大功后由本门尊长亲赐的令牌，凭此令待入冬回山开坛，即可正式请授本门一流绝学。"
+unique = true

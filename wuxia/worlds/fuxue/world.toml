@@ -15,7 +15,7 @@ start_money = 50
 start_pot = 180
 start_items = ["dry_ration", "dry_ration", "jinchuang"]
 
-area_respawn = { "青石官道" = "qs_inn", "青石镇" = "qs_inn", "栖霞外院" = "qs_inn", "镇河分堂" = "qs_inn", "沧溟暗堂" = "qs_inn", "风雪驿道" = "ch1_post_inn", "寒潭铁炉" = "ch1_post_inn", "卧虎涧" = "ch1_post_inn" }
+area_respawn = { "青石官道" = "qs_inn", "青石镇" = "qs_inn", "栖霞外院" = "qs_inn", "镇河分堂" = "qs_inn", "沧溟暗堂" = "qs_inn", "风雪驿道" = "ch1_post_inn", "寒潭铁炉" = "ch1_post_inn", "卧虎涧" = "ch1_post_inn", "姑苏城外" = "ch2_teahouse", "姑苏城" = "ch2_teahouse", "翠微山庄" = "ch2_teahouse", "太湖孤岛" = "ch2_teahouse", "淮阴漕港" = "ch3_inn", "鬼市沉船" = "ch3_inn", "黑水滩" = "ch3_inn" }
 
 grades = [
   { name = "入门" },
@@ -82,6 +82,26 @@ traits = { guard = 0.05 }
 name = "药瘴"
 rounds = 999
 traits = { power = -0.08, evade = -0.05 }
+
+[effects.drum_broken]
+name = "阵乱"
+rounds = 999
+traits = { guard = -0.08, evade = -0.06 }
+
+[effects.antidote_mist]
+name = "寒香克毒"
+rounds = 999
+traits = { power = -0.10 }
+
+[effects.bug_broken]
+name = "蛊裂"
+rounds = 999
+traits = { guard = -0.14, power = -0.08 }
+
+[effects.armor_shatter]
+name = "破甲寒硝"
+rounds = 999
+traits = { guard = -0.12 }
 
 # ---------- 序章主线任务（第一年 · 秋 · 初踏风尘）----------
 
@@ -214,6 +234,112 @@ steps = [
 ]
 end = "老镖师见镖牌失而复得，眼眶微红，把压箱底的半本《行路刀谱》赠给了你。"
 
+# ---------- 第二章主线（第二年 · 春 · 江南旧影）----------
+
+[[quests]]
+id = "ch2_suzhou"
+title = "江南旧影"
+exp = 4200
+pot = 1800
+money = 450
+start = ["ch2_spring"]
+steps = [
+  { done = ["ch2_heard_cuiwei"], text = [
+    { text = "第二年春雨落满江南。先入姑苏城平江水街西边的听雪茶坊落脚，打听翠微山庄血案与蛇将军的动向。" },
+  ] },
+  { done = ["ch2_cuiwei_checked"], text = [
+    { need = ["sect:qixia"], text = "姑苏翠微山庄一夜遭血洗，江湖流言纷指沧溟教复仇。去北门东边的翠微山庄勘验正堂与书房，查明真相。" },
+    { need = ["sect:zhenhe"], text = "翠微山庄灭门当夜，镇河帮受托承运的一批密镖一同失踪。去北门东边的翠微山庄查验正堂与书房账册。" },
+    { need = ["sect:cangming"], text = "翠微山庄一夜灭门，外头正道众口一词咬定是沧溟教所为。去北门东边的翠微山庄探个明白，看究竟是谁栽赃。" },
+    { text = "去姑苏北门东边的翠微山庄勘验正堂与书房，追查灭门真凶。" },
+  ] },
+  { done = ["ch2_island_route"], text = [
+    { text = "翠微山庄正堂血书直指三十年前的「赤渊」，货船则已转往太湖孤岛。回城找听雪茶坊里的旧识或太湖渔埠的老渔翁打听登岛门路，也可请药市的姜晚舟验一验庄里的毒血布片。" },
+  ] },
+  { done = ["kill:liu_qinglin"], text = [
+    { need = ["kill:liu_qinglin"], text = "青蛇岛点将石台上的柳字帅旗已倒，「蛇将军」柳青鳞伏诛。" },
+    { text = "太湖青蛇岛守备森严，「蛇将军」柳青鳞便坐镇岛南点将石台。此人剑毒狠辣、绝非陈蝮之流可比，务必备齐解毒药、破其依仗后再行决战。" },
+  ] },
+  { done = ["ch2_done"], text = [
+    { need = ["!item:jade_dark_token"], text = "石台边还留着蛇将军贴身的白玉暗牌，拾回来细查去向。" },
+    { text = "蛇将军已伏诛，从他身上起获的白玉暗牌背面刻着「淮阴水路 · 铁」。回听雪茶坊或太湖渔埠整装，准备沿运河西进淮阴。" },
+  ] },
+]
+end = "第二年暮春，四大恶人之一的「蛇将军」伏诛太湖。白玉暗牌将线索引向南北漕运咽喉——淮阴。"
+
+# ---------- 大型跨章支线二 · 孤鸿遗卷（第 1 环 · 第 2 章）----------
+
+[[quests]]
+id = "sq_guhong_1"
+title = "孤鸿遗卷 · 残琴玉佩"
+exp = 1400
+pot = 650
+money = 160
+start = ["sq_guhong_met"]
+steps = [
+  { text = "孟疏桐在姑苏城南废园照料的一位盲眼老琴师似乎惹上了杀身之祸。去烟雨坊市西边的城南废园瞧瞧。", done = ["kill:garden_killer_a", "kill:garden_killer_b"] },
+  { text = "刺客已经退去，上前照看亭中的盲眼老琴师，问清究竟是谁要灭他的口。", done = ["sq_guhong_ch2_done"] },
+]
+end = "老琴师将半块「孤鸿玉佩」与残诗郑重相托。三十年前看破赤渊骗局的奇人顾孤鸿，已在风雪北方留下后手。"
+
+# ---------- 第二章常规支线 ----------
+
+[[quests]]
+id = "sq_ch2_zither"
+title = "疏雨寻弦"
+exp = 1100
+pot = 520
+money = 120
+start = ["sq_zither_started"]
+steps = [
+  { text = "乐坊旧巷的琴客白听雨念念不忘寄存在翠微山庄残园里的旧焦尾琴弦。去翠微残园寻回琴弦交还给他。", done = ["sq_zither_done"] },
+]
+end = "白听雨抚弦微叹，将压箱底的江南轻功秘本《疏雨行》相赠。"
+
+# ---------- 第三章主线（第二年 · 秋 · 血路商道）----------
+
+[[quests]]
+id = "ch3_huaiyin"
+title = "血路商道"
+exp = 7200
+pot = 3200
+money = 650
+start = ["ch3_autumn"]
+steps = [
+  { done = ["ch3_heard_crisis"], text = [
+    { text = "第二年秋风萧瑟，运河漕道惨案连发，正魔反目。先入淮阴漕港西边的大河货栈，拜会本门驻淮阴的尊长摸清局势。" },
+  ] },
+  { done = ["ch3_meng_injured"], text = [
+    { text = "货栈西边的黑水滩头刚传来急报，大批难民与镖车遭悍匪围困。立刻赶往黑水滩头接应。" },
+  ] },
+  { done = ["ch3_bug_clue"], text = [
+    { text = "孟疏桐为护船民断后被「虫金刚」铁甲陀震伤左肩，已送往渡口义诊棚。去义诊棚探望孟疏桐，并请姜晚舟细查虫金刚横练金身的破绽；也别忘了去南边沉船鬼市打听黑银流向。" },
+  ] },
+  { done = ["kill:tie_jiatuo"], text = [
+    { need = ["kill:tie_jiatuo"], text = "金刚铁殿内狼牙棒落地，「虫金刚」铁甲陀横练金身终被击碎。" },
+    { text = "「虫金刚」铁甲陀盘踞黑水滩深处的金刚铁殿，横练金身刀剑难伤。先探芦荡暗径、毁其养蛊泥窟或备齐姜晚舟所配破甲寒硝，再闯铁殿决一死战。" },
+  ] },
+  { done = ["ch3_done"], text = [
+    { need = ["!item:black_silver_ledger"], text = "铁殿中还留着一本黑水黑银账簿，拾起带回大河货栈。" },
+    { text = "虫金刚伏诛，黑银账簿揭开三派互咬背后竟是同一笔黑银。回大河货栈向本门尊长呈交账簿复命。" },
+  ] },
+]
+end = "第二年深秋，你斩杀虫金刚立下大功，获本门尊长亲赐「真传令」——许诺入冬回山开坛便传你本门一流绝学。然而黑银账簿隐约指向北方寒山，一场更冷的大雪正在逼近。"
+
+# ---------- 大型跨章支线一 · 寒铁铸锋（第 2 环 · 第 3 章）----------
+
+[[quests]]
+id = "sq_forge_2"
+title = "寒铁铸锋 · 鬼市寒铁"
+exp = 1800
+pot = 820
+money = 200
+start = ["ch3_autumn", "sq_forge_ch1_done"]
+steps = [
+  { text = "欧冶衡所托的第一味奇材「玄冰陨铁」，听说近日流落到了淮阴南边的鬼市沉船。设法打听门路潜入鬼市暗舱宝市查探。", done = ["sq_forge_ch3_done"] },
+]
+end = "你识破鼠神仙的掉包伎俩，终于夺回了货真价实的「玄冰陨铁」。待来年深入西南赤渊寻得「地火玄砂」，便可请欧冶衡重燃古炉！"
+
 # ---------- 奇遇与剧情事件 ----------
 
 [events.p0_return_to_inn]
@@ -343,3 +469,95 @@ need = ["kill:cm_traitor", "!item:cm_iron_token"]
 gives = ["cm_iron_token"]
 title = ""
 text = "暗堂门人循声赶来，把落败的逃奴带回堂里听问。你从砖缝里拾起玄铁令，抹净上头的灰。"
+
+# ---------- 第二章事件 ----------
+
+[events.ch2_spring_arrived]
+room = "ch2_suzhou_road"
+on = "enter"
+need = ["ch1_done"]
+sets = ["ch2_spring"]
+title = "第二年 · 春"
+text = "春雨绵绵洗去残雪，杏花映着青石桥头，已是第二年开春。江南官道上商旅往来却个个行色匆匆，隐约听见路人低声议论——昨夜姑苏城外的翠微山庄，满门上下竟无一活口。"
+
+[events.ch2_garden_saved]
+room = "ch2_old_garden"
+on = "won"
+need = ["kill:garden_killer_a", "kill:garden_killer_b"]
+sets = ["sq_guhong_saved"]
+title = ""
+text = "两名黑衣刺客闷哼倒地。残亭柱后，一位怀抱旧琴的盲眼老人颤巍巍扶住断栏，侧耳听着你的脚步声松了口气。"
+
+[events.ch2_alley_won]
+room = "ch2_dark_alley"
+on = "won"
+need = ["kill:alley_breaker", "!item:cuogu_manual"]
+gives = ["cuogu_manual"]
+changes = { renown = 2 }
+title = ""
+text = "断骨恶徒惨哼着翻墙逃遁，青苔墙根下掉出一本被雨水打湿边角的《错骨分筋残册》，你顺手拾起收好。"
+
+[events.ch2_cuiwei_gate_won]
+room = "ch2_cuiwei_gate"
+on = "won"
+need = ["kill:cuiwei_watch", "!ch2_cuiwei_access"]
+sets = ["ch2_cuiwei_access"]
+title = ""
+text = "正道执事拄剑退开，翠微正堂的大门已再无阻拦。"
+
+[events.ch2_liu_defeated]
+room = "ch2_snake_altar"
+on = "won"
+need = ["kill:liu_qinglin"]
+sets = ["ch2_boss_beaten", "ch2_done"]
+gives = ["jade_dark_token", "bilin_full_manual"]
+changes = { merit = 10, renown = 8 }
+title = "蛇将军伏诛"
+text = "「蛇将军」柳青鳞轰然倒在点将石台前，青鳞软剑寸寸折断。你从他怀里摸出一枚冰凉的「白玉暗牌」，背面蚀刻着「淮阴水路 · 铁」，另有一册收得齐整的《碧鳞剑全谱》。岛上残众见帅旗已倒，顿时作鸟兽散。"
+
+# ---------- 第三章事件 ----------
+
+[events.ch3_autumn_arrived]
+room = "ch3_canal_road"
+on = "enter"
+need = ["ch2_done"]
+sets = ["ch3_autumn"]
+title = "第二年 · 秋"
+text = "半年光阴弹指而过，转眼已是第二年深秋。运河岸边芦花飞白，焦黑的商船残骸搁浅在滩涂上。江湖上正道与沧溟教的厮杀愈演愈烈，而那枚白玉暗牌指向的淮阴漕港，此刻正笼罩在风雨欲来的寒意之中。"
+
+[events.ch3_meng_stand]
+room = "ch3_blackwater_bank"
+on = "won"
+need = ["kill:bank_raider_a", "kill:bank_raider_b", "!ch3_meng_injured"]
+sets = ["ch3_meng_injured"]
+changes = { renown = 3 }
+title = "黑水断后"
+text = "你与孟疏桐合力杀退先锋悍匪，护着最后几名船民刚退出芦苇口，一阵狂笑如闷雷滚来！一尊铁塔般的巨汉抡着沉重玄铁狼牙棒从黑雾中暴冲而出，劲风掀翻半片芦荡。孟疏桐为替身后的孩童挡下余劲，硬吃了一记横扫，咔嚓一声左肩骨裂倒飞出去！所幸大河货栈援兵锣声恰在此时响起，那巨汉啐了一口「下次连你们一块砸烂」，大步退回黑水深处。众船民连忙抬起浑身是血的孟疏桐送往渡口义诊棚。"
+
+[events.ch3_mouse_fled]
+room = "ch3_auction_hold"
+on = "won"
+need = ["kill:mouse_ch3", "!item:cold_meteor_iron"]
+sets = ["sq_forge_ch3_done", "ch3_mouse_cornered", "ch3_mouse_vault_tip"]
+gives = ["cold_meteor_iron"]
+title = ""
+text = "眼看要被你拿住，钱老耗猛地往地上一砸烟雾弹，身形诡异一折，竟踩着舱梁使出极高明的轻功凭空飘出三丈，眨眼钻出舷窗没入运河夜色！烟散之后，脚边留下一块乌黑透寒的真「玄冰陨铁」，还压着张歪扭纸条：「算你狠！虫金刚那憨货在黑水滩北边藏着私库，钥匙压在养蛊泥窟石台底下，老耗不奉陪咯！」"
+
+[events.ch3_yan_won]
+room = "ch3_gamble_deck"
+on = "won"
+need = ["kill:yan_sandao", "!item:gudeng_manual"]
+gives = ["gudeng_manual"]
+changes = { renown = 3 }
+title = ""
+text = "严三刀收刀入鞘，冷峻的脸上难得露出一丝服气，反手把桌上那册《孤灯夜行刀谱》推了过来：「赌约算数。这本刀谱归你。」"
+
+[events.ch3_tie_defeated]
+room = "ch3_iron_hall"
+on = "won"
+need = ["kill:tie_jiatuo"]
+sets = ["ch3_boss_beaten"]
+gives = ["black_silver_ledger", "jincan_manual"]
+changes = { renown = 10 }
+title = "虫金刚伏诛"
+text = "震耳欲聋的闷响回荡在铁殿之中，「虫金刚」铁甲陀那副号称刀枪不入的横练金身终于轰然崩塌！你从铁座暗匣里起出《黑水黑银账簿》与一卷《金蚕甲秘录》——账簿里清楚记着，近半年正道暗桩与沧溟分舵被屠的赏银，竟然全出自同一批无署名的官银票，末尾还提了一句「冬月寒山古刹交割」。"

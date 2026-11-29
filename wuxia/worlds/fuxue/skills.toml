@@ -388,3 +388,100 @@ stages = [
   { level = 35, name = "吐信", desc = "剑路诡变难防，命中更易带毒。", traits = { crit = 0.06 } },
   { level = 65, name = "蜕鳞", desc = "剑势连绵阴狠，威力精进。", traits = { power = 0.08 } },
 ]
+
+# ---------- 第二、三章江湖二流与特色武学 ----------
+
+[shuyu_step]
+name = "疏雨行"
+grade = 2
+types = ["dodge"]
+desc = "江南乐坊隐士白听雨所传轻身步法，步点轻快细密如春雨打瓦，闪避灵巧而不沾尘泥。"
+dodge_text = "$N身形微斜，如一缕细雨斜掠檐下，轻巧避开了这一招"
+traits = { evade = 0.07 }
+perform = { name = "烟雨迷踪", text = "$N足尖点地施展「烟雨迷踪」，步影细密如丝，令对手难辨真身！", cost = 36, cooldown = 4, apply = [{ effect = "nimble", stacks = 2, on_self = true }] }
+stages = [
+  { level = 40, name = "打瓦", desc = "脚步错落无声，闪避大增。", traits = { evade = 0.05 } },
+  { level = 70, name = "听檐", desc = "听风辨位，危急间亦能借势卸力。", traits = { evade = 0.04, guard = 0.05 } },
+]
+
+[cuogu_hand]
+name = "错骨分筋手"
+grade = 2
+types = ["unarmed", "parry"]
+desc = "江湖暗巷流传的凶狠擒拿手，专拿筋脉骨节，一经扣住便能错位断劲。"
+parry_text = "$N顺势一扣一拧，以「错骨分筋手」锁住了来招手腕"
+on_hit = [{ effect = "flaw", stacks = 1, chance = 0.32 }]
+moves = [
+  { name = "分筋裂肘", text = "$N五指如铁钳翻扣，一招「分筋裂肘」直锁$n的$l", power = 34 },
+  { name = "错骨推肩", text = "$N矮身贴进，一招「错骨推肩」双掌错劲切向$n的$l", power = 37 },
+  { name = "锁脉断筋", text = "$N双指并钩，一招「锁脉断筋」刁钻掏向$n的$l", power = 40 },
+]
+perform = { name = "寸劲错骨", text = "$N突然欺近一步，一式「寸劲错骨」连锁关节，震得对手身形一滞！", cost = 54, cooldown = 4, mult = 1.85, stun = 1, apply = [{ effect = "flaw", stacks = 2, chance = 0.9 }] }
+stages = [
+  { level = 40, name = "拿脉", desc = "出手专攻关节破绽，更易令对手露怯。", traits = { crit = 0.07 } },
+  { level = 70, name = "断筋", desc = "暗劲透骨，杀伤更烈。", traits = { power = 0.08 } },
+]
+
+[gudeng_blade]
+name = "孤灯夜行刀"
+grade = 2
+types = ["blade", "parry"]
+desc = "鬼市暗舱刀客严三刀的成名刀法，出刀如孤灯照夜、忽明忽灭，专攻人意料之外的死角。"
+parry_text = "$N刀光微闪斜拨，借「孤灯夜行刀」的巧劲荡偏了来招"
+on_hit = [{ effect = "bleed", stacks = 1, chance = 0.30 }]
+moves = [
+  { name = "暗灯挑影", text = "$N身形忽沉，一招「暗灯挑影」，$w自阴影中斜撩$n的$l", power = 36 },
+  { name = "夜路惊寒", text = "$N滑步切入，一招「夜路惊寒」，$w疾抹$n的$l", power = 39 },
+  { name = "孤火断魂", text = "$N刀锋骤亮，一招「孤火断魂」，$w如寒星劈落$n的$l", power = 42 },
+]
+perform = { name = "灯尽刀寒", text = "$N刀光陡灭又骤现，一式「灯尽刀寒」连斩两刀，防不胜防！", cost = 58, cooldown = 4, hits = 2, mult = 1.28, apply = [{ effect = "bleed", stacks = 2, chance = 0.9 }] }
+stages = [
+  { level = 42, name = "夜行", desc = "出刀诡快无声，暴击显著提升。", traits = { crit = 0.08 } },
+  { level = 72, name = "孤照", desc = "一刀既出决绝凌厉，威力大进。", traits = { power = 0.09 } },
+]
+
+[hanyue_staff]
+name = "撼岳棒"
+grade = 2
+types = ["staff", "parry"]
+desc = "「虫金刚」铁甲陀所使的刚猛重棍，大开大合如巨猿撼山，仗着神力横扫千军。"
+parry_text = "$N双手抡棍硬砸，以「撼岳棒」蛮横绝伦的力道震退了来招"
+on_hit = [{ effect = "flaw", stacks = 1, chance = 0.28 }]
+moves = [
+  { name = "狂风扫岳", text = "$N大喝一声，一招「狂风扫岳」，$w带着闷雷横砸$n的$l", power = 38 },
+  { name = "崩岩碎石", text = "$N双臂暴涨，一招「崩岩碎石」，$w当头轰向$n的$l", power = 41 },
+  { name = "金刚伏山", text = "$N纵身跃起半丈，一招「金刚伏山」，$w雷霆万钧压向$n的$l", power = 44 },
+]
+perform = { name = "裂岳轰雷", text = "$N狂笑震耳，一式「裂岳轰雷」势若山崩地裂，重重轰向$n！", cost = 62, cooldown = 4, mult = 2.15, stun = 1, apply = [{ effect = "flaw", stacks = 2, chance = 0.85 }] }
+stages = [
+  { level = 42, name = "沉岳", desc = "棍势沉雄无比，杀伤愈烈。", traits = { power = 0.08 } },
+  { level = 72, name = "破山", desc = "一棍砸下势如破竹，重击惊人。", traits = { crit = 0.07, power = 0.06 } },
+]
+
+[jincan_force]
+name = "金蚕甲"
+grade = 2
+types = ["force"]
+desc = "「虫金刚」铁甲陀结合古法横练与金蚕淬体悟出的硬功内法，练成后皮肉筋骨坚如玄甲。"
+growth = { hp = 18, neili = 16 }
+traits = { guard = 0.12, hp_bonus = 12 }
+perform = { name = "玄甲金身", text = "$N深吸一口浊气，催动「玄甲金身」，周身筋骨隐现暗金光泽！", cost = 45, cooldown = 5, apply = [{ effect = "steadfast", stacks = 2, on_self = true }] }
+stages = [
+  { level = 42, name = "铜皮", desc = "筋骨如铜，外伤大减。", traits = { guard = 0.06 } },
+  { level = 72, name = "金身", desc = "气血浑厚如渊，寻常刀剑难破其防。", traits = { hp_bonus = 12, guard = 0.05 } },
+]
+
+# ---------- 鼠神仙压箱一流轻功（第三章先供其施展溜号，第五章开放敲诈秘录）----------
+
+[zhichi_step]
+name = "咫尺天涯"
+grade = 3
+types = ["dodge"]
+desc = "传闻出自奇门逸士的一流绝顶轻功，偏偏被贪生怕死的「鼠神仙」钱老耗练到了出神入化的地步，咫尺之间转瞬天涯。"
+dodge_text = "$N身形诡异一折，一式「咫尺天涯」宛如缩地成寸，轻飘飘滑出了数丈之外"
+traits = { evade = 0.14 }
+perform = { name = "缩地溜云", text = "$N袖口一抖施展「缩地溜云」，身法快得只剩一串模糊残影！", cost = 45, cooldown = 4, apply = [{ effect = "nimble", stacks = 3, on_self = true }] }
+stages = [
+  { level = 50, name = "缩地", desc = "步履难测，闪避大幅精进。", traits = { evade = 0.06 } },
+  { level = 85, name = "天涯", desc = "进退随心，临危亦能从容脱身。", traits = { evade = 0.08, crit = 0.05 } },
+]
