@@ -944,7 +944,7 @@ area = "沉舟暗市"
 desc = "三层高的黑漆水上画阁，沉舟渡真正的规矩都由阁主「沉舟老鬼」说了算。北面一道包铁厚门通往只对狠人敞开的「黑市密仓」，东面暗格后据说藏着通向北狄大船的船底密道。"
 exits = { southwest = "cz_market", north = "cz_black_vault", east = "cz_hull_tunnel" }
 npcs = ["cz_broker"]
-locks = { north = { need = ["ch3_vault_open"], text = "黑市密仓铁门紧闭。沉舟老鬼冷笑：「里头全是砍头的军用禁器，没点响彻江湖的狠名（风声≥5）或是黑沙帮自家弟兄，老鬼我可不敢开门！」" }, east = { need = ["ch3_tunnel_open"], hidden = true } }
+locks = { north = { need = ["ch3_vault_open"], text = "黑市密仓铁门紧闭。沉舟老鬼冷笑：「里头全是砍头的军用禁器，没点响彻江湖的狠名或是黑沙帮自家弟兄，老鬼我可不敢开门！」" }, east = { need = ["ch3_tunnel_open"], hidden = true } }
 
 [cz_black_vault]
 name = "黑市密仓"
@@ -979,7 +979,7 @@ area = "沉舟暗市"
 desc = "鬼市最东头的深水泊位，一艘漆黑如山的塞外巨舰静静泊在雾中。船首悬着一面银狼旗，身披铁甲的北狄亲兵校尉正横刀守在跳板前。"
 exits = { west = "cz_market", north = "cz_chamber" }
 npcs = ["cz_nomad_guard"]
-locks = { north = { need = ["ch3_chamber_open"], text = "北狄亲兵校尉横刀拦住跳板：「拓跋将军在舱内议事！有信物便来『通关』，没信物就凭本事打过去！」" } }
+locks = { north = { need = ["ch3_chamber_open"], text = "北狄亲兵校尉横刀拦住跳板：「拓跋将军在舱内议事，无信物者止步——要么验明来路，要么凭本事闯过去！」" } }
 
 [cz_chamber]
 name = "沉舟暗室"
