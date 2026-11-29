@@ -10,6 +10,7 @@ from textual.markup import escape
 
 from ..engine import Game
 from ..engine.combat import usable_performs
+from ..engine.game import item_brief
 from ..engine.save import SAVE_SLOTS, slot_path, slot_summary
 from ..engine.loader import TRAITS
 from ..engine.model import Apply, Effect, Perform, World
@@ -131,8 +132,11 @@ def shop_menu(g: Game, iid: str) -> Menu | None:
     lines = [f"你身上有 [b]{p.money}[/b] 两银子。", "", "[b]买[/b]"]
     for item_id in m.npc.sells:
         it = w.items[item_id]
-        lines.append(f"  {pad(escape(it.name), 10)}{it.value:>4} 两  "
+        lines.append(f"  {pad(escape(it.name), 12)}{it.value:>4} 两  "
                      f"{run(f'buy {iid} {item_id}', '买 1')} {run(f'buy {iid} {item_id} 5', '买 5')}")
+        if (brief := item_brief(w, it)):
+            lock = " · 眼下火候未到" if it.kind == "book" and it.need and not g.check(it.need) else ""
+            lines.append(f"    [dim]{escape(brief + lock)}[/]")
     sellable = [(w.items[i], n) for i, n in p.inventory.items() if w.items[i].value and not w.items[i].unique]
     lines += ["", "[b]卖[/b]"] + (
         [f"  {pad(escape(it.name) + f' ×{n}', 12)}{max(1, it.value // 2):>4} 两  "

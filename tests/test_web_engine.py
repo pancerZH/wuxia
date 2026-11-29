@@ -110,6 +110,7 @@ class WebEngineTest(unittest.TestCase):
             "list",
             "list 姜晚舟",
             "list 路人甲",
+            "看 百毒清心丸",
             f"buy {jiang.iid} baidu_pill",
             "买 百毒清心丸",
             f"buy {jiang.iid} jinchuang 5",

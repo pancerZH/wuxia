@@ -289,16 +289,23 @@ class FuxueChapter2Test(unittest.TestCase):
         g = ch2_game(room="ch2_market", money=200, inventory={"jinchuang": 1, "zhuan_order": 1})
         jiang = next(m for m in g.mobs_here() if m.npc.id == "jiang_wanzhou_ch2")
 
-        # shop_menu passes the specific vendor iid in buy/sell commands
+        # shop_menu passes the specific vendor iid in buy/sell commands and shows item stats
         menu = shop_menu(g, jiang.iid)
         self.assertIsNotNone(menu)
         self.assertIn(f"buy {jiang.iid} baidu_pill", menu.body)
         self.assertIn(f"sell {jiang.iid} jinchuang", menu.body)
+        self.assertIn("气血 +160、解蛇毒、解流血、解破绽", menu.body)
+        merch = next(m for m in g.mobs_here() if m.npc.id == "suzhou_merchant")
+        merch_menu = shop_menu(g, merch.iid)
+        self.assertIn("剑法 · 伤害 +28", merch_menu.body)
+        self.assertIn("护具 · 防御 +17", merch_menu.body)
 
-        # list without args shows both vendors; list with vendor name shows only that vendor
+        # list without args shows both vendors and stats; look inspects shop goods before buying
         both = texts(g.do("list"))
         self.assertIn("姑苏行商的货物", both)
         self.assertIn("姜晚舟的货物", both)
+        self.assertIn("气血 +160", both)
+        self.assertIn("伤害 +28", texts(g.do("看 姑苏秋霜剑")))
         only_jiang = texts(g.do("list 姜晚舟"))
         self.assertIn("姜晚舟的货物", only_jiang)
         self.assertNotIn("姑苏行商的货物", only_jiang)

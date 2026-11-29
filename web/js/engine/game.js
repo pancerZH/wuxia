@@ -635,7 +635,8 @@ function look(g, args) {
   }
   const token = args.join(" ");
   const m = g.findMob(token);
-  const it = m ? null : g.findItem(g.player.inventory, token) || g.findItem(g.groundHere(), token);
+  const shopGoods = () => Object.fromEntries(sellersHere(g).flatMap((v) => v.npc.sells.map((i) => [i, 1])));
+  const it = m ? null : g.findItem(g.player.inventory, token) || g.findItem(g.groundHere(), token) || g.findItem(shopGoods(), token);
   const pr = m || it ? null : g.findProp(token);
   if (m) g.say(g.describeMob(m));
   else if (it) g.say(g.describeItem(it));
@@ -824,6 +825,22 @@ command(["open", "打开", "拆开"], (g, args) => {
   g.say(`你解开${it.name}${n > 1 ? ` ×${n}` : ""}，倒出 ${it.money * n} 两银子。`, "gain");
 }, { help: "打开钱袋之类的东西，例如「打开 钱袋」" });
 
+export function itemBrief(w, it) {
+  if (it.kind === "weapon") return `${get(w.skill_types, it.skill_type, "")} · 伤害 +${it.damage}`;
+  if (it.kind === "armor") return `护具 · 防御 +${it.defense}`;
+  if (it.kind === "drug") {
+    return [it.hp ? `气血 +${it.hp}` : "", it.neili ? `内力 +${it.neili}` : "",
+      ...it.cures.map((e) => `解${w.effects[e].name}`),
+      ...Object.entries(it.attrs).map(([a, n]) => `${ATTRS[a]}永久 +${n}`)].filter(Boolean).join("、");
+  }
+  if (it.kind === "book") {
+    const sk = w.skills[it.skill];
+    return `秘籍（${w.grades[sk.grade].name}）· 「${sk.name}」至 ${it.cap} 级`;
+  }
+  if (it.money) return `内含 ${it.money} 两银子`;
+  return "";
+}
+
 // ---------- trading ----------
 
 const sellersHere = (g) => g.mobsHere().filter((m) => m.npc.sells.length);
@@ -851,7 +868,8 @@ command(["list", "货物", "买什么"], (g, args) => {
     g.say(`${v.name}的货物：`, "room");
     for (const iid of v.npc.sells) {
       const it = g.world.items[iid];
-      g.say(`  ${it.name}  ${it.value} 两`);
+      const brief = itemBrief(g.world, it);
+      g.say(`  ${it.name}  ${it.value} 两` + (brief ? `  （${brief}）` : ""));
     }
   }
 }, { help: "看看店里卖什么", passive: true });

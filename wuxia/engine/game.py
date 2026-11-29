@@ -592,7 +592,9 @@ def look(g: Game, args: list[str]) -> None:
     token = " ".join(args)
     if (m := g.find_mob(token)):
         g.say(g.describe_mob(m))
-    elif (it := g.find_item(g.player.inventory, token) or g.find_item(g.ground_here(), token)):
+    elif (it := (g.find_item(g.player.inventory, token)
+                 or g.find_item(g.ground_here(), token)
+                 or g.find_item({i: 1 for v in _sellers(g) for i in v.npc.sells}, token))):
         g.say(g.describe_item(it))
     elif (pr := g.find_prop(token)):
         g.say(g.describe_prop(pr))
@@ -782,6 +784,25 @@ def open_(g: Game, args: list[str]) -> None:
     g.say(f"你解开{it.name}{f' ×{n}' if n > 1 else ''}，倒出 {it.money * n} 两银子。", "gain")
 
 
+def item_brief(w: World, it: Item) -> str:
+    """Short one-line summary of an item's stats for shop menus and listings."""
+    if it.kind == "weapon":
+        return f"{w.skill_types.get(it.skill_type, '')} · 伤害 +{it.damage}"
+    if it.kind == "armor":
+        return f"护具 · 防御 +{it.defense}"
+    if it.kind == "drug":
+        effects = [f"气血 +{it.hp}" if it.hp else "", f"内力 +{it.neili}" if it.neili else "",
+                   *(f"解{w.effects[e].name}" for e in it.cures),
+                   *(f"{ATTRS[a]}永久 +{n}" for a, n in it.attrs.items())]
+        return "、".join(e for e in effects if e)
+    if it.kind == "book":
+        sk = w.skills[it.skill]
+        return f"秘籍（{w.grades[sk.grade].name}）· 「{sk.name}」至 {it.cap} 级"
+    if it.money:
+        return f"内含 {it.money} 两银子"
+    return ""
+
+
 # ---------- trading ----------
 
 def _sellers(g: Game) -> list[Mob]:
@@ -811,7 +832,8 @@ def list_(g: Game, args: list[str]) -> None:
         g.say(f"{v.name}的货物：", "room")
         for iid in v.npc.sells:
             it = g.world.items[iid]
-            g.say(f"  {it.name}  {it.value} 两")
+            brief = item_brief(g.world, it)
+            g.say(f"  {it.name}  {it.value} 两" + (f"  （{brief}）" if brief else ""))
 
 
 @command("buy", "买", help="买东西，例如「买 金创药 3」")
