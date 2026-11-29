@@ -13,6 +13,20 @@ uv run wuxia check      # 校验世界数据包
 
 存档默认在 `~/.local/share/wuxia/<世界名>.save.json`，`--save PATH` 可以改。进度会自动保存：每个操作之后、每 10 秒、退出时，以及程序出错退出时都会存一次。存档只记角色本身，世界（怪物、地上的东西）每次重新开始。
 
+## 网页版
+
+`web/` 是同一套引擎的 JavaScript 移植，纯静态页面，不需要构建工具，内置《断符行》。本地试玩：
+
+```bash
+uv run python tools/build_web.py           # 把世界数据包导出成 web/data/duanfu.json
+python3 -m http.server -d web 8000         # 打开 http://localhost:8000
+```
+
+- 进度自动保存在浏览器里（localStorage），另有 5 个手动存档位；「存/读档」里可以导出、导入存档文件，格式与终端版的存档通用。
+- `web/js/engine/` 逐个对应 `wuxia/engine/` 的模块，`web/js/ui/` 对应 `wuxia/ui/`。改了 Python 引擎要同步改 JS：`tests/test_web_engine.py` 让两边用同一个随机数生成器跑同样的命令（脚本玩家和随机乱点的「猴子」），逐条比对消息和状态，对不上就报出第一处差异（需要 node）。
+- 推到 GitHub 后由 `.github/workflows/pages.yml` 测试、导出数据并发布到 GitHub Pages（仓库 Settings → Pages 的 Source 选 GitHub Actions）。
+- 封面、地区插图和图标在 `web/img/`，由 Gemini 生成。
+
 ## 怎么玩
 
 - **点击**：点出口移动；点人物弹出菜单（交谈、打听、买卖、学艺、拜师、动手）；点地上或背包里的物品（拾取、装备、服用、研读、丢弃）；点「武功」标签里的武功（激发、练习、看招式）；「武功」里基本功夫和其他武学分开列，每门后面是到下一级的进度，顶上的按钮可以只看已激发的武学。
