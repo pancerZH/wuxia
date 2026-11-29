@@ -942,9 +942,9 @@ can_fight = true
 respawn = 3
 exp = 340
 pot = 150
-money = 95
+money = 140
 loot = [
-  { item = "silver_pouch", chance = 0.45 },
+  { item = "black_rider_purse", chance = 0.45 },
   { item = "xuelian_powder", chance = 0.22 },
   { item = "qingxin_dan", chance = 0.12 },
   { item = "zhanma_blade", chance = 0.10 },

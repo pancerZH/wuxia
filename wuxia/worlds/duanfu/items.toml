@@ -476,6 +476,12 @@ skill_type = "blade"
 damage = 27
 unique = true
 
+[black_rider_purse]
+name = "黑骑钱囊"
+kind = "misc"
+desc = "一只厚牛皮缝制的沉重钱囊，里面整整齐齐码着几锭成色十足的雪花纹银。"
+money = 90
+
 # 秘籍与偷学抄本
 
 [tiexian_manual]
