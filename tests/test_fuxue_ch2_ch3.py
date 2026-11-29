@@ -283,6 +283,45 @@ class FuxueChapter2Test(unittest.TestCase):
         self.assertIn("cuogu_manual", g.player.inventory)
         self.assertIn("研读了 1 遍", texts(g.do("研读 错骨分筋残册 1")))
 
+    def test_multi_vendor_trading_in_ch2_market(self):
+        from wuxia.ui.menus import shop_menu
+
+        g = ch2_game(room="ch2_market", money=200, inventory={"jinchuang": 1, "zhuan_order": 1})
+        jiang = next(m for m in g.mobs_here() if m.npc.id == "jiang_wanzhou_ch2")
+
+        # shop_menu passes the specific vendor iid in buy/sell commands
+        menu = shop_menu(g, jiang.iid)
+        self.assertIsNotNone(menu)
+        self.assertIn(f"buy {jiang.iid} baidu_pill", menu.body)
+        self.assertIn(f"sell {jiang.iid} jinchuang", menu.body)
+
+        # list without args shows both vendors; list with vendor name shows only that vendor
+        both = texts(g.do("list"))
+        self.assertIn("姑苏行商的货物", both)
+        self.assertIn("姜晚舟的货物", both)
+        only_jiang = texts(g.do("list 姜晚舟"))
+        self.assertIn("姜晚舟的货物", only_jiang)
+        self.assertNotIn("姑苏行商的货物", only_jiang)
+
+        # Buying Jiang's exclusive item works via menu command and plain typed command
+        out = texts(g.do(f"buy {jiang.iid} baidu_pill"))
+        self.assertIn("百毒清心丸", out)
+        self.assertEqual(g.player.inventory.get("baidu_pill"), 1)
+        out = texts(g.do("买 百毒清心丸"))
+        self.assertIn("百毒清心丸", out)
+        self.assertEqual(g.player.inventory.get("baidu_pill"), 2)
+
+        # Short on money when buying from Jiang -> Jiang speaks, not 姑苏行商
+        g.player.money = 1
+        out = texts(g.do(f"buy {jiang.iid} jinchuang"))
+        self.assertIn("姜晚舟说道", out)
+        self.assertNotIn("姑苏行商", out)
+
+        # Trying to sell a unique item to Jiang -> Jiang refuses, not 姑苏行商
+        out = texts(g.do(f"sell {jiang.iid} zhuan_order"))
+        self.assertIn("姜晚舟摆摆手", out)
+        self.assertNotIn("姑苏行商", out)
+
 
 class FuxueChapter3Test(unittest.TestCase):
     def test_ch3_sect_elder_isolation_and_no_tier1_arts_until_ch4(self):

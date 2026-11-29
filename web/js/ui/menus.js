@@ -101,11 +101,11 @@ export function shopMenu(g, iid) {
   const w = g.world, p = g.player;
   const buy = m.npc.sells.map((id) => {
     const it = w.items[id];
-    return `<tr><td>${esc(it.name)}</td><td class="num">${it.value} 两</td><td>${run(`buy ${id}`, "买 1")} ${run(`buy ${id} 5`, "买 5")}</td></tr>`;
+    return `<tr><td>${esc(it.name)}</td><td class="num">${it.value} 两</td><td>${run(`buy ${iid} ${id}`, "买 1")} ${run(`buy ${iid} ${id} 5`, "买 5")}</td></tr>`;
   });
   const sellable = Object.entries(p.inventory).map(([i, n]) => [w.items[i], n]).filter(([it]) => it.value && !it.unique);
   const sell = sellable.map(([it, n]) => `<tr><td>${esc(it.name)} ×${n}</td><td class="num">${Math.max(1, div(it.value, 2))} 两</td>`
-    + `<td>${run(`sell ${it.id}`, "卖 1")} ${run(`sell ${it.id} ${n}`, "全卖")}</td></tr>`);
+    + `<td>${run(`sell ${iid} ${it.id}`, "卖 1")} ${run(`sell ${iid} ${it.id} ${n}`, "全卖")}</td></tr>`);
   const body = `<p>你身上有 <b>${p.money}</b> 两银子。</p><h4>买</h4><table class="rows">${buy.join("")}</table>`
     + `<h4>卖</h4>${sell.length ? `<table class="rows">${sell.join("")}</table>` : "<p class=\"dim\">（没有能卖的东西）</p>"}`;
   return { title: `${m.name}的买卖`, body, options: [] };

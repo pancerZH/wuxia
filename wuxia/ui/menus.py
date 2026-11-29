@@ -132,11 +132,11 @@ def shop_menu(g: Game, iid: str) -> Menu | None:
     for item_id in m.npc.sells:
         it = w.items[item_id]
         lines.append(f"  {pad(escape(it.name), 10)}{it.value:>4} 两  "
-                     f"{run(f'buy {item_id}', '买 1')} {run(f'buy {item_id} 5', '买 5')}")
+                     f"{run(f'buy {iid} {item_id}', '买 1')} {run(f'buy {iid} {item_id} 5', '买 5')}")
     sellable = [(w.items[i], n) for i, n in p.inventory.items() if w.items[i].value and not w.items[i].unique]
     lines += ["", "[b]卖[/b]"] + (
         [f"  {pad(escape(it.name) + f' ×{n}', 12)}{max(1, it.value // 2):>4} 两  "
-         f"{run(f'sell {it.id}', '卖 1')} {run(f'sell {it.id} {n}', '全卖')}"
+         f"{run(f'sell {iid} {it.id}', '卖 1')} {run(f'sell {iid} {it.id} {n}', '全卖')}"
          for it, n in sellable] or ["  （没有能卖的东西）"])
     return Menu(f"{m.name}的买卖", "\n".join(lines))
 

@@ -777,31 +777,56 @@ def open_(g: Game, args: list[str]) -> None:
 
 # ---------- trading ----------
 
-def _vendor(g: Game, args: list[str]):
-    sellers = [m for m in g.mobs_here() if m.npc.sells]
-    return sellers[0] if sellers else None
+def _sellers(g: Game) -> list[Mob]:
+    return [m for m in g.mobs_here() if m.npc.sells]
+
+
+def _match_vendor(sellers: list[Mob], token: str) -> Mob | None:
+    for m in sellers:
+        if token in (m.iid, m.npc.id, m.name) or (m.npc.title and token == m.npc.title):
+            return m
+    return next((m for m in sellers if token and (token in m.name or token in m.npc.title)), None)
 
 
 @command("list", "货物", "买什么", help="看看店里卖什么", passive=True)
 def list_(g: Game, args: list[str]) -> None:
-    v = _vendor(g, args)
-    if v is None:
+    sellers = _sellers(g)
+    if not sellers:
         g.say("这里没有人做买卖。", "warn")
         return
-    g.say(f"{v.name}的货物：", "room")
-    for iid in v.npc.sells:
-        it = g.world.items[iid]
-        g.say(f"  {it.name}  {it.value} 两")
+    if args:
+        v = _match_vendor(sellers, " ".join(args))
+        if v is None:
+            g.say("这里没有这个人做买卖。", "warn")
+            return
+        sellers = [v]
+    for v in sellers:
+        g.say(f"{v.name}的货物：", "room")
+        for iid in v.npc.sells:
+            it = g.world.items[iid]
+            g.say(f"  {it.name}  {it.value} 两")
 
 
 @command("buy", "买", help="买东西，例如「买 金创药 3」")
 def buy(g: Game, args: list[str]) -> None:
-    v = _vendor(g, args)
-    if v is None:
+    sellers = _sellers(g)
+    if not sellers:
         g.say("这里没有人做买卖。", "warn")
         return
     n, args = split_count(args)
-    it = g.find_item({i: 1 for i in v.npc.sells}, " ".join(args)) if args else None
+    v = None
+    if len(args) >= 2 and (picked := _match_vendor(sellers, args[0])):
+        v, args = picked, args[1:]
+    query = " ".join(args)
+    if v is not None:
+        it = g.find_item({i: 1 for i in v.npc.sells}, query) if query else None
+    else:
+        v, it = sellers[0], None
+        if query:
+            for cand in sellers:
+                if (found := g.find_item({i: 1 for i in cand.npc.sells}, query)):
+                    v, it = cand, found
+                    break
     if it is None:
         g.say(f"{v.name}说道：「小店没有这样东西。」", "say")
         return
@@ -816,11 +841,14 @@ def buy(g: Game, args: list[str]) -> None:
 
 @command("sell", "卖", help="把东西卖给店家")
 def sell(g: Game, args: list[str]) -> None:
-    v = _vendor(g, args)
-    if v is None:
+    sellers = _sellers(g)
+    if not sellers:
         g.say("这里没有人做买卖。", "warn")
         return
     n, args = split_count(args)
+    v = sellers[0]
+    if len(args) >= 2 and (picked := _match_vendor(sellers, args[0])):
+        v, args = picked, args[1:]
     it = g.find_item(g.player.inventory, " ".join(args)) if args else None
     if it is None:
         g.say("你身上没有这样东西。", "warn")

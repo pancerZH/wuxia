@@ -99,6 +99,26 @@ class WebEngineTest(unittest.TestCase):
             traces.append(rec.finish())
         self.replay(traces)
 
+    def test_multi_vendor_trading_matches_js(self):
+        rec = Recorder(
+            "ch2_market_vendors", "fuxue",
+            fx_ch2_game(room="ch2_market", money=90, inventory={"jinchuang": 2, "zhuan_order": 1}).player, 11,
+        )
+        g = rec.start(FUXUE)
+        jiang = next(m for m in g.mobs_here() if m.npc.id == "jiang_wanzhou_ch2")
+        for cmd in [
+            "list",
+            "list 姜晚舟",
+            "list 路人甲",
+            f"buy {jiang.iid} baidu_pill",
+            "买 百毒清心丸",
+            f"buy {jiang.iid} jinchuang 5",
+            f"sell {jiang.iid} zhuan_order",
+            f"sell {jiang.iid} jinchuang",
+        ]:
+            g.do(cmd)
+        self.replay([rec.finish()])
+
     def test_fuxue_chapters_played_at_random(self):
         starts = {
             "p0": lambda: fuxue_game(),

@@ -819,30 +819,69 @@ command(["open", "打开", "拆开"], (g, args) => {
 
 // ---------- trading ----------
 
-const vendor = (g) => g.mobsHere().find((m) => m.npc.sells.length) ?? null;
+const sellersHere = (g) => g.mobsHere().filter((m) => m.npc.sells.length);
 
-command(["list", "货物", "买什么"], (g) => {
-  const v = vendor(g);
-  if (!v) {
+function matchVendor(sellers, token) {
+  return sellers.find((m) => [m.iid, m.npc.id, m.name].includes(token) || (m.npc.title && token === m.npc.title))
+    ?? sellers.find((m) => token && (m.name.includes(token) || m.npc.title.includes(token))) ?? null;
+}
+
+command(["list", "货物", "买什么"], (g, args) => {
+  let sellers = sellersHere(g);
+  if (!sellers.length) {
     g.say("这里没有人做买卖。", "warn");
     return;
   }
-  g.say(`${v.name}的货物：`, "room");
-  for (const iid of v.npc.sells) {
-    const it = g.world.items[iid];
-    g.say(`  ${it.name}  ${it.value} 两`);
+  if (args.length) {
+    const v = matchVendor(sellers, args.join(" "));
+    if (!v) {
+      g.say("这里没有这个人做买卖。", "warn");
+      return;
+    }
+    sellers = [v];
+  }
+  for (const v of sellers) {
+    g.say(`${v.name}的货物：`, "room");
+    for (const iid of v.npc.sells) {
+      const it = g.world.items[iid];
+      g.say(`  ${it.name}  ${it.value} 两`);
+    }
   }
 }, { help: "看看店里卖什么", passive: true });
 
 command(["buy", "买"], (g, args) => {
-  const v = vendor(g);
-  if (!v) {
+  const sellers = sellersHere(g);
+  if (!sellers.length) {
     g.say("这里没有人做买卖。", "warn");
     return;
   }
   let n;
   [n, args] = splitCount(args);
-  const it = args.length ? g.findItem(Object.fromEntries(v.npc.sells.map((i) => [i, 1])), args.join(" ")) : null;
+  let v = null;
+  if (args.length >= 2) {
+    const picked = matchVendor(sellers, args[0]);
+    if (picked) {
+      v = picked;
+      args = args.slice(1);
+    }
+  }
+  const query = args.join(" ");
+  let it = null;
+  if (v) {
+    it = query ? g.findItem(Object.fromEntries(v.npc.sells.map((i) => [i, 1])), query) : null;
+  } else {
+    v = sellers[0];
+    if (query) {
+      for (const cand of sellers) {
+        const found = g.findItem(Object.fromEntries(cand.npc.sells.map((i) => [i, 1])), query);
+        if (found) {
+          v = cand;
+          it = found;
+          break;
+        }
+      }
+    }
+  }
   if (!it) {
     g.say(`${v.name}说道：「小店没有这样东西。」`, "say");
     return;
@@ -858,13 +897,21 @@ command(["buy", "买"], (g, args) => {
 }, { help: "买东西，例如「买 金创药 3」" });
 
 command(["sell", "卖"], (g, args) => {
-  const v = vendor(g);
-  if (!v) {
+  const sellers = sellersHere(g);
+  if (!sellers.length) {
     g.say("这里没有人做买卖。", "warn");
     return;
   }
   let n;
   [n, args] = splitCount(args);
+  let v = sellers[0];
+  if (args.length >= 2) {
+    const picked = matchVendor(sellers, args[0]);
+    if (picked) {
+      v = picked;
+      args = args.slice(1);
+    }
+  }
   const it = args.length ? g.findItem(g.player.inventory, args.join(" ")) : null;
   if (!it) {
     g.say("你身上没有这样东西。", "warn");
