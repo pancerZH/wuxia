@@ -58,15 +58,21 @@ class RoomView(Static):
 
 
 class LogView(VerticalScroll):
+    def on_mount(self) -> None:
+        self.anchor()
+
     def add(self, msgs: list[Msg]) -> None:
         if not msgs:
             return
+        at_bottom = self._anchored or self.scroll_y >= self.max_scroll_y - 1
         self.mount(*(Static(Text(m.text, style=STYLES.get(m.kind, "")), classes="msg") for m in msgs))
         extra = len(self.children) - LOG_LIMIT
         if extra > 0:
             for child in list(self.children)[:extra]:
                 child.remove()
-        self.call_after_refresh(self.scroll_end, animate=False)
+        if at_bottom:
+            self.anchor()
+            self.call_after_refresh(self.scroll_end, animate=False)
 
 
 def effects_line(g: Game, a) -> str | None:

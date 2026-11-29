@@ -8,7 +8,8 @@ from wuxia.engine import Game, new_player
 from wuxia.engine.save import save_player
 from wuxia.ui import menus
 from wuxia.ui.app import WuxiaApp
-from wuxia.ui.widgets import ActionBar, StatusPanel
+from wuxia.ui.screens import MenuScreen
+from wuxia.ui.widgets import ActionBar, LogView, StatusPanel
 
 from .helpers import texts
 from .test_duanfu_p0 import DUANFU, duanfu_game
@@ -164,6 +165,38 @@ class AutoTrainUITest(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(str(app.screen.query_one("#opt-2").label), "挂机研读")
                 fb = str(app.screen.query_one("#menu-feedback").render())
                 self.assertIn("潜能已经用完了", fb)
+
+    async def test_log_and_feedback_box_auto_scroll_during_auto_training(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            save = Path(tmp) / "save.json"
+            p = new_player(DUANFU, "旅人", {"str": 16, "con": 16, "dex": 16, "int": 24})
+            p.room = "fl_dojo"
+            p.exp, p.pot, p.money = 50000, 5000, 2000
+            save_player(p, save)
+            app = WuxiaApp(DUANFU, save)
+            async with app.run_test(size=(100, 18)) as pilot:
+                await pilot.pause()
+                log_view = app.query_one(LogView)
+                coach_iid = next(m.iid for m in app.game.mobs_here() if m.npc.id == "coach")
+                # Open learn menu, start auto-learning, and tick until cap (fills both popup & main log!)
+                app.push_screen(MenuScreen(lambda: menus.learn_menu(app.game, coach_iid)))
+                await pilot.pause()
+                app.screen.action_run("learn basic_unarmed auto")
+                await pilot.pause()
+                for _ in range(60):
+                    app._tick()
+                    await pilot.pause()
+                    if app.game.training is None:
+                        break
+                await pilot.pause()
+                # Popup feedback box scrolled to bottom on tick messages
+                fb_box = app.screen.query_one("#menu-feedback-box")
+                self.assertEqual(fb_box.scroll_y, fb_box.max_scroll_y)
+                # Close popup: main LogView is also anchored at the very bottom!
+                await pilot.press("escape")
+                await pilot.pause()
+                self.assertGreater(log_view.max_scroll_y, 0)
+                self.assertEqual(log_view.scroll_y, log_view.max_scroll_y)
 
 
 if __name__ == "__main__":

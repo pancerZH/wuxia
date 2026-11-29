@@ -122,14 +122,16 @@ class MenuScreen(ModalScreen):
             self.call_after_refresh(self._fit)
         # Only after a new reply: a tick must not pull back a player reading an older line.
         for box in self.query("#menu-feedback-box"):
-            box.scroll_end(animate=False)
+            box.call_after_refresh(box.scroll_end, animate=False)
 
     def refresh_body(self, msgs: list[Msg] = ()) -> None:
         """Show changed numbers (e.g. 精神 coming back, auto-training progress); a change of
         buttons waits for the player's next action, so a tick never rebuilds under the mouse."""
         if msgs:
             self.feedback = (self.feedback + list(msgs))[-FEEDBACK_LINES:]
-        self._update(self.build())
+        if self._update(self.build()) and msgs:
+            for box in self.query("#menu-feedback-box"):
+                box.call_after_refresh(box.scroll_end, animate=False)
 
     def on_mount(self) -> None:
         self.call_after_refresh(self._fit)
