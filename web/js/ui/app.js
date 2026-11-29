@@ -417,6 +417,12 @@ function uiAction(what) {
     drawSkills();
   } else if (what === "export") exportSave();
   else if (what === "import") $("#import-file").click();
+  else if (what.startsWith("delete:")) {
+    const slot = Number(what.slice(7));
+    if (!confirm(`删除存档位 ${slot}？此操作无法撤销。`)) return;
+    storage.clear(slot);
+    drawMenu();
+  }
   else if (what === "restart") {
     if (!confirm("重新开始会清掉自动存档（手动存档位保留）。确定吗？")) return;
     stack.length = 0;
@@ -506,7 +512,8 @@ function showTitle() {
   const slots = [];
   for (let slot = 1; slot <= SAVE_SLOTS; slot++) {
     const s = storage.summary(slot, world);
-    if (s) slots.push(`<button class="link" data-slot="${slot}">存档位 ${slot}：${esc(s)}</button>`);
+    if (s) slots.push(`<div class="slot-row"><button class="link" data-slot="${slot}">存档位 ${slot}：${esc(s)}</button>`
+      + `<button class="link danger" data-delete-slot="${slot}">删除</button></div>`);
   }
   $("#slots-box").hidden = !slots.length;
   $("#slot-list").innerHTML = slots.join("");
@@ -532,9 +539,18 @@ function resume(data, note) {
 }
 
 $("#continue").addEventListener("click", () => resume(storage.load(null), "欢迎回来！进度会自动保存在这个浏览器里。"));
+$("#delete-auto").addEventListener("click", () => {
+  if (!confirm("删除自动存档？此操作无法撤销（手动存档位保留）。")) return;
+  storage.clear(null);
+  showTitle();
+});
 $("#slot-list").addEventListener("click", (e) => {
-  const slot = e.target.closest("[data-slot]")?.dataset.slot;
-  if (slot) resume(storage.load(Number(slot)), `已读取存档位 ${slot}。`);
+  const d = e.target.closest("button")?.dataset ?? {};
+  if (d.slot) resume(storage.load(Number(d.slot)), `已读取存档位 ${d.slot}。`);
+  else if (d.deleteSlot && confirm(`删除存档位 ${d.deleteSlot}？此操作无法撤销。`)) {
+    storage.clear(Number(d.deleteSlot));
+    showTitle();
+  }
 });
 $("#reroll").addEventListener("click", () => {
   rolled = rollAttrs(rng);

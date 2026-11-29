@@ -248,7 +248,8 @@ export function saveMenu(g, storage) {
   for (let slot = 1; slot <= SAVE_SLOTS; slot++) {
     const info = storage.summary(slot, g.world);
     rows.push(`<tr><td><b>存档位 ${slot}</b></td><td>${info ? esc(info) : "<span class=\"dim\">（空）</span>"}</td>`
-      + `<td>${run(`save ${slot}`, "存入")}${info ? leave(`load ${slot}`, "读取") : ""}</td></tr>`);
+      + `<td>${run(`save ${slot}`, "存入")}${info ? leave(`load ${slot}`, "读取")
+        + `<button class="link danger" data-ui="delete:${slot}">删除</button>` : ""}</td></tr>`);
   }
   const body = `<p>当前：<b>${esc(p.name)}</b> · ${esc(g.room.name)} · 经验 ${p.exp}　${run("save", "快速存档")}</p>`
     + "<p class=\"dim\">进度每次行动后都会自动保存在本浏览器里。重要抉择前可先存入手动存档位，随时读取，体验不同路线与结局。</p>"

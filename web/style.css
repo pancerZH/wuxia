@@ -110,7 +110,9 @@ small { color: var(--muted); font-size: 0.85em; }
 }
 .box h3 { font-size: 16px; color: var(--gold); margin-bottom: 6px; }
 .box p { margin: 0 0 10px; }
-#slot-list .link { display: block; margin: 4px 0; text-align: left; }
+.slot-row { display: flex; gap: 6px; margin: 4px 0; }
+.slot-row .link { margin: 0; }
+.slot-row .link:first-child { flex: 1; text-align: left; }
 #name {
   width: 100%;
   background: var(--ink);
