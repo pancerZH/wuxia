@@ -431,6 +431,7 @@ title = "靖安司镇西指挥使"
 desc = "萧烈一身风霜未洗，坐在偏案后默默擦拭雁翎刀，冷眼看着高案后的副使严恪。"
 sect = "jingan"
 need = ["ch1_arrived"]
+away = ["ch2_arrived"]
 teaches = ["shuangtai_blade", "liulv_force", "yanling_blade", "suowan_hand", "tieyi_force", "basic_blade", "basic_unarmed", "basic_parry", "basic_force", "basic_dodge"]
 skills = { shuangtai_blade = 70, liulv_force = 70, yanling_blade = 50, suowan_hand = 50, tieyi_force = 50, basic_blade = 70, basic_unarmed = 70, basic_parry = 70, basic_force = 70, basic_dodge = 65 }
 talk = [
@@ -524,6 +525,7 @@ title = "太岳剑宗执剑长老"
 desc = "苏沉舟负手立在别院松下，神色凝重，眼底满是山雨欲来的忧虑。"
 sect = "taiyue"
 need = ["ch1_arrived"]
+away = ["ch2_arrived"]
 teaches = ["tingxue_sword", "chengming_force", "songfeng_sword", "yangqi_force", "basic_sword", "basic_parry", "basic_dodge", "basic_force"]
 skills = { tingxue_sword = 70, chengming_force = 70, songfeng_sword = 50, yangqi_force = 50, basic_sword = 70, basic_parry = 70, basic_dodge = 65, basic_force = 70 }
 talk = [
@@ -564,6 +566,7 @@ title = "黑沙帮帮主"
 desc = "花九娘褪了赤狐大氅，换了一身利落的皂色劲装，翘着腿坐在茶栈后堂嗑瓜子。"
 sect = "heisha"
 need = ["ch1_arrived"]
+away = ["ch2_arrived"]
 teaches = ["chensha_palm", "taying_step", "pingsha_palm", "juanfeng_staff", "xifeng_force", "shaxing_step", "basic_unarmed", "basic_staff", "basic_dodge", "basic_parry", "basic_force"]
 skills = { chensha_palm = 70, taying_step = 70, pingsha_palm = 50, juanfeng_staff = 50, xifeng_force = 50, shaxing_step = 50, basic_unarmed = 70, basic_staff = 70, basic_dodge = 70, basic_parry = 65, basic_force = 70 }
 talk = [
@@ -917,3 +920,545 @@ loot = [
   { item = "zijin_dan", chance = 0.4 },
   { item = "silver_pouch", chance = 0.6 },
 ]
+
+
+# ============================================================
+# 第二章：太岳城与太岳剑会 NPC
+# ============================================================
+
+# 官道练手敌怪
+
+[ty_rider]
+name = "关内黑骑"
+desc = "身披黑氅的剽悍马贼，腰悬重刀，借着秋霜剑会人多眼杂，专在关内官道上劫掠独行侠客。"
+attrs = { str = 32, con = 30, dex = 30, int = 18 }
+hp = 920
+neili = 380
+weapon = "hantie_blade"
+armor = "chain_armor"
+skills = { basic_blade = 58, pozhen_blade = 50, basic_dodge = 50, basic_parry = 50, basic_force = 50 }
+enabled = { blade = "pozhen_blade", parry = "pozhen_blade" }
+can_fight = true
+respawn = 3
+exp = 340
+pot = 150
+money = 95
+talk = ["（冷哼一声，手按刀柄）识相的留下买路钱，太岳城里的热闹才轮得到你去看！"]
+defeat = "$N惨哼一声跌落路边草丛，狼狈地爬起身抱头鼠窜。"
+
+# 太岳城百姓与商铺
+
+[ty_gate_guard]
+name = "太岳巡城弟子"
+desc = "两名身着白衣青带的太岳剑宗年轻弟子，负剑立在城门下，迎送四方赴会的江湖客。"
+sect = "taiyue"
+talk = [
+  "今届「秋霜剑会」规模空前，连京城兵部都派了程明远特使携御赐金匾上山呢！",
+  "少侠若想登台论剑，往东穿长街上青松十八盘便是论剑广场。夺魁者可得「内阁令」与塞北「寒玉护手」！",
+]
+
+[ty_storyteller]
+name = "茶摊剑客"
+desc = "一个抱着旧铁剑、晒着太阳喝茶的老江湖，对太岳山上下这二十年的旧事了如指掌。"
+talk = [
+  "秋霜剑会五年一回，表面看是群雄论剑，暗地里嘛……听说兵部特使的随从个个膀大腰圆，连使的刀路都不像中原官军。",
+  "太岳山脚东北角有条不起眼的采药小径，绕去后山松涧。那儿立着半截断碑，据说是二十年前岳掌门和苏长老年轻时一剑斩断留誓的。",
+]
+
+[ty_storyteller.ask]
+"剑会" = "论剑台在山顶广场西边，太岳外门的白清寒和内门首席林致远轮番守擂。谁能连胜二人，就能拿到「内阁令」进藏剑阁观摩剑谱，还能得一副极品的「寒玉护手」。"
+"残碑" = "从太岳山脚往东北拐进后山松涧就能看见那半截残剑断碑。据说碑面上那道断痕藏着极凌厉的武意，悟性高的人能从中悟出一门奇功呢！"
+"酒库" = "后山松涧北面就是太岳山的酒库。最近每天都有顺风车马行的人凭运酒腰牌往里送松花酿，听说酒库头顶的暗窗还连着藏剑阁哩——嘘，这话可别传出去！"
+
+[ty_innkeeper]
+name = "松涛掌柜"
+desc = "一个笑眯眯的中年掌柜，正拿鸡毛掸子细细拂去柜台上的松针。"
+sells = ["taiyue_wine", "dry_ration"]
+talk = [
+  "客官一路风尘，楼上客房备着热水和炭盆，歇息一晚什么疲乏都消了。",
+  "剑会期间太岳城鱼龙混杂，南市新搬来几拨厉害人物——西南边是靖安司行辕，正南车马行里全是黑沙帮的好手。",
+]
+
+[ty_smith]
+name = "铸剑老师傅"
+desc = "赤着古铜色臂膀的老师傅，眉须皆白，挥锤落铁却稳如磐石。"
+sells = ["shuoxue_blade", "taiyue_longsword", "wujin_staff", "xuangang_gloves", "yulin_armor"]
+talk = [
+  "太岳铸剑坊百年招牌，不光铸剑——朔雪刀、乌金棍、玄钢指套、鱼鳞软甲样样都是一等一的精铁打出来的！",
+  "拳掌高手配一副好指套，近身交锋半点不输刀剑。",
+]
+
+[ty_doctor]
+name = "灵草掌柜"
+desc = "一位药香满身的老大夫，正用小铜秤细细称量天山雪莲。"
+sells = ["xuelian_powder", "zijin_dan", "jinchuang", "taiyue_wine"]
+talk = ["要上太岳山论剑，多带几包雪莲散准没错——外伤内损一并能救回来。"]
+
+[ty_bookseller]
+name = "松风书局掌柜"
+desc = "一个戴着圆框眼镜、书卷气十足的儒雅中年人，案头摊着几本线装武谱。"
+sells = ["tiexian_manual", "jinghong_manual", "songhe_manual", "yufeng_manual"]
+talk = [
+  "剑会期间，各地侠客典当寄售了不少好谱子——铁线拳、惊鸿剑、松鹤延年功，都是实打实的二流江湖武学。",
+  "不论您拜在官、正、黑哪一家门下，多兼修一两门趁手的江湖绝艺总没坏处。",
+]
+
+# 太岳三派师父（转场自凉州，教授本派一流镇派武学并引导三路查案）
+
+[xiaolie_ty]
+name = "萧烈"
+title = "靖安司镇西指挥使"
+desc = "萧烈换了一身深青常服，负手立在行辕窗前，目光冷峻地遥望太岳山巅。"
+sect = "jingan"
+need = ["ch2_arrived"]
+teaches = ["taibai_blade", "yedu_step", "shuangtai_blade", "liulv_force", "yanling_blade", "suowan_hand", "tieyi_force", "basic_blade", "basic_unarmed", "basic_parry", "basic_force", "basic_dodge"]
+skills = { taibai_blade = 90, yedu_step = 90, shuangtai_blade = 85, liulv_force = 85, yanling_blade = 65, suowan_hand = 65, tieyi_force = 65, basic_blade = 90, basic_unarmed = 90, basic_parry = 90, basic_force = 90, basic_dodge = 90 }
+talk = [
+  { need = ["!sect:jingan"], text = "（微微颔首）你也上太岳来了。兵部特使程明远就住在山上迎宾别院，小心此人身边那几个带刀随从。" },
+  { need = ["sect:jingan", "!ch2_proof"], text = "兵部特使程明远昨日进了太岳迎宾别院。找本官拿「腰牌」，借护卫特使之名进别院盯紧他的密匣，务必把《霜降密约》的铁证弄到手。" },
+  { need = ["sect:jingan", "ch2_proof", "!ch2_escaped_mountain"], text = "《霜降密约抄本》既已到手，便直上太岳正殿质问岳承钧！不管他拿什么大义压你，靖安司的刀只认国法公道。" },
+  { need = ["sect:jingan", "ch2_escaped_mountain", "!ch2_done"], text = "你平安从太岳山杀出来了？快把「密约」拿来给本官过目。" },
+  { need = ["sect:jingan", "ch2_done"], text = "太白入月与夜渡关山好生研习。运河鬼市「沉舟渡」龙蛇混杂，下一程只会比太岳山更凶险。" },
+]
+
+[[xiaolie_ty.ask."腰牌"]]
+need = ["sect:jingan", "item:envoy_badge"]
+text = "《随行腰牌》已经发给你了。上山到论剑广场后，拿给司礼弟子看，他自然会放你进东边的迎宾别院。"
+
+[[xiaolie_ty.ask."腰牌"]]
+need = ["sect:jingan"]
+gives = ["envoy_badge"]
+text = "（从案头取出一面玄铁腰牌递给你）拿着这面《随行腰牌》。程明远名义上由靖安司协防，凭它你可以正大光明进迎宾别院。记住，他身边护卫使的刀路绝非中原官军，查密匣时留神！"
+
+[[xiaolie_ty.ask."腰牌"]]
+text = "随行腰牌只发给靖安司在籍校尉。你若不是本司中人，得另寻上山查证的门路。"
+
+[[xiaolie_ty.ask."密约"]]
+need = ["ch2_done", "sect:jingan"]
+text = "密约抄本已指向运河鬼市「沉舟渡」。本官会暗中联络朝中清流，你且修习好「太白入月」与「夜渡关山」，随时准备南下沉舟渡寻右符。"
+
+[[xiaolie_ty.ask."密约"]]
+need = ["sect:jingan", "ch2_escaped_mountain", "has:treaty_copy", "ch2_defied_yue"]
+sets = ["ch2_done"]
+changes = { favor_xiao = 2 }
+note = "【第二章 · 剑会暗潮 完】"
+text = "（接过沾着血气的《霜降密约抄本》，听完你在正殿当面顶回岳承钧、又硬杀出太岳封山重围的经过，向来冷面的指挥使眼中竟烧起一团炽火）好！好一个不吃他们道德绑架的硬骨头！三千边军拿命守国门，岂容他们拿「太平」二字轻飘飘抹掉！抄本纸角注明右符与密约正本正在运河鬼市「沉舟渡」的北狄主将拓跋烈手中。本官这就将镇司绝学「太白入月」与「夜渡关山」倾囊相授——下一站，寒江暗市！"
+
+[[xiaolie_ty.ask."密约"]]
+need = ["sect:jingan", "ch2_escaped_mountain", "has:treaty_copy"]
+sets = ["ch2_done"]
+changes = { favor_xiao = 1 }
+note = "【第二章 · 剑会暗潮 完】"
+text = "（细细审视《霜降密约抄本》上韩牧之与岳承钧并排的印鉴，指节攥得咯吱作响）……果然是兵部与太岳联手出卖了黑水堡！纸角还批着一行字：右符与密约正本由北狄主将拓跋烈带往运河鬼市「沉舟渡」勘合。你此番沉稳干练，未让太岳借题发挥。镇司一流绝学「太白入月」与「夜渡关山」本官今日便正式授你——下一站，寒江暗市！"
+
+[[xiaolie_ty.ask."密约"]]
+need = ["sect:jingan"]
+text = "先拿到《霜降密约抄本》，去正殿问明岳承钧并平安脱身，再回来复命。"
+
+[ty_jingan_guard]
+name = "行辕校尉"
+desc = "身穿常服、腰悬暗刀的靖安司精锐，正警觉地打量着街面动静。"
+sect = "jingan"
+need = ["ch2_arrived"]
+talk = ["指挥使说太岳山看似风平浪静，实则处处杀机，叫咱们随时备马接应。"]
+
+[huajiuniang_ty]
+name = "花九娘"
+title = "黑沙帮帮主"
+desc = "花九娘一身利落的暗红窄袖劲装，腰间别着短烟袋，翘着二郎腿坐在车马行门槛上笑盈盈地看着来往江湖客。"
+sect = "heisha"
+need = ["ch2_arrived"]
+teaches = ["guixu_palm", "changyedeng_force", "chensha_palm", "taying_step", "pingsha_palm", "juanfeng_staff", "xifeng_force", "shaxing_step", "basic_unarmed", "basic_staff", "basic_dodge", "basic_parry", "basic_force"]
+skills = { guixu_palm = 90, changyedeng_force = 90, chensha_palm = 85, taying_step = 85, pingsha_palm = 65, juanfeng_staff = 65, xifeng_force = 65, shaxing_step = 65, basic_unarmed = 90, basic_staff = 90, basic_dodge = 90, basic_parry = 90, basic_force = 90 }
+talk = [
+  { need = ["!sect:heisha", "!ch2_ledger_done"], text = "哟，别派的小英雄也逛到老娘的车马行来了？要是你打算上太岳后山转转，不妨找老娘打听打听一笔「旧账」，少不了你的好处。" },
+  { need = ["!sect:heisha", "ch2_ledger_done"], text = "帮老娘找回大哥的残账，这份情黑沙帮记下了！以后在运河鬼市有事尽管报老娘名号。" },
+  { need = ["sect:heisha", "!ch2_proof"], text = "太岳正门查得严，傻子才跟那帮老道士客气！找老娘拿「腰牌」，扮作运酒脚夫从山脚东北拐进后山松涧，溜进酒库再翻暗窗上藏剑阁——顺手把他们的剑谱也抄两本回来！" },
+  { need = ["sect:heisha", "ch2_proof", "!ch2_escaped_mountain"], text = "密约抄本拿到手啦？去正殿甩岳承钧老脸上去！老娘已经在山脚备好了快马接应。" },
+  { need = ["sect:heisha", "ch2_escaped_mountain", "!ch2_done"], text = "哈哈，痛快！快把「密约」拿出来让老娘瞧瞧，到底是谁卖了我大哥和黑水堡！" },
+  { need = ["sect:heisha", "ch2_done"], text = "归墟掌与长夜灯练透了，下回到了运河鬼市「沉舟渡」，那就是咱们黑沙帮的地盘！" },
+]
+
+[[huajiuniang_ty.ask."腰牌"]]
+need = ["sect:heisha", "item:wine_badge"]
+text = "《运酒腰牌》已经给你了。从太岳山脚往东北走后山松涧，用它开酒库偏门，顺便也帮老娘留意找找酒库里大哥藏的「旧账」。"
+
+[[huajiuniang_ty.ask."腰牌"]]
+need = ["sect:heisha"]
+gives = ["wine_badge"]
+sets = ["ch2_ledger_start"]
+text = "（笑着抛过来一块沾着酒气的木牌）拿着这块《运酒腰牌》！从太岳山脚往东北绕去后山松涧，敲酒库偏门就能混进去。酒库高墙有扇通气暗窗，直通太岳藏剑阁底层！对了，酒库角落里兴许还藏着我大哥生前留下的一箱《霜降转运残账》，顺手替老娘摸出来！"
+
+[[huajiuniang_ty.ask."腰牌"]]
+text = "运酒脚夫的腰牌可不敢随便给外人。不过你要是身法够快（身法≥22），自己翻墙溜进后山酒库也不是不行——顺带打听打听老娘大哥的「旧账」呗？"
+
+[[huajiuniang_ty.ask."旧账"]]
+need = ["ch2_ledger_done"]
+text = "那本《霜降转运残账》老娘已经锁进铁匣里了。到了京城清算韩牧之那天，这份账本要替我大哥讨回血债！"
+
+[[huajiuniang_ty.ask."旧账"]]
+need = ["has:transport_ledger", "sect:heisha"]
+sets = ["ch2_ledger_done"]
+gives = ["heisha_elixir"]
+changes = { favor_hua = 2 }
+text = "（接过乌木账册翻开两页，原本漫不经心的眼圈骤然红了一瞬，随即合上账本重重拍在你肩头）丙午霜降前十日，兵部密运火油、假信进黑水堡，再送重礼上太岳山……每一笔都记着日子！大哥没白死，老娘也没看错你！这盒《大漠雪莲膏》拿着保命，以后黑沙帮上下把命交给你！"
+
+[[huajiuniang_ty.ask."旧账"]]
+need = ["has:transport_ledger", "!sect:heisha"]
+sets = ["ch2_ledger_done"]
+gives = ["taying_copy"]
+changes = { favor_hua = 2 }
+text = "（接过《霜降转运残账》细看片刻，眼底闪过一丝凛冽寒光，忽地展颜一笑）好家伙，外派的少侠竟真替老娘把我大哥拼死藏下的账本找回来了！黑沙帮从不欠人情，这卷老娘亲手画的《踏影行身法图》归你了，外派武者也能练！日后到了京城，黑沙帮欠你一条密道！"
+
+[[huajiuniang_ty.ask."旧账"]]
+sets = ["ch2_ledger_start"]
+text = "（收起笑意，压低声音）我大哥生前替人押过一趟去黑水堡和太岳山的黑货，死前托商队把一册《霜降转运残账》藏进了太岳后山酒库的暗底酒箱里。你若能从后山酒库帮老娘把它摸出来，不管你是哪派的，老娘都送你一份大礼！"
+
+[[huajiuniang_ty.ask."密约"]]
+need = ["ch2_done", "sect:heisha"]
+text = "运河鬼市「沉舟渡」正是黑沙帮熟门熟路的地界。先把「归墟掌」和「长夜灯」练到火候，咱们随时动身！"
+
+[[huajiuniang_ty.ask."密约"]]
+need = ["sect:heisha", "ch2_escaped_mountain", "has:treaty_copy", "ch2_defied_yue"]
+sets = ["ch2_done"]
+changes = { favor_hua = 2 }
+note = "【第二章 · 剑会暗潮 完】"
+text = "（听完你在太岳正殿把岳承钧的道德绑架顶得哑口无言、还硬生生杀穿了十八盘执法长老的封山围杀，花九娘拍着大腿放声大笑）痛快！老娘这辈子最恨这帮满口苍生大义、背地里卖人血肉的伪君子！抄本上写着右符在运河鬼市「沉舟渡」的北狄主将拓跋烈手里——那鬼市正好是咱们黑沙帮的地盘！帮里压箱底的一流绝学「归墟掌」和心法「长夜灯」，老娘这就毫无保留全教给你！"
+
+[[huajiuniang_ty.ask."密约"]]
+need = ["sect:heisha", "ch2_escaped_mountain", "has:treaty_copy"]
+sets = ["ch2_done"]
+changes = { favor_hua = 1 }
+note = "【第二章 · 剑会暗潮 完】"
+text = "（展开《霜降密约抄本》冷笑连连）好一个天下正道魁首！好一个兵部韩尚书！拿三千守军的命和黑沙帮弟兄的血换五年苟安，真是算盘打得震天响！抄本纸角指明了下一处——运河鬼市「沉舟渡」，右符在拓跋烈手里。黑沙帮压箱底的一流掌法「归墟掌」与心法「长夜灯」这就敞开了教你，练成了咱们去沉舟渡会会那位北狄大将！"
+
+[[huajiuniang_ty.ask."密约"]]
+need = ["sect:heisha"]
+text = "先去后山酒库摸上藏剑阁，把《霜降密约抄本》弄出来，再去正殿见见岳老儿！"
+
+[ty_heisha_porter]
+name = "黑沙脚夫"
+desc = "扛着酒坛的精壮汉子，脚下步子却轻得落地无声。"
+need = ["ch2_arrived"]
+talk = ["嘿，太岳山藏剑阁底下的酒库，咱们三天两头去送酒，连哪块木板松动都摸得一清二楚。"]
+
+[suchenzhou_ty]
+name = "苏沉舟"
+title = "太岳剑宗执剑长老"
+desc = "苏沉舟一袭青袍立在山门石坊下的老松旁，风吹衣袂猎猎作响，眉宇间凝着化不开的霜色。"
+sect = "taiyue"
+need = ["ch2_arrived"]
+teaches = ["qingping_sword", "yunqiao_step", "tingxue_sword", "chengming_force", "songfeng_sword", "yangqi_force", "basic_sword", "basic_parry", "basic_dodge", "basic_force"]
+skills = { qingping_sword = 90, yunqiao_step = 90, tingxue_sword = 85, chengming_force = 85, songfeng_sword = 65, yangqi_force = 65, basic_sword = 90, basic_parry = 90, basic_dodge = 90, basic_force = 90 }
+talk = [
+  { need = ["!sect:taiyue", "!ch2_stele_told"], text = "（拱手为礼）少侠远道而来赴秋霜剑会，不知可曾走过东北角的后山松涧？" },
+  { need = ["!sect:taiyue", "ch2_stele_told"], text = "（神色肃穆）少侠提醒老夫记起二十年前的断碑旧誓……若师兄真行苟且之事，苏某绝不徇私！" },
+  { need = ["sect:taiyue", "!ch2_proof"], text = "师兄把藏剑阁守得水泄不通，非本宗长老或今届秋霜剑会魁首不得入内。你可上山去论剑台连胜白清寒、林致远，夺下「内阁令」，名正言顺进藏剑阁查个明白！" },
+  { need = ["sect:taiyue", "ch2_proof", "!ch2_escaped_mountain"], text = "你已在藏剑阁找到了《霜降密约抄本》？！……好，上太岳正殿当面问他！无论他搬出何种大义，剑心不可蒙尘！" },
+  { need = ["sect:taiyue", "ch2_escaped_mountain", "!ch2_done"], text = "（快步迎上，目光关切）你无事吧？正殿里究竟发生了何事，把「密约」拿给老夫看看！" },
+  { need = ["sect:taiyue", "ch2_done"], text = "青萍照胆剑与云峤行乃我太岳真正立宗之本。师兄负了剑心，你我却不能负。去沉舟渡寻右符吧，终章清算之日，老夫定率剑宗清流助你！" },
+]
+
+[[suchenzhou_ty.ask."剑会"]]
+need = ["sect:taiyue"]
+text = "顺青松十八盘上论剑广场，向司礼弟子报名参加秋霜论剑。只要连胜白清寒、林致远两位师侄，夺下「内阁令」，就能光明正大进藏剑阁——顺便还能赢回一副极品「寒玉护手」。"
+
+[[suchenzhou_ty.ask."剑会"]]
+text = "秋霜论剑台向天下英豪敞开，无论哪派武者皆可上台切磋。夺魁者不仅可得「内阁令」入藏剑阁，更有「寒玉护手」相赠。"
+
+[[suchenzhou_ty.ask."残碑"]]
+need = ["ch2_stele_told"]
+text = "「剑宁折不弯，护境安民，永不相负」……这十二个字，老夫这辈子都不会忘。"
+
+[[suchenzhou_ty.ask."残碑"]]
+need = ["ch2_stele_found"]
+sets = ["ch2_stele_told"]
+changes = { favor_su = 2 }
+text = "（听闻你亲眼见过后山松涧那半截残剑断碑，背脊猛地一震，眼眶瞬间泛红）……「丙申秋，承钧、沉舟立誓于此——剑宁折不弯，护境安民，永不相负」！二十年前那块碑，是我和师兄并肩以长剑削断的。那时他说，宁可太岳山崩，也绝不拿忠良性命换苟安……（长吐一口浊气，握紧剑柄）多谢你提醒老夫！若师兄忘了这誓言，苏沉舟替他记住！你在正殿面对他时，不妨提起这残碑旧誓，定能乱他心神！"
+
+[[suchenzhou_ty.ask."残碑"]]
+text = "山脚东北角那条采药小径通往后山松涧，涧边有半截二十年前留下的残剑断碑。你有空不妨去看看。"
+
+[[suchenzhou_ty.ask."密约"]]
+need = ["ch2_done", "sect:taiyue"]
+text = "师门蒙尘至此，老夫无颜再坐享清誉。待你去沉舟渡寻得右符，老夫必携剑宗真正守正的弟子与你共赴京城！"
+
+[[suchenzhou_ty.ask."密约"]]
+need = ["sect:taiyue", "ch2_escaped_mountain", "has:treaty_copy", "ch2_defied_yue"]
+sets = ["ch2_done"]
+changes = { favor_su = 2 }
+note = "【第二章 · 剑会暗潮 完】"
+text = "（看着《霜降密约抄本》上那枚熟悉的松纹掌门印鉴，整个人仿佛一瞬间苍老了十岁，却又在听闻你当面顶回师兄的道德绑架、硬生生杀出封山重围后，眼底重新亮起凛然剑光）……好徒儿！你比老夫当年更有骨气！师兄拿三十万百姓压你，你没有屈膝；执法堂封山截杀，你没有低头！这才是太岳剑宗真正的风骨！抄本纸角指明右符在运河鬼市「沉舟渡」拓跋烈手中。今日老夫便将本宗镇派一流绝学「青萍照胆剑」与「云峤行」尽数传你——替为师去讨一个真正干干净净的公道！"
+
+[[suchenzhou_ty.ask."密约"]]
+need = ["sect:taiyue", "ch2_escaped_mountain", "has:treaty_copy"]
+sets = ["ch2_done"]
+changes = { favor_su = 1 }
+note = "【第二章 · 剑会暗潮 完】"
+text = "（颤抖着捧起《霜降密约抄本》，久久沉默，终是长长叹出一口气）……果然是师兄亲手盖下的松纹印鉴。二十年同门情谊，终究敌不过朝堂一纸算计。抄本纸角写着，右符与密约正本正在运河鬼市「沉舟渡」的北狄主将拓跋烈手中。你此番在正殿守住了剑心，本宗镇派一流绝学「青萍照胆剑」与「云峤行」老夫这就倾囊相授——下一站，沉舟渡！"
+
+[[suchenzhou_ty.ask."密约"]]
+need = ["sect:taiyue"]
+text = "先设法拿到《霜降密约抄本》，去太岳正殿当面质问岳掌门并平安下山，再来与老夫商议。"
+
+# 太岳山广场、论剑台、迎宾别院、藏剑阁与正殿人物
+
+[ty_usher]
+name = "剑会司礼弟子"
+desc = "一名气度端正的白衣执事弟子，手持名册站在论剑广场中央迎客。"
+sect = "taiyue"
+talk = [
+  "欢迎光临太岳秋霜剑会！欲登西边论剑台比武，可向我报名「论剑」；持有靖安司随行腰牌或内阁令，亦可向我报备。",
+]
+
+[[ty_usher.ask."论剑"]]
+need = ["kill:linzhiyuan"]
+text = "（拱手赞叹）少侠连胜白、林二位师兄夺得今届秋霜魁首，风采令天下群雄折服！"
+
+[[ty_usher.ask."论剑"]]
+need = ["ch2_arena_join"]
+text = "您的名帖已登记在册，往西登上「秋霜论剑台」即可先战白清寒师兄，再战内门首席林致远师兄！"
+
+[[ty_usher.ask."论剑"]]
+sets = ["ch2_arena_join"]
+text = "（提笔在青绸名册上记下你的名号，微笑拱手）好！秋霜剑会英雄榜已为您登名。请往西登上「秋霜论剑台」——先过外门翘楚白清寒一关，再胜内门首席林致远，即可夺下「内阁令」与「寒玉护手」！"
+
+[[ty_usher.ask."迎宾别院"]]
+need = ["ch2_guest_open"]
+text = "东边迎宾别院已为您放行，请自便。"
+
+[[ty_usher.ask."迎宾别院"]]
+need = ["has:envoy_badge"]
+sets = ["ch2_guest_open"]
+text = "（验过你手中靖安司的《随行腰牌》，立即侧身让路）原来是靖安司派来护卫程特使的官爷！东边迎宾别院已为您放行，请进。"
+
+[[ty_usher.ask."迎宾别院"]]
+text = "迎宾别院里住着京城兵部程明远特使，非持有靖安司《随行腰牌》者一律不得入内。"
+
+[[ty_usher.ask."藏剑阁"]]
+need = ["ch2_library_front"]
+text = "西北角藏剑阁已为您开启，持内阁令即可入内观摩。"
+
+[[ty_usher.ask."藏剑阁"]]
+need = ["has:inner_token"]
+sets = ["ch2_library_front"]
+text = "（见你亮出青玉《内阁令》，肃然行礼）恭喜今届秋霜剑会魁首！西北方的藏剑阁已为您敞开，请上阁观摩本宗藏剑。"
+
+[[ty_usher.ask."藏剑阁"]]
+text = "藏剑阁乃太岳重地，须在西边论剑台连胜太岳双杰、拿到《内阁令》，方可由正门入阁。"
+
+# 秋霜论剑台双杰（可打、有礼让收招对白）
+
+[baiqinghan]
+name = "白清寒"
+title = "太岳外门翘楚"
+desc = "一名眉目俊朗的青年剑客，青衣素剑，站在白玉台东侧拱手迎战，剑势轻灵而凌厉。"
+sect = "taiyue"
+once = true
+attrs = { str = 28, con = 26, dex = 28, int = 24 }
+hp = 960
+neili = 460
+weapon = "taiyue_longsword"
+armor = "chain_armor"
+skills = { basic_sword = 58, tingxue_sword = 52, basic_dodge = 52, basic_parry = 52, basic_force = 50 }
+enabled = { sword = "tingxue_sword", parry = "tingxue_sword" }
+can_fight = true
+flee_at = 0.2
+exp = 520
+pot = 220
+money = 120
+talk = ["（执剑抱拳）太岳外门白清寒，特在论剑台领教阁下高招！请「动手」赐教。"]
+last_words = "$N收剑后退三步，微微喘息：「好俊的功夫！白某甘拜下风！」"
+defeat = "$N抱拳一礼，朗声道：「今番是我败了！内门林致远师兄已在台西候教，请！」"
+
+[linzhiyuan]
+name = "林致远"
+title = "太岳内门首席"
+desc = "太岳掌门座下大弟子，白衣胜雪，腰佩古剑，神色沉稳如山，隐隐已有大家气象。"
+sect = "taiyue"
+need = ["kill:baiqinghan"]
+once = true
+attrs = { str = 31, con = 30, dex = 31, int = 28 }
+hp = 1180
+neili = 580
+weapon = "taiyue_longsword"
+armor = "yulin_armor"
+skills = { basic_sword = 64, tingxue_sword = 58, basic_dodge = 56, basic_parry = 58, basic_force = 56 }
+enabled = { sword = "tingxue_sword", parry = "tingxue_sword" }
+can_fight = true
+flee_at = 0.2
+exp = 860
+pot = 360
+money = 240
+loot = [{ item = "inner_token", chance = 1.0 }, { item = "hanyu_gloves", chance = 1.0 }]
+talk = ["（按剑微笑）能胜过清寒师弟，阁下武艺果然不凡。太岳林致远在此候教，若能胜我，《内阁令》与《寒玉护手》双手奉上！"]
+last_words = "$N剑尖低垂，长舒一口气：「好！果然长江后浪推前浪，林某输得心服口服！」"
+defeat = "$N归剑入鞘，郑重将青玉《内阁令》与一副晶莹剔透的《寒玉护手》呈在台案之上，台下顿时爆发出雷鸣般的喝彩！"
+
+# 迎宾别院（靖安司线核心：兵部特使与北狄刀路的随行护卫）
+
+[ty_guard_envoy]
+name = "兵部随行护卫"
+desc = "一名身材魁梧、面色冷硬的带刀随从，虽穿着兵部护卫服色，腰间却佩着一柄弧度诡异的弯刀，步履沉雄竟带着浓重的塞外北狄军伍底子！"
+once = true
+attrs = { str = 31, con = 30, dex = 30, int = 22 }
+hp = 1120
+neili = 500
+weapon = "shuoxue_blade"
+armor = "yulin_armor"
+skills = { basic_blade = 60, pozhen_blade = 56, basic_dodge = 54, basic_parry = 56, basic_force = 54 }
+enabled = { blade = "pozhen_blade", parry = "pozhen_blade" }
+can_fight = true
+exp = 680
+pot = 280
+money = 160
+talk = [
+  "（眼神如鹰隼般扫过你，右手死死按在弯刀柄上）兵部密匣乃朝廷绝密，再往前走一步，别怪老子刀下无情！",
+]
+last_words = "$N闷哼一声半跪在地，脱口骂出一句生硬的北狄粗话，随即狠狠咬住了嘴唇。"
+defeat = "$N重重摔在青石廊下，弯刀脱手飞出。再也没人拦着你查验那只「兵部密匣」了！"
+
+[chengmingyuan]
+name = "程明远"
+title = "兵部特使"
+desc = "一名身穿绯红官袍、神情倨傲的中年文官，捧着青瓷茶盏慢条斯理地抿茶，看江湖人的眼神仿佛在看蝼蚁。"
+talk = [
+  { need = ["!kill:ty_guard_envoy"], text = "（冷淡抬眼）本官奉韩尚书钧令赴太岳赠匾，区区靖安司护卫，做好本分守门便是，休要多管闲事。" },
+  { need = ["kill:ty_guard_envoy"], text = "（脸色铁青，茶盏摔碎在地）放肆！你竟敢在迎宾别院打伤本官随从、抢夺兵部密函！韩尚书与岳掌门绝不会放过你！" },
+]
+
+[chengmingyuan.ask]
+"护卫" = "（神色微僵，旋即冷哼）不过是本官从边军挑来的健卒，刀路粗野了些，你问这么多作甚？"
+"密约" = "（眼中闪过一丝惊怒）什么密约？满口胡言！国政机密岂是你这等草莽配打听的！"
+
+# 藏剑阁守卫（非主动攻击，允许潜行或正面切磋）
+
+[ty_library_watch]
+name = "巡夜剑侍"
+desc = "一名抱剑靠在二楼廊柱旁的太岳老剑侍，闭目养神，耳力却极敏锐。"
+sect = "taiyue"
+once = true
+attrs = { str = 32, con = 31, dex = 33, int = 26 }
+hp = 1150
+neili = 500
+weapon = "taiyue_longsword"
+armor = "chain_armor"
+skills = { basic_sword = 62, tingxue_sword = 56, basic_dodge = 56, basic_parry = 56, basic_force = 54 }
+enabled = { sword = "tingxue_sword", parry = "tingxue_sword" }
+can_fight = true
+flee_at = 0.2
+exp = 540
+pot = 220
+money = 100
+talk = [
+  { need = ["sect:taiyue"], text = "（微微睁眼）既是本宗弟子奉令入阁，自去翻阅便是，只是切莫惊动最里头掌门的紫檀密匣。" },
+  { need = ["!sect:taiyue"], text = "（冷冷扫了你一眼）藏剑阁重地，莫要手脚不干净。若敢乱翻掌门密匣，休怪剑下无情！" },
+]
+defeat = "$N捂着发麻的右腕退开半步，惊骇地看着你：「阁下究竟是何方神圣？！」"
+
+# 第二章核心高潮 Boss：太岳剑宗掌门 · 岳承钧（首次道德绑架 → 玩家可当面掀桌）
+
+[yuechengjun]
+name = "岳承钧"
+title = "太岳剑宗掌门"
+desc = "一袭纤尘不染的月白道袍，三绺长须飘拂胸前，面容儒雅端方，浑身透着数十年正道魁首的从容气度。唯独那双极深的眸子里，藏着一丝挥之不去的疲惫与冷硬。"
+sect = "taiyue"
+once = true
+attrs = { str = 38, con = 36, dex = 38, int = 36 }
+hp = 2100
+neili = 950
+weapon = "taiyue_longsword"
+armor = "yulin_armor"
+skills = { basic_sword = 74, qingping_sword = 68, yunqiao_step = 64, basic_dodge = 68, basic_parry = 68, basic_force = 68 }
+enabled = { sword = "qingping_sword", parry = "qingping_sword", dodge = "yunqiao_step" }
+can_fight = true
+flee_at = 0.5
+exp = 1350
+pot = 550
+money = 320
+talk = [
+  { need = ["!ch2_confronted"], text = "（负手望着御赐金匾，声音温和而沉稳）少侠携着满身霜寒闯入正殿，可是为了黑水堡与「密约」而来？" },
+  { need = ["ch2_defied_yue"], text = "（脸色彻底沉了下来，周身剑气如霜爆发）冥顽不灵！既然你执意拿天下苍生陪葬，老夫今日便亲自清理门户，十八盘也已封山，看你走不走得出去！" },
+  { need = ["ch2_confronted"], text = "（长叹一声，缓缓拔出腰间长剑）既然你看过《霜降密约》，便绝不能轻易把它带出大殿。接老夫几剑吧，看你够不够分量担起这份因果！" },
+]
+last_words = "$N剑光骤乱，连退两步按住丹陛朱柱，难以置信地望着你：「好猛的剑心……你竟真的接得住老夫的青萍照胆剑！」"
+defeat = "$N收剑垂眸，脸色白得像殿外的秋霜，嘶声道：「……去吧。只是等你真见到韩牧之那天，你会明白老夫为何低了头！」"
+
+[[yuechengjun.weak]]
+need = ["ch2_stele_told"]
+text = "你朗声喝出后山残剑断碑上的二十年旧誓：「丙申秋，承钧、沉舟立誓于此——剑宁折不弯，护境安民，永不相负！」$n如遭雷击，眼中骤然大乱，握剑的右手剧烈一颤！"
+apply = [{ effect = "distracted", stacks = 2 }]
+
+[[yuechengjun.ask."密约"]]
+need = ["ch2_defied_yue"]
+text = "多说无益！执法堂已奉命封锁青松十八盘，今日你要么死在大殿，要么死在山道上！"
+
+[[yuechengjun.ask."密约"]]
+need = ["ch2_confronted"]
+text = "你既不肯交出抄本，便拔兵器吧——接得住老夫这一关，你才配带着抄本走出太岳正殿！"
+
+[[yuechengjun.ask."密约"]]
+need = ["has:treaty_copy"]
+text = "（盯着你摊开的《霜降密约抄本》，神情没有半分惊慌，反倒从容踱下丹陛，取出一卷边关兵力密报拍在案上，语重心长地叹息道）事到如今，老夫也不必瞒你。今秋北狄铁骑十万压境，国库空虚、关内无兵可调，若非老夫替韩尚书牵线，绝黑水孤城三千人之援换北狄五年休兵，如今关内三十万百姓早已沦为铁蹄下的亡魂！少侠，一边是已经死去的三千边军，一边是活生生的三十万黎民——你若掀翻这张桌子，这三十万条人命的血债，你背得起吗？！把抄本交出来，老夫保你一生富贵清名。"
+
+[[yuechengjun.ask."密约".replies]]
+label = "放屁！拿三千守军的骨头铺路，卖完一座城还能卖第二座——这笔血账，我今天掀定了！"
+sets = ["ch2_defied_yue", "ch2_confronted"]
+changes = { chivalry = 3, heat = 2 }
+text = "（你一声冷笑，话音震得大殿梁尘簌簌而落。岳承钧温雅的面具轰然碎裂，双目寒光暴涨，猛地拍碎案角！）放肆！无知小辈，竟敢拿一己私怨毁我五年大局！传令执法堂——即刻封锁青松十八盘！今日绝不能让此子带着抄本活着走下太岳山！（你可以当堂与岳承钧「动手」，也可以直闯山门——但青松十八盘的执法长老已设下封山杀阵！）"
+
+[[yuechengjun.ask."密约".replies]]
+label = "道不同不相为谋。抄本我绝不交，接过你的剑，我自去京城找韩牧之算账。"
+sets = ["ch2_confronted"]
+changes = { heat = 1 }
+text = "（岳承钧深吸一口气，压下眼底翻涌的杀意，缓缓拔出佩剑）既如此，老夫也不愿在秋霜剑会惊动天下群雄。你若能在这正殿之中逼退老夫，便带抄本下山；若不能，就把命和抄本一并留下吧！（请与岳承钧「动手」！）"
+
+[[yuechengjun.ask."密约"]]
+text = "（眉梢微动，神色依旧淡然）无凭无据之言，莫要在正殿信口雌黄。"
+
+# 掀桌封山后的额外高难截杀（青松十八盘，需选定顶回道德绑架才会触发）
+
+[ty_enforcer]
+name = "秦岳"
+title = "太岳执法长老"
+desc = "一名面如黑铁、眼神冷厉的白须老道，手持青铜古剑横立在十八盘绝壁阶口，周身杀气森然，绝不留手。"
+sect = "taiyue"
+need = ["ch2_defied_yue"]
+once = true
+aggressive = true
+attrs = { str = 35, con = 34, dex = 33, int = 28 }
+hp = 1280
+neili = 640
+weapon = "taiyue_longsword"
+armor = "yulin_armor"
+skills = { basic_sword = 64, qingping_sword = 56, basic_dodge = 54, basic_parry = 58, basic_force = 58 }
+enabled = { sword = "qingping_sword", parry = "qingping_sword" }
+can_fight = true
+exp = 1100
+pot = 450
+money = 260
+loot = [{ item = "xuan_armor", chance = 1.0 }]
+greet = "「奉掌门法旨，太岳封山！胆敢污蔑本宗、私携密函者——格杀勿论！」$N横剑截断青松十八盘，杀机毕露！"
+last_words = "$N捂着胸口单膝跪地，不敢置信地看着满地断松：「你这小辈……竟真能杀穿我执法堂的封山剑阵！」"
+defeat = "$N长剑脱手坠入云雾深涧，再也无力起身拦路。一件刻着镇岳古纹的《青铜玄甲》从其衣襟间滑落。"
+
+[ty_enforcer_a]
+name = "执法堂剑首"
+desc = "太岳执法堂最精悍的贴身护法，一身玄青劲装，与秦岳长老一左一右结成封山剑阵。"
+sect = "taiyue"
+need = ["ch2_defied_yue"]
+once = true
+aggressive = true
+attrs = { str = 31, con = 29, dex = 31, int = 22 }
+hp = 780
+neili = 420
+weapon = "taiyue_longsword"
+armor = "chain_armor"
+skills = { basic_sword = 56, tingxue_sword = 50, basic_dodge = 50, basic_parry = 50, basic_force = 50 }
+enabled = { sword = "tingxue_sword", parry = "tingxue_sword" }
+can_fight = true
+exp = 520
+pot = 220
+money = 120
+greet = "$N冷喝一声「休想下山！」，长剑斜刺而出，与执法长老合围封死退路！"
+defeat = "$N被你一招震飞佩剑，踉跄滚下两级石阶昏死过去。"

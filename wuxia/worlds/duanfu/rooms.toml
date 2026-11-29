@@ -333,8 +333,9 @@ npcs = ["yan_thug_a", "yan_thug_b", "zhou_waner"]
 [lz_east]
 name = "凉州东市"
 area = "凉州"
-desc = "东市宽敞规整，北边炭火冲天的是凉州最有名的百炼铁坊，东边酒旗招展的是凉州酒肆，南边青松掩映着太岳剑宗的凉州别院。"
-exits = { west = "lz_street", north = "lz_smithy", east = "lz_tavern", south = "lz_taiyue" }
+desc = "东市宽敞规整，北边炭火冲天的是凉州最有名的百炼铁坊，东边酒旗招展的是凉州酒肆，南边青松掩映着太岳剑宗的凉州别院，东南方是一条通往太岳城的关内官道。"
+exits = { west = "lz_street", north = "lz_smithy", east = "lz_tavern", south = "lz_taiyue", southeast = "ty_road" }
+locks = { southeast = { need = ["ch1_done"], text = "凉州官驿的案子还没查出眉目，眼下还不是去太岳剑会的时候。" } }
 
 [lz_smithy]
 name = "百炼铁坊"
@@ -523,3 +524,271 @@ text = "木箱里只剩些潮湿发硬的粗盐块。"
 
 [[lz_salt_vault.objects.actions."打开"]]
 text = "眼下地库里杀机四伏，先解决了墨鸦再翻箱子不迟！"
+
+
+# ============================================================
+# 第二章：剑会暗潮（关内官道 → 太岳城 → 太岳山，共 19 间）
+# ============================================================
+
+[ty_road]
+name = "关内官道"
+area = "太岳山道"
+desc = "穿过荒凉戈壁，关内山色渐青。官道两侧松柏森森，往来皆是佩剑负刀、赶赴太岳「秋霜剑会」的江湖客。只是林荫深处，几名身披黑氅的悍骑正虎视眈眈地盯着过路人。"
+exits = { northwest = "lz_east", east = "ty_gate" }
+npcs = ["ty_rider"]
+
+[ty_gate]
+name = "太岳城西门"
+area = "太岳城"
+desc = "巍峨的青石城楼矗立在太岳山脚，城门上方悬着「秋霜剑会」四字素青巨幡。白衣青带的剑宗弟子在门洞两侧迎客，气氛看似庄重，暗地里却透着几分紧绷。"
+exits = { west = "ty_road", east = "ty_street" }
+npcs = ["ty_gate_guard"]
+
+[ty_street]
+name = "太岳长街"
+area = "太岳城"
+desc = "青石铺就的长街直抵山麓，满街挂着素青灯笼，茶肆酒楼挤满了各地来的剑客刀手。北边是松涛客栈，南边是热闹的太岳南市，往东便到了太岳山脚。"
+exits = { west = "ty_gate", north = "ty_inn", south = "ty_south", east = "ty_foot" }
+npcs = ["ty_storyteller"]
+
+[ty_inn]
+name = "松涛客栈"
+area = "太岳城"
+desc = "太岳城最清净的大客栈，院里种着几株老松，风过时沙沙作响。楼上客房整洁宽敞，是休整疗伤的好地方。"
+exits = { south = "ty_street" }
+npcs = ["ty_innkeeper"]
+
+[ty_south]
+name = "太岳南市"
+area = "太岳城"
+desc = "太岳城最繁华的坊市：西边是锤声叮当的铸剑坊，东边药香扑鼻的是灵草药铺，东南角是松风书局；西南小院挂着靖安司行辕的玄木牌，正南车马喧闹处则是黑沙帮落脚的顺风车马行。"
+exits = { north = "ty_street", west = "ty_smithy", east = "ty_pharmacy", southeast = "ty_books", southwest = "ty_jingan", south = "ty_heisha" }
+
+[ty_smithy]
+name = "太岳铸剑坊"
+area = "太岳城"
+desc = "百年老字号铁坊，炉火映得满墙兵刃寒光闪闪——朔雪刀、太岳长剑、乌金长棍、玄钢指套与鱼鳞软甲一应俱全。"
+exits = { east = "ty_south" }
+npcs = ["ty_smith"]
+
+[ty_pharmacy]
+name = "灵草药铺"
+area = "太岳城"
+desc = "背靠太岳山的百年药铺，柜台后码着一排排青瓷药罐，专售天山雪莲散与太岳松花酿。"
+exits = { west = "ty_south" }
+npcs = ["ty_doctor"]
+
+[ty_books]
+name = "松风书局"
+area = "太岳城"
+desc = "太岳城文武双收的老书局，除了经史子集，后架还摆着不少关内江湖流传的二流拳剑谱与道家吐纳心法。"
+exits = { northwest = "ty_south" }
+npcs = ["ty_bookseller"]
+
+[ty_jingan]
+name = "靖安司行辕"
+area = "太岳城"
+desc = "一座戒备森严的青瓦小院，院门半掩，檐下挂着镇西靖安司的玄铁腰牌。萧烈已先一步抵此，正借护送兵部特使之名暗查太岳山。"
+exits = { northeast = "ty_south" }
+npcs = ["xiaolie_ty", "ty_jingan_guard"]
+
+[ty_heisha]
+name = "顺风车马行"
+area = "太岳城"
+desc = "大院里停着七八辆装满松花酒坛的骡车，几名黑沙帮精干汉子装作车夫来回搬货。花九娘正坐在账房门口嗑瓜子，眼角余光盯着太岳山的方向。"
+exits = { north = "ty_south" }
+npcs = ["huajiuniang_ty", "ty_heisha_porter"]
+
+# 太岳山（正道登山路 / 后山潜行线）
+
+[ty_foot]
+name = "太岳山脚"
+area = "太岳山"
+desc = "高大的「太岳剑宗」石牌坊横跨山门，北面是蜿蜒直上云雾的青松十八盘；东北角荒草掩映间，有一条极不起眼的采药小径绕向后山松涧。苏沉舟长老正负手立在牌坊老松下。"
+exits = { west = "ty_street", north = "ty_steps", northeast = "ty_backpath" }
+npcs = ["suchenzhou_ty"]
+
+[ty_steps]
+name = "青松十八盘"
+area = "太岳山"
+desc = "石阶依绝壁开凿，苍松垂盖、云雾缭绕，是上下太岳山的正路。若遇剑宗封山，只要执法长老守在此处，便是插翅难飞的绝地。"
+exits = { south = "ty_foot", north = "ty_square" }
+npcs = ["ty_enforcer", "ty_enforcer_a"]
+
+[ty_square]
+name = "论剑广场"
+area = "太岳山"
+desc = "宽阔如镜的青石广场，中央旗幡猎猎，群雄云集。西面是人声鼎沸的「秋霜论剑台」，东面是守卫森严的迎宾别院，西北青松后隐现三层木阁「藏剑阁」，正北高台之上便是巍峨庄严的太岳正殿。"
+exits = { south = "ty_steps", west = "ty_arena", east = "ty_guest_yard", northwest = "ty_library", north = "ty_hall" }
+npcs = ["ty_usher"]
+locks = { east = { need = ["ch2_guest_open"], text = "迎宾别院外守卫森严：「兵部程特使正在别院歇息，闲人止步！」（需持随行腰牌向司礼弟子报备。）" }, northwest = { need = ["ch2_library_front"], text = "藏剑阁重地，剑宗弟子横剑拦道：「非本宗长老或今届秋霜剑会魁首（持内阁令），不得入阁！」" }, north = { need = ["ch2_proof"], text = "正殿阶前剑侍抱剑而立：「岳掌门正在殿中静修，若无紧要实据，休得惊扰。」（需先查出《霜降密约抄本》作为铁证。）" } }
+
+[ty_arena]
+name = "秋霜论剑台"
+area = "太岳山"
+desc = "三丈见方的白玉高台，台边插着「以武会友、秋霜论剑」八字青旗。台下江湖客喝彩声此起彼伏，太岳双杰正轮番守擂，夺魁者可获颁「内阁令」与塞北「寒玉护手」。"
+exits = { east = "ty_square" }
+npcs = ["baiqinghan", "linzhiyuan"]
+
+[ty_guest_yard]
+name = "迎宾别院"
+area = "太岳山"
+desc = "专供朝廷贵客下榻的幽静院落，廊下放着几只贴了兵部封条的乌木密匣。兵部特使程明远正端茶品茗，身旁站着一名按着弯刀柄、眼神如鹰的随行护卫。"
+exits = { west = "ty_square" }
+npcs = ["ty_guard_envoy", "chengmingyuan"]
+
+[[ty_guest_yard.objects]]
+id = "envoy_trunk"
+name = "兵部密匣"
+desc = "一只包着铜角的兵部乌木密匣，封条已拆开一半，隐约露出里面盖着红印的密约文书。"
+
+[[ty_guest_yard.objects.actions."查验密匣"]]
+need = ["ch2_proof"]
+text = "密匣里的《霜降密约抄本》你已经拿到手，不必再在此地久留。"
+
+[[ty_guest_yard.objects.actions."查验密匣"]]
+need = ["kill:ty_guard_envoy"]
+gives = ["treaty_copy"]
+sets = ["ch2_proof"]
+text = "你掀开乌木密匣，从暗层抽出一份墨迹未干的《霜降密约抄本》！纸上清清楚楚写着「丙午霜降，绝黑水孤城之援，换北狄五年休兵」，末尾赫然并排盖着兵部尚书韩牧之与太岳掌门岳承钧的印鉴！"
+
+[[ty_guest_yard.objects.actions."查验密匣"]]
+text = "你刚伸手碰触密匣，那名兵部随行护卫「呛啷」一声拔出半截弯刀，森然盯住了你——先放倒这名护卫，才能翻看密匣！"
+
+[ty_backpath]
+name = "后山松涧"
+area = "太岳山"
+desc = "太岳山阴冷清幽的后山小径，溪水绕着古松潺潺流过。涧边立着半截被利剑斜劈断的残碑，青苔斑驳；北面陡坡下隐着一扇供酒车进出的酒库偏门。"
+exits = { southwest = "ty_foot", north = "ty_cellar" }
+locks = { north = { need = ["ch2_cellar_open"], text = "后山酒库的偏门从里面闩着，得想办法弄开（查查酒库偏门）。" } }
+
+[[ty_backpath.objects]]
+id = "broken_sword_stele"
+name = "残剑断碑"
+desc = "半截被一剑斜斩而断的青石古碑，断口光滑如镜，碑面上留着纵横凌厉的剑意裂痕，背面隐约刻着两行小字。"
+
+[[ty_backpath.objects.actions."端详碑文"]]
+need = ["item:duanbei_manual"]
+text = "断碑背面刻着二十年前的旧誓：「丙申秋，承钧、沉舟立誓于此——剑宁折不弯，护境安民，永不相负。」你已从碑面剑痕悟出《断碑手》，不妨回去把旧誓之事告知山脚的苏沉舟。"
+
+[[ty_backpath.objects.actions."端详碑文"]]
+need = ["attr:int>=22"]
+sets = ["ch2_stele_found"]
+gives = ["duanbei_manual"]
+text = "你拂去青苔，见碑阴刻着二十年前的旧誓：「丙申秋，承钧、沉舟立誓于此——剑宁折不弯，护境安民，永不相负。」再凝神细观碑面那道凌厉断痕，心头忽如电闪：宁折不弯，以血肉之掌化折剑之锋！你当即以指代剑拓下一卷一流掌法《断碑手残卷》！"
+
+[[ty_backpath.objects.actions."端详碑文"]]
+sets = ["ch2_stele_found"]
+text = "你拂去青苔，见碑阴刻着二十年前的旧誓：「丙申秋，承钧、沉舟立誓于此——剑宁折不弯，护境安民，永不相负。」如今看来讽刺至极，不妨回去告知山脚的苏沉舟。（碑面断痕隐含一门绝学，只是你眼下悟性不足 22，尚难参透。）"
+
+[[ty_backpath.objects]]
+id = "cellar_side_door"
+name = "酒库偏门"
+desc = "一扇斑驳的厚木小门，门缝里飘出浓烈的松花酒香，专供山下的运酒车队卸货。"
+
+[[ty_backpath.objects.actions."设法开门"]]
+need = ["ch2_cellar_open"]
+text = "酒库偏门已经打开，往北就能溜进后山酒库。"
+
+[[ty_backpath.objects.actions."设法开门"]]
+need = ["has:wine_badge"]
+sets = ["ch2_cellar_open"]
+text = "你扣响木门，从门缝递进黑沙帮的《运酒腰牌》。里面打杂的伙计看了一眼便拉开门栓放你进去，半句没多问。"
+
+[[ty_backpath.objects.actions."设法开门"]]
+need = ["attr:dex>=22"]
+sets = ["ch2_cellar_open"]
+text = "你左右打量片刻，借着老松枝干轻巧翻上矮墙，悄无声息落进酒库院内，从里头拉开了偏门木栓！"
+
+[[ty_backpath.objects.actions."设法开门"]]
+text = "偏门从里面顶得死紧，门口还有运酒脚夫进出。若没有《运酒腰牌》，或者身法达不到 22，硬闯只会打草惊蛇。"
+
+[ty_cellar]
+name = "后山酒库"
+area = "太岳山"
+desc = "幽暗凉爽的石窟酒库，成排码着上百坛十年陈松花酿。角落里堆着几只盖着旧油布的乌木运货箱；头顶高墙处有一扇通往藏剑阁底层的通气暗窗。"
+exits = { south = "ty_backpath", up = "ty_library" }
+locks = { up = { need = ["ch2_cellar_shaft"], hidden = true } }
+
+[[ty_cellar.objects]]
+id = "transport_box"
+name = "暗底酒箱"
+desc = "一只压在酒坛最里层的旧木箱，箱底刻着一道极浅的「黑沙」暗记。"
+
+[[ty_cellar.objects.actions."搜查酒箱"]]
+need = ["item:transport_ledger"]
+text = "暗底酒箱里的《霜降转运残账》你已经拿走了，记得交给南市车马行的花九娘。"
+
+[[ty_cellar.objects.actions."搜查酒箱"]]
+gives = ["transport_ledger"]
+sets = ["ch2_ledger_start"]
+text = "你掀开油布撬开酒箱夹层，里面赫然藏着一册用油纸包好的《霜降转运残账》！上面逐笔记着丙午霜降前十日，兵部如何秘密调运火油、假信进黑水堡，又如何将重礼送上了太岳山——这正是花九娘大哥拼死留下的旧账！"
+
+[[ty_cellar.objects]]
+id = "cellar_vent"
+name = "通气暗窗"
+desc = "高墙上方一道半尺宽的木格通气窗，木栓早已松动，爬上去正好通向藏剑阁一楼暗角。"
+
+[[ty_cellar.objects.actions."攀爬暗窗"]]
+need = ["ch2_cellar_shaft"]
+text = "暗窗木格已经卸下，往上（up）即可无声潜入藏剑阁！"
+
+[[ty_cellar.objects.actions."攀爬暗窗"]]
+sets = ["ch2_cellar_shaft"]
+text = "你踩着酒架轻巧跃上窗台，拔掉松动的木栓卸下格栅，露出一条直通上方藏剑阁的暗道！"
+
+[ty_library]
+name = "藏剑阁"
+area = "太岳山"
+desc = "三层飞檐青木楼阁，阁内弥漫着古纸与松木的幽香。一排排紫檀剑架上摆满了太岳剑宗历代剑谱，最深处供着一只锁着铜扣的掌门密匣。角落里一名巡夜剑侍正负手踱步。"
+exits = { southeast = "ty_square", down = "ty_cellar" }
+locks = { down = { need = ["ch2_cellar_shaft"], hidden = true } }
+npcs = ["ty_library_watch"]
+
+[[ty_library.objects]]
+id = "secret_drawer"
+name = "掌门密匣"
+desc = "供在藏剑阁最深处神龛旁的紫檀密匣，铜锁虚扣着，匣缝里透出一丝兵部特制火漆的气味。"
+
+[[ty_library.objects.actions."查验密匣"]]
+need = ["ch2_proof"]
+text = "密匣里的《霜降密约抄本》已在你怀中，再留下去只会惊动掌门。"
+
+[[ty_library.objects.actions."查验密匣"]]
+gives = ["treaty_copy"]
+sets = ["ch2_proof"]
+text = "你轻轻拨开虚扣的铜锁，在密匣夹层里摸出一份火漆未干的《霜降密约抄本》！白纸黑字写着「丙午霜降，绝黑水孤城之援，换北狄五年休兵」，末尾赫然并排盖着韩牧之私印与岳承钧的松纹印鉴！纸角还批着一行小字：右符与正本由拓跋烈持往运河鬼市「沉舟渡」勘合。"
+
+[[ty_library.objects]]
+id = "sword_rack"
+name = "藏剑书架"
+desc = "两排高耸的紫檀木架，下层摆着太岳二流剑谱抄本，最高处供着镇派《青萍照胆剑》的孤本残篇。"
+
+[[ty_library.objects.actions."翻看剑谱"]]
+need = ["item:tingxue_copy", "item:qingping_fragment"]
+text = "书架上能借阅抄录的秘本你都已收入囊中，不可太贪，以免打草惊蛇。"
+
+[[ty_library.objects.actions."翻看剑谱"]]
+need = ["item:tingxue_copy", "sect:heisha"]
+gives = ["qingping_fragment"]
+text = "你施展黑沙帮压箱底的偷天换日手法，足尖轻点书架立柱，竟神不知鬼不觉从顶格抄下了几页镇派剑意《青萍残式》！"
+
+[[ty_library.objects.actions."翻看剑谱"]]
+need = ["item:tingxue_copy", "attr:dex>=23"]
+gives = ["qingping_fragment"]
+text = "你身法轻灵如燕，趁剑侍转身一瞬掠上顶架，飞快抄下了几页镇派剑意《青萍残式》！"
+
+[[ty_library.objects.actions."翻看剑谱"]]
+need = ["item:tingxue_copy"]
+text = "你已拿到了《听雪剑·手抄本》；顶格还供着《青萍照胆剑》的残篇，只是架高守严，非黑沙帮暗手或身法足够高明（身法≥23）恐难偷抄。"
+
+[[ty_library.objects.actions."翻看剑谱"]]
+gives = ["tingxue_copy"]
+text = "你趁左右无人留神，从青木架二层飞快抽出一卷《听雪剑·手抄本》揣进怀中！"
+
+[ty_hall]
+name = "太岳正殿"
+area = "太岳山"
+desc = "九丈高的楠木正殿气势恢宏，正中悬着御赐「正气干云」金匾，檀香袅袅。太岳剑宗掌门岳承钧一袭月白道袍，负手立在丹陛之前，背影如孤峰岳峙，竟自带一股叫人不敢逼视的宗师威压。"
+exits = { south = "ty_square" }
+npcs = ["yuechengjun"]

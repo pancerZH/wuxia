@@ -373,3 +373,178 @@ desc = "从文渊书院古碑石缝里悟出的道家吐纳残卷，专讲闭气
 skill = "guixi_force"
 cap = 65
 unique = true
+
+
+# 第二章：太岳城与太岳剑会
+
+# 装备梯度（商店兵刃护手 25 攻 / 护甲 17 防；擂台与封山特产 28 攻 / 20 防）
+
+[shuoxue_blade]
+name = "朔雪刀"
+kind = "weapon"
+desc = "太岳铸剑坊千锤百炼的雁翎重刀，刀身映雪泛青，挥动时隐有风雷之声。"
+skill_type = "blade"
+damage = 25
+value = 620
+
+[taiyue_longsword]
+name = "太岳长剑"
+kind = "weapon"
+desc = "太岳城名匠依剑宗古制铸成的上品长剑，剑脊笔直、锋芒内敛，极衬高阶剑法。"
+skill_type = "sword"
+damage = 25
+value = 620
+
+[wujin_staff]
+name = "乌金长棍"
+kind = "weapon"
+desc = "以乌金混精铁锻成的齐眉重棍，沉手而不滞，横扫出去力贯千钧。"
+skill_type = "staff"
+damage = 25
+value = 600
+
+[xuangang_gloves]
+name = "玄钢指套"
+kind = "weapon"
+desc = "太岳铸剑坊专为拳掌高手打造的玄钢护手，指节处嵌着暗纹寒铁，贴身搏杀稳准狠辣。"
+skill_type = "unarmed"
+damage = 25
+value = 620
+
+[hanyu_gloves]
+name = "寒玉护手"
+kind = "weapon"
+desc = "秋霜剑会魁首的彩头之一，以塞北寒玉片嵌于玄铁丝网之间，戴上后掌风自带凛冽寒意。"
+skill_type = "unarmed"
+damage = 28
+unique = true
+
+[yulin_armor]
+name = "鱼鳞软甲"
+kind = "armor"
+desc = "以百片轻薄精钢鳞片叠缀而成的内甲，护心护肋，刀剑难穿却丝毫不碍身法。"
+defense = 17
+value = 680
+
+[xuan_armor]
+name = "青铜玄甲"
+kind = "armor"
+desc = "太岳执法堂珍藏的上品玄铁护心甲，刻着镇岳古纹，水火难侵、刀枪难入。"
+defense = 20
+unique = true
+
+# 丹药
+
+[xuelian_powder]
+name = "雪莲散"
+kind = "drug"
+desc = "以天山雪莲配太岳灵草碾制的上等伤药，一口服下气血内力立时大复，还能拔除寒毒外伤。"
+hp = 260
+neili = 160
+value = 160
+
+[taiyue_wine]
+name = "太岳松花酿"
+kind = "drug"
+desc = "太岳山酒库窖藏十年的松花清酒，入口清冽甘醇，饮罢内息舒畅。"
+hp = 95
+neili = 70
+value = 26
+
+[heisha_elixir]
+name = "大漠雪莲膏"
+kind = "drug"
+desc = "花九娘压箱底的救命圣药，由天山雪莲与西域红花熬成，重伤垂危时服下可立挽狂澜。"
+hp = 360
+neili = 240
+unique = true
+
+# 秘籍与偷学抄本
+
+[tiexian_manual]
+name = "铁线拳谱"
+kind = "book"
+desc = "太岳城松风书局珍藏的硬桥拳谱，图谱工整，一招一式皆标明了发劲运气的窍门。"
+skill = "tiexian_fist"
+cap = 75
+value = 460
+
+[jinghong_manual]
+name = "惊鸿剑谱"
+kind = "book"
+desc = "江湖游侠留下的快剑剑谱，纸页轻薄，墨迹飘逸如惊鸿掠水。"
+skill = "jinghong_sword"
+cap = 75
+value = 460
+
+[songhe_manual]
+name = "松鹤延年功谱"
+kind = "book"
+desc = "太岳山道观流传下来的道门吐纳心法，字迹端庄清雅，专讲养气延年。"
+skill = "songhe_force"
+cap = 75
+value = 480
+
+[tingxue_copy]
+name = "听雪剑·手抄本"
+kind = "book"
+desc = "从太岳藏剑阁顺手摸出的二流剑法手抄本，非剑宗弟子也可借此偷学太岳剑路。"
+skill = "tingxue_sword"
+cap = 70
+unique = true
+
+[qingping_fragment]
+name = "青萍残式"
+kind = "book"
+desc = "藏剑阁高架上抄录的几页镇派剑意残篇，记着「青萍照胆剑」最精妙的几处起手变招。"
+skill = "qingping_sword"
+cap = 65
+unique = true
+
+[duanbei_manual]
+name = "断碑手残卷"
+kind = "book"
+desc = "你在后山残剑断碑前观摩剑痕与旧誓，以指代剑拓记下来的一流掌法感悟——宁折不弯，以掌断碑。"
+skill = "duanbei_hand"
+cap = 85
+unique = true
+
+[taying_copy]
+name = "踏影行身法图"
+kind = "book"
+desc = "花九娘亲手绘下的黑沙帮身法秘图，步点清晰，即便是外派武者也能按图索骥练成「踏影行」。"
+skill = "taying_step"
+cap = 70
+unique = true
+
+# 第二章剧情凭证与铁证
+
+[envoy_badge]
+name = "随行腰牌"
+kind = "misc"
+desc = "萧烈暗中批给你的靖安司护卫腰牌，凭此牌可名正言顺进出太岳山迎宾别院，贴身盯防兵部特使。"
+unique = true
+
+[wine_badge]
+name = "运酒腰牌"
+kind = "misc"
+desc = "花九娘打点好的太岳后山运酒脚夫腰牌，沾着松花酒气，凭它能混进后山酒库再摸上藏剑阁。"
+unique = true
+
+[inner_token]
+name = "内阁令"
+kind = "misc"
+desc = "秋霜剑会论剑台魁首方可获颁的青玉令牌，持此令可入太岳藏剑阁观摩剑谱，亦可直面掌门。"
+unique = true
+
+[treaty_copy]
+name = "霜降密约抄本"
+kind = "misc"
+desc = "一份用兵部密纸抄录的《霜降密约》续约副本，清清楚楚写着「丙午霜降，绝黑水孤城之援，以换北狄五年不犯关内」，末尾盖着韩牧之私印与太岳掌门岳承钧的松纹印鉴！纸角还注着一行小字：右符与密约正本由北狄拓跋烈持往运河鬼市「沉舟渡」勘合。"
+unique = true
+
+[transport_ledger]
+name = "霜降转运残账"
+kind = "misc"
+desc = "花九娘大哥生前藏在太岳后山酒库暗箱里的乌木账册，逐笔记着丙午霜降前十日从京城兵部秘密发往黑水堡与太岳山的每一笔暗货、火油与假信，字字如铁。"
+unique = true

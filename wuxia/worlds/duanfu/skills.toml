@@ -514,3 +514,198 @@ stages = [
   { level = 80, name = "长息", desc = "每回合回气不绝，愈战愈韧。", traits = { neili_regen = 5, guard = 0.05 } },
   { level = 100, name = "返璞归真", desc = "危急关头一息尚存，便能绝处逢生。", traits = { revive = 0.25 } },
 ]
+
+
+# 第二章：太岳剑会（三派一流镇派武学 + 江湖散学与断碑奇遇）
+
+# 靖安司一流武学
+
+[taibai_blade]
+name = "太白入月"
+grade = 3
+types = ["blade", "parry"]
+desc = "靖安司镇司一流刀法，取太白犯月主兵革肃杀之意。出刀不求花哨，一刀起时星寒月暗，专斩大奸大恶。"
+parry_text = "$N横刀截月，一式「太白入月」寒芒吞吐，硬生生斩断来势"
+moves = [
+  { name = "长庚西悬", text = "$N沉腕拖刀，一招「长庚西悬」，$w贴地划出一道冷弧斩向$n的$l", power = 48 },
+  { name = "寒星照甲", text = "$N刀光骤亮，一招「寒星照甲」，$w如孤星坠落劈向$n的$l", power = 52 },
+  { name = "霜月横空", text = "$N借步旋身，一招「霜月横空」，$w横扫出一片银芒切向$n的$l", power = 55 },
+  { name = "太白犯月", text = "$N眼中寒光一闪，一招「太白犯月」，刀意肃杀无匹直取$n的$l", power = 58 },
+]
+perform = { name = "星坠月沉", text = "$N深吸一口寒气，手中$w连斩两记「星坠月沉」，如太白冲月、势不可挡！", cost = 85, cooldown = 6, hits = 2, mult = 1.65, apply = [{ effect = "bleed", stacks = 2 }, { effect = "flaw", stacks = 2 }] }
+stages = [
+  { level = 20, name = "启明", desc = "刀势初成，破甲见血如探囊取物。", on_hit = [{ effect = "bleed", chance = 0.32 }] },
+  { level = 40, name = "兵革", desc = "招式肃杀刚猛，威力大涨。", traits = { power = 0.12 } },
+  { level = 60, name = "犯月", desc = "出刀专攻要害，招架反制沉稳老辣。", traits = { crit = 0.08, guard = 0.08 } },
+  { level = 80, name = "冷芒", desc = "刀气森然，对手防不胜防。", traits = { power = 0.1, crit = 0.06 } },
+  { level = 100, name = "太白昼见", desc = "白日星现，一刀断尽不平事。", traits = { power = 0.1, guard = 0.06 }, on_hit = [{ effect = "flaw", chance = 0.3 }] },
+]
+
+[yedu_step]
+name = "夜渡关山"
+grade = 3
+types = ["dodge"]
+desc = "靖安司绝密一流轻功，本是边塞急递与夜袭死士所修，踏霜越障如履平地，静若夜渡、疾若奔马。"
+dodge_text = "$N身形陡然一折，如铁骑夜渡关山，倏忽间已错开三步。"
+perform = { name = "踏霜疾行", text = "$N内息灌注双足，施展「踏霜疾行」，身形化作一道暗影！", cost = 45, cooldown = 5, apply = [{ effect = "nimble", stacks = 4, on_self = true }] }
+stages = [
+  { level = 20, name = "衔枚", desc = "步履无声，闪避大增。", traits = { evade = 0.09 } },
+  { level = 40, name = "越隘", desc = "腾挪间已占先手，反击更易暴击。", traits = { evade = 0.07, crit = 0.06 } },
+  { level = 60, name = "踏雪", desc = "久战不竭，呼吸绵长。", traits = { evade = 0.08, neili_regen = 3 } },
+  { level = 80, name = "度关", desc = "身形如烟，兼顾护体。", traits = { evade = 0.07, guard = 0.06 } },
+  { level = 100, name = "万里不留行", desc = "关山千里，一念即至。", traits = { evade = 0.1, crit = 0.05 } },
+]
+
+# 太岳剑宗一流武学
+
+[qingping_sword]
+name = "青萍照胆剑"
+grade = 3
+types = ["sword", "parry"]
+desc = "太岳剑宗镇派一流剑法，典出古剑青萍与照胆明镜。剑光澄澈如秋水照人肺腑，正大光明却又凌厉无双。"
+parry_text = "$N剑光如明镜平铺，一式「青萍照胆剑」将对手招路照得纤毫毕现，顺势化解"
+moves = [
+  { name = "风起青萍", text = "$N手腕轻颤，一招「风起青萍」，$w微风般轻起却瞬间化作狂飙刺向$n的$l", power = 48 },
+  { name = "秋水照胆", text = "$N剑光澄澈如镜，一招「秋水照胆」，直指$n的$l", power = 52 },
+  { name = "松岳凌云", text = "$N身随剑走，一招「松岳凌云」，剑势自上而下压向$n的$l", power = 55 },
+  { name = "霜刃明心", text = "$N长啸一声，一招「霜刃明心」，雪亮剑气贯向$n的$l", power = 58 },
+]
+perform = { name = "青萍照心", text = "$N剑意沛然，手中$w连出三剑「青萍照心」，剑光清冽如霜直刺人心！", cost = 85, cooldown = 6, hits = 3, mult = 1.28, apply = [{ effect = "frost", stacks = 2 }, { effect = "flaw", stacks = 2 }] }
+stages = [
+  { level = 20, name = "风起", desc = "剑势起于微末，极易洞察破绽。", traits = { crit = 0.09 } },
+  { level = 40, name = "照胆", desc = "剑气凛冽如镜，招式威力剧增。", traits = { power = 0.11 }, on_hit = [{ effect = "frost", chance = 0.28 }] },
+  { level = 60, name = "澄怀", desc = "进退有度，攻守如太岳磐石。", traits = { guard = 0.08, evade = 0.05 } },
+  { level = 80, name = "霜明", desc = "剑光所至，寒意与破绽并生。", traits = { power = 0.1, crit = 0.06 } },
+  { level = 100, name = "心剑澄明", desc = "人剑合一，光明磊落无所不破。", traits = { power = 0.09, guard = 0.07 }, on_hit = [{ effect = "flaw", chance = 0.3 }] },
+]
+
+[yunqiao_step]
+name = "云峤行"
+grade = 3
+types = ["dodge"]
+desc = "太岳剑宗一流轻功，观太岳绝壁云海悟出。起落间白衣胜雪，如踏孤峰流云，最善借高打低。"
+dodge_text = "$N衣袂飘举，施展「云峤行」如踏孤峰流云，飘然避过。"
+perform = { name = "步虚登云", text = "$N剑指轻点虚空，施展「步虚登云」，整个人恍若御云而立！", cost = 45, cooldown = 5, heal = 20, apply = [{ effect = "nimble", stacks = 4, on_self = true }] }
+stages = [
+  { level = 20, name = "踏岚", desc = "步履轻盈，闪避显著增强。", traits = { evade = 0.09 } },
+  { level = 40, name = "凌峰", desc = "身形腾挪间自带护身剑意。", traits = { evade = 0.07, guard = 0.06 } },
+  { level = 60, name = "御云", desc = "步法与内息契合，回气迅捷。", traits = { evade = 0.08, neili_regen = 3 } },
+  { level = 80, name = "绝壁", desc = "绝处借势，反手更易命中要害。", traits = { evade = 0.07, crit = 0.06 } },
+  { level = 100, name = "云海无踪", desc = "飘然尘外，招式难沾衣角。", traits = { evade = 0.1, guard = 0.05 } },
+]
+
+# 黑沙帮一流武学（拳掌 + 心法）
+
+[guixu_palm]
+name = "归墟掌"
+grade = 3
+types = ["unarmed", "parry"]
+desc = "黑沙帮压箱底的一流掌法。大漠尽头百川归墟，出掌时内劲吞吐如沙海旋涡，柔处能化千钧，刚处能崩金石。"
+parry_text = "$N双掌回旋成涡，以「归墟掌」将对手来势尽数吞卸"
+moves = [
+  { name = "沙海吞川", text = "$N双掌一合再推，一招「沙海吞川」，暗劲如旋涡卷向$n的$l", power = 48 },
+  { name = "落日沉沙", text = "$N掌风忽沉，一招「落日沉沙」，重重按向$n的$l", power = 52 },
+  { name = "枯海扬波", text = "$N贴身连环翻掌，一招「枯海扬波」，劲风直逼$n的$l", power = 55 },
+  { name = "百川归墟", text = "$N周身真气骤然内吸再轰然外吐，一招「百川归墟」印向$n的$l", power = 59 },
+]
+perform = { name = "万流归墟", text = "$N双掌合推，一式「万流归墟」掀起排山倒海的暗劲，连震两重！", cost = 85, cooldown = 6, hits = 2, mult = 1.62, stun = 1, apply = [{ effect = "flaw", stacks = 2 }, { effect = "bleed", stacks = 2 }] }
+stages = [
+  { level = 20, name = "沉渊", desc = "掌劲阴沉透骨，极易撕开防御破绽。", on_hit = [{ effect = "flaw", chance = 0.32 }] },
+  { level = 40, name = "吞流", desc = "攻防相济，吞卸劲力如臂使指。", traits = { power = 0.11, guard = 0.07 } },
+  { level = 60, name = "暗涌", desc = "掌力透入经脉，令对手内伤流血。", traits = { crit = 0.08 }, on_hit = [{ effect = "bleed", chance = 0.28 }] },
+  { level = 80, name = "大漠孤烟", desc = "举手投足皆带浩荡威势。", traits = { power = 0.11, evade = 0.05 } },
+  { level = 100, name = "归墟无底", desc = "任凭千军万马，一掌尽纳归墟。", traits = { power = 0.1, guard = 0.06, crit = 0.05 } },
+]
+
+[changyedeng_force]
+name = "长夜灯"
+grade = 3
+types = ["force"]
+desc = "黑沙帮历代帮主秘传的一流心法。乱世如长夜，留一盏不灭微光在丹田——内息不争一时霸道，却韧如灯芯、绝境能燃。"
+growth = { hp = 14, neili = 16 }
+perform = { name = "燃灯续命", text = "$N丹田一缕微光骤明，运起「长夜灯」秘法，气血回涌、百邪难侵。", cost = 50, cooldown = 6, heal_pct = 26, cleanse = true }
+stages = [
+  { level = 20, name = "微芒", desc = "气血与内息底子皆厚实一截。", traits = { hp_bonus = 12, neili_regen = 3 } },
+  { level = 40, name = "守夜", desc = "暗劲护体，遇险不慌。", traits = { guard = 0.08, absorb = 0.15 } },
+  { level = 60, name = "拨芯", desc = "内息催动招式，威力与暴击并进。", traits = { power = 0.1, crit = 0.05 } },
+  { level = 80, name = "长明", desc = "内力绵绵不绝，愈战愈稳。", traits = { neili_regen = 6, hp_bonus = 10 } },
+  { level = 100, name = "长夜不灭", desc = "纵然身陷绝境，丹田一灯不灭便可起死回生。", traits = { revive = 0.3, absorb = 0.1 } },
+]
+
+# 第二章江湖散学与断碑奇遇武学（各派均可习得）
+
+[tiexian_fist]
+name = "铁线拳"
+grade = 2
+types = ["unarmed", "parry"]
+desc = "江湖上名头极响的二流硬桥硬马拳法，讲求沉桥蓄劲、气贯双臂，一招一式如拉铁线，攻守稳如山岳。"
+parry_text = "$N沉肩坠肘，以「铁线拳」硬桥沉手稳稳架住了这一招"
+moves = [
+  { name = "铁桥横江", text = "$N双臂沉稳前架再撞，一招「铁桥横江」，轰向$n的$l", power = 36 },
+  { name = "寸劲穿心", text = "$N半步贴身，一招「寸劲穿心」，短拳直捣$n的$l", power = 39 },
+  { name = "双龙出海", text = "$N吐气开声，一招「双龙出海」，双拳齐出砸向$n的$l", power = 42 },
+]
+perform = { name = "铁线贯虹", text = "$N长吸一口气，双臂青筋微鼓，一式「铁线贯虹」携雷霆之势砸出！", cost = 50, cooldown = 5, mult = 2.15, stun = 1 }
+stages = [
+  { level = 20, name = "沉桥", desc = "架势沉稳，招架防身极佳。", traits = { guard = 0.09 } },
+  { level = 40, name = "蓄劲", desc = "拳劲厚重，威力提升。", traits = { power = 0.08 } },
+  { level = 60, name = "铁骨", desc = "气血充盈，硬拼毫不吃亏。", traits = { hp_bonus = 10, guard = 0.06 } },
+  { level = 80, name = "穿云", desc = "短桥寸劲极易打出要害。", traits = { crit = 0.07, power = 0.06 } },
+  { level = 100, name = "刚柔成线", desc = "一拳挥出如拉满铁弓，稳健无匹。", traits = { power = 0.1, guard = 0.05 } },
+]
+
+[jinghong_sword]
+name = "惊鸿剑"
+grade = 2
+types = ["sword", "parry"]
+desc = "江湖游侠创下的二流快剑，剑势翩若惊鸿、来去如电，不与人斗蛮力，专取身法与先机。"
+parry_text = "$N剑光一掠，以「惊鸿剑」轻巧点偏了来势"
+moves = [
+  { name = "掠水惊鸿", text = "$N身形斜掠，一招「掠水惊鸿」，$w快如闪电刺向$n的$l", power = 35 },
+  { name = "翩跹折翼", text = "$N手腕一翻，一招「翩跹折翼」，剑锋骤转削向$n的$l", power = 38 },
+  { name = "孤鸿照影", text = "$N人随剑走，一招「孤鸿照影」，直刺$n的$l", power = 41 },
+]
+perform = { name = "惊鸿一瞥", text = "$N足尖点地，手中$w化作三道流光，正是快剑绝招「惊鸿一瞥」！", cost = 50, cooldown = 5, hits = 3, mult = 0.92, apply = [{ effect = "flaw", stacks = 2 }] }
+stages = [
+  { level = 20, name = "惊羽", desc = "剑快身轻，闪避提升。", traits = { evade = 0.07 } },
+  { level = 40, name = "掠影", desc = "出手如电，极易命中要害。", traits = { crit = 0.08 } },
+  { level = 60, name = "照水", desc = "剑意灵动，易破对手防线。", on_hit = [{ effect = "flaw", chance = 0.3 }] },
+  { level = 80, name = "轻鸿", desc = "攻守飘逸，难以捉摸。", traits = { power = 0.07, evade = 0.06 } },
+  { level = 100, name = "一瞥难追", desc = "剑光起落间胜负已分。", traits = { crit = 0.08, power = 0.08 } },
+]
+
+[songhe_force]
+name = "松鹤延年功"
+grade = 2
+types = ["force"]
+desc = "道门流传于太岳一带的二流吐纳心法，取松之劲、鹤之清，练成后真气绵长清正，最宜中盘打牢根基。"
+growth = { hp = 10, neili = 14 }
+perform = { name = "松风吐纳", text = "$N意守丹田，运起「松鹤延年功」，清气周流全身，伤势与寒毒渐渐散去。", cost = 40, cooldown = 6, heal_pct = 22, cleanse = true }
+stages = [
+  { level = 20, name = "鹤鸣", desc = "内力充盈，回气顺畅。", traits = { neili_regen = 4 } },
+  { level = 40, name = "苍松", desc = "内息沉实，防御增强。", traits = { guard = 0.07, hp_bonus = 8 } },
+  { level = 60, name = "清音", desc = "真气催动招式更显灵动。", traits = { power = 0.07, evade = 0.04 } },
+  { level = 80, name = "延年", desc = "真气护体，颇能化劲减伤。", traits = { absorb = 0.16, neili_regen = 4 } },
+  { level = 100, name = "松鹤同春", desc = "生机沛然，久战不衰。", traits = { hp_bonus = 12, guard = 0.05 } },
+]
+
+[duanbei_hand]
+name = "断碑手"
+grade = 3
+types = ["unarmed", "parry"]
+desc = "从太岳后山残剑断碑的裂纹与旧誓剑意中反推出的一流掌法。以血肉之掌化折剑之锋，宁折不弯，一掌出而金石皆断。"
+parry_text = "$N立掌如折剑断碑，以「断碑手」硬生生截断对手招势"
+moves = [
+  { name = "霜铭裂石", text = "$N并指成刀，一招「霜铭裂石」，掌缘带着凛冽锋芒劈向$n的$l", power = 48 },
+  { name = "折剑沉沙", text = "$N反手一扣再切，一招「折剑沉沙」，直斩$n的$l", power = 52 },
+  { name = "孤碑映雪", text = "$N气沉丹田，一招「孤碑映雪」，掌风寒彻骨髓印向$n的$l", power = 55 },
+  { name = "宁折不弯", text = "$N双掌交错如断刃重铸，一招「宁折不弯」，势不可挡地劈向$n的$l", power = 58 },
+]
+perform = { name = "一掌断碑", text = "$N长啸一声，掌风化作两道森冷剑气，正是奇遇绝学「一掌断碑」！", cost = 85, cooldown = 6, hits = 2, mult = 1.65, apply = [{ effect = "frost", stacks = 2 }, { effect = "flaw", stacks = 2 }] }
+stages = [
+  { level = 20, name = "折锋", desc = "以掌代剑，出手锋利极易破防。", on_hit = [{ effect = "flaw", chance = 0.32 }] },
+  { level = 40, name = "碑冷", desc = "掌劲自带霜寒之气。", traits = { power = 0.11 }, on_hit = [{ effect = "frost", chance = 0.28 }] },
+  { level = 60, name = "不屈", desc = "硬碰硬毫不退让，招架与暴击俱佳。", traits = { guard = 0.08, crit = 0.07 } },
+  { level = 80, name = "金石开", desc = "掌力雄浑，足以震裂重甲。", traits = { power = 0.11 } },
+  { level = 100, name = "断碑明志", desc = "掌意如誓，纵千钧重压亦不能折其半分。", traits = { power = 0.1, crit = 0.06, guard = 0.06 } },
+]

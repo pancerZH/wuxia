@@ -15,7 +15,7 @@ start_money = 40
 start_pot = 180
 start_items = ["dry_ration", "dry_ration", "jinchuang"]
 
-area_respawn = { "黑水堡" = "fl_inn", "塞外官道" = "fl_inn", "风陵镇" = "fl_inn", "凉州" = "lz_pharmacy", "凉州城外" = "lz_pharmacy" }
+area_respawn = { "黑水堡" = "fl_inn", "塞外官道" = "fl_inn", "风陵镇" = "fl_inn", "凉州" = "lz_pharmacy", "凉州城外" = "lz_pharmacy", "太岳山道" = "ty_inn", "太岳城" = "ty_inn", "太岳山" = "ty_inn" }
 
 grades = [
   { name = "入门" },
@@ -121,7 +121,71 @@ steps = [
   { text = "出凉州南门，杀进城南废盐仓地库，拿下灭口死士「墨鸦」！", done = ["kill:moya"] },
   { text = "带着墨鸦密令与兵部蜡丸，回本派在凉州的落脚处见师父复命（也可先去凉州靖安司当面质问严恪）。", done = ["ch1_done"] },
 ]
-end = "兵部私印、伪造罪状、黑羽死士——所有的线头都指向即将开幕的「太岳秋霜剑会」。（第一章完，第二章敬请期待）"
+end = "兵部私印、伪造罪状、黑羽死士——所有的线头都指向即将开幕的「太岳秋霜剑会」。从凉州东市往东南官道出发，奔赴太岳城。"
+
+[[quests]]
+id = "ch2_taiyue_go"
+title = "东赴太岳"
+exp = 600
+pot = 260
+money = 120
+start = ["ch1_done"]
+steps = [
+  { text = "从凉州东市东南方的关内官道出发，赶赴太岳城参加即将开幕的「秋霜剑会」。", done = ["event:ch2_arrived"] },
+]
+
+[[quests]]
+id = "ch2_sword_meet"
+title = "剑会暗潮"
+exp = 3600
+pot = 1300
+money = 600
+start = ["event:ch2_arrived"]
+steps = [
+  { text = "兵部特使已上太岳山，暗中交接《霜降密约》续约文书。按你所在门派的路数查出铁证（太岳弟子可登论剑台夺令进藏剑阁；靖安司可找萧烈拿随行腰牌查迎宾别院；黑沙帮可找花九娘拿运酒腰牌从后山潜入藏剑阁）。", done = ["ch2_proof"] },
+  { text = "铁证《霜降密约抄本》已在手中！直上太岳正殿，当面质问天下正道魁首——岳承钧！", done = ["ch2_confronted"] },
+  { text = "与岳承钧交手，或者在他封山截杀的重围中杀出太岳山！", done = ["ch2_escaped_mountain"] },
+  { text = "带着《霜降密约抄本》回到本派师父处商议下一步（线索直指运河鬼市「沉舟渡」）。", done = ["ch2_done"] },
+]
+end = "正道魁首的面具已碎，《霜降密约》的另一半虎符与北狄主将拓跋烈，都在运河鬼市「沉舟渡」。（第二章完，第三章敬请期待）"
+
+[[quests]]
+id = "ch2_arena"
+title = "秋霜论剑"
+exp = 1600
+pot = 600
+money = 400
+start = ["ch2_arena_join"]
+steps = [
+  { text = "在太岳论剑台先胜外门翘楚白清寒。", done = ["kill:baiqinghan"] },
+  { text = "再胜太岳内门首席林致远，夺下今届秋霜剑会魁首！", done = ["kill:linzhiyuan"] },
+]
+end = "你在群雄注视下连胜太岳双杰，夺得秋霜魁首之名。"
+
+[[quests]]
+id = "ch2_stele"
+title = "残剑遗碑"
+exp = 1400
+pot = 550
+money = 200
+start = ["ch2_stele_found"]
+steps = [
+  { text = "太岳后山松涧的残剑断碑上，刻着苏沉舟与掌门师兄年轻时立下的重誓。回山脚告诉苏沉舟。", done = ["ch2_stele_told"] },
+]
+end = "苏沉舟听罢长叹一声，终于彻底下定了大义灭亲的决心。"
+
+[[quests]]
+id = "ch2_ledger"
+title = "兄妹旧账"
+exp = 1500
+pot = 550
+money = 300
+start = ["ch2_ledger_start"]
+steps = [
+  { text = "花九娘打听到，她大哥生前曾把一箱《霜降转运残账》托商队藏进了太岳后山酒库。去把它找出来。", done = ["item:transport_ledger"] },
+  { text = "把《霜降转运残账》带回南市车马行交给花九娘。", done = ["ch2_ledger_done"] },
+]
+end = "残账上的日期与笔墨彻底坐实了兵部与太岳的勾结，花九娘记下了你这份过命的交情。"
 
 [[quests]]
 id = "ch1_orphan"
@@ -219,3 +283,27 @@ need = ["ch1_stele_read"]
 gives = ["guixi_manual"]
 pot = 250
 text = "你在春秋直笔碑下盘膝吐纳，柏影摇曳间心息渐沉，呼吸慢得几近无声。睁眼时瞥见碑座青苔下露出一角油布，抽出竟是一卷前人藏下的《龟息功残卷》！"
+
+# 第二章事件
+
+[events.ch2_arrived]
+room = "ty_gate"
+title = ""
+sets = ["ch2_arrived"]
+text = "太岳城巍峨的青石城楼耸立在苍翠山脚下，街上佩剑佩刀的江湖客摩肩接踵，处处悬着「秋霜剑会」的素青灯笼。人群低声交谈：京城兵部的特使昨日已携御赐金匾上了太岳山。"
+
+[events.ch2_breakout]
+room = "ty_steps"
+on = "won"
+title = ""
+need = ["ch2_defied_yue", "kill:ty_enforcer"]
+sets = ["ch2_escaped_mountain"]
+text = "执法长老倒在青松栈道旁，山门封锁被你硬生生撕开了一道血口！你提着染血的兵器回头望了一眼云雾中的太岳正殿——既然他们拿天下苍生压你，你便用这双手，亲手砸碎这场脏交易！"
+
+[events.ch2_hall_won]
+room = "ty_hall"
+on = "won"
+title = ""
+need = ["ch2_confronted", "!ch2_defied_yue", "kill:yuechengjun"]
+sets = ["ch2_escaped_mountain"]
+text = "你凭真本事震退岳承钧，趁着大殿尚未惊动山门，收紧怀里的《霜降密约抄本》转身步出殿门。岳承钧顾忌正道颜面，终究没敢当着天下群雄下令封山。"
