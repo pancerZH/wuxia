@@ -380,14 +380,19 @@ class FuxueChapter1Test(unittest.TestCase):
         self.assertIn("七草清蛇散", out)
         self.assertIn("ouye_antidote", g.player.inventory)
 
-        # Heal Ouye Heng and pick blade
+        # Heal Ouye Heng, ask another topic first (clearing choice), then reclaim weapon via 选兵
         g.player.room = "ch1_forge_ruin"
         g.do("问 欧冶衡 疗毒")
+        g.do("问 欧冶衡 玄炉坊")
+        self.assertEqual(g.replies(), [])
+        g.do("问 欧冶衡 选兵")
         out = texts(g.do("答 2"))
         self.assertIn("断霜雁翅刀", out)
         self.assertIn("sq_forge_ch1_done", g.player.flags)
+        self.assertIn("sq_forge_weapon_picked", g.player.flags)
         self.assertIn("furnace_map", g.player.inventory)
         self.assertIn("coldiron_blade", g.player.inventory)
+        self.assertNotIn("选兵", g.topics(next(m for m in g.mobs_here() if m.npc.id == "ouye_heng")))
 
         # 2. Escort badge sidequest -> xinglu_manual with book need gate
         g.player.room = "ch1_post_inn"

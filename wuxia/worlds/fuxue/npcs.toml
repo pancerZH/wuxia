@@ -750,21 +750,53 @@ text = "（服下七草清蛇散，片刻后逼出一口乌黑毒血，长长吐
 
 [[ouye_heng.ask."疗毒".replies]]
 label = "谢老伯厚赠，我要那柄「寒潭秋水剑」。"
+sets = ["sq_forge_weapon_picked"]
 gives = ["coldiron_sword"]
 text = "（从炉底暗格取出一口寒光湛湛的长剑递来）好眼光！此剑借寒潭冰水七次淬火，愿它随少侠荡尽宵小！"
 
 [[ouye_heng.ask."疗毒".replies]]
 label = "谢老伯厚赠，我要那口「断霜雁翅刀」。"
+sets = ["sq_forge_weapon_picked"]
 gives = ["coldiron_blade"]
 text = "（取出一口冷冽厚重的精钢腰刀递来）刀如断霜，刚猛沉稳，最合少侠气度！"
 
 [[ouye_heng.ask."疗毒".replies]]
 label = "谢老伯厚赠，我要那根「玄铁盘龙棍」。"
+sets = ["sq_forge_weapon_picked"]
 gives = ["coldiron_staff"]
 text = "（抬手递来一根沉甸甸的玄铁长棍）好一根压阵长棍！使开来莫说山匪，便是铜墙铁壁也能砸出个窟窿！"
 
 [[ouye_heng.ask."疗毒".replies]]
 label = "谢老伯厚赠，我要那副「寒铁裂风爪」。"
+sets = ["sq_forge_weapon_picked"]
+gives = ["coldiron_gloves"]
+text = "（递来一副嵌满精铁薄片的半指护手）贴合指节、暗藏寒锋，近身搏杀绝不输任何刀剑！"
+
+[[ouye_heng.ask."选兵"]]
+need = ["sq_forge_ch1_done", "!sq_forge_weapon_picked"]
+text = "（指了指炉灰下的暗格笑道）老朽早年淬好的四件精铁兵刃还替少侠留着呢，少侠惯使哪一件，尽管挑一件带走防身！"
+
+[[ouye_heng.ask."选兵".replies]]
+label = "谢老伯厚赠，我要那柄「寒潭秋水剑」。"
+sets = ["sq_forge_weapon_picked"]
+gives = ["coldiron_sword"]
+text = "（从炉底暗格取出一口寒光湛湛的长剑递来）好眼光！此剑借寒潭冰水七次淬火，愿它随少侠荡尽宵小！"
+
+[[ouye_heng.ask."选兵".replies]]
+label = "谢老伯厚赠，我要那口「断霜雁翅刀」。"
+sets = ["sq_forge_weapon_picked"]
+gives = ["coldiron_blade"]
+text = "（取出一口冷冽厚重的精钢腰刀递来）刀如断霜，刚猛沉稳，最合少侠气度！"
+
+[[ouye_heng.ask."选兵".replies]]
+label = "谢老伯厚赠，我要那根「玄铁盘龙棍」。"
+sets = ["sq_forge_weapon_picked"]
+gives = ["coldiron_staff"]
+text = "（抬手递来一根沉甸甸的玄铁长棍）好一根压阵长棍！使开来莫说山匪，便是铜墙铁壁也能砸出个窟窿！"
+
+[[ouye_heng.ask."选兵".replies]]
+label = "谢老伯厚赠，我要那副「寒铁裂风爪」。"
+sets = ["sq_forge_weapon_picked"]
 gives = ["coldiron_gloves"]
 text = "（递来一副嵌满精铁薄片的半指护手）贴合指节、暗藏寒锋，近身搏杀绝不输任何刀剑！"
 
