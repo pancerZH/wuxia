@@ -83,7 +83,11 @@ class Perform:
 
     @property
     def self_only(self) -> bool:
-        return bool(self.heal or self.heal_pct or self.neili_pct or self.cleanse)
+        return bool(
+            self.heal or self.heal_pct or self.neili_pct or self.cleanse
+            or (self.apply and all(a.on_self for a in self.apply)
+                and self.hits == 1 and self.mult == 1.0 and not self.stun)
+        )
 
 
 @dataclass

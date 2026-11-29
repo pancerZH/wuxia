@@ -3,7 +3,7 @@
 
 import { usablePerforms } from "../engine/combat.js";
 import { SAVE_SLOTS } from "../engine/game.js";
-import { get } from "../engine/model.js";
+import { get, selfOnly } from "../engine/model.js";
 import { div } from "../engine/py.js";
 import { eff, needFor } from "../engine/skills.js";
 
@@ -49,10 +49,10 @@ function effectText(e) {
 
 function performText(w, pf) {
   const parts = [pf.cost ? `内力 ${pf.cost}` : "不耗内力", `冷却 ${pf.cooldown} 回合`];
-  if (pf.heal || pf.heal_pct || pf.neili_pct || pf.cleanse) {
+  if (selfOnly(pf)) {
     const effects = [pf.heal_pct ? `气血 +${pf.heal_pct}%` : "", pf.neili_pct ? `内力 +${pf.neili_pct}%` : "",
-      pf.heal ? "疗伤" : "", pf.cleanse ? "解除晕眩和一切负面状态" : ""];
-    parts.push("对自己使用：" + effects.filter(Boolean).join("、"));
+      pf.heal ? "疗伤" : "", pf.cleanse ? "解除晕眩和一切负面状态" : ""].filter(Boolean);
+    if (effects.length) parts.push("对自己使用：" + effects.join("、"));
   } else {
     parts.push(pf.hits > 1 ? `连击 ${pf.hits} 次` : `威力 ${pf.mult} 倍`);
     if (pf.stun) parts.push(`令对手晕眩 ${pf.stun} 回合`);
@@ -214,7 +214,7 @@ export function skillMenu(g, skillId) {
       opts.push(training(g, "practice", skillId) ? option("停止挂机", "stop", { stay: true, variant: "warning" })
         : option("挂机练习", `practice ${skillId} auto`, { stay: true, variant: "primary" }));
     }
-    if (s.perform && (s.perform.heal || s.perform.heal_pct || s.perform.neili_pct || s.perform.cleanse) && isEnabled) {
+    if (s.perform && selfOnly(s.perform) && isEnabled) {
       opts.push(option(`施展「${s.perform.name}」`, `perform ${skillId}`, { stay: true, variant: "success" }));
     }
   }

@@ -68,9 +68,14 @@ def effect_text(e: Effect) -> str:
 def perform_text(w: World, pf: Perform) -> str:
     parts = [f"内力 {pf.cost}" if pf.cost else "不耗内力", f"冷却 {pf.cooldown} 回合"]
     if pf.self_only:
-        effects = [f"气血 +{pf.heal_pct}%" if pf.heal_pct else "", f"内力 +{pf.neili_pct}%" if pf.neili_pct else "",
-                   "疗伤" if pf.heal else "", "解除晕眩和一切负面状态" if pf.cleanse else ""]
-        parts.append("对自己使用：" + "、".join(e for e in effects if e))
+        effects = [e for e in (
+            f"气血 +{pf.heal_pct}%" if pf.heal_pct else "",
+            f"内力 +{pf.neili_pct}%" if pf.neili_pct else "",
+            "疗伤" if pf.heal else "",
+            "解除晕眩和一切负面状态" if pf.cleanse else "",
+        ) if e]
+        if effects:
+            parts.append("对自己使用：" + "、".join(effects))
     else:
         parts.append(f"连击 {pf.hits} 次" if pf.hits > 1 else f"威力 {pf.mult:g} 倍")
         if pf.stun:
