@@ -216,6 +216,23 @@ class FuxueThreeSectsAndGatesTest(unittest.TestCase):
             tier2_aux_skill="anchao_step", tier2_aux_basic="basic_dodge",
         )
 
+    def test_other_sect_masters_refuse_apprenticeship_once_joined(self):
+        # Joined Qixia -> Zhenhe & Cangming masters refuse with sect-aware lines
+        g = fuxue_game(room="zh_yard", sect="qixia")
+        self.assertIn("栖霞剑宗", texts(g.do("问 戚铁山 拜师")))
+        g.player.room = "cm_hall"
+        self.assertIn("栖霞剑宗", texts(g.do("问 花见愁 拜师")))
+        # Joined Cangming -> Qixia & Zhenhe masters refuse
+        g2 = fuxue_game(room="qx_yard", sect="cangming")
+        self.assertIn("沧溟暗堂", texts(g2.do("问 林鹤年 拜师")))
+        g2.player.room = "zh_yard"
+        self.assertIn("沧溟教", texts(g2.do("问 戚铁山 拜师")))
+        # Joined Zhenhe -> Qixia & Cangming masters refuse
+        g3 = fuxue_game(room="qx_yard", sect="zhenhe")
+        self.assertIn("镇河帮", texts(g3.do("问 林鹤年 拜师")))
+        g3.player.room = "cm_hall"
+        self.assertIn("镇河帮", texts(g3.do("问 花见愁 拜师")))
+
 
 class FuxueChapter1Test(unittest.TestCase):
     def test_winter_transition_npcs_evolve_without_duplicates(self):

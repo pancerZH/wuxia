@@ -306,7 +306,15 @@ shuanglin_sword = "（轻抚剑柄摇头）《霜林剑》乃本门二流剑学�
 lingyan_step = "（微微摇头）《凌烟步》讲求步履轻灵，你眼下轻功根基与门派功勋皆尚欠火候，先多历练历练罢。"
 
 [[lin_henian.ask."拜师"]]
-need = ["!sect:qixia"]
+need = ["sect:zhenhe"]
+text = "（微微拱手，语气客气而疏离）阁下既已入了镇河帮，自当守帮中义气。江湖各派规矩如此，栖霞剑宗不收他派门人。"
+
+[[lin_henian.ask."拜师"]]
+need = ["sect:cangming"]
+text = "（眉峰一凛，手按剑柄）你身上带着沧溟暗堂的气息，既是异派中人，何必来栖霞外院戏言拜师？请回罢。"
+
+[[lin_henian.ask."拜师"]]
+need = ["!sect:qixia", "!sect:zhenhe", "!sect:cangming"]
 sets = ["p0_met_master"]
 text = "栖霞剑宗收徒重品行与胆识。昨日一伙山贼潜入北边剑竹林，抢走了外院信物「栖霞青玉剑穗」。你若能去北边剑竹林将剑穗夺回，我便收你入门。"
 
@@ -400,7 +408,15 @@ suojiang_staff = "（抱臂摇头）《锁江棍》没几分真力气和功勋�
 zhenchuan_force = "（拍拍胸口）《镇川功》讲究厚积薄发，你内功底子和帮中功勋都还差口气，急不得。"
 
 [[qi_tieshan.ask."拜师"]]
-need = ["!sect:zhenhe"]
+need = ["sect:qixia"]
+text = "（摆手哈哈一笑）栖霞剑宗的高足？咱们镇河帮都是些河上讨生活的粗人，可不敢挖名门正派的墙角。交个朋友喝碗酒行，拜师就免了！"
+
+[[qi_tieshan.ask."拜师"]]
+need = ["sect:cangming"]
+text = "（收起笑容，抱臂沉声）兄弟既已投了沧溟教，两家井水不犯河水。镇河帮的门规摆着，不收别家门人。"
+
+[[qi_tieshan.ask."拜师"]]
+need = ["!sect:qixia", "!sect:zhenhe", "!sect:cangming"]
 sets = ["p0_met_master"]
 text = "想进镇河帮，不看虚礼看手底真章！东边浅水渡口近来盘踞了个水匪头目，抢了咱们一块「镇河水运筹牌」。你去把筹牌抢回来，这碗入帮酒老子亲自给你倒！"
 
@@ -506,7 +522,15 @@ canxing_hand = "（冷笑一声）《残星手》是本教二流绝艺，你连�
 anchao_step = "（眼波微冷）《暗潮步》最忌心浮气躁。先把基本轻功练熟、替暗堂立够功勋再说。"
 
 [[hua_jianchou.ask."拜师"]]
-need = ["!sect:cangming"]
+need = ["sect:qixia"]
+text = "（掩唇冷笑，眼波流转）哟，栖霞剑宗的清贵弟子竟也摸进咱们魔教暗巷问拜师？怎么，名门正派待腻了？可惜本教规矩最严，不收他派门人。"
+
+[[hua_jianchou.ask."拜师"]]
+need = ["sect:zhenhe"]
+text = "（挑眉淡笑）你既端了镇河帮的饭碗，便好好替戚铁山跑船押镖去罢，沧溟暗堂可不收两头下注的人。"
+
+[[hua_jianchou.ask."拜师"]]
+need = ["!sect:qixia", "!sect:zhenhe", "!sect:cangming"]
 sets = ["p0_met_master"]
 text = "外头那些名门正派骂我们沧溟魔教，你倒敢孤身摸进这条暗巷？既想入教，西边黑店后院藏着个卷走「沧溟玄铁令」的叛徒，把令牌带回来见我，我便认你做门人。"
 
