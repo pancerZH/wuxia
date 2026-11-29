@@ -104,8 +104,7 @@ class FuxueThreeSectsAndGatesTest(unittest.TestCase):
         tier1_force: str,
         tier2_skill: str,
         tier2_name: str,
-        tier2_aux_skill: str,
-        tier2_aux_basic: str,
+        tier2_aux_skills: list[str],
     ):
         g = fuxue_game(
             room=hall,
@@ -147,7 +146,6 @@ class FuxueThreeSectsAndGatesTest(unittest.TestCase):
         g.player.skills[basic_skill] = 35
         g.player.skills[tier1_skill] = 32
         g.player.skills[tier1_force] = 30
-        g.player.skills[tier2_aux_basic] = 32
         g.player.skills["basic_dodge"] = 32
         g.player.skills["basic_parry"] = 32
         g.player.skills["basic_force"] = 32
@@ -163,7 +161,7 @@ class FuxueThreeSectsAndGatesTest(unittest.TestCase):
         self.assertIn("ch1_exam_done", g.player.flags)
         self.assertEqual(g.player.vars["merit"], 8)
 
-        # Still needs merit>=12 for tier-2 attack art and merit>=10 for tier-2 aux art
+        # Still needs merit>=12 for tier-2 attack art and merit>=10 for tier-2 force/dodge arts
         g.player.room = hall
         out = texts(g.do(f"学 {tier2_name} 1"))
         self.assertNotIn("请教了 1 次", out)
@@ -173,9 +171,10 @@ class FuxueThreeSectsAndGatesTest(unittest.TestCase):
         self.assertIn(f"请教了 1 次「{tier2_name}」", out)
         self.assertIn(tier2_skill, g.player.skills)
 
-        out = texts(g.do(f"学 {FUXUE.skills[tier2_aux_skill].name} 1"))
-        self.assertIn("请教了 1 次", out)
-        self.assertIn(tier2_aux_skill, g.player.skills)
+        for aux in tier2_aux_skills:
+            out = texts(g.do(f"学 {FUXUE.skills[aux].name} 1"))
+            self.assertIn("请教了 1 次", out)
+            self.assertIn(aux, g.player.skills)
 
     def test_qixia_onboarding_and_tier2_gates(self):
         self._verify_sect_onboarding_and_tier2_gates(
@@ -184,7 +183,7 @@ class FuxueThreeSectsAndGatesTest(unittest.TestCase):
             ring_room="qx_ring", exam_mob="沈青砚", attack_type="sword",
             basic_skill="basic_sword", tier1_skill="qingzhu_sword", tier1_force="zhaolu_force",
             tier2_skill="shuanglin_sword", tier2_name="霜林剑",
-            tier2_aux_skill="lingyan_step", tier2_aux_basic="basic_dodge",
+            tier2_aux_skills=["lingyan_step", "suxia_force"],
         )
 
     def test_zhenhe_onboarding_staff_and_tier2_gates(self):
@@ -194,7 +193,7 @@ class FuxueThreeSectsAndGatesTest(unittest.TestCase):
             ring_room="zh_ring", exam_mob="周大柱", attack_type="blade",
             basic_skill="basic_blade", tier1_skill="shunfeng_blade", tier1_force="panshi_force",
             tier2_skill="pilang_blade", tier2_name="劈浪刀",
-            tier2_aux_skill="zhenchuan_force", tier2_aux_basic="basic_force",
+            tier2_aux_skills=["zhenchuan_force", "luebo_step"],
         )
         # Also verify staff weapon gift and suojiang_staff gate
         g = fuxue_game(room="zh_yard", sect="zhenhe", exp=80000, pot=200,
@@ -213,7 +212,7 @@ class FuxueThreeSectsAndGatesTest(unittest.TestCase):
             ring_room="cm_ring", exam_mob="殷九", attack_type="unarmed",
             basic_skill="basic_unarmed", tier1_skill="hanya_hand", tier1_force="qianyuan_force",
             tier2_skill="canxing_hand", tier2_name="残星手",
-            tier2_aux_skill="anchao_step", tier2_aux_basic="basic_dodge",
+            tier2_aux_skills=["anchao_step", "hanming_force"],
         )
 
     def test_other_sect_masters_refuse_apprenticeship_once_joined(self):

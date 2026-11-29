@@ -126,6 +126,18 @@ stages = [
   { level = 65, name = "御岚", desc = "行步无声，借势卸力。", traits = { evade = 0.05, guard = 0.04 } },
 ]
 
+[suxia_force]
+name = "素霞心经"
+grade = 2
+types = ["force"]
+desc = "栖霞剑宗二流养气内功，承接《朝露诀》而来，真气清冽绵长，最善持久缠斗与御剑运息。"
+growth = { hp = 12, neili = 20 }
+traits = { neili_regen = 4, neili_bonus = 6 }
+stages = [
+  { level = 35, name = "霞映", desc = "真气生生不息，每回合回气更盛。", traits = { neili_regen = 3 } },
+  { level = 65, name = "澄素", desc = "灵台清明，护体卸劲更稳。", traits = { guard = 0.05, neili_bonus = 8 } },
+]
+
 # ---------- 镇河帮（中立大帮 · 刀法 / 棍法 / 横练内功）----------
 
 [shunfeng_blade]
@@ -220,6 +232,19 @@ stages = [
   { level = 65, name = "定川", desc = "真气浑然一体，气血上限大幅精进。", traits = { hp_bonus = 10, neili_regen = 3 } },
 ]
 
+[luebo_step]
+name = "掠波行"
+grade = 2
+types = ["dodge"]
+desc = "镇河帮二流身法，脱胎于船帮好手在疾流跳板间纵跃如飞的本事，踏步沉稳而借势极疾。"
+dodge_text = "$N足下如踏江浪，借势斜掠半丈，稳稳避开了这一击"
+traits = { evade = 0.06 }
+perform = { name = "借浪腾身", text = "$N双足一点施展「借浪腾身」，身形如水鸟掠波般倏忽腾挪！", cost = 35, cooldown = 4, apply = [{ effect = "nimble", stacks = 2, on_self = true }] }
+stages = [
+  { level = 35, name = "踏浪", desc = "步履起落干脆，闪避更显从容。", traits = { evade = 0.05 } },
+  { level = 65, name = "乘流", desc = "借力打力，腾挪间稳如平地。", traits = { evade = 0.04, guard = 0.05 } },
+]
+
 # ---------- 沧溟教（亦正亦邪魔教 · 拳掌 / 诡步 / 内功）----------
 
 [hanya_hand]
@@ -278,6 +303,18 @@ perform = { name = "潜潮掠影", text = "$N脚下施展「潜潮掠影」，�
 stages = [
   { level = 35, name = "无声", desc = "脚步轻盈难测，闪避大增。", traits = { evade = 0.05 } },
   { level = 65, name = "回澜", desc = "闪避之后反击更狠。", traits = { evade = 0.05, crit = 0.05 } },
+]
+
+[hanming_force]
+name = "寒溟心经"
+grade = 2
+types = ["force"]
+desc = "沧溟教二流内功，行气阴凝森寒、藏锋蓄锐，催动拳掌时暗劲透骨，锐不可当。"
+growth = { hp = 12, neili = 19 }
+traits = { power = 0.06, crit = 0.04 }
+stages = [
+  { level = 35, name = "冰渊", desc = "寒气凝而不散，招式杀伤更烈。", traits = { power = 0.05, neili_regen = 2 } },
+  { level = 65, name = "溟涌", desc = "真气深厚诡烈，要害重击倍增。", traits = { crit = 0.06, hp_bonus = 6 } },
 ]
 
 # ---------- 江湖三流武学 ----------

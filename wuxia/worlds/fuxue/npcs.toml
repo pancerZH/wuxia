@@ -294,16 +294,18 @@ requires_item = "qx_sword_tassel"
 gift = "qixia_sword"
 accept_text = "（接过青玉剑穗，微微颔首）你既肯替外院追回失物、心性端正，便入我栖霞剑宗门下吧。这柄青竹佩剑赠你防身。入门三流剑法与内功我随时可授；至于本门二流武学，须得立下门派功勋、夯实根基并通过剑坪考校，方能传你。"
 refuse_text = "非本门弟子，栖霞剑诀恕不外传。"
-skills = { basic_sword = 50, basic_force = 50, basic_dodge = 50, basic_parry = 50, basic_unarmed = 40, qingzhu_sword = 48, zhaolu_force = 48, shuanglin_sword = 60, lingyan_step = 60 }
-teaches = ["basic_sword", "basic_force", "basic_dodge", "basic_parry", "basic_unarmed", "qingzhu_sword", "zhaolu_force", "shuanglin_sword", "lingyan_step"]
+skills = { basic_sword = 50, basic_force = 50, basic_dodge = 50, basic_parry = 50, basic_unarmed = 40, qingzhu_sword = 48, zhaolu_force = 48, shuanglin_sword = 60, lingyan_step = 60, suxia_force = 60 }
+teaches = ["basic_sword", "basic_force", "basic_dodge", "basic_parry", "basic_unarmed", "qingzhu_sword", "zhaolu_force", "shuanglin_sword", "lingyan_step", "suxia_force"]
 
 [lin_henian.teach_needs]
 shuanglin_sword = ["var:merit>=12", "skill:basic_sword>=30", "qx_exam_passed"]
 lingyan_step = ["var:merit>=10", "skill:basic_dodge>=28"]
+suxia_force = ["var:merit>=10", "skill:basic_force>=28"]
 
 [lin_henian.teach_refuse]
 shuanglin_sword = "（轻抚剑柄摇头）《霜林剑》乃本门二流剑学，岂能轻授？须先将基本剑法练扎实、通过东边剑坪的沈师兄考校，再为门派立下足够功勋，再来请教。"
 lingyan_step = "（微微摇头）《凌烟步》讲求步履轻灵，你眼下轻功根基与门派功勋皆尚欠火候，先多历练历练罢。"
+suxia_force = "（拂袖叹道）《素霞心经》行气深沉，须先把基本内功练稳、攒够门派功勋方能传你。"
 
 [[lin_henian.ask."拜师"]]
 need = ["sect:zhenhe"]
@@ -395,18 +397,20 @@ requires_item = "zh_tally"
 gift = "zhenhe_blade"
 accept_text = "（接过水运筹牌拍案叫好）好胆色！水匪敢在码头上抢镇河帮的筹牌，你替咱们讨回了脸面，这门我收定了！这口镇河制式刀先拿着，若惯使长棍尽管找我再领一根撑篙棍。三流刀棍与《磐石功》敞开教你；二流功夫得立功勋、扎牢底子、过校场考校才授！"
 refuse_text = "镇河帮的看家功夫只传自家人，外人莫怪。"
-skills = { basic_blade = 50, basic_staff = 50, basic_force = 50, basic_dodge = 50, basic_parry = 50, basic_unarmed = 40, shunfeng_blade = 48, chenggao_staff = 48, panshi_force = 48, pilang_blade = 60, suojiang_staff = 60, zhenchuan_force = 60 }
-teaches = ["basic_blade", "basic_staff", "basic_force", "basic_dodge", "basic_parry", "basic_unarmed", "shunfeng_blade", "chenggao_staff", "panshi_force", "pilang_blade", "suojiang_staff", "zhenchuan_force"]
+skills = { basic_blade = 50, basic_staff = 50, basic_force = 50, basic_dodge = 50, basic_parry = 50, basic_unarmed = 40, shunfeng_blade = 48, chenggao_staff = 48, panshi_force = 48, pilang_blade = 60, suojiang_staff = 60, zhenchuan_force = 60, luebo_step = 60 }
+teaches = ["basic_blade", "basic_staff", "basic_force", "basic_dodge", "basic_parry", "basic_unarmed", "shunfeng_blade", "chenggao_staff", "panshi_force", "pilang_blade", "suojiang_staff", "zhenchuan_force", "luebo_step"]
 
 [qi_tieshan.teach_needs]
 pilang_blade = ["var:merit>=12", "skill:basic_blade>=30", "zh_exam_passed"]
 suojiang_staff = ["var:merit>=12", "skill:basic_staff>=30", "zh_exam_passed"]
 zhenchuan_force = ["var:merit>=10", "skill:basic_force>=28"]
+luebo_step = ["var:merit>=10", "skill:basic_dodge>=28"]
 
 [qi_tieshan.teach_refuse]
 pilang_blade = "（抱臂摇头）《劈浪刀》是帮里的真家伙！先去把基本刀法练扎实、去北边校场赢过老周头，再立够帮中功勋，老子自然倾囊相授。"
 suojiang_staff = "（抱臂摇头）《锁江棍》没几分真力气和功勋可学不了。把基本棍法练稳、过北边老周头的校场考校，攒够功勋再来。"
 zhenchuan_force = "（拍拍胸口）《镇川功》讲究厚积薄发，你内功底子和帮中功勋都还差口气，急不得。"
+luebo_step = "（摇了摇头）《掠波行》全靠脚下灵巧借劲，先把基本轻功练扎实、攒足帮中功勋再来请教。"
 
 [[qi_tieshan.ask."拜师"]]
 need = ["sect:qixia"]
@@ -512,16 +516,18 @@ requires_item = "cm_iron_token"
 gift = "cangming_gloves"
 accept_text = "（指尖轻抚玄铁令，唇角勾起一丝冷笑）干脆利落，倒不像那些正道酸丁满口仁义。这副暗铁护手赏你了。入门的《寒鸦手》与《潜渊诀》随时可来请教；想学《残星手》和《暗潮步》，先拿功勋、火候和东边血台的胜绩说话。"
 refuse_text = "不是沧溟教的人，少来打听本教武学。"
-skills = { basic_unarmed = 50, basic_force = 50, basic_dodge = 50, basic_parry = 50, hanya_hand = 48, qianyuan_force = 48, canxing_hand = 60, anchao_step = 60 }
-teaches = ["basic_unarmed", "basic_force", "basic_dodge", "basic_parry", "hanya_hand", "qianyuan_force", "canxing_hand", "anchao_step"]
+skills = { basic_unarmed = 50, basic_force = 50, basic_dodge = 50, basic_parry = 50, hanya_hand = 48, qianyuan_force = 48, canxing_hand = 60, anchao_step = 60, hanming_force = 60 }
+teaches = ["basic_unarmed", "basic_force", "basic_dodge", "basic_parry", "hanya_hand", "qianyuan_force", "canxing_hand", "anchao_step", "hanming_force"]
 
 [hua_jianchou.teach_needs]
 canxing_hand = ["var:merit>=12", "skill:basic_unarmed>=30", "cm_exam_passed"]
 anchao_step = ["var:merit>=10", "skill:basic_dodge>=28"]
+hanming_force = ["var:merit>=10", "skill:basic_force>=28"]
 
 [hua_jianchou.teach_refuse]
 canxing_hand = "（冷笑一声）《残星手》是本教二流绝艺，你连血台考校、拳脚火候与教中功勋都未攒齐，也配开口？"
 anchao_step = "（眼波微冷）《暗潮步》最忌心浮气躁。先把基本轻功练熟、替暗堂立够功勋再说。"
+hanming_force = "（轻弹指尖）《寒溟心经》阴寒锐利，内功根基与教中功勋未足之前强练，只会冻伤自家经脉。"
 
 [[hua_jianchou.ask."拜师"]]
 need = ["sect:qixia"]
