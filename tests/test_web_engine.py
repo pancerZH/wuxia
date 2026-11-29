@@ -20,6 +20,7 @@ from .test_duanfu_ch2 import ch2_game
 from .test_duanfu_ch3 import ch3_game
 from .test_duanfu_ch4 import ch4_game, endgame_hero
 from .test_duanfu_p0 import DUANFU, duanfu_game
+from .test_fuxue_p0_ch1 import FUXUE, fuxue_game
 from .webdiff import Mulberry, Recorder, monkey_trace
 
 NODE = shutil.which("node")
@@ -32,7 +33,7 @@ class WebEngineTest(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.data = Path(cls.tmp.name)
-        for name in ("duanfu", "yunxiu"):
+        for name in ("duanfu", "yunxiu", "fuxue"):
             export(name, cls.data / f"{name}.json")
 
     @classmethod
@@ -81,6 +82,26 @@ class WebEngineTest(unittest.TestCase):
         bot.chapter1()
         bot.chapter2()
         self.replay([rec.finish()])
+
+    def test_fuxue_chapters_played_at_random(self):
+        starts = {
+            "p0": lambda: fuxue_game(),
+            "ch1-qixia": lambda: fuxue_game(
+                room="ch1_post_inn", sect="qixia", flags=["p0_done", "ch1_winter", "qx_exam_passed"],
+                vars={"merit": 12}, skills={"basic_sword": 36, "shuanglin_sword": 34, "basic_force": 34, "basic_dodge": 34},
+                enabled={"sword": "shuanglin_sword"}, weapon="qixia_sword", inventory={"qixia_sword": 1, "bilin_manual": 1},
+                exp=80000, pot=150,
+            ),
+            "ch1-cangming": lambda: fuxue_game(
+                room="cm_hall", sect="cangming", flags=["p0_done", "ch1_winter"],
+                vars={"merit": 6}, skills={"basic_unarmed": 25, "hanya_hand": 25, "basic_dodge": 25},
+                enabled={"unarmed": "hanya_hand"}, weapon="cangming_gloves", inventory={"cangming_gloves": 1},
+                exp=40000, pot=150,
+            ),
+        }
+        traces = [monkey_trace(f"fuxue {name} seed {seed}", FUXUE, "fuxue", start().player, seed, 600)
+                  for name, start in starts.items() for seed in (1, 2)]
+        self.replay(traces)
 
 
 def _js_randoms(seed: int, n: int) -> list[float]:

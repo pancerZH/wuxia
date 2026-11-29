@@ -1,0 +1,273 @@
+# ============================================================
+# 《千山覆雪》物品配置 · 第一批（序章 + 第一章）
+# ============================================================
+
+# ---------- 基础兵器与护手（商店 / 常规掉落）----------
+
+[iron_sword]
+name = "青钢剑"
+kind = "weapon"
+desc = "镇上铁匠铺打的寻常青钢长剑，刃口雪亮趁手。"
+skill_type = "sword"
+damage = 8
+value = 28
+
+[iron_blade]
+name = "厚背铁刀"
+kind = "weapon"
+desc = "一柄分量扎实的厚背铁刀，砍柴劈人皆合用。"
+skill_type = "blade"
+damage = 9
+value = 28
+
+[wax_staff]
+name = "白蜡长棍"
+kind = "weapon"
+desc = "一根柔韧结实的白蜡木长棍，走镖船工最爱用。"
+skill_type = "staff"
+damage = 8
+value = 24
+
+[leather_gloves]
+name = "熟牛皮护手"
+kind = "weapon"
+desc = "厚熟牛皮缝制的半指拳套，指节处衬了薄铁片，出拳护手又增劲。"
+skill_type = "unarmed"
+damage = 8
+value = 26
+
+# ---------- 三派入门赠兵（一阶门派兵器 · 15 伤）----------
+
+[qixia_sword]
+name = "青竹佩剑"
+kind = "weapon"
+desc = "栖霞剑宗外院弟子佩剑，剑鞘漆成墨竹青色，出鞘清吟悦耳。"
+skill_type = "sword"
+damage = 15
+unique = true
+
+[zhenhe_blade]
+name = "镇河制式刀"
+kind = "weapon"
+desc = "镇河帮镖师腰刀，刀背微厚、护手刻有水纹，劈砍沉稳有力。"
+skill_type = "blade"
+damage = 15
+unique = true
+
+[zhenhe_staff]
+name = "铁箍撑篙棍"
+kind = "weapon"
+desc = "镇河帮特制的硬木长棍，两头包着乌铁箍，挥舞起来呼呼生风。"
+skill_type = "staff"
+damage = 15
+unique = true
+
+[cangming_gloves]
+name = "暗铁护手"
+kind = "weapon"
+desc = "沧溟教暗堂配发的乌铁护手，指节微凸、掌心镂空，近身抓拿阴狠利落。"
+skill_type = "unarmed"
+damage = 15
+unique = true
+
+# ---------- 第一章精良二阶兵刃（欧冶衡谢礼 / 卧虎涧战利品 · 22 伤）----------
+
+[coldiron_sword]
+name = "寒潭秋水剑"
+kind = "weapon"
+desc = "老匠欧冶衡早年借寒潭冷水淬出的好剑，刃面如秋水微寒，轻盈锋利。"
+skill_type = "sword"
+damage = 22
+unique = true
+
+[coldiron_blade]
+name = "断霜雁翅刀"
+kind = "weapon"
+desc = "老匠欧冶衡亲手千锤百炼的精钢腰刀，刀身窄厚均衡，破风声清越。"
+skill_type = "blade"
+damage = 22
+unique = true
+
+[coldiron_staff]
+name = "玄铁盘龙棍"
+kind = "weapon"
+desc = "沉木嵌精铁筋骨的短粗长棍，分量十足却不失灵巧。"
+skill_type = "staff"
+damage = 22
+unique = true
+
+[coldiron_gloves]
+name = "寒铁裂风爪"
+kind = "weapon"
+desc = "老匠欧冶衡以精铁薄片密缀而成的半指护手，寒光隐隐、贴合指节。"
+skill_type = "unarmed"
+damage = 22
+unique = true
+
+[snake_blade]
+name = "青鳞短剑"
+kind = "weapon"
+desc = "青蛇先锋陈蝮的佩剑，剑身刻着细密蛇鳞纹，沾染着淡淡腥气。"
+skill_type = "sword"
+damage = 19
+value = 140
+
+# ---------- 护甲 ----------
+
+[cloth_armor]
+name = "粗布护心甲"
+kind = "armor"
+desc = "厚实麻布里缝着一块熟牛皮护心，走夜路能挡几分冷箭。"
+defense = 5
+value = 38
+
+[winter_mail]
+name = "熟皮铁衬袄"
+kind = "armor"
+desc = "入冬赶路用的厚棉皮袄，前胸后背衬了薄钢片，暖和又结实。"
+defense = 9
+value = 90
+
+[gorge_armor]
+name = "青鳞软甲"
+kind = "armor"
+desc = "从卧虎涧匪首身上剥下的细鳞软甲，贴身轻便，寻常刀剑难伤。"
+defense = 13
+unique = true
+
+# ---------- 药品与补给 ----------
+
+[dry_ration]
+name = "干粮"
+kind = "drug"
+desc = "烤得焦香的油酥胡饼，能垫垫肚子恢复些气血。"
+hp = 35
+value = 5
+
+[jinchuang]
+name = "金创药"
+kind = "drug"
+desc = "晚舟药摊配的止血金创散，敷上微凉，对皮肉刀伤极有效。"
+hp = 95
+value = 22
+
+[huiqi_san]
+name = "回气散"
+kind = "drug"
+desc = "清香微苦的调息药粉，服下可迅速补足损耗的内力。"
+neili = 90
+value = 26
+
+[antidote_pill]
+name = "清蛇丸"
+kind = "drug"
+desc = "姜晚舟用七味寒草炼的解毒丹，专克阴寒蛇毒与流血恶疮。"
+hp = 60
+cures = ["venom", "bleed"]
+value = 35
+
+[silver_pouch]
+name = "钱袋"
+kind = "misc"
+desc = "鼓鼓囊囊的粗布钱袋，掂着沉甸甸的。"
+money = 28
+
+[wolf_pelt]
+name = "灰狼皮"
+kind = "misc"
+desc = "一张厚实的冬狼皮，拿到镇上铺子能卖个好价钱。"
+value = 30
+
+# ---------- 秘籍（全面启用秘籍研读门槛 Item.need）----------
+
+[xinglu_manual]
+name = "行路刀谱"
+kind = "book"
+desc = "老镖师珍藏多年的手抄刀谱，纸页卷边却画得一招一式清清楚楚。"
+skill = "xinglu_blade"
+cap = 45
+unique = true
+need = ["skill:basic_blade>=15"]
+need_text = "你翻开《行路刀谱》，见其中全凭腕力与步法配合，自己的基本刀法火候还太浅，一时看不出眉目。"
+
+[yanzi_manual]
+name = "燕子三抄水图谱"
+kind = "book"
+desc = "一张画满轻功借力落脚点的旧麻纸，笔触虽粗却深得市井轻身之妙。"
+skill = "yanzi_step"
+cap = 45
+unique = true
+need = ["skill:basic_dodge>=15"]
+need_text = "图谱上尽是寸劲腾挪的落脚法门，你眼下基本轻功尚浅，照着比划只会崴脚。"
+
+[bilin_manual]
+name = "碧鳞剑残谱"
+kind = "book"
+desc = "从青蛇先锋陈蝮怀里搜出的二流毒剑残抄，字迹狭长诡谲，记着几路极阴狠的绕剑法门。"
+skill = "bilin_sword"
+cap = 60
+unique = true
+need = ["skill:basic_sword>=35", "attr:dex>=18"]
+need_text = "残谱上的剑路蜿蜒诡谲、全凭极快身法与纯熟剑基催动。你凝神细看片刻，只觉眼下剑法火候与身法皆未到家，实在参悟不透。"
+
+# ---------- 剧情信物与任务关键物 ----------
+
+[chiyuan_page]
+name = "赤渊旧录残页"
+kind = "misc"
+desc = "从荒山破庙重伤信使怀里取出的半页焦黄残纸，隐约写着「赤渊旧事未绝，玉衡之下尚有暗雪」，落款已残破难辨。"
+unique = true
+
+[qx_sword_tassel]
+name = "栖霞青玉剑穗"
+kind = "misc"
+desc = "一只缀着淡青玉珠的剑穗，正是栖霞外院失窃之物。"
+unique = true
+
+[zh_tally]
+name = "镇河水运筹牌"
+kind = "misc"
+desc = "刻着镇河帮暗纹的铁木筹牌，沾着水匪的黑泥。"
+unique = true
+
+[cm_iron_token]
+name = "沧溟玄铁令"
+kind = "misc"
+desc = "一面冰凉沉手的玄铁令，正面蚀刻沧溟浪纹，背面一个「幽」字。"
+unique = true
+
+[ouye_antidote]
+name = "七草清蛇散"
+kind = "misc"
+desc = "姜晚舟连夜现配的解毒药包，药香苦烈，专拔阴冷蛇毒。"
+unique = true
+
+[furnace_map]
+name = "残炉图"
+kind = "misc"
+desc = "断指老匠欧冶衡郑重交托的玄炉坊遗图，背面用炭笔写着两行小字：「玄冰陨铁」、「地火玄砂」。"
+unique = true
+
+[merchant_pouch]
+name = "绣花锦囊"
+kind = "misc"
+desc = "十里驿过路货郎丢失的锦囊，里面装着几张药材货单与碎银。"
+unique = true
+
+[old_escort_badge]
+name = "旧铜镖牌"
+kind = "misc"
+desc = "一块磨得发亮的铜镖牌，边缘刻着「顺风」二字，被老镖师视若性命。"
+unique = true
+
+[gorge_secret_letter]
+name = "白玉印密信"
+kind = "misc"
+desc = "从青蛇先锋陈蝮怀里搜出的火漆密信，角上压着淡白玉印，只写着：「冬雪搅动青石三派足矣，切莫恋战。来春姑苏，柳将军自有大买卖。」"
+unique = true
+
+[yan_commend_letter]
+name = "玉衡老人手书"
+kind = "misc"
+desc = "一封墨香清雅的素笺，字迹温润有力，是玉衡老人晏清河寄给师门的嘉许之信，夸你少年英气、堪当大任。"
+unique = true

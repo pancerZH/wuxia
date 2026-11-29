@@ -1,0 +1,326 @@
+# ============================================================
+# 《千山覆雪》地图房间配置 · 第一批（序章 + 第一章 · 共 33 房）
+# ============================================================
+
+# ---------- 序章 · 青石官道与荒山破庙 ----------
+
+[qs_teahouse]
+name = "官道茶肆"
+area = "青石官道"
+desc = "官道旁一座茅草搭就的路边茶肆，秋风卷着枯叶掠过几张粗糙木桌。北边一条小径没入枯林山道，东边炊烟袅袅处便是青石镇。"
+exits = { north = "qs_mountain_path", east = "qs_west_gate" }
+npcs = ["tea_waiter", "road_bully_a", "road_bully_b", "meng_shutong"]
+
+[qs_mountain_path]
+name = "枯林山道"
+area = "青石官道"
+desc = "乱石杂草间一条崎岖山道，枯枝在秋风里呜呜作响，地上隐约滴落着几星已半干的暗红血迹，一路指向北边的破庙。"
+exits = { south = "qs_teahouse", north = "qs_old_temple" }
+npcs = ["mountain_wolf"]
+
+[qs_old_temple]
+name = "荒山破庙"
+area = "青石官道"
+desc = "半边瓦顶早已坍塌的荒山古庙，残破神像蒙着厚灰。神龛下的干草堆里蜷着一道不动弹的身影，空气中弥漫着淡淡血腥味。"
+exits = { south = "qs_mountain_path" }
+npcs = ["temple_assassin", "yan_qinghe"]
+
+[[qs_old_temple.objects]]
+id = "wounded_courier"
+name = "负伤信使"
+desc = "一名身穿灰布短打的信使靠在神龛下，早已气息微弱，右手却死死攥着衣襟。"
+away = ["p0_found_page"]
+
+[[qs_old_temple.objects.actions."查看"]]
+sets = ["p0_found_page"]
+gives = ["chiyuan_page"]
+text = "你蹲下身轻扶信使，他已气绝多时。掰开他僵硬的手指，里面紧攥着半页焦黄残纸——《赤渊旧录残页》。刚把残页收入怀中，庙门外忽地掠进一道寒光，一名黑衣杀手纵身拦住了你的退路！"
+
+# ---------- 序章 · 青石镇 ----------
+
+[qs_west_gate]
+name = "青石镇西口"
+area = "青石镇"
+desc = "青石铺就的镇口牌坊历经风霜，来往挑担商旅络绎不绝。北边传来阵阵练拳喝声，南边飘着淡淡草药清香，东边直通镇中集市。"
+exits = { west = "qs_teahouse", east = "qs_square", north = "qs_dojo", south = "qs_herb_stall" }
+
+[qs_dojo]
+name = "长风武馆"
+area = "青石镇"
+desc = "一座敞亮整洁的青砖大院，院角摆着石锁、木桩与兵器架。几名镇上少年正满头大汗地扎着马步。"
+exits = { south = "qs_west_gate" }
+npcs = ["zhao_huaian"]
+
+[qs_herb_stall]
+name = "晚舟药摊"
+area = "青石镇"
+desc = "青瓦檐下一间小巧整洁的药铺摊位，木架上整整齐齐码着百余只青瓷药罐，微风吹过药香沁人。"
+exits = { north = "qs_west_gate" }
+npcs = ["jiang_wanzhou"]
+
+[qs_square]
+name = "青石镇集市"
+area = "青石镇"
+desc = "镇中心最热闹的十字集市，卖饼的、修鞋的、耍杂耍的挤在一处。北边是挂着红灯笼的迎风客栈，南边叮当打铁声不绝，东边通往青石东街。"
+exits = { west = "qs_west_gate", north = "qs_inn", east = "qs_east_street", south = "qs_smith" }
+npcs = ["mouse_immortal"]
+
+[[qs_square.objects]]
+id = "notice_board"
+name = "镇口木牌"
+desc = "一块钉满泛黄告示的木牌，最上头贴着张墨迹犹新的江湖消息。"
+
+[[qs_square.objects.actions."细看"]]
+text = "木牌上写着：「深秋山道多盗，行商须结伴而行。另：栖霞外院、镇河分堂近日皆在青石东街广纳良才。」落款底下不知被谁用炭笔歪歪扭扭添了四个小字：「蛇虫鼠蚁」。"
+
+[qs_inn]
+name = "迎风客栈"
+area = "青石镇"
+desc = "两层木楼的江湖客栈，大堂里酒香菜香混作一团，三教九流的江湖客高谈阔论，正是打听消息的好去处。"
+exits = { south = "qs_square" }
+npcs = ["innkeeper", "meng_shutong_w1"]
+
+[qs_smith]
+name = "老铁匠铺"
+area = "青石镇"
+desc = "炭炉烧得通红，铁砧旁架着刀、剑、棍、护手与几件皮甲，热浪扑面。"
+exits = { north = "qs_square" }
+npcs = ["blacksmith"]
+
+[qs_east_street]
+name = "青石东街"
+area = "青石镇"
+desc = "青石镇东头最安静也最暗流涌动的一条长街。北边竹墙高耸处是栖霞剑宗外院，东边靠水码头挂着镇河帮大旗，南边一条阴冷窄巷深不见底；东南方的石板路直通镇外官道。"
+exits = { west = "qs_square", north = "qx_yard", east = "zh_yard", south = "cm_alley", southeast = "ch1_snow_road" }
+locks = { southeast = { need = ["p0_done"], text = "你尚未在青石镇拜入师门安身立命，眼下贸然离开太早了些。" } }
+
+# ---------- 栖霞外院（正道剑宗）----------
+
+[qx_yard]
+name = "栖霞外院"
+area = "栖霞外院"
+desc = "青砖素瓦、翠竹掩映的清雅院落，石阶扫得一尘不染。北边小门通往剑竹林，东边是一片平整宽阔的青石剑坪。"
+exits = { south = "qs_east_street", north = "qx_bamboo", east = "qx_ring" }
+npcs = ["lin_henian"]
+
+[qx_bamboo]
+name = "剑竹林"
+area = "栖霞外院"
+desc = "大片修长苍翠的寒竹迎风摇曳，沙沙作响，竹叶落满青苔石径，隐约可见几道凌厉剑痕刻在老竹干上。"
+exits = { south = "qx_yard" }
+npcs = ["qx_raider"]
+
+[[qx_bamboo.objects]]
+id = "bamboo_stone"
+name = "试剑青石"
+desc = "竹林深处一块斜劈成两半的青石，切口光滑如镜，似是前辈剑客留下的剑意。"
+
+[[qx_bamboo.objects.actions."参悟"]]
+need = ["!qx_stone_seen", "skill:basic_sword>=10"]
+sets = ["qx_stone_seen"]
+changes = { renown = 1 }
+text = "你凝视光滑如镜的石面，顺着那道斜劈剑痕在心里暗暗演练了三遍，只觉对出剑收势多了一层清朗体会！"
+
+[[qx_bamboo.objects.actions."参悟"]]
+text = "青石切口平滑如霜，待剑法略有所成时再细细观摩，必有进益。"
+
+[qx_ring]
+name = "青石剑坪"
+area = "栖霞外院"
+desc = "一方四丈见方的青石演武坪，四周立着木剑架，正是栖霞外院弟子切磋考校之地。"
+exits = { west = "qx_yard" }
+npcs = ["shen_qingyan"]
+
+# ---------- 镇河分堂（中立大帮）----------
+
+[zh_yard]
+name = "镇河分堂"
+area = "镇河分堂"
+desc = "紧邻河湾的宽大镖局院落，门前高挑一面绣着黑底白浪的「镇河」大旗，院里堆着待运货箱，汉子们吆喝声震天。"
+exits = { west = "qs_east_street", east = "zh_dock", north = "zh_ring" }
+npcs = ["qi_tieshan"]
+
+[zh_dock]
+name = "浅水渡口"
+area = "镇河分堂"
+desc = "几艘木头漕船拴在泥岸木桩上随波轻晃，芦苇荡风声呼啸，河滩边常有水匪趁夜摸上岸来收黑钱。"
+exits = { west = "zh_yard" }
+npcs = ["zh_pirate", "old_boatman"]
+
+[zh_ring]
+name = "镇河校场"
+area = "镇河分堂"
+desc = "黄土夯实的露天校场，立着粗木桩与练力石墩，地上满是深浅不一的马步脚印。"
+exits = { south = "zh_yard" }
+npcs = ["zhou_dazhu"]
+
+# ---------- 沧溟暗堂（江湖异派）----------
+
+[cm_alley]
+name = "幽暗长巷"
+area = "沧溟暗堂"
+desc = "高墙夹峙的窄巷终年不见阳光，青苔爬满墙根，寻常镇民走到巷口便绕道而行。西边是一座破旧黑店的后墙，南边暗门半掩。"
+exits = { north = "qs_east_street", west = "cm_den", south = "cm_hall" }
+
+[cm_den]
+name = "黑店后院"
+area = "沧溟暗堂"
+desc = "一处荒废杂乱的酒肆后院，碎坛烂柴堆在墙角，院墙低矮极便翻越。"
+exits = { east = "cm_alley" }
+npcs = ["cm_traitor"]
+
+[cm_hall]
+name = "沧溟暗堂"
+area = "沧溟暗堂"
+desc = "穿过暗门顺阶而下的幽深石堂，四壁点着青幽幽的鲸油灯，正中供着一块无字黑碑。东边石拱门内隐约传来拳风呼啸。"
+exits = { north = "cm_alley", east = "cm_ring" }
+npcs = ["hua_jianchou"]
+
+[cm_ring]
+name = "沧溟血台"
+area = "沧溟暗堂"
+desc = "一丈高的青石圆台，石缝里渗着洗不净的暗褐旧渍，沧溟教门人晋阶皆须在此过招验血性。"
+exits = { west = "cm_hall" }
+npcs = ["yin_jiu"]
+
+# ---------- 第一章 · 风雪驿道与寒潭铁炉 ----------
+
+[ch1_snow_road]
+name = "风雪驿道"
+area = "风雪驿道"
+desc = "初冬的风雪铺满了宽阔官道，车辙深陷在冻泥里。往北是覆雪的寒松北坡，往南可闻冰潭水声，往东直抵十里风雪驿。"
+exits = { northwest = "qs_east_street", north = "ch1_pine_slope", south = "ch1_cold_pool", east = "ch1_post_inn" }
+
+[ch1_post_inn]
+name = "十里风雪驿"
+area = "风雪驿道"
+desc = "一座孤零零立在雪原上的官道驿站，屋檐垂着尺许冰棱。院里停着两辆被劈坏车辕的空镖车，几名幸存脚夫正围着火盆瑟瑟发抖。"
+exits = { west = "ch1_snow_road", east = "ch1_gorge_entry" }
+npcs = ["injured_escort", "peddler_wang"]
+
+[ch1_pine_slope]
+name = "寒松北坡"
+area = "风雪驿道"
+desc = "古松挂雪、山风如刀，松针覆盖的山坡上留着几串极轻极浅的足印，一路延伸向北边的山神庙。"
+exits = { south = "ch1_snow_road", north = "ch1_old_shrine" }
+npcs = ["mountain_wolf", "hu_qingyan"]
+
+[ch1_old_shrine]
+name = "北坡山神庙"
+area = "风雪驿道"
+desc = "一间四面透风的小山神庙，香案虽破却还算避风。雪落古松静谧无声，倒极适合盘膝打坐调息。"
+exits = { south = "ch1_pine_slope" }
+
+[ch1_cold_pool]
+name = "寒潭冰岸"
+area = "寒潭铁炉"
+desc = "山坳里一汪墨绿寒潭半数已结薄冰，水汽森寒扑面。南边几间塌了半边的砖屋屋顶上，还立着一根冷冰冰的铁匠烟囱。"
+exits = { north = "ch1_snow_road", south = "ch1_forge_ruin" }
+
+[ch1_forge_ruin]
+name = "残炉废院"
+area = "寒潭铁炉"
+desc = "荒废多年的古旧铁匠院，正中立着一座半塌的青砖淬火炉，炉边散落着生锈的铁钳与断剑胚。"
+exits = { north = "ch1_cold_pool" }
+npcs = ["forge_thug_a", "forge_thug_b", "ouye_heng"]
+
+# ---------- 第一章 · 卧虎涧匪寨 ----------
+
+[ch1_gorge_entry]
+name = "卧虎涧口"
+area = "卧虎涧"
+desc = "两道陡峭雪崖夹出一线咽喉谷口，拒马横陈，寨门高挑着一面绣着吐信青蛇的「柳字先锋旗」。北边陡崖乱石间隐约藏着一条窄得仅容一人侧身的绝壁暗栈。"
+exits = { west = "ch1_post_inn", east = "ch1_gorge_camp", north = "ch1_cliff_path" }
+npcs = ["snake_sentry_a"]
+locks = { north = { need = ["ch1_cliff_climbed"], text = "北边崖壁覆着薄冰，直接走上去太滑，先细看崖壁找借力处吧。" } }
+
+[[ch1_gorge_entry.objects]]
+id = "icy_cliff"
+name = "陡峭雪崖"
+desc = "北侧崖壁岩缝里长着几株歪脖老松，似有猎户早年凿出的浅脚窝。"
+away = ["ch1_cliff_climbed"]
+
+[[ch1_gorge_entry.objects.actions."攀援"]]
+need = ["attr:dex>=17"]
+sets = ["ch1_cliff_climbed"]
+text = "你身形轻捷，足尖连点岩缝松根，轻巧翻上了北侧的绝壁暗栈！"
+
+[[ch1_gorge_entry.objects.actions."攀援"]]
+need = ["skill:basic_dodge>=22"]
+sets = ["ch1_cliff_climbed"]
+text = "你运起轻功提纵借力，顺着岩缝里的浅脚窝稳稳攀上了北边绝壁暗栈！"
+
+[[ch1_gorge_entry.objects.actions."攀援"]]
+text = "崖壁又滑又陡，你试着抓了两下只滑落一捧碎雪——身法或轻功火候还不够稳。"
+
+[ch1_cliff_path]
+name = "绝壁暗栈"
+area = "卧虎涧"
+desc = "贴着绝壁架设的一条残破木栈，底下是深不见底的雪涧，往东竟能直接绕过前营哨卡摸进后寨粮囤。"
+exits = { south = "ch1_gorge_entry", east = "ch1_back_camp" }
+
+[ch1_gorge_camp]
+name = "匪寨前营"
+area = "卧虎涧"
+desc = "乱石平地上竟然像模像样立起中军木帐与鼓架，几个火堆旁堆着酒坛骨头。北边通往后寨粮囤，南边是锁着木栏的柴房，东边石阶之上便是聚义破殿。"
+exits = { west = "ch1_gorge_entry", north = "ch1_back_camp", south = "ch1_cell", east = "ch1_main_hall" }
+npcs = ["snake_sentry_a"]
+
+[ch1_cell]
+name = "柴房囚笼"
+area = "卧虎涧"
+desc = "阴暗潮湿的木栅柴房，弥漫着霉草与血腥味，几名被劫的镖师与弟子正被反绑在柱子上。"
+exits = { north = "ch1_gorge_camp" }
+npcs = ["snake_guard_cell", "captive_disciple"]
+
+[ch1_back_camp]
+name = "后寨粮囤"
+area = "卧虎涧"
+desc = "堆满劫来冬衣车与粮袋的后寨空地，角落并排码着几只涂满黑漆、散发刺鼻腥气的毒药木桶，旁边的破木案上还压着一只铁皮账箱。"
+exits = { west = "ch1_cliff_path", south = "ch1_gorge_camp" }
+
+[[ch1_back_camp.objects]]
+id = "poison_barrels"
+name = "毒药木桶"
+desc = "几只浸满刺鼻腥臭毒液的木桶，桶旁还堆着浸了松油的干柴。"
+away = ["ch1_poison_burned"]
+
+[[ch1_back_camp.objects.actions."引燃"]]
+sets = ["ch1_poison_burned", "ch1_camp_scouted"]
+text = "你打着火折子点燃松油干柴，轰的一声，毒药桶腾起滚滚刺鼻浓烟，顺着凛冽北风直灌进东边的聚义破殿！陈蝮的药瘴这下要反噬自家了。"
+
+[[ch1_back_camp.objects]]
+id = "iron_ledger_box"
+name = "铁皮账箱"
+desc = "一只上着铜扣的铁皮小箱，里面塞着些零散账册与银票封皮。"
+
+[[ch1_back_camp.objects.actions."查验"]]
+need = ["!ch1_box_checked"]
+sets = ["ch1_box_checked", "ch1_camp_scouted"]
+changes = { renown = 1 }
+text = "你撬开铜扣翻看，箱底竟压着几张残破的银票封漆——落款全被抹去，唯独封口处隐约拓着一枚极淡的白玉暗纹。寻常山匪绝无这种出手阔绰的金主。"
+
+[[ch1_back_camp.objects.actions."查验"]]
+text = "账箱已经翻查过了，那枚淡白玉暗纹透着古怪。"
+
+[ch1_main_hall]
+name = "聚义破殿"
+area = "卧虎涧"
+desc = "一座破旧山神大殿改装成的匪寨中堂，正中摆着一张铺着虎皮的太师椅，背后竖着一面耀武扬威的「柳字青蛇旗」。东边后门直通南下古道。"
+exits = { west = "ch1_gorge_camp", east = "ch1_south_pass" }
+npcs = ["chen_fu"]
+locks = { east = { need = ["ch1_done"], text = "卧虎涧之事尚未向师父复命，等来春开拔前再南下不迟。" } }
+
+[ch1_south_pass]
+name = "南下古道口"
+area = "风雪驿道"
+desc = "穿过卧虎涧东坡，一块风雪剥蚀的青石界碑立在路口，上书「南通姑苏」。远处群山覆雪，苍茫无际。"
+exits = { west = "ch1_main_hall" }
+
+[[ch1_south_pass.objects]]
+id = "south_milestone"
+name = "姑苏界碑"
+desc = "一块覆着薄雪的官道界碑，指向江南烟雨之地。"
+
+[[ch1_south_pass.objects.actions."远眺"]]
+text = "寒风卷雪掠过界碑。第一年的风雪将尽，第二年春「江南旧影 · 姑苏烟雨城」的大幕正待拉开。"

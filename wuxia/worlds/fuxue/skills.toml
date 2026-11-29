@@ -1,0 +1,353 @@
+# ============================================================
+# 《千山覆雪》武学配置 · 第一批（序章 + 第一章 · 共 24 门）
+# ============================================================
+
+# ---------- 入门：七门基本功 ----------
+
+[basic_unarmed]
+name = "基本拳脚"
+basic = true
+types = ["unarmed"]
+desc = "拳掌擒拿的入门根基，一招一式皆在筋骨力道。"
+moves = [
+  { name = "直拳", text = "$N沉肩坠肘，一记直拳捣向$n的$l", power = 12 },
+  { name = "劈掌", text = "$N竖掌如刀，斜劈$n的$l", power = 14 },
+  { name = "扫腿", text = "$N矮身切进，一记扫腿攻向$n的$l", power = 15 },
+]
+
+[basic_sword]
+name = "基本剑法"
+basic = true
+types = ["sword"]
+desc = "点、刺、撩、劈，一切精妙剑学的起手根基。"
+moves = [
+  { name = "直刺", text = "$N抖腕出剑，$w直刺$n的$l", power = 14 },
+  { name = "斜削", text = "$N手腕一沉，$w斜削$n的$l", power = 15 },
+  { name = "上挑", text = "$N顺势上撩，$w挑向$n的$l", power = 15 },
+]
+
+[basic_blade]
+name = "基本刀法"
+basic = true
+types = ["blade"]
+desc = "劈、砍、抹、扫，大开大合的刀法根基。"
+moves = [
+  { name = "劈刀", text = "$N双手握柄，$w当头劈向$n的$l", power = 16 },
+  { name = "横扫", text = "$N横刀一甩，$w拦腰扫向$n的$l", power = 15 },
+  { name = "反撩", text = "$N反转刀背，$w斜撩$n的$l", power = 14 },
+]
+
+[basic_staff]
+name = "基本棍法"
+basic = true
+types = ["staff"]
+desc = "劈、扫、点、拨，长兵棍棒的扎马根基。"
+moves = [
+  { name = "直点", text = "$N双手送棍，$w前端直点$n的$l", power = 14 },
+  { name = "横打", text = "$N腰马一拧，$w横扫$n的$l", power = 16 },
+  { name = "劈棍", text = "$N高举$w，当头砸向$n的$l", power = 16 },
+]
+
+[basic_force]
+name = "基本内功"
+basic = true
+types = ["force"]
+desc = "吐纳行气的基础心法，练成方能打坐聚蓄内力。"
+
+[basic_dodge]
+name = "基本轻功"
+basic = true
+types = ["dodge"]
+desc = "身法腾挪、提纵闪避的基础法门。"
+
+[basic_parry]
+name = "基本招架"
+basic = true
+types = ["parry"]
+desc = "封架卸力、护住周身破绽的基本工夫。"
+
+# ---------- 栖霞剑宗（正道名门 · 剑法 / 轻身 / 内功）----------
+
+[qingzhu_sword]
+name = "青竹剑"
+grade = 1
+types = ["sword", "parry"]
+desc = "栖霞外院入门剑法，取寒竹挺秀之意，剑势清正稳健，最宜锤炼剑基。"
+parry_text = "$N剑身微斜，以「青竹剑」的柔韧卸劲稳稳荡开了来招"
+moves = [
+  { name = "风动竹梢", text = "$N轻踏半步，一招「风动竹梢」，$w轻灵地点向$n的$l", power = 23 },
+  { name = "破节抽芽", text = "$N手腕一抖，一招「破节抽芽」，$w疾刺$n的$l", power = 26 },
+  { name = "寒篁垂露", text = "$N剑光微敛又骤吐，一招「寒篁垂露」，$w斜抹$n的$l", power = 28 },
+]
+perform = { name = "竹影分光", text = "$N清啸一声，剑势陡快，一式「竹影分光」幻出两道青寒剑影直刺$n！", cost = 32, cooldown = 4, hits = 2, mult = 1.12, apply = [{ effect = "flaw", stacks = 1, chance = 0.7 }] }
+stages = [
+  { level = 28, name = "虚怀", desc = "剑路端正绵长，招架更为从容。", traits = { guard = 0.05 } },
+]
+
+[zhaolu_force]
+name = "朝露诀"
+grade = 1
+types = ["force"]
+desc = "栖霞剑宗入门养气心法，吐纳如承晨露，行气清润平和。"
+growth = { hp = 8, neili = 14 }
+traits = { neili_regen = 2 }
+stages = [
+  { level = 28, name = "清心", desc = "真气绵绵生发，久战不易枯竭。", traits = { neili_regen = 2, neili_bonus = 5 } },
+]
+
+[shuanglin_sword]
+name = "霜林剑"
+grade = 2
+types = ["sword", "parry"]
+desc = "栖霞剑宗二流剑学，取暮秋霜叶染林之意，剑意孤寒凌厉，非功勋与根基兼备者不传。"
+parry_text = "$N剑锋回画半弧，一招「霜林剑」寒意逼人，逼得来招偏了半分"
+on_hit = [{ effect = "frost", stacks = 1, chance = 0.28 }]
+moves = [
+  { name = "秋霜落木", text = "$N身随剑走，一招「秋霜落木」，$w带着森森寒气削向$n的$l", power = 33 },
+  { name = "孤叶惊枝", text = "$N反腕挑剑，一招「孤叶惊枝」，$w如冷叶翻飞斜刺$n的$l", power = 36 },
+  { name = "千林肃杀", text = "$N剑锋连振，一招「千林肃杀」，漫天剑影笼向$n的$l", power = 39 },
+]
+perform = { name = "寒林飞霜", text = "$N剑气骤凝，一式「寒林飞霜」连出三剑，剑锋所过寒霜如刃！", cost = 55, cooldown = 4, hits = 3, mult = 1.05, apply = [{ effect = "frost", stacks = 2, chance = 0.9 }] }
+stages = [
+  { level = 35, name = "凝霜", desc = "出剑自带寒意，令对手身形迟滞。", traits = { crit = 0.06 } },
+  { level = 65, name = "肃秋", desc = "剑意圆融孤冷，剑招威力再上一层。", traits = { power = 0.08 } },
+]
+
+[lingyan_step]
+name = "凌烟步"
+grade = 2
+types = ["dodge"]
+desc = "栖霞剑宗二流轻身步法，步履清灵如踏晓烟，进退之间不染尘埃。"
+dodge_text = "$N足尖轻点，身形化作一缕青烟，飘然滑开了这一招"
+traits = { evade = 0.06 }
+perform = { name = "烟波微步", text = "$N吐气开声，足下施展「烟波微步」，身形顿时飘忽难测！", cost = 35, cooldown = 4, apply = [{ effect = "nimble", stacks = 2, on_self = true }] }
+stages = [
+  { level = 35, name = "步烟", desc = "身形轻快难捉，闪避更为灵动。", traits = { evade = 0.05 } },
+  { level = 65, name = "御岚", desc = "行步无声，借势卸力。", traits = { evade = 0.05, guard = 0.04 } },
+]
+
+# ---------- 镇河帮（中立大帮 · 刀法 / 棍法 / 横练内功）----------
+
+[shunfeng_blade]
+name = "顺风刀"
+grade = 1
+types = ["blade", "parry"]
+desc = "镇河帮镖师入门刀法，借势劈斩、干净利落，最宜押镖护货。"
+parry_text = "$N横刀顺势一格，借「顺风刀」的沉劲荡开了来招"
+moves = [
+  { name = "顺水推舟", text = "$N沉步进身，一招「顺水推舟」，$w顺势斩向$n的$l", power = 24 },
+  { name = "风卷残帆", text = "$N单臂挥转，一招「风卷残帆」，$w横扫$n的$l", power = 27 },
+  { name = "断缆沉钩", text = "$N纵身劈落，一招「断缆沉钩」，$w猛砍$n的$l", power = 29 },
+]
+perform = { name = "顺风劈浪", text = "$N喝声如雷，一式「顺风劈浪」连劈两刀，刀风虎虎生威！", cost = 34, cooldown = 4, hits = 2, mult = 1.15, apply = [{ effect = "bleed", stacks = 1, chance = 0.65 }] }
+stages = [
+  { level = 28, name = "借势", desc = "出刀更重腰马发力，劈斩凌厉。", traits = { power = 0.06 } },
+]
+
+[chenggao_staff]
+name = "撑篙棍"
+grade = 1
+types = ["staff", "parry"]
+desc = "从大运河船工撑篙使舵化出的三流棍法，下盘极稳，点拨横扫皆见力道。"
+parry_text = "$N双手横棍一拨，如船工撑篙借水力般荡开了这一招"
+moves = [
+  { name = "点水寻矶", text = "$N送棍疾点，一招「点水寻矶」，$w直戳$n的$l", power = 23 },
+  { name = "拨浪行舟", text = "$N腰马一转，一招「拨浪行舟」，$w横扫$n的$l", power = 26 },
+  { name = "重篙压滩", text = "$N双手抡起$w，一招「重篙压滩」当头压向$n的$l", power = 29 },
+]
+perform = { name = "稳舟破涡", text = "$N脚下生根，一式「稳舟破涡」抡棍连扫，震得对手难以立足！", cost = 34, cooldown = 4, mult = 1.65, stun = 1 }
+stages = [
+  { level = 28, name = "扎滩", desc = "下盘稳若铁锚，格挡更为扎实。", traits = { guard = 0.06 } },
+]
+
+[panshi_force]
+name = "磐石功"
+grade = 1
+types = ["force"]
+desc = "镇河帮入门内功，讲究气沉丹田、扎马稳桩，能显著增厚气血筋骨。"
+growth = { hp = 10, neili = 11 }
+traits = { guard = 0.04 }
+stages = [
+  { level = 28, name = "厚土", desc = "气血充盈，抗击打更胜常人。", traits = { hp_bonus = 6, guard = 0.03 } },
+]
+
+[pilang_blade]
+name = "劈浪刀"
+grade = 2
+types = ["blade", "parry"]
+desc = "镇河帮二流刀法，刀势大开大合如劈大河怒浪，非立功且经校场考校者不授。"
+parry_text = "$N沉肩举刀，以「劈浪刀」厚重刀背硬生生架住了来招"
+on_hit = [{ effect = "bleed", stacks = 1, chance = 0.25 }]
+moves = [
+  { name = "分波断流", text = "$N步踏中宫，一招「分波断流」，$w斜劈$n的$l", power = 35 },
+  { name = "大河横涛", text = "$N腰身怒旋，一招「大河横涛」，$w狂扫$n的$l", power = 38 },
+  { name = "沉沙斩鲸", text = "$N腾空压下，一招「沉沙斩鲸」，$w雷霆万钧砍向$n的$l", power = 41 },
+]
+perform = { name = "惊涛裂岸", text = "$N一声暴喝，刀气如怒涛拍岸，一式「惊涛裂岸」重劈而下！", cost = 55, cooldown = 4, mult = 2.05, apply = [{ effect = "bleed", stacks = 2, chance = 0.9 }] }
+stages = [
+  { level = 35, name = "破浪", desc = "刀势一往无前，伤人更重。", traits = { power = 0.07 } },
+  { level = 65, name = "压江", desc = "重刀出锋带起破空劲风，易破对手守势。", traits = { crit = 0.07 }, on_hit = [{ effect = "flaw", stacks = 1, chance = 0.3 }] },
+]
+
+[suojiang_staff]
+name = "锁江棍"
+grade = 2
+types = ["staff", "parry"]
+desc = "镇河帮二流棍法，一棍出手密不透风如铁链锁江，攻守俱佳。"
+parry_text = "$N长棍舞作一团寒光，以「锁江棍」的绵密棍影封死了来招"
+on_hit = [{ effect = "flaw", stacks = 1, chance = 0.25 }]
+moves = [
+  { name = "铁索横江", text = "$N双手平推，一招「铁索横江」，$w沉猛砸向$n的$l", power = 34 },
+  { name = "回澜绞柱", text = "$N棍尾骤翻，一招「回澜绞柱」，$w绞打$n的$l", power = 37 },
+  { name = "镇闸沉岳", text = "$N长啸压棍，一招「镇闸沉岳」，$w劈头盖脸扫向$n的$l", power = 40 },
+]
+perform = { name = "锁江断流", text = "$N长棍疾旋如风雷，一式「锁江断流」连砸两记，势不可挡！", cost = 55, cooldown = 4, hits = 2, mult = 1.25, stun = 1 }
+stages = [
+  { level = 35, name = "合闸", desc = "棍影如墙，护体愈坚。", traits = { guard = 0.07 } },
+  { level = 65, name = "锁涛", desc = "出棍沉稳雄浑，威力大增。", traits = { power = 0.08 } },
+]
+
+[zhenchuan_force]
+name = "镇川功"
+grade = 2
+types = ["force"]
+desc = "镇河帮二流横练内功，行气沉雄浑厚，练成后筋骨如铁、气血远超同侪。"
+growth = { hp = 15, neili = 16 }
+traits = { guard = 0.07, hp_bonus = 8 }
+perform = { name = "铁闸护身", text = "$N沉声吐气，运起「铁闸护身」，周身筋骨绷紧如铜墙铁壁！", cost = 40, cooldown = 5, apply = [{ effect = "steadfast", stacks = 2, on_self = true }] }
+stages = [
+  { level = 35, name = "沉渊", desc = "下盘如钉，所受外伤大减。", traits = { guard = 0.05 } },
+  { level = 65, name = "定川", desc = "真气浑然一体，气血上限大幅精进。", traits = { hp_bonus = 10, neili_regen = 3 } },
+]
+
+# ---------- 沧溟教（亦正亦邪魔教 · 拳掌 / 诡步 / 内功）----------
+
+[hanya_hand]
+name = "寒鸦手"
+grade = 1
+types = ["unarmed", "parry"]
+desc = "沧溟教入门爪掌，出手迅疾刁钻如寒鸦掠林，专攻关节要害。"
+parry_text = "$N五指如钩斜掠一引，以「寒鸦手」卸开了来招劲道"
+moves = [
+  { name = "孤鸦掠枝", text = "$N身形微侧，一招「孤鸦掠枝」，五指疾扣$n的$l", power = 24 },
+  { name = "寒翅扑面", text = "$N双掌错落翻飞，一招「寒翅扑面」，直击$n的$l", power = 26 },
+  { name = "霜羽穿林", text = "$N欺身切入，一招「霜羽穿林」，指锋直戳$n的$l", power = 29 },
+]
+perform = { name = "鸦啼破夜", text = "$N身形陡闪，一式「鸦啼破夜」双爪连环抓出，狠辣无比！", cost = 32, cooldown = 4, hits = 2, mult = 1.15, apply = [{ effect = "bleed", stacks = 1, chance = 0.7 }] }
+stages = [
+  { level = 28, name = "掠影", desc = "出爪更疾，常出其不意直中要害。", traits = { crit = 0.06 } },
+]
+
+[qianyuan_force]
+name = "潜渊诀"
+grade = 1
+types = ["force"]
+desc = "沧溟教入门心法，敛息藏锋如龙潜幽渊，攻势之中暗含阴劲。"
+growth = { hp = 8, neili = 14 }
+traits = { power = 0.04 }
+stages = [
+  { level = 28, name = "敛息", desc = "真气深藏不露，出手爆发更为迅猛。", traits = { crit = 0.05, neili_regen = 2 } },
+]
+
+[canxing_hand]
+name = "残星手"
+grade = 2
+types = ["unarmed", "parry"]
+desc = "沧溟教二流拳掌绝艺，掌势如寒夜残星明灭难测，专破对手护体真气。"
+parry_text = "$N手腕诡异一折，以「残星手」的巧劲将这一招化于无形"
+on_hit = [{ effect = "flaw", stacks = 1, chance = 0.3 }]
+moves = [
+  { name = "冷星坠野", text = "$N指掌交错，一招「冷星坠野」，寒劲直透$n的$l", power = 34 },
+  { name = "碎斗移光", text = "$N步法飘忽，一招「碎斗移光」，反掌拍向$n的$l", power = 37 },
+  { name = "长夜陨星", text = "$N掌影重重骤合为一，一招「长夜陨星」狠击$n的$l", power = 40 },
+]
+perform = { name = "摘星裂脉", text = "$N目光森然，一式「摘星裂脉」连拍三掌，暗劲透骨！", cost = 55, cooldown = 4, hits = 3, mult = 1.06, apply = [{ effect = "flaw", stacks = 2, chance = 0.9 }] }
+stages = [
+  { level = 35, name = "星落", desc = "出掌刁钻狠辣，极易洞穿破绽。", traits = { crit = 0.07 } },
+  { level = 65, name = "寒芒", desc = "掌劲阴寒刺骨，攻伐更烈。", traits = { power = 0.09 } },
+]
+
+[anchao_step]
+name = "暗潮步"
+grade = 2
+types = ["dodge"]
+desc = "沧溟教二流诡谲身法，行步无声如海底暗潮涌动，令对手难辨方位。"
+dodge_text = "$N脚下如踩暗潮，身形诡异地滑开半丈，躲过了这一招"
+traits = { evade = 0.07 }
+perform = { name = "潜潮掠影", text = "$N脚下施展「潜潮掠影」，残影晃动间气息顿隐！", cost = 35, cooldown = 4, apply = [{ effect = "nimble", stacks = 2, on_self = true }] }
+stages = [
+  { level = 35, name = "无声", desc = "脚步轻盈难测，闪避大增。", traits = { evade = 0.05 } },
+  { level = 65, name = "回澜", desc = "闪避之后反击更狠。", traits = { evade = 0.05, crit = 0.05 } },
+]
+
+# ---------- 江湖三流武学 ----------
+
+[tongbei_fist]
+name = "通背拳"
+grade = 1
+types = ["unarmed", "parry"]
+desc = "中原流传极广的传统拳法，放长击远、拍打清脆，青石镇长风武馆的看家工夫。"
+parry_text = "$N双臂一抡，以「通背拳」的摔拍劲格开了来招"
+moves = [
+  { name = "摔掌通背", text = "$N长臂一甩，一招「摔掌通背」，啪地拍向$n的$l", power = 22 },
+  { name = "穿云引手", text = "$N肩背齐发力，一招「穿云引手」，疾捣$n的$l", power = 24 },
+  { name = "白猿献果", text = "$N双拳齐出，一招「白猿献果」，猛撞$n的$l", power = 26 },
+]
+perform = { name = "通背连拍", text = "$N塌腰沉肩，一式「通背连拍」左右长臂接连甩出！", cost = 28, cooldown = 4, hits = 2, mult = 1.08 }
+
+[xinglu_blade]
+name = "行路刀"
+grade = 1
+types = ["blade", "parry"]
+desc = "常年行走南北官道的镖师所传实用刀法，招式不花哨，却最擅长应付雨雪路滑与群盗围攻。"
+parry_text = "$N侧步提刀，一招「行路刀」的护身诀架住了来招"
+moves = [
+  { name = "拨草寻蛇", text = "$N低身滑步，一招「拨草寻蛇」，$w斜撩$n的$l", power = 23 },
+  { name = "夜雨斩荆", text = "$N稳步进刀，一招「夜雨斩荆」，$w劈向$n的$l", power = 26 },
+  { name = "回马封喉", text = "$N反身旋腕，一招「回马封喉」，$w倒抹$n的$l", power = 28 },
+]
+perform = { name = "长途一斩", text = "$N吐气沉肩，一式「长途一斩」劈出凌厉一刀！", cost = 30, cooldown = 4, mult = 1.65 }
+
+[qimei_staff]
+name = "齐眉短棍"
+grade = 1
+types = ["staff", "parry"]
+desc = "江湖渡口与市井武人常用的轻便棍法，出手短促快捷、擅长封打对手手腕。"
+parry_text = "$N短棍一横一压，稳稳封住了这一招"
+moves = [
+  { name = "平眉直点", text = "$N手腕一送，一招「平眉直点」，$w直点$n的$l", power = 22 },
+  { name = "拦腰扫叶", text = "$N跨步转身，一招「拦腰扫叶」，$w横打$n的$l", power = 25 },
+  { name = "压顶惊雷", text = "$N双手发力，一招「压顶惊雷」，$w猛敲$n的$l", power = 27 },
+]
+perform = { name = "齐眉三连", text = "$N手腕连抖，一式「齐眉三连」疾点两棍！", cost = 28, cooldown = 4, hits = 2, mult = 1.1 }
+
+[yanzi_step]
+name = "燕子三抄水"
+grade = 1
+types = ["dodge"]
+desc = "市井江湖流传的精巧轻功，借一点寸劲连纵三步，翻墙越脊轻快无比。"
+dodge_text = "$N身形陡然拔起半尺，使出一招「燕子三抄水」轻巧避开了来招"
+traits = { evade = 0.05 }
+stages = [
+  { level = 28, name = "掠水", desc = "提纵轻巧，临敌闪避更见灵便。", traits = { evade = 0.04 } },
+]
+
+# ---------- 江湖二流（蛇将军一脉伏笔 · 第一章陈蝮所用与残谱掉落）----------
+
+[bilin_sword]
+name = "碧鳞剑"
+grade = 2
+types = ["sword", "parry"]
+desc = "「蛇将军」柳青鳞一脉的阴毒剑法，剑路蜿蜒缠绕、专攻下阴与脉门，剑锋常淬毒药。"
+parry_text = "$N软剑如蛇般一绕一滑，诡异地卸开了来招"
+on_hit = [{ effect = "venom", stacks = 1, chance = 0.32 }]
+moves = [
+  { name = "青蛇吐信", text = "$N剑尖高频微颤，一招「青蛇吐信」，$w刁钻刺向$n的$l", power = 32 },
+  { name = "缠藤绞影", text = "$N欺近半步，一招「缠藤绞影」，$w贴着寒光削向$n的$l", power = 35 },
+  { name = "碧鳞噬骨", text = "$N反手倒刺，一招「碧鳞噬骨」，$w阴毒挑向$n的$l", power = 38 },
+]
+perform = { name = "毒龙摆尾", text = "$N冷笑一声，剑势骤然扭曲，一式「毒龙摆尾」连刺两剑，阴风刺骨！", cost = 50, cooldown = 4, hits = 2, mult = 1.22, apply = [{ effect = "venom", stacks = 2, chance = 0.9 }] }
+stages = [
+  { level = 35, name = "吐信", desc = "剑路诡变难防，命中更易带毒。", traits = { crit = 0.06 } },
+  { level = 65, name = "蜕鳞", desc = "剑势连绵阴狠，威力精进。", traits = { power = 0.08 } },
+]
