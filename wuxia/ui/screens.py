@@ -182,6 +182,29 @@ class MenuScreen(ModalScreen):
         self.dismiss()
 
 
+class ConfirmScreen(ModalScreen[bool]):
+    """Ask before something that cannot be undone; dismisses with True to go ahead."""
+
+    BINDINGS = [("escape", "dismiss(False)", "取消")]
+    AUTO_FOCUS = "#no"          # Enter alone must not delete anything
+
+    def __init__(self, question: str, yes: str):
+        super().__init__()
+        self.question, self.yes = question, yes
+
+    def compose(self) -> ComposeResult:
+        with Vertical(id="confirm"):
+            yield Static(self.question)
+            with Horizontal(id="confirm-buttons"):
+                yield Button(self.yes, id="yes", variant="error")
+                yield Button("取消", id="no")
+
+    @on(Button.Pressed)
+    def pressed(self, event: Button.Pressed) -> None:
+        event.stop()
+        self.dismiss(event.button.id == "yes")
+
+
 class CreateScreen(Screen):
     """Pick a name and roll the four attributes; dismisses with (name, attrs)."""
 

@@ -106,6 +106,29 @@ MenuScreen {
     width: 100%;
 }
 
+/* yes/no questions */
+
+ConfirmScreen {
+    align: center middle;
+}
+
+#confirm {
+    width: 44;
+    height: auto;
+    border: thick $error;
+    background: $surface;
+    padding: 1 2;
+}
+
+#confirm-buttons {
+    height: auto;
+    margin-top: 1;
+}
+
+#confirm-buttons Button {
+    margin-right: 2;
+}
+
 /* character creation */
 
 CreateScreen {

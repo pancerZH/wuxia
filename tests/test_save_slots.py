@@ -85,6 +85,36 @@ class SaveSlotsUITest(unittest.IsolatedAsyncioTestCase):
                 await pilot.pause()
                 self.assertEqual(app.game.player.room, "fl_inn")
 
+    async def test_delete_slot_asks_first_then_empties_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            save = Path(tmp) / "duanfu.save.json"
+            save_player(new_player(DUANFU, "断刀", {"str": 20, "con": 20, "dex": 20, "int": 20}), save)
+            app = WuxiaApp(DUANFU, save)
+            async with app.run_test(size=(120, 36)) as pilot:
+                await pilot.pause()
+                await pilot.click("#act-save")
+                await pilot.pause()
+                app.screen.action_run("save 2")
+                await pilot.pause()
+                self.assertNotIn("经验", menus.save_menu(app.game).body)
+                self.assertIn("app.delete_slot(2)", menus.save_menu(app.game).body)
+                slot = save.with_suffix(".slot2.json")
+                # Cancelling keeps the slot
+                app.action_delete_slot(2)
+                await pilot.pause()
+                await pilot.click("#no")
+                await pilot.pause()
+                self.assertTrue(slot.exists())
+                # Confirming deletes it, and the save menu redraws with the slot empty
+                app.action_delete_slot(2)
+                await pilot.pause()
+                await pilot.click("#yes")
+                await pilot.pause()
+                self.assertFalse(slot.exists())
+                body = str(app.screen.query_one("#menu-body").render())
+                self.assertNotIn("app.delete_slot(2)", menus.save_menu(app.game).body)
+                self.assertNotIn("断刀", body.split("存档位 2")[1].split("存档位 3")[0])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -285,7 +285,7 @@ def save_menu(g: Game) -> Menu:
     if g.save_path is None:
         return Menu("存/读档", "没有设置存档位置。")
     lines = [
-        f"当前：[b]{escape(g.player.name)}[/b] · {escape(g.room.name)} · 经验 {g.player.exp}  "
+        f"当前：[b]{escape(g.player.name)}[/b] · {escape(g.room.name)}  "
         f"{run('save', '快速存档')}",
         "[dim]重要抉择前可先存入手动存档位，随时读取体验不同路线与结局。[/]",
         "",
@@ -295,7 +295,8 @@ def save_menu(g: Game) -> Menu:
         save_btn = run(f"save {slot}", "存入")
         if info:
             load_btn = f"[@click=screen.leave('load {slot}')][b]读取[/b][/]"
-            lines.append(f"[b]存档位 {slot}[/b]  {escape(info)}  {save_btn} {load_btn}")
+            del_btn = f"[@click=app.delete_slot({slot})][b] 删除 [/b][/]"
+            lines.append(f"[b]存档位 {slot}[/b]  {escape(info)}  {save_btn} {load_btn} {del_btn}")
         else:
             lines.append(f"[b]存档位 {slot}[/b]  [dim]（空）[/]  {save_btn}")
     return Menu("存/读档", "\n".join(lines))

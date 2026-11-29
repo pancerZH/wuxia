@@ -24,7 +24,7 @@ def slot_summary(path: Path, world: World) -> str | None:
         data = json.loads(path.read_text(encoding="utf-8"))
         room = world.rooms[data["room"]].name if data.get("room") in world.rooms else data.get("room", "未知")
         ts = datetime.fromtimestamp(path.stat().st_mtime).strftime("%m-%d %H:%M")
-        return f"{data.get('name', '无名')} · {room} · 经验 {data.get('exp', 0)} · {ts}"
+        return f"{data.get('name', '无名')} · {room} · {ts}"
     except (OSError, ValueError, KeyError):
         return None
 

@@ -14,9 +14,9 @@ from textual.widgets import Button, Footer, Input, TabbedContent, TabPane
 
 from ..engine import Game, Msg, World, new_player
 from ..engine.combat import usable_performs
-from ..engine.save import load_player, save_player
+from ..engine.save import load_player, save_player, slot_path
 from . import menus
-from .screens import CreateScreen, MenuScreen
+from .screens import ConfirmScreen, CreateScreen, MenuScreen
 from .widgets import ActionBar, InventoryView, LogView, QuestView, RoomView, SkillsView, StatusPanel
 
 
@@ -168,6 +168,14 @@ class WuxiaApp(App):
 
     def action_cmd(self, line: str) -> None:
         self.run_command(line)
+
+    def action_delete_slot(self, slot: int) -> None:
+        def done(yes: bool | None) -> None:
+            if yes:
+                slot_path(self.save_path, slot).unlink(missing_ok=True)
+                self.notify(f"已删除存档位 {slot}。")
+
+        self.push_screen(ConfirmScreen(f"删除存档位 {slot}？此操作无法撤销。", "删除"), done)
 
     def action_npc(self, iid: str) -> None:
         self.push_screen(MenuScreen(lambda: menus.npc_menu(self.game, iid)))

@@ -54,7 +54,7 @@ function makeStorage(name) {
       const room = get(w.rooms, p.room, null)?.name ?? p.room;
       const t = new Date(data.at);
       const pad = (n) => String(n).padStart(2, "0");
-      return `${p.name || "无名"} · ${room} · 经验 ${p.exp ?? 0} · ${pad(t.getMonth() + 1)}-${pad(t.getDate())} ${pad(t.getHours())}:${pad(t.getMinutes())}`;
+      return `${p.name || "无名"} · ${room} · ${pad(t.getMonth() + 1)}-${pad(t.getDate())} ${pad(t.getHours())}:${pad(t.getMinutes())}`;
     },
   };
 }
