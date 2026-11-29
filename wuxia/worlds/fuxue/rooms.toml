@@ -269,7 +269,7 @@ npcs = ["snake_sentry_a", "snake_sentry_b"]
 [ch1_cell]
 name = "柴房囚笼"
 area = "卧虎涧"
-desc = "阴暗潮湿的木栅柴房，弥漫着霉草与血腥味，几名被劫的镖师与弟子正被反绑在柱子上。"
+desc = "阴暗潮湿的木栅柴房，弥漫着霉草与血腥味，几名负伤的过路商旅、镖师和遭伏被擒的各派同门正被反绑在柱子上。"
 exits = { north = "ch1_gorge_camp" }
 npcs = ["snake_guard_cell", "captive_disciple"]
 

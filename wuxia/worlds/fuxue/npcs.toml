@@ -886,10 +886,31 @@ talk = ["嘿，又来个送上门的肉票？关进去凑一桌！"]
 last_words = "$N闷哼一声摔倒在柴堆里，铁钥匙滑了出去。"
 
 [captive_disciple]
-name = "被困商旅与弟子"
-desc = "柴房里捆着几名满身伤痕的镖师、外院弟子和两名无辜樵夫，见到你满眼希冀。"
+name = "被困商旅与同门"
+desc = "柴房里捆着几名满身伤痕的过路商旅、镖师，人群中还夹着一名同样挂彩的本门同门，见到你满眼希冀。"
 need = ["!ch1_prisoners_freed"]
 talk = ["少侠快替我们松绑！陈蝮那厮就在东边聚义破殿里，我们偷听到他剑法极依赖毒烟助势！"]
+
+[[captive_disciple.ask."松绑"]]
+need = ["sect:qixia", "kill:snake_guard_cell", "!ch1_prisoners_freed"]
+sets = ["ch1_prisoners_freed", "ch1_knows_chenfu_flaw"]
+gives = ["old_escort_badge"]
+changes = { renown = 2, alignment = 2 }
+text = "（人群里一名青竹道袍沾满血污的栖霞外院弟子松开麻绳，连声拱手）多亏同门赶来搭救！我随冬衣车护行时中了埋伏，和这些商旅镖师一并被捆进了柴房。（身旁镖师顺手递来一块旧铜镖牌）这块镖牌是十里驿老镖头的命根子，劳烦带还给他。另外务必小心——陈蝮使的《碧鳞剑》专攻下三路、极忌对手先破他下盘步法；后寨粮囤里还藏着他调配的毒药桶，若能一把火烧了，定能叫他阵脚大乱！"
+
+[[captive_disciple.ask."松绑"]]
+need = ["sect:zhenhe", "kill:snake_guard_cell", "!ch1_prisoners_freed"]
+sets = ["ch1_prisoners_freed", "ch1_knows_chenfu_flaw"]
+gives = ["old_escort_badge"]
+changes = { renown = 2, alignment = 2 }
+text = "（一名满脸淤青的镇河帮押镖同门挣开麻绳，长舒一口气）总算盼来自家人了！咱们押冬衣镖车过涧口时遭了黑手，连同几名过路商旅一块儿被关在这里。（递来一块旧铜镖牌）这是十里驿老镖头的命根子，你先带还给他。另外小心东边破殿的陈蝮——他《碧鳞剑》专攻下盘、最怕被人抢先截断步法，后寨还堆着他的毒药桶，一把火烧了最解气！"
+
+[[captive_disciple.ask."松绑"]]
+need = ["sect:cangming", "kill:snake_guard_cell", "!ch1_prisoners_freed"]
+sets = ["ch1_prisoners_freed", "ch1_knows_chenfu_flaw"]
+gives = ["old_escort_badge"]
+changes = { renown = 2, alignment = 2 }
+text = "（角落里一名暗中收起玄铁腰牌的沧溟暗堂同门冷笑松绳）总算来了个自己人！我奉命摸这伙青蛇匪徒的底细，不料踩了毒烟，跟这帮倒霉商旅一并被捆在柴房。（顺手丢给你一块同屋镖师托付的旧铜镖牌）这牌子据说是十里驿老镖头的，你看着办。东边破殿那陈蝮的《碧鳞剑》专缠下盘、极忌被先破步法，后寨毒药桶若烧起来，够他喝一壶！"
 
 [[captive_disciple.ask."松绑"]]
 need = ["kill:snake_guard_cell", "!ch1_prisoners_freed"]
