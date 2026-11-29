@@ -60,7 +60,10 @@ class FuxuePrologueTest(unittest.TestCase):
         out = texts(g.do("问 晏清河 谢恩"))
         self.assertIn("玉衡峰上的热茶", out)
         self.assertIn("p0_temple_done", g.player.flags)
-        # Yan Qinghe departs once p0_temple_done is set
+        # Yan Qinghe stays so the player can still ask about the torn page, departing once p0_heard_sects holds
+        self.assertIn("yan_qinghe", [m.npc.id for m in g.mobs_here()])
+        self.assertIn("三十年前的旧灰", texts(g.do("问 晏清河 残页")))
+        g.set_flag("p0_heard_sects")
         self.assertNotIn("yan_qinghe", [m.npc.id for m in g.mobs_here()])
 
     def test_mouse_immortal_expose_and_ration_trade(self):
