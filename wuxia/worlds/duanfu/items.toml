@@ -172,7 +172,7 @@ unique = true
 [old_horse_tag]
 name = "旧马牌"
 kind = "misc"
-desc = "一块沾满冷灰的乌木马牌，背面刻着「黑沙」二字。三年前花九娘的大哥失踪时，身上戴的便是这一块。"
+desc = "一块沾满冷灰的乌木马牌，背面刻着「黑沙」二字。霜降那夜花九娘的大哥失踪时，身上戴的便是这一块。"
 unique = true
 
 [nomad_pass]
