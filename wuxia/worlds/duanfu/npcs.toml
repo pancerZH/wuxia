@@ -1611,7 +1611,7 @@ need = ["ch3_arrived"]
 teaches = ["taibai_blade", "yedu_step", "shuangtai_blade", "liulv_force", "yanling_blade", "suowan_hand", "tieyi_force", "basic_blade", "basic_unarmed", "basic_parry", "basic_force", "basic_dodge"]
 skills = { taibai_blade = 105, yedu_step = 105, shuangtai_blade = 95, liulv_force = 95, yanling_blade = 75, suowan_hand = 75, tieyi_force = 75, basic_blade = 105, basic_unarmed = 105, basic_parry = 105, basic_force = 105, basic_dodge = 105 }
 talk = [
-  { need = ["!sect:jingan"], text = "（点头致意）你也摸到沉舟渡来了。密院银牌统领魏无咎已带死士南下，拿到右符后切记小心栈桥截杀。" },
+  { need = ["!sect:jingan"], text = "（点头致意）你也摸到沉舟渡来了。寒江雾重，京城密院的人嗅觉极灵，拿到右符后归途务必多加小心。" },
   { need = ["sect:jingan", "!ch3_got_right_tally"], text = "拓跋烈就在沉舟鬼市最东头的巨舰暗室里。不管用软手段还是硬手段，把右半块虎符与密约底细弄清楚，别落进韩牧之暗探手里！" },
   { need = ["sect:jingan", "ch3_got_right_tally", "!ch3_escaped_market"], text = "右符既已到手，先杀穿寒江栈桥的密院拦截再来复命！" },
   { need = ["sect:jingan", "ch3_escaped_market", "!ch3_done"], text = "（目光一亮）魏无咎竟折在你手里了？快把「双符」和白狼关的密函拿来给本官过目！" },
@@ -1644,7 +1644,7 @@ skills = { guixu_palm = 105, changyedeng_force = 105, chensha_palm = 95, taying_
 talk = [
   { need = ["!sect:heisha"], text = "哟，到老娘熟门熟路的沉舟渡啦？要是风声闹得够响，尽管去沉舟阁找「沉舟老鬼」买几件禁器防身！" },
   { need = ["sect:heisha", "!ch3_got_right_tally"], text = "沉舟阁那老鬼跟咱们黑沙帮过命的交情，你直接报我的名号去找他——既能开黑市密仓挑极品禁器指虎，又能走船底暗舱神不知鬼不觉摸进拓跋烈的暗室！" },
-  { need = ["sect:heisha", "ch3_got_right_tally", "!ch3_escaped_market"], text = "拿到了右符？小心兵部密院那条疯狗魏无咎堵在寒江栈桥，把他宰了再回来喝酒！" },
+  { need = ["sect:heisha", "ch3_got_right_tally", "!ch3_escaped_market"], text = "右符到手了？外头江雾里动静不对，先杀出沉舟暗市再回来喝酒！" },
   { need = ["sect:heisha", "ch3_escaped_market", "!ch3_done"], text = "（拍手大笑）连密院银牌统领都死在你掌下了！快把「双符」拿出来让老娘开开眼！" },
   { need = ["sect:heisha", "ch3_done"], text = "归墟掌与长夜灯我都给你放开到 105 级了。京城兵部密院那条地下暗道帮里弟兄已经摸清，就等你一声令下！" },
 ]
@@ -1675,7 +1675,7 @@ skills = { qingping_sword = 105, yunqiao_step = 105, tingxue_sword = 95, chengmi
 talk = [
   { need = ["!sect:taiyue"], text = "（执礼甚恭）少侠为边军雪冤不辞万里。若荒苇里真有黑水堡老军医存世，还望少侠务必搭救。" },
   { need = ["sect:taiyue", "!ch3_got_right_tally"], text = "过寒江栈桥进沉舟鬼市，寻到北狄主将拓跋烈拿到右半块虎符。无论面对异族猛将还是兵部鹰犬，莫失我剑宗风骨！" },
-  { need = ["sect:taiyue", "ch3_got_right_tally", "!ch3_escaped_market"], text = "右符已得？兵部密院统领魏无咎正堵在寒江栈桥，且先破了他的截杀！" },
+  { need = ["sect:taiyue", "ch3_got_right_tally", "!ch3_escaped_market"], text = "右符已得？外头雾中杀气渐起，先安然撤出沉舟暗市再详谈！" },
   { need = ["sect:taiyue", "ch3_escaped_market", "!ch3_done"], text = "（快步迎上）你安然破阵而出了！快把「双符」与拓跋烈透露的真相告知老夫！" },
   { need = ["sect:taiyue", "ch3_done"], text = "青萍照胆剑与云峤行已放开至 105 级。终章问罪兵部密院，老夫必率剑宗清流随你同行！" },
 ]
@@ -1973,7 +1973,7 @@ title = "北狄镇南大将"
 desc = "激战罢，拓跋烈解下大氅坐在炭盆旁大碗饮酒，神色豪爽而沉肃，早已将你视作平起平坐的对手与盟友。"
 need = ["ch3_got_right_tally"]
 talk = [
-  "（举碗敬你）白狼关的密函与右符都交给你了。韩牧之派来的密院统领魏无咎多半已经封了西边寒江栈桥，小心杀出去！",
+  "（举碗敬你，忽然侧耳听了听舱外雾里的异响，眉峰微蹙）白狼关的密函与右符都交给你了。西边鬼市方向方才隐约传来叫嚷与金铁交击之声，京城那帮人怕是在归路上动了手脚——小心！",
 ]
 
 [[tuobalie_talk.ask."互市"]]
