@@ -1,0 +1,94 @@
+"""The web version's JS engine (web/js/engine) plays exactly like this Python engine.
+
+Traces of the Python engine (tests/webdiff.py) are replayed by node on the JS port, which has
+to print the same messages and reach the same states. Skipped where node is not installed.
+"""
+
+import json
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools.build_web import export
+
+from .bot import Bot
+from .helpers import WORLD, make_game
+from .test_duanfu_ch1 import ch1_game
+from .test_duanfu_ch2 import ch2_game
+from .test_duanfu_ch3 import ch3_game
+from .test_duanfu_ch4 import ch4_game, endgame_hero
+from .test_duanfu_p0 import DUANFU, duanfu_game
+from .webdiff import Mulberry, Recorder, monkey_trace
+
+NODE = shutil.which("node")
+REPLAY = Path(__file__).resolve().parent.parent / "web" / "test" / "replay.mjs"
+
+
+@unittest.skipUnless(NODE, "the web engine checks need node")
+class WebEngineTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.data = Path(cls.tmp.name)
+        for name in ("duanfu", "yunxiu"):
+            export(name, cls.data)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def replay(self, traces: list[dict]) -> None:
+        files = []
+        for i, trace in enumerate(traces):
+            path = self.data / f"trace{i}.json"
+            path.write_text(json.dumps(trace, ensure_ascii=False), encoding="utf-8")
+            files.append(str(path))
+        r = subprocess.run([NODE, str(REPLAY), "--data", str(self.data), *files],
+                           capture_output=True, text=True, timeout=600)
+        self.assertEqual(r.returncode, 0, r.stdout[-6000:] + r.stderr[-3000:])
+
+    def test_generator_is_the_same_as_the_js_one(self):
+        r = Mulberry(12345)
+        # values from `new Rng(12345)` in web/js/engine/py.js
+        self.assertEqual([r.randint(0, 999) for _ in range(5)], [int(x * 1000) for x in _js_randoms(12345, 5)])
+
+    def test_duanfu_chapters_played_at_random(self):
+        starts = {
+            "p0": lambda: duanfu_game(),
+            "p0-strong": lambda: duanfu_game(attrs={"str": 21, "con": 20, "dex": 18, "int": 15}),
+            "ch1-jingan": lambda: ch1_game(sect="jingan"),
+            "ch1-taiyue": lambda: ch1_game(sect="taiyue", room="lz_post_gate"),
+            "ch2-heisha": lambda: ch2_game(),
+            "ch2-taiyue": lambda: ch2_game(sect="taiyue"),
+            "ch3": lambda: ch3_game(),
+            "ch4": lambda: ch4_game(sect="jingan"),
+            "finale": lambda: endgame_hero(),
+        }
+        traces = [monkey_trace(f"duanfu {name} seed {seed}", DUANFU, "duanfu", start().player, seed, 700)
+                  for name, start in starts.items() for seed in (1, 2)]
+        self.replay(traces)
+
+    def test_yunxiu_played_at_random(self):
+        traces = [monkey_trace(f"yunxiu seed {seed}", WORLD, "yunxiu", make_game().player, seed, 900)
+                  for seed in (3, 4)]
+        self.replay(traces)
+
+    def test_yunxiu_main_line_played_by_the_bot(self):
+        rec = Recorder("yunxiu bot", "yunxiu", make_game().player, 7)
+        bot = Bot(rec.start(WORLD), max_ticks=8000)
+        bot.chapter1()
+        bot.chapter2()
+        self.replay([rec.finish()])
+
+
+def _js_randoms(seed: int, n: int) -> list[float]:
+    code = (f"import {{ Rng }} from '{REPLAY.parent.parent / 'js' / 'engine' / 'py.js'}';"
+            f"const r = new Rng({seed}); console.log(JSON.stringify(Array.from({{length: {n}}}, () => r.random())));")
+    out = subprocess.run([NODE, "--input-type=module", "-e", code], capture_output=True, text=True, check=True)
+    return json.loads(out.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

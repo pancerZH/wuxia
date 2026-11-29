@@ -8,3 +8,6 @@ saves/
 
 # 本地参考资料（不进 git）
 notes/
+
+# 网页版的世界数据由 tools/build_web.py 生成
+web/data/
