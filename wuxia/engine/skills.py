@@ -263,7 +263,9 @@ def learn(g: Game, args: list[str]) -> None:
     if not teachers:
         g.say(f"这里没有人能教你「{skill.name}」。", "warn")
         return
-    t = teachers[0]
+    eligible = [m for m in teachers
+                if g.check(m.npc.teach_need) and (not m.npc.sect or p.sect == m.npc.sect)]
+    t = max(eligible, key=lambda m: m.skills.get(skill.id, 0)) if eligible else teachers[0]
     if not g.check(t.npc.teach_need):
         g.say(said(t.name, t.npc.verb, t.npc.refuse_text or "这门功夫，眼下还不能教你。"), "say")
         return
@@ -526,7 +528,7 @@ def train_tick(g: Game) -> None:
         if not teachers:
             stop_training(g, f"这里已经没有人能教你「{skill.name}」了。")
             return
-        t = teachers[0]
+        t = max(teachers, key=lambda m: m.skills.get(target, 0))
         _auto_study(g, skill, t.skills.get(target, 0),
                     f"{t.name}的「{skill.name}」你已学得差不多了，往后要靠自己领悟。", t.npc.price, "学习")
     elif mode == "read":

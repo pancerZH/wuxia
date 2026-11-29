@@ -68,6 +68,11 @@ class CapitalRelocationAndShrineTest(unittest.TestCase):
         g.player.room = "bj_inn"
         here = {m.npc.id for m in g.mobs_here()}
         self.assertTrue({"xiaolie_bj", "suchenzhou_bj", "huajiuniang_bj", "shen_medic_bj"} <= here)
+        # Learning shared basic skill in bj_inn picks player's own sect master (花九娘), not 萧烈!
+        g.player.exp, g.player.pot = 200000, 500
+        out = texts(g.do("学 基本拳脚 1"))
+        self.assertIn("向花九娘请教", out)
+        self.assertNotIn("萧烈", out)
         # With high favor on 萧/苏/花 -> allies == 3 and 花九娘 opens secret tunnel
         g.player.vars.update({"favor_xiao": 2, "favor_su": 2, "favor_hua": 2})
         g.do("问 萧烈 会盟")
