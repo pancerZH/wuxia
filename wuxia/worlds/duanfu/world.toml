@@ -320,3 +320,12 @@ title = ""
 need = ["ch2_confronted", "!ch2_defied_yue", "kill:yuechengjun"]
 sets = ["ch2_escaped_mountain"]
 text = "你凭真本事震退岳承钧，趁着大殿尚未惊动山门，收紧怀里的《霜降密约抄本》转身步出殿门。岳承钧顾忌正道颜面，终究没敢当着天下群雄下令封山。"
+
+[events.ch2_hall_brawl]
+room = "ty_hall"
+on = "won"
+title = ""
+need = ["!ch2_confronted", "!ch2_defied_yue", "kill:yuechengjun"]
+sets = ["ch2_confronted", "ch2_escaped_mountain"]
+changes = { chivalry = 2, heat = 1 }
+text = "你懒得再听岳承钧搬出什么满口大义，在丹陛前直接出手，硬生生将这位天下正道魁首震退！岳承钧顾忌殿外群雄在侧，终究没敢当众下令封山。你收紧怀里的《霜降密约抄本》，冷笑着转身步出正殿。"

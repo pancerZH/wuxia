@@ -247,6 +247,18 @@ class YueChengjunClimaxTest(unittest.TestCase):
         self.assertTrue(g.met("ch2_done"))
         self.assertIn("青萍照胆剑", texts(g.do("学 青萍照胆剑 1")))
 
+    def test_attacking_yuechengjun_directly_without_reply_does_not_softlock(self):
+        g = self._ready_hero("heisha")
+        g.do("杀 岳承钧")
+        out = fight_out(g)
+        self.assertIn("懒得再听岳承钧搬出什么满口大义", out)
+        self.assertTrue(g.met("ch2_confronted"))
+        self.assertTrue(g.met("ch2_escaped_mountain"))
+        g.player.room = "ty_heisha"
+        out = texts(g.do("问 花九娘 密约"))
+        self.assertIn("第二章 · 剑会暗潮 完", out)
+        self.assertTrue(g.met("ch2_done"))
+
     def test_taiyue_bookseller_and_smithy_have_ch2_gear_and_wandering_arts(self):
         g = ch2_game("jingan", room="ty_books", money=3000)
         for book, skill in [
