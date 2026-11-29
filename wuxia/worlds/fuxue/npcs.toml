@@ -235,7 +235,7 @@ need = ["!p0_mouse_dealt"]
 text = "（搓着手压低声音，肚子不合时宜地咕噜响了一声）一两银子不嫌少，一块干粮不嫌多——赏老耗一块胡饼垫垫肚子，我把青石镇这一带最要紧的风声全透给你，还附赠半本压箱底的奇书秘闻，换不换？"
 
 [[mouse_immortal.ask."天机".replies]]
-label = "（识破猫腻）袖口藏的尽是假书画，少来糊弄我！"
+label = "袖口藏的尽是假书画，少来糊弄我！"
 need = ["attr:int>=18"]
 sets = ["p0_mouse_dealt", "p0_mouse_exposed"]
 changes = { renown = 1 }
@@ -680,7 +680,7 @@ label = "少废话，乖乖吃我一招！"
 text = "（怪笑一声跃开半步）好哇，那就手底下见真章！"
 
 [[hu_qingyan.ask."锦囊".replies]]
-label = "（枭雄抉择）锦囊归我，你把轻功图谱交出来便放你走。"
+label = "锦囊归我，你把轻功图谱交出来便放你走。"
 need = ["!item:merchant_pouch"]
 gives = ["merchant_pouch", "yanzi_manual"]
 changes = { alignment = -2 }
