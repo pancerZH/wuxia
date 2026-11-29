@@ -465,7 +465,7 @@ def meditate_tick(g: Game) -> None:
         p.max_neili += gain
         g.med_gain += gain
         p.neili = p.max_neili
-        if p.max_neili >= cap and not g.med_idle:     # full, and nothing more to gain
+        if p.max_neili >= cap and not g.med_idle and not g.training:     # full, and nothing more to gain
             stop_meditation(g, "你的内功修为已到瓶颈，再坐下去也没有长进了。")
 
 
@@ -539,8 +539,15 @@ def train_tick(g: Game) -> None:
         skill = w.skills[target]
         types = [t for t, s in p.enabled.items() if s == target]
         if target not in p.skills or not types:
+            p.meditating = False
             stop_training(g, f"你已经不再激发「{skill.name}」。")
             return
+        if p.meditating:
+            if p.neili < max(p.max_neili, PRACTICE_NEILI):
+                return
+            p.meditating = False
+            g.med_gain = 0
+            g.say(f"内力已复，继续挂机练习「{skill.name}」……", "dim")
         basic = w.skills[w.basics[types[0]]]
         basic_lv = p.skills.get(basic.id, 0)
         before = p.skills[target]
@@ -551,9 +558,17 @@ def train_tick(g: Game) -> None:
                 stop_reason = f"你的「{basic.name}」火候不够，再练「{skill.name}」也难有进境。"
             elif lv >= exp_cap(p.exp):
                 stop_reason = "你的实战经验不足，练来练去总是不得要领。"
-            elif p.neili < PRACTICE_NEILI and neili_regen(w, p) <= 0:
-                stop_reason = "你的内力不够，练不下去了。打坐可以恢复内力。"
-            elif p.jing < PRACTICE_JING or p.neili < PRACTICE_NEILI:
+            elif p.neili < PRACTICE_NEILI:
+                if neili_cap(w, p) >= PRACTICE_NEILI:
+                    p.meditating = True
+                    g.med_gain = 0
+                    g.med_idle = False
+                    g.say("内力耗尽，暂且盘膝打坐调息，待内力回满后再继续练习……", "dim")
+                    break
+                if neili_regen(w, p) <= 0:
+                    stop_reason = "你的内力不够，练不下去了。先学点内功并打坐提升内力上限吧。"
+                break
+            elif p.jing < PRACTICE_JING:
                 break
             if stop_reason:
                 break
@@ -588,6 +603,8 @@ def training_status(g: Game) -> str:
         return f"正在挂机研读《{book.name}》（{p.skills.get(skill.id, 0)}/{book.cap} 级）……"
     skill = w.skills[target]
     lv = p.skills.get(target, 0)
+    if mode == "practice" and p.meditating:
+        return f"正在挂机练习「{skill.name}」（{lv} 级，打坐回内中）……"
     verb = "学习" if mode == "learn" else "练习"
     return f"正在挂机{verb}「{skill.name}」（{lv} 级）……"
 

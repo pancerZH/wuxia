@@ -95,7 +95,7 @@ class StatusPanel(Static):
             "  ".join(f"{escape(label)} [b]{p.vars.get(k, 0)}[/b]" for k, label in w.vars.items()) if w.vars else None,
             f"兵器 {escape(weapon)}  护具 {escape(armor)}",
         ]
-        if p.meditating:
+        if p.meditating and not g.training:
             lines.append("[dodgerblue]正在打坐运功……[/]")
         if (train := training_status(g)):
             lines.append(f"[green]{escape(train)}[/]")

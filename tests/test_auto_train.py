@@ -84,6 +84,28 @@ class AutoTrainEngineTest(unittest.TestCase):
         self.assertIsNone(g.training)
         self.assertIn("挂机修习结束", out)
 
+    def test_auto_practice_auto_meditates_when_neili_runs_out_and_resumes(self):
+        # Start with 0 neili (and max_neili already at cap): should auto-meditate, refill, resume, and hit cap 25
+        g = duanfu_game(room="fl_inn", exp=50000,
+                        skills={"basic_unarmed": 25, "yilu_fist": 22, "basic_force": 30},
+                        enabled={"unarmed": "yilu_fist"})
+        g.player.neili = 0
+        out = texts(g.do("练 驿路长拳 挂机"))
+        self.assertTrue(g.player.meditating)
+        self.assertEqual(g.training, ("practice", "yilu_fist"))
+        self.assertIn("暂且盘膝打坐调息", out)
+        log = []
+        for _ in range(160):
+            log.extend(m.text for m in g.tick())
+            if g.training is None:
+                break
+        joined = "\n".join(log)
+        self.assertIsNone(g.training)
+        self.assertFalse(g.player.meditating)
+        self.assertEqual(g.player.skills["yilu_fist"], 25)
+        self.assertIn("内力已复，继续挂机练习", joined)
+        self.assertNotIn("内功修为已到瓶颈", joined)
+
 
 class AutoTrainUITest(unittest.IsolatedAsyncioTestCase):
     async def test_learn_menu_and_action_bar_show_auto_train_controls(self):
