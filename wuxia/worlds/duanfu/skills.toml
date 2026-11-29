@@ -709,3 +709,99 @@ stages = [
   { level = 80, name = "金石开", desc = "掌力雄浑，足以震裂重甲。", traits = { power = 0.11 } },
   { level = 100, name = "断碑明志", desc = "掌意如誓，纵千钧重压亦不能折其半分。", traits = { power = 0.1, crit = 0.06, guard = 0.06 } },
 ]
+
+
+# 第三章：寒江暗市（一流奇遇、边塞与江湖绝艺）
+
+[hansui_force]
+name = "寒岁长生经"
+grade = 3
+types = ["force"]
+desc = "黑水堡老军医沈青崖毕生心血所著的一流护命心法。取「岁寒然后知松柏之后凋」之意，内息温润如冬日炭火，最善固本培元、续命拔毒，令习者在绝境死战中屹立不倒。"
+growth = { hp = 18, neili = 14 }
+perform = { name = "岁寒回春", text = "$N双目微阖，运起「寒岁长生经」，一股温煦生机流遍四肢百骸，创口迅速止血愈合！", cost = 55, cooldown = 6, heal_pct = 30, cleanse = true }
+stages = [
+  { level = 20, name = "固本", desc = "气血根基大增，久战不易力竭。", traits = { hp_bonus = 16 } },
+  { level = 40, name = "温经", desc = "内息温润护脉，受击时大幅化去伤势。", traits = { absorb = 0.16, neili_regen = 4 } },
+  { level = 60, name = "松柏", desc = "临危不乱，招架防身稳如苍松。", traits = { guard = 0.09, hp_bonus = 14 } },
+  { level = 80, name = "长息", desc = "真气生生不息，反哺招式浑厚绵长。", traits = { neili_regen = 6, power = 0.08 } },
+  { level = 100, name = "岁寒不凋", desc = "纵然身受致命重创，一线长生真气仍能逆转生死。", traits = { revive = 0.35, absorb = 0.1 } },
+]
+
+[tianlang_blade]
+name = "天狼饮马"
+grade = 3
+types = ["blade", "parry"]
+desc = "北狄镇南大将拓跋烈纵横漠北二十年的一流战刀法。刀势辽阔豪迈如大漠卷雪、天狼饮马于寒河，不屑阴诡小巧，专以雷霆万钧之势破甲斩将。"
+parry_text = "$N横刀大开大阖，以「天狼饮马」硬生生崩开了来袭兵刃"
+moves = [
+  { name = "朔风卷营", text = "$N步踏连环，一招「朔风卷营」，$w携大漠狂风横扫$n的$l", power = 50 },
+  { name = "孤狼啸月", text = "$N纵身跃起，一招「孤狼啸月」，$w自半空怒劈$n的$l", power = 54 },
+  { name = "饮马寒河", text = "$N沉腰拖刀再撩，一招「饮马寒河」，雪亮刀弧斩向$n的$l", power = 57 },
+  { name = "天狼吞日", text = "$N放声长啸，一招「天狼吞日」，浑身杀气尽聚$w轰向$n的$l", power = 60 },
+]
+perform = { name = "天狼破阵", text = "$N虎吼一声，手中$w化作狂暴刀岚连斩两记「天狼破阵」，势欲裂山断河！", cost = 90, cooldown = 6, hits = 2, mult = 1.7, apply = [{ effect = "bleed", stacks = 3 }, { effect = "flaw", stacks = 2 }] }
+stages = [
+  { level = 20, name = "饮血", desc = "塞外重刀势大力沉，极易斩裂护甲见血。", on_hit = [{ effect = "bleed", chance = 0.35 }] },
+  { level = 40, name = "奔雷", desc = "刀势刚猛无俦，威力大涨。", traits = { power = 0.13 } },
+  { level = 60, name = "噬月", desc = "招招抢占先机，极易劈出要害暴击。", traits = { crit = 0.1, guard = 0.06 } },
+  { level = 80, name = "漠北", desc = "身经百战，气血与招威并进。", traits = { power = 0.1, hp_bonus = 10 } },
+  { level = 100, name = "天狼独行", desc = "一刀横空，万马辟易。", traits = { power = 0.12, crit = 0.06 }, on_hit = [{ effect = "flaw", chance = 0.3 }] },
+]
+
+[jiangliu_hand]
+name = "江流截脉手"
+grade = 3
+types = ["unarmed", "parry"]
+desc = "流传于运河暗市的一流奇门拳掌，融合点穴截脉与江涛暗劲。指掌起落如寒江急漩，专打周身气脉关窍，叫对手真气滞涩、破绽百出。"
+parry_text = "$N翻腕扣指，以「江流截脉手」顺着劲路截断了对手招势"
+moves = [
+  { name = "急漩截流", text = "$N五指如钩疾探，一招「急漩截流」，直扣$n的$l", power = 49 },
+  { name = "寒江点霜", text = "$N中食二指并剑疾点，一招「寒江点霜」，戳向$n的$l", power = 53 },
+  { name = "逆浪断桥", text = "$N欺身反掌斜切，一招「逆浪断桥」，劈向$n的$l", power = 56 },
+  { name = "江海锁脉", text = "$N双掌连环翻卷，一招「江海锁脉」，暗劲透骨印向$n的$l", power = 59 },
+]
+perform = { name = "截脉断流", text = "$N身形疾闪，指掌如雨连点三处大穴，正是一流绝招「截脉断流」！", cost = 85, cooldown = 6, hits = 3, mult = 1.25, stun = 1, apply = [{ effect = "flaw", stacks = 3 }, { effect = "frost", stacks = 2 }] }
+stages = [
+  { level = 20, name = "截脉", desc = "出手刁钻精准，极易点出破绽。", on_hit = [{ effect = "flaw", chance = 0.35 }] },
+  { level = 40, name = "点霜", desc = "指劲阴寒灵巧，暴击与闪避大增。", traits = { crit = 0.09, evade = 0.06 } },
+  { level = 60, name = "断流", desc = "招架时顺势反截，攻防一体。", traits = { guard = 0.08, power = 0.09 } },
+  { level = 80, name = "暗潮", desc = "掌劲自带寒意，令敌步履维艰。", traits = { power = 0.1 }, on_hit = [{ effect = "frost", chance = 0.3 }] },
+  { level = 100, name = "一指锁江", desc = "指掌所至，任凭深厚真气亦被截断。", traits = { power = 0.1, crit = 0.08 } },
+]
+
+[bafang_staff]
+name = "八方游龙棍"
+grade = 3
+types = ["staff", "parry"]
+desc = "运河百年老船帮压箱底的一流长棍绝学。一棍舞开如八方游龙戏水，远可横扫千军，近可锁拿封门，最擅群战突围。"
+parry_text = "$N长棍舞成一团光轮，以「八方游龙棍」滴水不漏地挡开来招"
+moves = [
+  { name = "游龙探海", text = "$N长棍微颤，一招「游龙探海」，$w灵蛇般点向$n的$l", power = 49 },
+  { name = "盘江锁浪", text = "$N双腕回旋，一招「盘江锁浪」，$w横扫$n的$l", power = 53 },
+  { name = "拨云见龙", text = "$N借势腾跃，一招「拨云见龙」，$w自上而下狠劈$n的$l", power = 56 },
+  { name = "八方龙吟", text = "$N大喝一声，一招「八方龙吟」，棍影如潮轰向$n的$l", power = 60 },
+]
+perform = { name = "神龙摆尾", text = "$N双手抡圆$w，一式「神龙摆尾」携风雷之声连扫两记，震慑八方！", cost = 85, cooldown = 6, hits = 2, mult = 1.65, stun = 1, apply = [{ effect = "flaw", stacks = 2 }] }
+stages = [
+  { level = 20, name = "盘龙", desc = "棍圈绵密，招架防御大增。", traits = { guard = 0.1 } },
+  { level = 40, name = "破浪", desc = "棍力雄浑，招式威力剧增。", traits = { power = 0.12 } },
+  { level = 60, name = "龙威", desc = "长棍压迫力极强，易震出对手破绽。", traits = { crit = 0.07 }, on_hit = [{ effect = "flaw", chance = 0.32 }] },
+  { level = 80, name = "潜渊", desc = "攻守如江海浑厚，气血兼增。", traits = { power = 0.1, hp_bonus = 10 } },
+  { level = 100, name = "八方无敌", desc = "棍影所覆，万军难近三尺。", traits = { power = 0.11, guard = 0.07 } },
+]
+
+[talang_step]
+name = "踏浪凌波"
+grade = 3
+types = ["dodge"]
+desc = "运河老船王观潮悟出的一流绝顶轻功。步法暗合江浪起落之韵，踏水无痕、进退如舟顺流，任凭刀枪剑雨亦难沾身。"
+dodge_text = "$N足尖轻点，施展「踏浪凌波」如一叶扁舟随浪飘滑，轻巧避过。"
+perform = { name = "凌波微步", text = "$N真气贯注足底，施展「踏浪凌波」绝技，身形顿时化作数道虚影！", cost = 45, cooldown = 5, heal = 25, apply = [{ effect = "nimble", stacks = 4, on_self = true }] }
+stages = [
+  { level = 20, name = "听潮", desc = "步点随势而变，闪避大增。", traits = { evade = 0.1 } },
+  { level = 40, name = "踏浪", desc = "身形飘忽不定，反击更易寻隙暴击。", traits = { evade = 0.08, crit = 0.06 } },
+  { level = 60, name = "顺流", desc = "步法与内息融会贯通，持续回气。", traits = { evade = 0.08, neili_regen = 4 } },
+  { level = 80, name = "凌波", desc = "闪避兼顾化劲，遇险从容。", traits = { evade = 0.08, guard = 0.06 } },
+  { level = 100, name = "江海一叶", desc = "任他风浪滔天，自如一叶轻舟来去无踪。", traits = { evade = 0.1, crit = 0.06 } },
+]

@@ -15,7 +15,7 @@ start_money = 40
 start_pot = 180
 start_items = ["dry_ration", "dry_ration", "jinchuang"]
 
-area_respawn = { "黑水堡" = "fl_inn", "塞外官道" = "fl_inn", "风陵镇" = "fl_inn", "凉州" = "lz_pharmacy", "凉州城外" = "lz_pharmacy", "太岳山道" = "ty_inn", "太岳城" = "ty_inn", "太岳山" = "ty_inn" }
+area_respawn = { "黑水堡" = "fl_inn", "塞外官道" = "fl_inn", "风陵镇" = "fl_inn", "凉州" = "lz_pharmacy", "凉州城外" = "lz_pharmacy", "太岳山道" = "ty_inn", "太岳城" = "ty_inn", "太岳山" = "ty_inn", "运河古道" = "cz_inn", "寒江渡口" = "cz_inn", "沉舟暗市" = "cz_inn" }
 
 grades = [
   { name = "入门" },
@@ -160,7 +160,51 @@ steps = [
   ] },
   { text = "带着《霜降密约抄本》回到本派师父处商议下一步（线索直指运河鬼市「沉舟渡」）。", done = ["ch2_done"] },
 ]
-end = "正道魁首的面具已碎，《霜降密约》的另一半虎符与北狄主将拓跋烈，都在运河鬼市「沉舟渡」。（第二章完，第三章敬请期待）"
+end = "正道魁首的面具已碎，《霜降密约》的另一半虎符与北狄主将拓跋烈，都在运河鬼市「沉舟渡」。从太岳城西门往南沿运河古道出发。"
+
+[[quests]]
+id = "ch3_chenzhou_go"
+title = "南下沉舟"
+exp = 900
+pot = 380
+money = 200
+start = ["ch2_done"]
+steps = [
+  { text = "从太岳城西门往南走运河古道，前往地下鬼市「沉舟渡」，追寻右半块玄铁虎符与北狄主将拓跋烈。", done = ["event:ch3_arrived"] },
+]
+
+[[quests]]
+id = "ch3_dark_market"
+title = "寒江暗市"
+exp = 5600
+pot = 2000
+money = 1000
+start = ["event:ch3_arrived"]
+steps = [
+  { done = ["ch3_chamber_open"], text = [
+    { need = ["p0_saved_interp"], text = "北狄主将拓跋烈已秘抵沉舟暗室。你在风陵镇救下的通译陈平正在渡口东边的「寒江茶舫」候你，先去见他，可免战直入暗室！" },
+    { need = ["var:heat>=5"], text = "你眼下风声极高（≥5），过寒江栈桥恐遇兵部伏兵；但鬼市地头蛇「沉舟老鬼」敬重狠人，去沉舟阁找他既能开禁器密仓，也能走船底暗舱直通沉舟暗室（或从渡口硬闯）。" },
+    { need = ["sect:heisha"], text = "沉舟渡正是黑沙帮熟门熟路的地界。过寒江栈桥进沉舟鬼市，找沉舟阁的「沉舟老鬼」开船底暗舱直入暗室（低风声亦可凭左符从渡口直接通传）。" },
+    "过东边寒江栈桥进沉舟鬼市，设法通过沉舟渡口或船底暗舱，面见手握右符的北狄大将拓跋烈。",
+  ] },
+  { text = "暗室之路已通！进入沉舟暗室面见北狄主将拓跋烈，以武论交、问明《霜降密约》的真正底细！", done = ["ch3_got_right_tally"] },
+  { text = "右半块玄铁虎符与《白狼关密函》已在手中！兵部密院统领「魏无咎」已封锁寒江栈桥截杀，杀穿栈桥冲出沉舟暗市！", done = ["ch3_escaped_market"] },
+  { text = "带着完整双符与《白狼关密函》，回寒江渡口老街见本派师父，商议终章直捣京城兵部密院！", done = ["ch3_done"] },
+]
+end = "左右双符终于合一，韩牧之欲在冬至再卖「白狼关」的阴谋彻底败露。终章「霜降问罪 · 兵部密院」，即将开启！（第三章完，终章敬请期待）"
+
+[[quests]]
+id = "ch3_medic"
+title = "孤城军医"
+exp = 2600
+pot = 1000
+money = 450
+start = ["ch3_medic_heard"]
+steps = [
+  { text = "当年从黑水堡逃出活口的老军医沈青崖躲在寒江栈桥北边「荒苇废舱」里，兵部暗探正围杀灭口！速去救下他。", done = ["kill:cz_spy_a", "kill:cz_spy_b"] },
+  { text = "向老军医沈青崖打听黑水堡霜降破城的真相，请他日后作证。", done = ["saved_medic"] },
+]
+end = "老军医沈青崖亲口证实了烽燧灌泥的内鬼铁证，愿在京城当堂作证，并将护命心法《寒岁长生经》托付于你。"
 
 [[quests]]
 id = "ch2_arena"
@@ -329,3 +373,47 @@ need = ["!ch2_confronted", "!ch2_defied_yue", "kill:yuechengjun"]
 sets = ["ch2_confronted", "ch2_escaped_mountain"]
 changes = { chivalry = 2, heat = 1 }
 text = "你懒得再听岳承钧搬出什么满口大义，在丹陛前直接出手，硬生生将这位天下正道魁首震退！岳承钧顾忌殿外群雄在侧，终究没敢当众下令封山。你收紧怀里的《霜降密约抄本》，冷笑着转身步出正殿。"
+
+
+# 第三章事件
+
+[events.ch3_arrived]
+room = "cz_ferry_gate"
+title = ""
+sets = ["ch3_arrived"]
+text = "浓雾锁住滔滔运河，岸边乌篷船连成一片灯火幽幽的水上鬼市——这便是江湖人谈之色变的「沉舟渡」。提灯的船夫低声议论：北狄大将拓跋烈已坐船秘抵暗室，而京城兵部的眼线也在暗处蠢蠢欲动。"
+
+[events.ch3_talang]
+room = "cz_ferry_gate"
+on = "meditate"
+chance = 0.1
+need = ["cz_lantern_read"]
+gives = ["talang_manual"]
+pot = 350
+text = "你在寒江古渡石灯下盘膝听潮，江浪拍岸一退一涌，步韵竟与吐纳暗合。收功时忽见灯座石缝里压着一卷浸油的绢图，展开竟是老船王遗留的一流轻功《踏浪凌波图》！"
+
+[events.ch3_dock_won]
+room = "cz_dock"
+on = "won"
+title = ""
+need = ["kill:cz_nomad_guard", "!ch3_chamber_open"]
+sets = ["ch3_chamber_open"]
+text = "北狄亲兵校尉捂着伤臂退开一步，眼中闪过一丝敬意：「好猛的汉家身手！拓跋将军正在北面沉舟暗室里等着，你进去吧！」"
+
+[events.ch3_tuoba_won]
+room = "cz_chamber"
+on = "won"
+title = ""
+need = ["kill:tuobalie"]
+sets = ["ch3_got_right_tally"]
+gives = ["right_tally", "bailang_letter", "tianlang_manual"]
+changes = { favor_tuoba = 2 }
+text = "拓跋烈收刀大笑，朗声赞道：「痛快！陆铮地下有知，见你这般骨气也当浮一大白！」他将半块冰冷的《右半块玄铁虎符》与一封沾着火漆的《白狼关密函》抛给你，神色陡然转冷：「你以为韩牧之卖完黑水堡就收手了？今冬冬至，他密信我北狄主战派，打算再断第二座边城『白狼关』的粮援换续约！本将敬英雄，却看不起拿自家守军换官帽的鼠辈。这卷塞外刀法《天狼饮马刀谱》一并赠你——若你真能持双符掀翻兵部密院，本将愿与你重签光明互市之约！」"
+
+[events.ch3_bridge_won]
+room = "cz_pier_bridge"
+on = "won"
+title = ""
+need = ["ch3_got_right_tally", "kill:weiwujiu"]
+sets = ["ch3_escaped_market"]
+text = "密院银牌统领魏无咎轰然倒在湿冷的木栈桥上！你擦去兵刃上的寒霜，怀里左右两半玄铁虎符严丝合缝地贴在一处——「丙午·霜降」四字完整重现，兵部暗市的封锁已被彻底撕碎！"

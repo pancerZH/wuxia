@@ -571,3 +571,218 @@ name = "霜降转运残账"
 kind = "misc"
 desc = "花九娘大哥生前藏在太岳后山酒库暗箱里的乌木账册，逐笔记着丙午霜降前十日从京城兵部秘密发往黑水堡与太岳山的每一笔暗货、火油与假信，字字如铁。"
 unique = true
+
+
+# 第三章：寒江暗市 · 沉舟渡
+
+# 暗市炉坊普通装备梯度（32 攻 / 23 防）
+
+[hanjiang_blade]
+name = "寒江断浪刀"
+kind = "weapon"
+desc = "暗市名匠以寒江沉铁锻成的长刀，刃口隐隐泛蓝，斩风破浪声势惊人。"
+skill_type = "blade"
+damage = 32
+value = 1100
+
+[qiushui_sword]
+name = "秋水寒光剑"
+kind = "weapon"
+desc = "一柄剑身薄如秋水的利剑，出鞘寒光逼人，轻灵与锋锐兼得。"
+skill_type = "sword"
+damage = 32
+value = 1100
+
+[shenzhou_staff]
+name = "沉舟铁篙"
+kind = "weapon"
+desc = "以百年沉船铁锚回炉铸成的重棍，棍身刻满水纹，沉雄无比。"
+skill_type = "staff"
+damage = 32
+value = 1080
+
+[longlin_gloves]
+name = "龙鳞玄铁护手"
+kind = "weapon"
+desc = "以细密玄铁鳞片缀成的贴手护套，指节处加固暗棱，最宜一流拳掌搏杀。"
+skill_type = "unarmed"
+damage = 32
+value = 1100
+
+[xuanlin_armor]
+name = "玄鳞水靠"
+kind = "armor"
+desc = "运河水鬼与黑市高手最爱的贴身护甲，以鲨皮夹玄铁薄鳞制成，水火难侵、极为轻便。"
+defense = 23
+value = 1200
+
+# 高风声 / 黑沙帮专属：黑市密仓禁器（35 攻 / 25 防）
+
+[langya_gloves]
+name = "狼牙玄铁指虎"
+kind = "weapon"
+desc = "黑市密仓私藏的军用禁器，以塞外玄铁铸出三道狼牙暗刺，戴上后一掌一拳皆带裂甲之威。"
+skill_type = "unarmed"
+damage = 35
+value = 1680
+
+[shuangren_blade]
+name = "北狄饮血弯刀"
+kind = "weapon"
+desc = "从北狄王庭流落进鬼市的百炼弯刀，刀弧如新月，劈砍极快且见血封喉。"
+skill_type = "blade"
+damage = 35
+value = 1680
+
+[yanyu_sword]
+name = "烟雨寒星剑"
+kind = "weapon"
+desc = "密仓暗中收购的前朝名剑，剑脊嵌七点寒星陨铁，挥出时如烟雨迷蒙、杀机暗藏。"
+skill_type = "sword"
+damage = 35
+value = 1680
+
+[panlong_staff]
+name = "乌木盘龙棍"
+kind = "weapon"
+desc = "千年阴沉乌木包以精钢龙纹的禁制重棍，一棍砸落足以崩碎石碑。"
+skill_type = "staff"
+damage = 35
+value = 1650
+
+[wujin_armor]
+name = "乌金重衬甲"
+kind = "armor"
+desc = "私造的军中重型内甲，薄如锦袍却以乌金丝编成，寻常兵刃难留白印。"
+defense = 25
+value = 1800
+
+# Boss 专属掉落与稀有属性丹 / 银匣
+
+[miyuan_armor]
+name = "密院金丝软甲"
+kind = "armor"
+desc = "兵部密院银牌统领魏无咎贴身穿着的御赐金丝内甲，柔韧贴身、刀枪难透。"
+defense = 26
+unique = true
+
+[cz_silver_box]
+name = "沉舟银匣"
+kind = "misc"
+desc = "沉舟鬼市里流通的乌木小钱匣，扣着铜锁，里面整整齐齐码着官铸雪花大银锭。"
+money = 150
+
+[longyan_guo]
+name = "寒江龙眼果"
+kind = "drug"
+desc = "生在寒江绝壁上的异果，暗红晶莹，服下后筋骨如雷鸣般舒展、永久增长膂力。"
+hp = 140
+neili = 100
+attrs = { str = 2 }
+unique = true
+
+[lingzhi_wine]
+name = "百年灵芝露"
+kind = "drug"
+desc = "兵部暗哨从鬼市搜刮的百年紫芝凝露，清香扑鼻，服下可固本培元、永久增长根骨。"
+hp = 180
+neili = 140
+attrs = { con = 2 }
+unique = true
+
+[qingfeng_dan]
+name = "轻风碧玉丸"
+kind = "drug"
+desc = "鬼市药师秘炼的碧玉丹丸，服下后周身轻盈如燕、永久增长身法。"
+hp = 120
+neili = 120
+attrs = { dex = 2 }
+unique = true
+
+# 丹药
+
+[huichun_paste]
+name = "寒江续命散"
+kind = "drug"
+desc = "鬼市药舫秘制的高阶伤药，气血内力双双大补，专治重创内损。"
+hp = 340
+neili = 220
+value = 220
+
+[jiuzhuan_dan]
+name = "九转还魂丹"
+kind = "drug"
+desc = "黑市密仓秘售的绝世保命大丹，重伤濒死之际一口服下即可气血内力暴涌回升。"
+hp = 480
+neili = 320
+value = 340
+
+[hanjiang_wine]
+name = "寒江老烧"
+kind = "drug"
+desc = "运河船夫驱寒的烈酒，一口入喉滚烫舒畅。"
+hp = 130
+neili = 95
+value = 40
+
+# 第三章秘籍
+
+[hansui_manual]
+name = "寒岁长生经"
+kind = "book"
+desc = "老军医沈青崖亲手抄录的护命心法手稿，字迹虽颤却句句珠玑，专讲岁寒固本、绝境续命之法。"
+skill = "hansui_force"
+cap = 95
+unique = true
+
+[tianlang_manual]
+name = "天狼饮马刀谱"
+kind = "book"
+desc = "北狄主将拓跋烈以狼毫蘸墨画下的塞外刀图，寥寥十余页却气势磅礴，尽显沙场雄风。"
+skill = "tianlang_blade"
+cap = 95
+unique = true
+
+[jiangliu_manual]
+name = "江流截脉手谱"
+kind = "book"
+desc = "沉舟鬼市残书摊里淘出的一流拳掌奇谱，详绘周身三十六处截脉巧劲，非高明拳掌好手难以领悟。"
+skill = "jiangliu_hand"
+cap = 90
+value = 920
+
+[bafang_manual]
+name = "八方游龙棍谱"
+kind = "book"
+desc = "运河老船帮流落出来的秘传棍谱，画着八方游龙之势，攻守俱臻上乘。"
+skill = "bafang_staff"
+cap = 90
+value = 920
+
+[talang_manual]
+name = "踏浪凌波图"
+kind = "book"
+desc = "从寒江古渡石灯石缝里发现的油绢步法图，画着迎浪踏波的绝妙步点，乃一流轻功秘籍。"
+skill = "talang_step"
+cap = 90
+unique = true
+
+# 第三章剧情信物
+
+[tuoba_token]
+name = "狼牙信物"
+kind = "misc"
+desc = "汉人通译陈平转交给你的白玉镶银狼牙挂坠，乃北狄主将拓跋烈的贴身信物。凭此物可在沉舟渡口免战通传、直入暗室。"
+unique = true
+
+[right_tally]
+name = "右半块玄铁虎符"
+kind = "misc"
+desc = "拓跋烈亲手交出的右半块玄铁虎符，与你怀里的左符严丝合缝合为一体，内侧「丙午·霜降」四字完整重现——这便是京城兵部与北狄私订《霜降密约》的铁证！"
+unique = true
+
+[bailang_letter]
+name = "白狼关密函"
+kind = "misc"
+desc = "兵部尚书韩牧之密送北狄主战派的亲笔密函，竟谋划在今年冬至故技重施、再断北疆孤城「白狼关」粮援以换续约！盖着鲜红兵部尚书私印，足以在御前将韩牧之一击毙命。"
+unique = true

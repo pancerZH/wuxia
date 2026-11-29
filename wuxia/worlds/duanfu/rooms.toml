@@ -540,9 +540,10 @@ npcs = ["ty_rider"]
 [ty_gate]
 name = "太岳城西门"
 area = "太岳城"
-desc = "巍峨的青石城楼矗立在太岳山脚，城门上方悬着「秋霜剑会」四字素青巨幡。白衣青带的剑宗弟子在门洞两侧迎客，气氛看似庄重，暗地里却透着几分紧绷。"
-exits = { west = "ty_road", east = "ty_street" }
+desc = "巍峨的青石城楼矗立在太岳山脚，城门上方悬着「秋霜剑会」四字素青巨幡。城门南侧一条宽阔的运河古道蜿蜒南下，直通传闻中的地下鬼市「沉舟渡」。"
+exits = { west = "ty_road", east = "ty_street", south = "cz_road" }
 npcs = ["ty_gate_guard"]
+locks = { south = { need = ["ch2_done"], text = "太岳剑会的风波还没了结，眼下还不是南下运河鬼市的时候。" } }
 
 [ty_street]
 name = "太岳长街"
@@ -792,3 +793,198 @@ area = "太岳山"
 desc = "九丈高的楠木正殿气势恢宏，正中悬着御赐「正气干云」金匾，檀香袅袅。太岳剑宗掌门岳承钧一袭月白道袍，负手立在丹陛之前，背影如孤峰岳峙，竟自带一股叫人不敢逼视的宗师威压。"
 exits = { south = "ty_square" }
 npcs = ["yuechengjun"]
+
+
+# ============================================================
+# 第三章：寒江暗市 · 沉舟渡（运河古道 → 寒江渡口 → 沉舟暗市，共 20 间）
+# ============================================================
+
+[cz_road]
+name = "运河古道"
+area = "运河古道"
+desc = "离开太岳群山，地势渐平，湿冷的水汽顺着秋风扑面而来。古道沿运河堤岸蜿蜒南行，枯苇丛中隐约闪过几道身披玄色雨氅的兵部暗哨身影。"
+exits = { north = "ty_gate", south = "cz_ferry_gate" }
+npcs = ["cz_spy_patrol"]
+
+[cz_ferry_gate]
+name = "寒江渡口"
+area = "寒江渡口"
+desc = "浓雾笼罩的古老渡口，石阶尽头立着一盏青铜古渡石灯，灯火在寒风里摇曳不灭。南边是鱼龙混杂的渡口老街，东边一道长长的湿滑木栈桥直通江心连船而成的地下鬼市「沉舟渡」。"
+exits = { north = "cz_road", south = "cz_town", east = "cz_pier_bridge" }
+npcs = ["cz_boatman"]
+
+[[cz_ferry_gate.objects]]
+id = "ferry_lantern"
+name = "古渡石灯"
+desc = "一盏历经百年风雨的青铜石灯，灯座上刻着运河老船帮留下的水纹暗记与潮汐步韵。"
+
+[[cz_ferry_gate.objects.actions."细看石灯"]]
+need = ["cz_lantern_read"]
+text = "石灯底座刻着八个古字：「沉舟无名，潮来踏浪。」水纹起伏暗合轻功吐纳之妙，在此处「打坐」听潮或许能触发奇遇。"
+
+[[cz_ferry_gate.objects.actions."细看石灯"]]
+sets = ["cz_lantern_read"]
+text = "你拂去灯座水苔，见上面刻着运河老船王留下的暗记：「沉舟无名，潮来踏浪。」再看那几道起伏如浪的刻痕，竟隐隐暗合一门绝顶轻功的吐纳步韵！在此处盘膝「打坐」听潮，说不定会有所奇遇。"
+
+[cz_town]
+name = "渡口老街"
+area = "寒江渡口"
+desc = "青石板湿漉漉的渡口老街，酒旗、茶幌与船帮灯笼交错低垂。西边是避风的寒江客栈，东边是说书听风的寒江茶舫；西南、正南、东南三座沿水小院分别驻着靖安司、黑沙帮与太岳剑宗的人马。"
+exits = { north = "cz_ferry_gate", west = "cz_inn", east = "cz_teahouse", southwest = "cz_jingan", south = "cz_heisha", southeast = "cz_taiyue" }
+npcs = ["cz_gossip"]
+
+[cz_inn]
+name = "寒江客栈"
+area = "寒江渡口"
+desc = "建在老堤坝上的木楼客栈，炭火烧得暖融融的，满屋都是寒江老烧和炖江鱼的香气，最宜重伤休整。"
+exits = { east = "cz_town" }
+npcs = ["cz_innkeeper"]
+
+[cz_teahouse]
+name = "寒江茶舫"
+area = "寒江渡口"
+desc = "一条系在岸边的二层画舫茶楼，推开雕花木窗便能看见浓雾里的沉舟渡鬼市。来往商客、边塞通译、江湖细作全在这里碰头递话。"
+exits = { west = "cz_town" }
+npcs = ["chenping_cz", "cz_tea_host"]
+
+[cz_jingan]
+name = "寒江公栈"
+area = "寒江渡口"
+desc = "靖安司暗中包下的清净水栈，屋檐下悬着一盏不起眼的青纱灯。萧烈正伏案比对黑水堡与沉舟渡的密报。"
+exits = { northeast = "cz_town" }
+npcs = ["xiaolie_cz"]
+
+[cz_heisha]
+name = "黑沙水寨"
+area = "寒江渡口"
+desc = "临水而建的宽大货栈，码头上停着几条黑沙帮的快船。花九娘坐镇此处，沉舟鬼市里大大小小的动静都逃不过她的眼睛。"
+exits = { north = "cz_town" }
+npcs = ["huajiuniang_cz"]
+
+[cz_taiyue]
+name = "寒江松庐"
+area = "寒江渡口"
+desc = "一座临江独栋的青瓦小院，院中摆着几盆苍松。苏沉舟已带了几名守正弟子秘密南下，随时准备与你共赴京城。"
+exits = { northwest = "cz_town" }
+npcs = ["suchenzhou_cz"]
+
+[cz_pier_bridge]
+name = "寒江栈桥"
+area = "寒江渡口"
+desc = "横跨江湾的百丈长木栈桥，雾气浓得三步之外只见幽绿鬼市灯火。往东直入「沉舟鬼市」，往北有一条泥泞堤岸通往荒凉的寒江芦苇荡。"
+exits = { west = "cz_ferry_gate", east = "cz_market", north = "cz_reed_shore" }
+npcs = ["cz_ambush_a", "cz_ambush_b", "weiwujiu"]
+
+# 荒苇支线区（老军医沈青崖）
+
+[cz_reed_shore]
+name = "寒江芦苇荡"
+area = "沉舟暗市"
+desc = "一人多高的枯黄芦苇绵延数里，寒风吹过沙沙作响。鬼市水匪常藏在这片芦苇里截杀独行客，西边水湾深处隐约露出一截搁浅破船的桅杆。"
+exits = { south = "cz_pier_bridge", west = "cz_reed_boat" }
+npcs = ["cz_smuggler"]
+
+[cz_reed_boat]
+name = "荒苇废舱"
+area = "沉舟暗市"
+desc = "一艘半截沉在淤泥里的破旧漕船，船舱里弥漫着草药气味。几名身穿黑衣的兵部暗探正堵在舱口搜捕，一名白发老军医背靠药箱、手握药剪死死护着怀里的旧账册。"
+exits = { east = "cz_reed_shore" }
+npcs = ["cz_spy_a", "cz_spy_b", "shen_medic"]
+
+[[cz_reed_boat.objects]]
+id = "medic_case"
+name = "旧军医药箱"
+desc = "一只烙着「北疆黑水堡军医所」字样的旧桐木药箱，角落里塞着几张发黄的霜降脉案与值守记录。"
+
+[[cz_reed_boat.objects.actions."翻看脉案"]]
+need = ["ch3_medic_notes"]
+text = "霜降前三天烽燧台被灌湿泥、巡防换班被强行调走的日期记录，你都已牢记在心。"
+
+[[cz_reed_boat.objects.actions."翻看脉案"]]
+need = ["saved_medic"]
+sets = ["ch3_medic_notes"]
+text = "你翻开泛黄的军医值守薄，上面用细笔清晰记着：「丙午十月初一，京城密使过堡，次日夜巡卒皆中蒙汗药昏睡，烽燧台泥灶被人暗灌湿泥。」与你在旧烽燧台查到的冷灰湿泥严丝合缝！"
+
+[[cz_reed_boat.objects.actions."翻看脉案"]]
+text = "先救下老军医沈青崖，再细看他的旧药箱吧。"
+
+# 沉舟鬼市核心舞台
+
+[cz_market]
+name = "沉舟鬼市"
+area = "沉舟暗市"
+desc = "数十条巨型乌篷漕船以铁索连成一片水上坊市，黑绸灯笼在雾里鬼火般摇曳。这里不问来历只认银两：北边是暗市炉坊，南边是鬼市药舫，东南角摆着残书摊，东北高阁是地头蛇「沉舟老鬼」坐镇的沉舟阁，正东便是北狄商船靠泊的沉舟渡口。"
+exits = { west = "cz_pier_bridge", north = "cz_smithy", south = "cz_pharmacy", southeast = "cz_books", northeast = "cz_broker_hall", east = "cz_dock" }
+npcs = ["cz_lantern_keeper"]
+
+[cz_smithy]
+name = "暗市炉坊"
+area = "沉舟暗市"
+desc = "设在铁皮大船上的鬼市兵器坊，红炉映得江水一片赤亮——寒江断浪刀、秋水寒光剑、沉舟铁篙、龙鳞玄铁护手与玄鳞水靠一字排开。"
+exits = { south = "cz_market" }
+npcs = ["cz_smith"]
+
+[cz_pharmacy]
+name = "鬼市药舫"
+area = "沉舟暗市"
+desc = "一艘药香浓烈的乌篷药船，专卖江湖上千金难求的寒江续命散与雪莲散。"
+exits = { north = "cz_market" }
+npcs = ["cz_doctor"]
+
+[cz_books]
+name = "鬼市残书摊"
+area = "沉舟暗市"
+desc = "两盏幽绿气死风灯下铺着一块黑布，摊上摆着几册来路不明却货真价实的一流武学孤本——《江流截脉手谱》与《八方游龙棍谱》赫然在列。"
+exits = { northwest = "cz_market" }
+npcs = ["cz_bookseller"]
+
+[cz_broker_hall]
+name = "沉舟阁"
+area = "沉舟暗市"
+desc = "三层高的黑漆水上画阁，沉舟渡真正的规矩都由阁主「沉舟老鬼」说了算。北面一道包铁厚门通往只对狠人敞开的「黑市密仓」，东面暗格后据说藏着通向北狄大船的船底密道。"
+exits = { southwest = "cz_market", north = "cz_black_vault", east = "cz_hull_tunnel" }
+npcs = ["cz_broker"]
+locks = { north = { need = ["ch3_vault_open"], text = "黑市密仓铁门紧闭。沉舟老鬼冷笑：「里头全是砍头的军用禁器，没点响彻江湖的狠名（风声≥5）或是黑沙帮自家弟兄，老鬼我可不敢开门！」" }, east = { need = ["ch3_tunnel_open"], hidden = true } }
+
+[cz_black_vault]
+name = "黑市密仓"
+area = "沉舟暗市"
+desc = "幽暗潮湿的夹层铁仓，架子上全是从边军和北狄王庭流落出的违禁神兵——狼牙玄铁指虎、北狄饮血弯刀、烟雨寒星剑、乌木盘龙棍、乌金重衬甲与九转还魂丹，件件价值连城！"
+exits = { south = "cz_broker_hall" }
+npcs = ["cz_vault_keeper"]
+
+[cz_hull_tunnel]
+name = "船底暗舱"
+area = "沉舟暗市"
+desc = "仅容一人弯腰通行的潮湿船底夹层，耳边全是运河水拍击船板的闷响。南面尽头有一道通往北狄主舰「沉舟暗室」的暗舱木闸。"
+exits = { west = "cz_broker_hall", south = "cz_chamber" }
+locks = { south = { need = ["ch3_chamber_open"], text = "南面的暗舱木闸从里面扣着，先查查「暗舱木闸」设法拨开。" } }
+
+[[cz_hull_tunnel.objects]]
+id = "hull_hatch"
+name = "暗舱木闸"
+desc = "一道油渍斑斑的暗门木闸，门缝里透出松木炭火与塞外烈酒的香气。"
+
+[[cz_hull_tunnel.objects.actions."拨开木闸"]]
+need = ["ch3_chamber_open"]
+text = "暗舱木闸已经拨开，往南即可直接步入沉舟暗室面见拓跋烈。"
+
+[[cz_hull_tunnel.objects.actions."拨开木闸"]]
+sets = ["ch3_chamber_open"]
+text = "你用巧劲轻轻拨开生锈的铜插销，木闸无声滑开，眼前赫然便是北狄主舰最深处的「沉舟暗室」！"
+
+[cz_dock]
+name = "沉舟渡口"
+area = "沉舟暗市"
+desc = "鬼市最东头的深水泊位，一艘漆黑如山的塞外巨舰静静泊在雾中。船首悬着一面银狼旗，身披铁甲的北狄亲兵校尉正横刀守在跳板前。"
+exits = { west = "cz_market", north = "cz_chamber" }
+npcs = ["cz_nomad_guard"]
+locks = { north = { need = ["ch3_chamber_open"], text = "北狄亲兵校尉横刀拦住跳板：「拓跋将军在舱内议事！有信物便来『通关』，没信物就凭本事打过去！」" } }
+
+[cz_chamber]
+name = "沉舟暗室"
+area = "沉舟暗市"
+desc = "巨舰深处暖意融融的红木大舱，正中炭盆烧得通红，案上摆着两只大银碗与一坛马奶烈酒。北狄镇南大将拓跋烈身披玄狼大氅坐于虎皮椅上，案头赫然放着半块泛着冷光的玄铁虎符。"
+exits = { south = "cz_dock", north = "cz_hull_tunnel" }
+locks = { north = { need = ["ch3_tunnel_open"], hidden = true } }
+npcs = ["tuobalie", "tuobalie_talk"]

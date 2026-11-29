@@ -1017,6 +1017,7 @@ title = "靖安司镇西指挥使"
 desc = "萧烈换了一身深青常服，负手立在行辕窗前，目光冷峻地遥望太岳山巅。"
 sect = "jingan"
 need = ["ch2_arrived"]
+away = ["ch3_arrived"]
 teaches = ["taibai_blade", "yedu_step", "shuangtai_blade", "liulv_force", "yanling_blade", "suowan_hand", "tieyi_force", "basic_blade", "basic_unarmed", "basic_parry", "basic_force", "basic_dodge"]
 skills = { taibai_blade = 90, yedu_step = 90, shuangtai_blade = 85, liulv_force = 85, yanling_blade = 65, suowan_hand = 65, tieyi_force = 65, basic_blade = 90, basic_unarmed = 90, basic_parry = 90, basic_force = 90, basic_dodge = 90 }
 talk = [
@@ -1074,6 +1075,7 @@ title = "黑沙帮帮主"
 desc = "花九娘一身利落的暗红窄袖劲装，腰间别着短烟袋，翘着二郎腿坐在车马行门槛上笑盈盈地看着来往江湖客。"
 sect = "heisha"
 need = ["ch2_arrived"]
+away = ["ch3_arrived"]
 teaches = ["guixu_palm", "changyedeng_force", "chensha_palm", "taying_step", "pingsha_palm", "juanfeng_staff", "xifeng_force", "shaxing_step", "basic_unarmed", "basic_staff", "basic_dodge", "basic_parry", "basic_force"]
 skills = { guixu_palm = 90, changyedeng_force = 90, chensha_palm = 85, taying_step = 85, pingsha_palm = 65, juanfeng_staff = 65, xifeng_force = 65, shaxing_step = 65, basic_unarmed = 90, basic_staff = 90, basic_dodge = 90, basic_parry = 90, basic_force = 90 }
 talk = [
@@ -1154,6 +1156,7 @@ title = "太岳剑宗执剑长老"
 desc = "苏沉舟一袭青袍立在山门石坊下的老松旁，风吹衣袂猎猎作响，眉宇间凝着化不开的霜色。"
 sect = "taiyue"
 need = ["ch2_arrived"]
+away = ["ch3_arrived"]
 teaches = ["qingping_sword", "yunqiao_step", "tingxue_sword", "chengming_force", "songfeng_sword", "yangqi_force", "basic_sword", "basic_parry", "basic_dodge", "basic_force"]
 skills = { qingping_sword = 90, yunqiao_step = 90, tingxue_sword = 85, chengming_force = 85, songfeng_sword = 65, yangqi_force = 65, basic_sword = 90, basic_parry = 90, basic_dodge = 90, basic_force = 90 }
 talk = [
@@ -1468,3 +1471,549 @@ pot = 220
 money = 120
 greet = "$N冷喝一声「休想下山！」，长剑斜刺而出，与执法长老合围封死退路！"
 defeat = "$N被你一招震飞佩剑，踉跄滚下两级石阶昏死过去。"
+
+
+# ============================================================
+# 第三章：寒江暗市 · 沉舟渡 NPC
+# ============================================================
+
+# 运河古道 & 芦苇荡可刷敌怪（带高额银匣 + 稀有属性丹）
+
+[cz_spy_patrol]
+name = "兵部暗哨"
+desc = "身披玄色油布雨氅的兵部密探，手按雁翎重刀，专门在运河古道截查赶往沉舟渡的江湖人。"
+attrs = { str = 38, con = 36, dex = 36, int = 24 }
+hp = 1380
+neili = 620
+weapon = "hanjiang_blade"
+armor = "xuanlin_armor"
+skills = { basic_blade = 72, shuangtai_blade = 66, basic_dodge = 64, basic_parry = 66, basic_force = 64 }
+enabled = { blade = "shuangtai_blade", parry = "shuangtai_blade" }
+can_fight = true
+respawn = 3
+exp = 520
+pot = 240
+money = 190
+loot = [
+  { item = "cz_silver_box", chance = 0.45 },
+  { item = "huichun_paste", chance = 0.22 },
+  { item = "lingzhi_wine", chance = 0.12 },
+  { item = "qingfeng_dan", chance = 0.12 },
+]
+talk = ["（冷冷按住刀柄）沉舟渡今夜有兵部要事，闲杂人等少往前凑！"]
+defeat = "$N闷哼一声翻进堤岸芦苇丛，丢下钱匣狼狈逃窜。"
+
+[cz_smuggler]
+name = "鬼市水匪"
+desc = "赤膊纹着黑蛟的运河悍匪，拎着沉甸甸的铁篙，专在沉舟渡外围的芦苇荡里杀人越货。"
+attrs = { str = 40, con = 38, dex = 35, int = 20 }
+hp = 1480
+neili = 640
+weapon = "shenzhou_staff"
+armor = "xuanlin_armor"
+skills = { basic_staff = 74, hengjiang_staff = 68, basic_dodge = 64, basic_parry = 66, basic_force = 66 }
+enabled = { staff = "hengjiang_staff", parry = "hengjiang_staff" }
+can_fight = true
+respawn = 3
+exp = 560
+pot = 260
+money = 200
+loot = [
+  { item = "cz_silver_box", chance = 0.45 },
+  { item = "xuelian_powder", chance = 0.25 },
+  { item = "longyan_guo", chance = 0.12 },
+]
+talk = ["（狞笑一声抡起铁篙）肥羊自己钻进芦苇荡里来了，把银子和命都留下吧！"]
+defeat = "$N被你震飞铁篙，扑通一声滚进寒江泥水里，连滚带爬游远了。"
+
+# 寒江渡口百姓与序章回收人物（通译陈平）
+
+[cz_boatman]
+name = "老摆渡人"
+desc = "披着蓑衣、叼着旱烟袋的独眼老船夫，浑浊的双眼里透着洞悉世事的精明。"
+talk = [
+  "雾起了，沉舟鬼市开张了。进了东边那条长栈桥，不问姓名、不问朝廷，只认银子和拳头。",
+  "这盏古渡石灯底下藏着老船王的步韵，闲来无事「细看石灯」再就地「打坐」听潮，兴许能撞见一场大造化。",
+]
+
+[cz_boatman.ask]
+"鬼市" = "过东边寒江栈桥就是沉舟鬼市。你要是最近在江湖上闹得风声太大（风声≥5），兵部暗探说不定就在栈桥上埋伏你；反过来说，沉舟阁的「沉舟老鬼」专敬狠人，风声够大才肯替你开禁器密仓！"
+"老军医" = "（压低烟袋声音）昨夜我摇橹经过栈桥北边的寒江芦苇荡，瞧见几个黑衣官差在西边荒苇废舱里围堵一个白发老头，那老头怀里还死死抱着一只黑水堡的旧药箱哩……"
+
+[cz_gossip]
+name = "运河脚夫"
+desc = "肩搭麻绳、在老街口喝热茶暖手的运河脚夫，消息最灵通不过。"
+talk = [
+  "东边寒江茶舫里坐着不少跑北狄商路的熟面孔，听说有人专门在等从风陵镇南下的恩人呢。",
+  "沉舟鬼市东南角有个残书摊，最近收进两本了不得的一流武学孤本——《江流截脉手谱》和《八方游龙棍谱》！",
+]
+
+[cz_innkeeper]
+name = "寒江掌柜"
+desc = "系着青布围裙的豪爽女掌柜，手里麻利地温着一壶寒江老烧。"
+sells = ["hanjiang_wine", "dry_ration"]
+talk = ["外头江风刺骨，先喝口寒江老烧暖暖身子！打完架重伤回来，客栈后院永远留着热榻。"]
+
+[chenping_cz]
+name = "陈平"
+title = "北狄商队通译"
+desc = "当年在风陵镇客栈柴房里被你救下的瘦削汉人通译，如今换了身利落的皮裘，见你推门进来，眼眶一热连忙起身迎上！"
+need = ["p0_saved_interp"]
+talk = [
+  { need = ["!item:tuoba_token"], text = "（又惊又喜，压低声音拉你坐下）恩公！我听风声说你在太岳山闹出天大动静，便猜到你一定会来沉舟渡！快问我「拓跋烈」和「老军医」！" },
+  { need = ["item:tuoba_token"], text = "（拱手微笑）拿着《狼牙信物》去东头沉舟渡口给亲兵校尉看，拓跋将军已在暗室扫榻相迎！" },
+]
+
+[[chenping_cz.ask."拓跋烈"]]
+need = ["item:tuoba_token"]
+text = "《狼牙信物》已交到恩公手里。拓跋将军敬重令尊陆守备是铁骨铮铮的汉子，只要恩公凭信物进沉舟暗室，他绝不难为你——不过北狄猛将重武，少不得要与恩公痛痛快快切磋一场！"
+
+[[chenping_cz.ask."拓跋烈"]]
+gives = ["tuoba_token"]
+sets = ["ch3_medic_heard"]
+changes = { favor_tuoba = 2 }
+text = "（从怀里郑重取出一枚白玉镶银的狼牙挂坠递给你）恩公在风陵镇救我一命，陈平没齿难忘！我已提前向拓跋将军禀明了恩公的侠义与陆家冤情。将军闻言慨然动容，特命我在此奉上他的贴身《狼牙信物》——凭此物到沉舟渡口免战通传，便可直入暗室与他当面谈《霜降密约》！对了，我在茶舫还听说，当年黑水堡逃出来的老军医沈青崖躲在栈桥北边「荒苇废舱」里，兵部暗探正在搜捕灭口，恩公若有余力，务必救他一命！"
+
+[[chenping_cz.ask."老军医"]]
+need = ["saved_medic"]
+text = "沈老先生平安脱险了？太好了！有他当堂作证黑水堡烽燧灌泥的真相，韩牧之在京城再也抵赖不了！"
+
+[[chenping_cz.ask."老军医"]]
+sets = ["ch3_medic_heard"]
+text = "黑水堡老军医沈青崖手握霜降夜内鬼断援的铁证，眼下正躲在寒江栈桥北边芦苇荡西头的「荒苇废舱」里，兵部灭口暗探已经摸过去了，恩公快去救人！"
+
+[cz_tea_host]
+name = "茶舫掌柜"
+desc = "一个精瘦的留须掌柜，提着长嘴铜壶穿梭在茶客之间，眼观六路耳听八方。"
+talk = [
+  "客官喝茶！想知道「沉舟渡」的暗道门路，还是想打听荒苇里躲着的「老军医」，尽管开口问。",
+]
+
+[[cz_tea_host.ask."老军医"]]
+need = ["saved_medic"]
+text = "听说荒苇废舱里那位老军医已被侠客救走了，兵部暗探扑了个空，气得直跳脚呢！"
+
+[[cz_tea_host.ask."老军医"]]
+sets = ["ch3_medic_heard"]
+text = "（压低声音凑过来）听说前两日从北边逃来一位当年黑水堡的老军医，名叫沈青崖，正藏在寒江栈桥北面芦苇荡西头的「荒苇废舱」里。刚才有几个冷脸黑衣人提着短刃摸过去了，怕是要杀人灭口啊……"
+
+[[cz_tea_host.ask."沉舟渡"]]
+text = "进了东头沉舟鬼市，北狄大将拓跋烈就在最东边沉舟渡口的大船暗室里。如果你风声清净（风声<5）又带着信物，直接去渡口找亲兵校尉通传就能进；要是你风声太响（风声≥5），栈桥上多半有兵部伏兵，不过去东北角沉舟阁找「沉舟老鬼」，他倒最敬重你这种狠角色，肯为你开禁器密仓和船底暗道！"
+
+# 寒江渡口三派师父（转场自太岳城，传授本派武学上限提至 105 级）
+
+[xiaolie_cz]
+name = "萧烈"
+title = "靖安司镇西指挥使"
+desc = "萧烈披着防潮的玄青披风立在窗前，案上摊着一份京城兵部密院的布防图，神色冷峻如铁。"
+sect = "jingan"
+need = ["ch3_arrived"]
+teaches = ["taibai_blade", "yedu_step", "shuangtai_blade", "liulv_force", "yanling_blade", "suowan_hand", "tieyi_force", "basic_blade", "basic_unarmed", "basic_parry", "basic_force", "basic_dodge"]
+skills = { taibai_blade = 105, yedu_step = 105, shuangtai_blade = 95, liulv_force = 95, yanling_blade = 75, suowan_hand = 75, tieyi_force = 75, basic_blade = 105, basic_unarmed = 105, basic_parry = 105, basic_force = 105, basic_dodge = 105 }
+talk = [
+  { need = ["!sect:jingan"], text = "（点头致意）你也摸到沉舟渡来了。密院银牌统领魏无咎已带死士南下，拿到右符后切记小心栈桥截杀。" },
+  { need = ["sect:jingan", "!ch3_got_right_tally"], text = "拓跋烈就在沉舟鬼市最东头的巨舰暗室里。不管用软手段还是硬手段，把右半块虎符与密约底细弄清楚，别落进韩牧之暗探手里！" },
+  { need = ["sect:jingan", "ch3_got_right_tally", "!ch3_escaped_market"], text = "右符既已到手，先杀穿寒江栈桥的密院拦截再来复命！" },
+  { need = ["sect:jingan", "ch3_escaped_market", "!ch3_done"], text = "（目光一亮）魏无咎竟折在你手里了？快把「双符」和白狼关的密函拿来给本官过目！" },
+  { need = ["sect:jingan", "ch3_done"], text = "太白入月与夜渡关山已为你放开至 105 级。等我把朝中御史清流联络妥当，霜降前夜，随本官直捣兵部密院！" },
+]
+
+[[xiaolie_cz.ask."双符"]]
+need = ["ch3_done", "sect:jingan"]
+text = "双符合一、白狼关密函在手，韩牧之就算权倾朝野也再无退路。磨好你的刀，终章京城见！"
+
+[[xiaolie_cz.ask."双符"]]
+need = ["sect:jingan", "ch3_escaped_market", "has:right_tally", "has:bailang_letter"]
+sets = ["ch3_done"]
+changes = { favor_xiao = 2 }
+note = "【第三章 · 寒江暗市 完】"
+text = "（接过左右严丝合缝的玄铁双符与《白狼关密函》，向来沉稳的靖安司指挥使重重一掌拍碎桌角，眼中怒火熊熊）……卖了一座黑水堡不够，今冬竟还要故技重施再卖白狼关！好一个为国忍辱负重的韩尚书！本官今日便押上这顶乌纱与镇西全司性命，联络京中铁面御史，霜降前夜陪你杀进兵部密院，当着天下人讨还公道！本司绝学已尽数放开至 105 级，整备妥当，下一站——京城问罪！"
+
+[[xiaolie_cz.ask."双符"]]
+need = ["sect:jingan"]
+text = "先入沉舟暗室面见拓跋烈，取回右半块玄铁虎符并杀穿密院拦截，再回来商议终局。"
+
+[huajiuniang_cz]
+name = "花九娘"
+title = "黑沙帮帮主"
+desc = "花九娘披着赤色绣金短氅坐在水寨高椅上，手里转着一枚沉舟鬼市的黑铁筹码，笑得飒爽明艳。"
+sect = "heisha"
+need = ["ch3_arrived"]
+teaches = ["guixu_palm", "changyedeng_force", "chensha_palm", "taying_step", "pingsha_palm", "juanfeng_staff", "xifeng_force", "shaxing_step", "basic_unarmed", "basic_staff", "basic_dodge", "basic_parry", "basic_force"]
+skills = { guixu_palm = 105, changyedeng_force = 105, chensha_palm = 95, taying_step = 95, pingsha_palm = 75, juanfeng_staff = 75, xifeng_force = 75, shaxing_step = 75, basic_unarmed = 105, basic_staff = 105, basic_dodge = 105, basic_parry = 105, basic_force = 105 }
+talk = [
+  { need = ["!sect:heisha"], text = "哟，到老娘熟门熟路的沉舟渡啦？要是风声闹得够响，尽管去沉舟阁找「沉舟老鬼」买几件禁器防身！" },
+  { need = ["sect:heisha", "!ch3_got_right_tally"], text = "沉舟阁那老鬼跟咱们黑沙帮过命的交情，你直接报我的名号去找他——既能开黑市密仓挑极品禁器指虎，又能走船底暗舱神不知鬼不觉摸进拓跋烈的暗室！" },
+  { need = ["sect:heisha", "ch3_got_right_tally", "!ch3_escaped_market"], text = "拿到了右符？小心兵部密院那条疯狗魏无咎堵在寒江栈桥，把他宰了再回来喝酒！" },
+  { need = ["sect:heisha", "ch3_escaped_market", "!ch3_done"], text = "（拍手大笑）连密院银牌统领都死在你掌下了！快把「双符」拿出来让老娘开开眼！" },
+  { need = ["sect:heisha", "ch3_done"], text = "归墟掌与长夜灯我都给你放开到 105 级了。京城兵部密院那条地下暗道帮里弟兄已经摸清，就等你一声令下！" },
+]
+
+[[huajiuniang_cz.ask."双符"]]
+need = ["ch3_done", "sect:heisha"]
+text = "双符合一、白狼关密函在手，韩牧之那老匹夫的好日子到头了！把功夫再往上提提，咱们随时进京掀翻他的密院！"
+
+[[huajiuniang_cz.ask."双符"]]
+need = ["sect:heisha", "ch3_escaped_market", "has:right_tally", "has:bailang_letter"]
+sets = ["ch3_done"]
+changes = { favor_hua = 2 }
+note = "【第三章 · 寒江暗市 完】"
+text = "（把拼合完整的玄铁双符与《白狼关密函》反复端详，忽然放声大笑，笑声里却透着凛冽杀意）哈哈哈！我就说嘛，拿三千条人命换来的脏买卖，怎么可能只卖一回！冬至再卖白狼关？韩牧之这是拿边关将士的头颅当铜板使呢！好，帮里弟兄已经替你摸清了进京潜入兵部密院的暗道——归墟掌与长夜灯老娘全给你放开到 105 级，练好了咱们杀进京城，替黑水堡、替我大哥，也替白狼关三千弟兄讨个天大的公道！"
+
+[[huajiuniang_cz.ask."双符"]]
+need = ["sect:heisha"]
+text = "先去沉舟暗室见了拓跋烈、把右符拿到手并解决栈桥上的密院追兵，再回来跟老娘碰碗！"
+
+[suchenzhou_cz]
+name = "苏沉舟"
+title = "太岳剑宗执剑长老"
+desc = "苏沉舟一袭素青旧袍立在江畔松下，剑鞘斑驳却目光如电，身旁静静候着数名不愿同流合污的剑宗清流弟子。"
+sect = "taiyue"
+need = ["ch3_arrived"]
+teaches = ["qingping_sword", "yunqiao_step", "tingxue_sword", "chengming_force", "songfeng_sword", "yangqi_force", "basic_sword", "basic_parry", "basic_dodge", "basic_force"]
+skills = { qingping_sword = 105, yunqiao_step = 105, tingxue_sword = 95, chengming_force = 95, songfeng_sword = 75, yangqi_force = 75, basic_sword = 105, basic_parry = 105, basic_dodge = 105, basic_force = 105 }
+talk = [
+  { need = ["!sect:taiyue"], text = "（执礼甚恭）少侠为边军雪冤不辞万里。若荒苇里真有黑水堡老军医存世，还望少侠务必搭救。" },
+  { need = ["sect:taiyue", "!ch3_got_right_tally"], text = "过寒江栈桥进沉舟鬼市，寻到北狄主将拓跋烈拿到右半块虎符。无论面对异族猛将还是兵部鹰犬，莫失我剑宗风骨！" },
+  { need = ["sect:taiyue", "ch3_got_right_tally", "!ch3_escaped_market"], text = "右符已得？兵部密院统领魏无咎正堵在寒江栈桥，且先破了他的截杀！" },
+  { need = ["sect:taiyue", "ch3_escaped_market", "!ch3_done"], text = "（快步迎上）你安然破阵而出了！快把「双符」与拓跋烈透露的真相告知老夫！" },
+  { need = ["sect:taiyue", "ch3_done"], text = "青萍照胆剑与云峤行已放开至 105 级。终章问罪兵部密院，老夫必率剑宗清流随你同行！" },
+]
+
+[[suchenzhou_cz.ask."双符"]]
+need = ["ch3_done", "sect:taiyue"]
+text = "双符合一、白狼关危机迫在眉睫。勤加修习至圆满，霜降前夜，师徒并肩北上京城！"
+
+[[suchenzhou_cz.ask."双符"]]
+need = ["sect:taiyue", "ch3_escaped_market", "has:right_tally", "has:bailang_letter"]
+sets = ["ch3_done"]
+changes = { favor_su = 2 }
+note = "【第三章 · 寒江暗市 完】"
+text = "（捧着拼合完整的玄铁双符与《白狼关密函》，手背青筋暴起，长叹一声眼底尽是悲愤）……师兄当年口口声声说「仅此一回、换五年太平」，可韩牧之转眼便要卖掉第二座孤城白狼关！妥协换不来太平，只会养出吞吃天下忠良的恶虎！好徒儿，为师已将青萍照胆剑与云峤行尽数放开至 105 级，也已召集太岳清流弟子——下一站京城兵部密院，老夫陪你把这笔血账彻底了结！"
+
+[[suchenzhou_cz.ask."双符"]]
+need = ["sect:taiyue"]
+text = "先取回拓跋烈手中的右半块玄铁虎符，并击破寒江栈桥上的密院截杀，再回来与老夫商议终局。"
+
+# 沉舟鬼市商铺、残书摊与黑市地头蛇（高风声 / 黑沙帮福利！）
+
+[cz_lantern_keeper]
+name = "鬼市提灯人"
+desc = "戴着斗笠、提着幽绿纱灯的哑巴般沉默汉子，沙哑着嗓子在雾里报更。"
+talk = [
+  "「沉舟渡规矩：不问来路，不报真名。东北沉舟阁老鬼手里有禁器，东头大船上坐着塞外贵客。」",
+]
+
+[cz_smith]
+name = "暗市铁匠"
+desc = "半张脸被炉火熏黑的独臂老铁匠，专打不留铭文的黑市好兵器。"
+sells = ["hanjiang_blade", "qiushui_sword", "shenzhou_staff", "longlin_gloves", "xuanlin_armor"]
+talk = ["寒江沉铁打的刀剑棍和龙鳞玄铁护手，杀人不见官印——要更狠的军用禁器？那得看东北边沉舟老鬼认不认你的名号了。"]
+
+[cz_doctor]
+name = "鬼市药师"
+desc = "戴着白布蒙面、只露出一双精明眼睛的江湖游医。"
+sells = ["huichun_paste", "xuelian_powder", "zijin_dan", "hanjiang_wine"]
+talk = ["进了沉舟渡，多备两包寒江续命散，关键时刻能从阎王手里抢回一条命。"]
+
+[cz_bookseller]
+name = "残书摊主"
+desc = "裹着破羊皮袄缩在风灯下的干瘦老头，嘴角挂着神秘莫测的笑。"
+sells = ["jiangliu_manual", "bafang_manual", "tiexian_manual", "songhe_manual"]
+talk = [
+  "嘿嘿，别瞧我这摊子破——《江流截脉手谱》和《八方游龙棍谱》可都是货真价实的一流绝学！银子够就抱走，绝不问你从哪来。",
+]
+
+[cz_broker]
+name = "沉舟老鬼"
+title = "沉舟渡鬼市之主"
+desc = "一个穿着宽大黑绸袍、满头乱发却双目精光四射的怪老头，手里盘着两颗黑玉核桃，整个运河鬼市没人敢在他面前造次。"
+talk = [
+  { need = ["var:heat>=5"], text = "（上下打量你片刻，忽然拍案大笑）哈哈！风声都吹到运河口子上了——太岳山掀桌子那位狠人就是你吧？想看「禁器」还是走「暗室」密道，老鬼我都卖你个面子！" },
+  { need = ["sect:heisha"], text = "（咧嘴一笑）花九娘调教出来的好手？既然是黑沙帮自家弟兄，北边「禁器」密仓和东边「暗室」船底暗道随时向你敞开！" },
+  { need = ["!var:heat>=5", "!sect:heisha"], text = "（慢悠悠盘着核桃，斜眼瞥你）生面孔啊。想见北狄大将拓跋烈，自己凭信物或拳头去东头渡口闯；老鬼的「禁器」密仓，可只对风声响彻江湖的狠人（风声≥5）或黑沙帮弟兄开。" },
+]
+
+[[cz_broker.ask."禁器"]]
+need = ["ch3_vault_open"]
+text = "北边黑市密仓的铁门已经替你打开了，狼牙玄铁指虎、饮血弯刀、九转还魂丹全在里头，挑趁手的买便是！"
+
+[[cz_broker.ask."禁器"]]
+need = ["var:heat>=5"]
+sets = ["ch3_vault_open"]
+text = "（哈哈大笑，抬手朝北面铁门一挥）好！我就喜欢敢跟朝廷和大派硬刚的狠角色！风声这么响还没死，算你有种！北边「黑市密仓」已为你敞开——军用禁器指虎、北狄弯刀、乌金重衬甲和九转还魂丹，随便挑！"
+
+[[cz_broker.ask."禁器"]]
+need = ["sect:heisha"]
+sets = ["ch3_vault_open"]
+text = "（朝北面守门汉子扬扬下巴）花九娘的面子老鬼必须给！北边「黑市密仓」替你打开了，挑几件趁手的禁器和九转还魂丹去掀翻兵部那帮孙子！"
+
+[[cz_broker.ask."禁器"]]
+text = "（摇摇头）黑市密仓里全是掉脑袋的违禁神兵。阁下既非黑沙帮中人，江湖风声又太素净（需风声≥5），老鬼可不敢冒这个险。"
+
+[[cz_broker.ask."暗室"]]
+need = ["ch3_tunnel_open"]
+text = "东边暗格后的船底暗舱已经为你敞开，一路摸过去拨开木闸，直接就能进拓跋烈的沉舟暗室。"
+
+[[cz_broker.ask."暗室"]]
+need = ["var:heat>=5"]
+sets = ["ch3_tunnel_open"]
+text = "（神秘一笑，抬脚在东墙机关上一踩，木板咔哒滑开）东头渡口盯得紧，既然你是敢掀太岳桌子的狠人，老鬼送你一条捷径——顺东边「船底暗舱」摸进去，直接避开渡口亲兵直抵沉舟暗室！"
+
+[[cz_broker.ask."暗室"]]
+need = ["sect:heisha"]
+sets = ["ch3_tunnel_open"]
+text = "（一踩东墙暗扣，露出一条潮湿的船底暗道）黑沙帮走水路最拿手！顺东边「船底暗舱」直接摸进拓跋烈的沉舟暗室，省得在渡口跟北狄亲兵纠缠。"
+
+[[cz_broker.ask."暗室"]]
+need = ["var:chivalry>=6"]
+sets = ["ch3_tunnel_open"]
+text = "（啧啧称奇，抬脚踩开东墙暗扣）老鬼我平时只认银子和狠名，不过听说你在北疆救孤护民、侠名响亮（侠义≥6），这条「船底暗舱」就免费借你用一回吧！"
+
+[[cz_broker.ask."暗室"]]
+text = "（哼了一声）通向北狄主舰的船底暗舱可是老鬼压箱底的秘密，非狠人（风声≥5）、黑沙帮弟兄或大侠（侠义≥6），恕不外借。老老实实去东头沉舟渡口碰运气吧。"
+
+[cz_vault_keeper]
+name = "密仓掌柜"
+desc = "一名独目蒙纱、浑身煞气的退伍老军匠，守着满屋寒光逼人的违禁军械。"
+sells = ["langya_gloves", "shuangren_blade", "yanyu_sword", "panlong_staff", "wujin_armor", "jiuzhuan_dan"]
+talk = ["全是边军和王庭流出来的顶格硬货——狼牙玄铁指虎、饮血弯刀、九转还魂丹，付钱带走，出门概不认账！"]
+
+# 支线「孤城军医」（终章隐藏真结局核心人证 + 一流心法《寒岁长生经》）
+
+[cz_spy_a]
+name = "密院黑衣探"
+desc = "兵部密院派来灭口的冷血死士，手持双刺，正步步逼近舱内的老军医。"
+once = true
+aggressive = true
+attrs = { str = 38, con = 36, dex = 38, int = 24 }
+hp = 1280
+neili = 580
+weapon = "longlin_gloves"
+armor = "xuanlin_armor"
+skills = { basic_unarmed = 72, moyu_hand = 68, basic_dodge = 66, basic_parry = 66, basic_force = 64 }
+enabled = { unarmed = "moyu_hand", parry = "moyu_hand" }
+can_fight = true
+exp = 720
+pot = 300
+money = 180
+greet = "「奉尚书密令，黑水堡活口一个不留！连你一起送去见阎王！」$N冷笑一声扑了上来！"
+defeat = "$N惨嚎一声撞翻药架，彻底断了气。"
+
+[cz_spy_b]
+name = "密院暗桩"
+desc = "配合黑衣探围堵舱口的兵部死士，眼神阴冷毒辣。"
+once = true
+aggressive = true
+attrs = { str = 35, con = 34, dex = 36, int = 22 }
+hp = 1020
+neili = 480
+weapon = "hanjiang_blade"
+armor = "chain_armor"
+skills = { basic_blade = 66, shuangtai_blade = 62, basic_dodge = 62, basic_parry = 62, basic_force = 60 }
+enabled = { blade = "shuangtai_blade", parry = "shuangtai_blade" }
+can_fight = true
+exp = 540
+pot = 240
+money = 130
+greet = "$N拔刀封住舱门，阴森森地喝道：「撞破密院灭口，留你不得！」"
+defeat = "$N被你震飞手中长刀，重重栽倒在泥水里动弹不得。"
+
+[shen_medic]
+name = "沈青崖"
+title = "黑水堡老军医"
+desc = "一位须发皆白、瘦骨嶙峋却眼神坚毅的老军医，身上还穿着洗得发白的旧边军褐袍，怀里死死护着一只黑水堡药箱。"
+talk = [
+  { need = ["!kill:cz_spy_a"], text = "（紧握药剪护住药箱，声音颤抖却不退半步）少侠小心！这两个都是兵部密院派来灭口的死士！" },
+  { need = ["kill:cz_spy_a", "kill:cz_spy_b", "!saved_medic"], text = "（长跪不起，老泪纵横）多谢恩公救命！老朽乃黑水堡军医沈青崖，有关「黑水堡」霜降夜破城的真正死因，老朽憋在心里十几天，终于等到能听真话的人了！" },
+  { need = ["saved_medic"], text = "（郑重拱手）老朽这就随可信船家暗中北上京畿藏身。待恩公在兵部密院揭穿韩牧之时，沈青崖拼着这条老命也要当堂作证！" },
+]
+
+[[shen_medic.ask."黑水堡"]]
+need = ["saved_medic"]
+text = "《寒岁长生经》务必好生修习，京城密院凶险万分，保住性命才能替三千边军讨回公道！别忘了顺手翻看舱里的「旧军医药箱」核对日期。"
+
+[[shen_medic.ask."黑水堡"]]
+need = ["kill:cz_spy_a", "kill:cz_spy_b"]
+sets = ["saved_medic", "ch3_medic_heard"]
+gives = ["hansui_manual"]
+changes = { chivalry = 2 }
+text = "（颤巍巍从怀里捧出一册发黄的线装手稿，声音字字泣血）十天前霜降城破，绝不是陆守备通敌！破城前三天，京城兵部密使进了堡，当晚守烽燧台的弟兄全中了奇毒蒙汗药，烽燧灶底被人悄悄灌满了冻硬的湿泥——所以北狄叩关那夜，三座烽燧一座也没点着！老朽验出蒙汗药是京城太医院特制的配方，侥幸从死人堆里爬出来，一路被兵部死士追杀到沉舟渡！（郑重把手稿塞进你手里）这卷老朽毕生心血所著的一流护命心法《寒岁长生经》赠予恩公保命！到了京城御前，老朽愿以性命担保，当堂揭穿韩牧之！"
+
+[[shen_medic.ask."黑水堡"]]
+text = "先解决了舱口这两个兵部灭口死士再说！"
+
+# 高风声专属伏兵（风声 >= 5 才会在寒江栈桥触发！）
+
+[cz_ambush_a]
+name = "兵部黑羽伏兵"
+desc = "一身湿透黑甲的兵部伏击死士，藏在栈桥浓雾中，专截在太岳山闹出大动静的通缉要犯。"
+need = ["var:heat>=5"]
+once = true
+aggressive = true
+attrs = { str = 39, con = 36, dex = 37, int = 24 }
+hp = 1280
+neili = 600
+weapon = "hanjiang_blade"
+armor = "xuanlin_armor"
+skills = { basic_blade = 72, shuangtai_blade = 66, basic_dodge = 64, basic_parry = 66, basic_force = 64 }
+enabled = { blade = "shuangtai_blade", parry = "shuangtai_blade" }
+can_fight = true
+exp = 780
+pot = 320
+money = 220
+loot = [{ item = "cz_silver_box", chance = 1.0 }]
+greet = "「风声传遍关内，果然就是你这个陆家余孽！」$N从浓雾里暴起跃上栈桥，刀锋直劈面门！"
+defeat = "$N嘶吼一声被你劈落寒江，溅起一片冰冷浪花。"
+
+[cz_ambush_b]
+name = "密院伏击校尉"
+desc = "手持寒铁重刀的密院伏兵，趁着雾色堵死栈桥退路。"
+need = ["var:heat>=5"]
+once = true
+aggressive = true
+attrs = { str = 36, con = 34, dex = 35, int = 22 }
+hp = 1020
+neili = 500
+weapon = "hanjiang_blade"
+armor = "chain_armor"
+skills = { basic_blade = 68, pozhen_blade = 62, basic_dodge = 62, basic_parry = 62, basic_force = 60 }
+enabled = { blade = "pozhen_blade", parry = "pozhen_blade" }
+can_fight = true
+exp = 580
+pot = 250
+money = 150
+greet = "$N冷笑截断桥头：「在太岳山闹得那么响，真当兵部没人盯着沉舟渡吗？」"
+defeat = "$N踉跄跌倒在湿滑木板上，彻底失去战力。"
+
+# 沉舟渡口北狄亲兵（低风声/信物和平通关 OR 硬闯）
+
+[cz_nomad_guard]
+name = "北狄亲兵校尉"
+desc = "身披铁叶札甲、腰悬北狄弯刀的魁梧悍将，如铁塔般守在巨舰跳板前，目光如狼般审视着每一个靠近的人。"
+once = true
+attrs = { str = 40, con = 38, dex = 36, int = 24 }
+hp = 1720
+neili = 720
+weapon = "shuangren_blade"
+armor = "wujin_armor"
+skills = { basic_blade = 74, tianlang_blade = 68, basic_dodge = 64, basic_parry = 68, basic_force = 66 }
+enabled = { blade = "tianlang_blade", parry = "tianlang_blade" }
+can_fight = true
+flee_at = 0.2
+exp = 920
+pot = 380
+money = 240
+talk = [
+  { need = ["ch3_chamber_open"], text = "（收刀让开跳板）拓跋将军就在北面沉舟暗室里候着，请上船！" },
+  { need = ["!ch3_chamber_open"], text = "（横刀拦住跳板，操着生硬汉话喝道）止步！北狄主舰重地，有信物或清白来路便来「通关」，否则亮出兵器见真章！" },
+]
+last_words = "$N收刀喘息，抚掌大笑：「好！好一个悍勇的汉家儿郎！有资格见我们拓跋将军！」"
+defeat = "$N退开两步抱拳行了一记塞外军礼，敞开了通往北面沉舟暗室的跳板！"
+
+[[cz_nomad_guard.ask."通关"]]
+need = ["ch3_chamber_open"]
+text = "跳板已经放行，往北上船便是沉舟暗室。"
+
+[[cz_nomad_guard.ask."通关"]]
+need = ["has:tuoba_token"]
+sets = ["ch3_chamber_open"]
+text = "（接过陈平转交的白玉《狼牙信物》，立刻肃然单手抚胸行礼）原来是拓跋将军的贵客！将军早有交代，请直接上北面沉舟暗室！"
+
+[[cz_nomad_guard.ask."通关"]]
+need = ["has:nomad_pass"]
+sets = ["ch3_chamber_open"]
+text = "（细细查验你从风陵镇带来的《北狄商队腰牌》，神色缓和下来）是陈通译发出的互市商队腰牌！既然你是自己人，往北上船进暗室见将军吧！"
+
+[[cz_nomad_guard.ask."通关"]]
+need = ["!var:heat>=5", "has:left_tally"]
+sets = ["ch3_chamber_open"]
+text = "（瞥见你亮出的左半块玄铁虎符，又打量你一路风声清净并未引来官军围堵，沉声点头）拿着黑水堡左符却没惊动兵部大队人马，是个办事稳妥的。往北上船吧，拓跋将军正等这半块虎符！"
+
+[[cz_nomad_guard.ask."通关"]]
+text = "（冷哼一声，弯刀出鞘半寸）你身上血气太重、风声早就惊动了兵部暗探（风声≥5），又没有将军的《狼牙信物》或商队腰牌，谁知道你是不是韩牧之派来的刺客！想上船？要么跟我「动手」凭本事闯过去，要么另寻暗道！"
+
+# 第三章核心人物：北狄主和派大将 · 拓跋烈（切磋试锋 → 战后留场对谈）
+
+[tuobalie]
+name = "拓跋烈"
+title = "北狄镇南大将"
+desc = "身材雄伟如铁塔的中年猛将，身披玄色雪狼大氅，眉骨一道纵贯太阳穴的旧刀疤非但不显狰狞，反添几分沙场统帅的豪迈威严。案上正放着右半块玄铁虎符。"
+once = true
+attrs = { str = 42, con = 40, dex = 38, int = 34 }
+hp = 2550
+neili = 1100
+weapon = "shuangren_blade"
+armor = "wujin_armor"
+skills = { basic_blade = 82, tianlang_blade = 76, basic_dodge = 72, basic_parry = 76, basic_force = 76 }
+enabled = { blade = "tianlang_blade", parry = "tianlang_blade" }
+can_fight = true
+flee_at = 0.45
+exp = 1800
+pot = 720
+money = 400
+talk = [
+  "（端起银碗一饮而尽，目光如电盯着你怀里的左半块虎符）你就是从黑水堡死人堆里爬出来的陆家传人？坐下问我「虎符」吧——不过北狄规矩，谈买卖前得先称称你的斤两！",
+]
+last_words = "$N长刀入鞘，放声大笑震得船舱木梁嗡嗡作响：「好！好身手！不愧是陆铮守备带出来的硬骨头！」"
+defeat = "$N撤步收势，痛快地抹去嘴角血丝，挥手示意亲兵退下，亲手斟满两大碗马奶烈酒推到你面前。"
+
+[[tuobalie.weak]]
+need = ["p0_saved_interp"]
+text = "拓跋烈见你出手沉稳，忽地大笑一声：「陈平说你是义薄云天的真英雄，今日本将只出七分力试你锋芒，接招！」"
+apply = [{ effect = "distracted", stacks = 1 }]
+
+[[tuobalie.ask."虎符"]]
+sets = ["ch3_tuoba_challenged"]
+text = "（拍案大笑，手指点着桌上那半块泛着冷光的玄铁虎符）黑水堡城破那夜，陆铮满身箭创仍死战不降，是本将二十年来唯一敬酒的汉家将军！你们朝廷的韩牧之背地里断他粮援、还扣他通敌污名，本将瞧不起这种阴毒小人！右符与韩牧之更大的秘密都在这案上——但若你连本将十招都接不住，拿了真相也活不到京城！亮兵器「动手」吧！"
+
+[tuobalie_talk]
+name = "拓跋烈"
+title = "北狄镇南大将"
+desc = "激战罢，拓跋烈解下大氅坐在炭盆旁大碗饮酒，神色豪爽而沉肃，早已将你视作平起平坐的对手与盟友。"
+need = ["ch3_got_right_tally"]
+talk = [
+  "（举碗敬你）白狼关的密函与右符都交给你了。韩牧之派来的密院统领魏无咎多半已经封了西边寒江栈桥，小心杀出去！",
+]
+
+[[tuobalie_talk.ask."互市"]]
+need = ["ch3_tuoba_pact"]
+text = "（重重点头）一言既出，驷马难追！待你清了京城奸佞，草原与关内便不再拿孤城忠骨换太平，而以双符重开光明互市！"
+
+[[tuobalie_talk.ask."互市"]]
+sets = ["ch3_tuoba_pact"]
+changes = { favor_tuoba = 1, chivalry = 1 }
+text = "（眼神骤然明亮，与你重重碰碗）草原连年大雪，部族缺铁缺茶，中原百姓厌战思安——本将本就是北狄主和派！韩牧之拿孤城做交易，只会逼得我北狄主战派胃口越来越大！若你能凭完整双符掀翻韩牧之，本将愿以草原长生天起誓，携部族重签光明互市之约，让边关再无被弃之孤城！"
+
+[[tuobalie_talk.ask."白狼关"]]
+text = "韩牧之给主战派的密函写得明明白白：今冬冬至借大雪断白狼关粮道，再演一出黑水堡惨剧。你必须在冬至之前赶到京城兵部密院，当面撕碎他的算盘！"
+
+# 第三章压轴高潮 Boss：兵部密院银牌统领 · 魏无咎（拿到右符后截杀在寒江栈桥！）
+
+[weiwujiu]
+name = "魏无咎"
+title = "兵部密院银牌统领"
+desc = "一名面色苍白如纸、身披暗金纹飞鱼袍的冷峻中年人，腰悬长刀横立在浓雾弥漫的寒江栈桥中央，周身透着久居密院的阴冷杀气。"
+need = ["ch3_got_right_tally"]
+once = true
+aggressive = true
+attrs = { str = 42, con = 40, dex = 40, int = 34 }
+hp = 2350
+neili = 1050
+weapon = "shuangren_blade"
+armor = "miyuan_armor"
+skills = { basic_blade = 82, taibai_blade = 76, basic_dodge = 74, basic_parry = 76, basic_force = 76 }
+enabled = { blade = "taibai_blade", parry = "taibai_blade" }
+can_fight = true
+exp = 2100
+pot = 860
+money = 500
+loot = [{ item = "miyuan_armor", chance = 1.0 }]
+greet = "「奉韩尚书密旨——持双符与白狼关密函者，就地格杀，片纸不得出沉舟渡！」$N缓缓拔出寒光耀眼的长刀，彻底封死了寒江栈桥！"
+last_words = "$N捂着血流如注的胸口轰然跪倒，难以置信地嘶声道：「不可能……连我密院银牌都挡不住你……韩尚书绝不会饶你……」"
+defeat = "$N仰面栽倒在冰冷的栈桥木板上，彻底断了气息。他贴身穿着的一件《密院金丝软甲》在浓雾中泛着幽幽金光。"
+
+[[weiwujiu.weak]]
+need = ["saved_medic"]
+text = "你冷喝一声点出老军医沈青崖已脱险、烽燧灌泥铁证全数在握，$n瞳孔骤缩，心中杀机一乱！"
+apply = [{ effect = "distracted", stacks = 2 }]
