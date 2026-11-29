@@ -15,17 +15,19 @@ uv run wuxia check      # 校验世界数据包
 
 ## 网页版
 
-`web/` 是同一套引擎的 JavaScript 移植，纯静态页面，不需要构建工具，内置《断符行》。本地试玩：
+在线试玩《断符行》：https://wenzhe.one/wuxia/duanfu/ （https://wenzhe.one/wuxia/ 是游戏目录）。
+
+`web/` 是同一套引擎的 JavaScript 移植，纯静态页面，不需要构建工具。`web/js/` 和 `web/style.css` 由各个游戏共用，每个游戏一个文件夹（如 `web/duanfu/`：游戏页 `index.html`、插图 `img/`、导出的世界数据 `world.json`），`web/index.html` 是游戏目录。本地试玩：
 
 ```bash
-uv run python tools/build_web.py           # 把世界数据包导出成 web/data/duanfu.json
-python3 -m http.server -d web 8000         # 打开 http://localhost:8000
+uv run python tools/build_web.py           # 把世界数据包导出成 web/duanfu/world.json
+python3 -m http.server -d web 8000         # 打开 http://localhost:8000/duanfu/
 ```
 
 - 进度自动保存在浏览器里（localStorage），另有 5 个手动存档位；「存/读档」里可以导出、导入存档文件，格式与终端版的存档通用。
 - `web/js/engine/` 逐个对应 `wuxia/engine/` 的模块，`web/js/ui/` 对应 `wuxia/ui/`。改了 Python 引擎要同步改 JS：`tests/test_web_engine.py` 让两边用同一个随机数生成器跑同样的命令（脚本玩家和随机乱点的「猴子」），逐条比对消息和状态，对不上就报出第一处差异（需要 node）。
-- 推到 GitHub 后由 `.github/workflows/pages.yml` 测试、导出数据并发布到 GitHub Pages（仓库 Settings → Pages 的 Source 选 GitHub Actions）。
-- 封面、地区插图和图标在 `web/img/`，由 Gemini 生成。
+- 推到 main 后由 `.github/workflows/pages.yml` 测试、导出数据并发布到 GitHub Pages。再发布一个游戏：建 `web/<世界名>/index.html`（照 `web/duanfu/index.html`，在 `boot()` 里写世界名和地区插图）和 `img/`，在 `web/index.html` 加一张卡片，再把世界名加进工作流的导出和复制两步。
+- 《断符行》的封面、地区插图和图标在 `web/duanfu/img/`，由 Gemini 生成。
 
 ## 怎么玩
 

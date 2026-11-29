@@ -33,7 +33,7 @@ class WebEngineTest(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.data = Path(cls.tmp.name)
         for name in ("duanfu", "yunxiu"):
-            export(name, cls.data)
+            export(name, cls.data / f"{name}.json")
 
     @classmethod
     def tearDownClass(cls):

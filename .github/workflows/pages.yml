@@ -20,24 +20,25 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "24"
       - run: pip install -e .
       - name: The JS engine plays exactly like the Python one
         run: python -m unittest tests.test_web_engine -v
-      - name: Export 《断符行》 as JSON
+      # One folder per game (web/<world>/, served at /wuxia/<world>/), sharing web/js and web/style.css.
+      - name: Export the games' worlds as JSON
         run: python tools/build_web.py duanfu
       - name: Collect the site
         run: |
           mkdir _site
-          cp -r web/index.html web/style.css web/js web/img web/data _site/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+          cp -r web/index.html web/style.css web/js web/duanfu _site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -49,4 +50,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

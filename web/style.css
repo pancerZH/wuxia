@@ -87,10 +87,7 @@ small { color: var(--muted); font-size: 0.85em; }
   align-items: center;
   justify-content: center;
   padding: 24px 12px;
-  background:
-    linear-gradient(rgba(12, 10, 8, 0.45), rgba(12, 10, 8, 0.88) 70%),
-    url("img/cover.webp") center 30% / cover no-repeat fixed,
-    var(--ink);
+  background: var(--ink) center 30% / cover no-repeat fixed;  /* the picture: set by the game page */
 }
 .title-card { width: min(540px, 100%); text-align: center; }
 .logo {
@@ -349,3 +346,26 @@ table.rows td:first-child { white-space: normal; }
   .topbar-room { display: none; }
   #title-screen { background-attachment: scroll; }
 }
+
+/* ---------- the shelf of games (index.html) ---------- */
+
+a.link { text-decoration: none; display: inline-block; }
+.shelf { max-width: 960px; margin: 0 auto; padding: 48px 16px; }
+.shelf header h1 { font-size: 40px; letter-spacing: 0.3em; margin: 0 0 6px; }
+.shelf header p { color: var(--muted); margin: 0 0 28px; }
+.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.game {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.game:hover { border-color: var(--gold); transform: translateY(-2px); }
+.game img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.game div { padding: 12px 16px 16px; }
+.game h2 { font-size: 22px; letter-spacing: 0.15em; margin-bottom: 4px; }
+.game p { margin: 0 0 12px; color: #d6cbb8; }

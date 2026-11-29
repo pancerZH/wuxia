@@ -10,4 +10,4 @@ saves/
 notes/
 
 # 网页版的世界数据由 tools/build_web.py 生成
-web/data/
+web/*/world.json

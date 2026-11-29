@@ -1,7 +1,7 @@
 """Export world packs as JSON for the web version (web/), checked by the same loader.
 
-    uv run python tools/build_web.py            # 《断符行》 -> web/data/duanfu.json
-    uv run python tools/build_web.py yunxiu     # any world pack by name or folder
+    uv run python tools/build_web.py            # 《断符行》 -> web/duanfu/world.json
+    uv run python tools/build_web.py yunxiu     # any world pack by name or folder -> web/<name>/world.json
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ from pathlib import Path
 
 from wuxia.engine import WorldError, load_world
 
-OUT = Path(__file__).resolve().parent.parent / "web" / "data"
+WEB = Path(__file__).resolve().parent.parent / "web"
 
 
 def numeric_keys(data, where="world") -> list[str]:
@@ -26,11 +26,12 @@ def numeric_keys(data, where="world") -> list[str]:
     return []
 
 
-def export(name: str, out: Path = OUT) -> Path:
+def export(name: str, path: Path | None = None) -> Path:
+    """Write the world as JSON, by default where its game page reads it: web/<name>/world.json."""
     world = load_world(name)
     if (bad := numeric_keys(asdict(world))):
         raise WorldError([f"{k}: an id made of digits only would change order in the web version" for k in bad])
-    path = out / f"{Path(name).name}.json"
+    path = path or WEB / Path(name).name / "world.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(asdict(world), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return path

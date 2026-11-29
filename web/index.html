@@ -2,99 +2,27 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>断符行</title>
-  <meta name="description" content="《断符行》：原创文字武侠 MUD。霜降孤城，半符血案，朝堂暗流与江湖悬疑交织。点一点就能玩。">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文字武侠 · 游戏目录</title>
+  <meta name="description" content="原创文字武侠 MUD，用鼠标点着玩。">
   <meta name="theme-color" content="#15120f">
-  <link rel="icon" href="img/icon-64.png" sizes="64x64">
-  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="icon" href="duanfu/img/icon-64.png" sizes="64x64">
   <link rel="stylesheet" href="style.css">
-  <script type="module" src="js/ui/app.js"></script>
 </head>
-<body>
-  <section id="title-screen" class="screen" hidden>
-    <div class="title-card">
-      <h1 class="logo">断符行</h1>
-      <p class="tagline">霜降孤城，半符血案 —— 朝堂暗流与江湖悬疑交织的文字武侠</p>
-
-      <div id="continue-box" class="box" hidden>
-        <h3>继续江湖路</h3>
-        <p id="continue-info"></p>
-        <button id="continue" class="btn primary">继续</button>
+<body class="shelf">
+  <header>
+    <h1>文字武侠</h1>
+    <p>原创的单机文字 MUD：点出口走路，点人物打听、学艺、动手，一章一章把故事走完。</p>
+  </header>
+  <main class="games">
+    <a class="game" href="duanfu/">
+      <img src="duanfu/img/cover.webp" alt="">
+      <div>
+        <h2>断符行</h2>
+        <p>霜降孤城，半符血案。官、正、黑三家择一入局，五章朝堂暗流与江湖悬疑，四种结局。</p>
+        <span class="link">开始游戏</span>
       </div>
-
-      <div id="slots-box" class="box" hidden>
-        <h3>读取存档位</h3>
-        <div id="slot-list"></div>
-      </div>
-
-      <div id="create-box" class="box">
-        <h3>新的角色</h3>
-        <input id="name" maxlength="8" placeholder="你的名字" autocomplete="off">
-        <div id="attrs"></div>
-        <div class="row">
-          <button id="reroll" class="btn">重掷天赋</button>
-          <button id="start" class="btn primary">踏入江湖</button>
-        </div>
-      </div>
-
-      <p class="title-links">
-        <button class="link" data-ui="import">导入存档文件</button>
-      </p>
-    </div>
-  </section>
-
-  <section id="game" class="screen" hidden>
-    <header id="topbar">
-      <img src="img/icon-64.png" alt="" class="topbar-icon">
-      <span class="topbar-title">断符行</span>
-      <span id="topbar-room" class="topbar-room"></span>
-      <button id="toggle-side" class="btn small">角色</button>
-    </header>
-    <main id="main">
-      <section id="left">
-        <div id="room" class="panel">
-          <div id="banner"><div id="room-title"></div></div>
-          <div id="room-body"></div>
-        </div>
-        <div id="log" class="panel" aria-live="polite"></div>
-      </section>
-      <aside id="side">
-        <button id="close-side" class="btn small">返回</button>
-        <div id="status" class="panel"></div>
-        <div id="tabs" class="panel">
-          <nav class="tab-bar">
-            <button class="tab active" data-tab="inv">背包</button>
-            <button class="tab" data-tab="skills">武功</button>
-            <button class="tab" data-tab="quests">记事</button>
-          </nav>
-          <div class="tab-page" id="tab-inv"></div>
-          <div class="tab-page" id="tab-skills" hidden></div>
-          <div class="tab-page" id="tab-quests" hidden></div>
-        </div>
-      </aside>
-    </main>
-    <footer id="bottom">
-      <div id="hud"></div>
-      <div id="actions"></div>
-      <form id="cmd-form" autocomplete="off">
-        <input id="cmd" placeholder="输入命令，如：北、看 人物（输入「帮助」查看全部）" enterkeyhint="send">
-        <button class="btn" type="submit">执行</button>
-      </form>
-    </footer>
-  </section>
-
-  <div id="modal" hidden>
-    <div class="menu" role="dialog" aria-modal="true">
-      <h2 id="menu-title"></h2>
-      <div id="menu-body"></div>
-      <div id="menu-feedback" hidden></div>
-      <div id="menu-options"></div>
-    </div>
-  </div>
-
-  <div id="toast" hidden></div>
-  <input type="file" id="import-file" accept=".json,application/json" hidden>
-  <noscript>这个游戏需要启用 JavaScript。</noscript>
+    </a>
+  </main>
 </body>
 </html>

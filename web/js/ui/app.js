@@ -9,12 +9,6 @@ import { attr, needFor, refresh, trainingStatus } from "../engine/skills.js";
 import * as menus from "./menus.js";
 import { esc, gradeLabel, typeSummary } from "./menus.js";
 
-const WORLD = "duanfu";
-const AREA_ART = {
-  黑水堡: "heishui", 塞外官道: "heishui", 风陵镇: "fengling", 凉州: "liangzhou", 凉州城外: "liangzhou",
-  太岳山道: "taiyue", 太岳城: "taiyue", 太岳山: "taiyue", 运河古道: "hanjiang", 寒江渡口: "hanjiang",
-  沉舟暗市: "chenzhou", 京畿官道: "jingcheng", 京城: "jingcheng", 兵部密院: "mi_yuan",
-};
 const ATTR_HINTS = { str: "伤害", con: "气血", dex: "闪避", int: "学武" };
 const LOG_LIMIT = 400;
 const FEEDBACK_LINES = 6;
@@ -24,6 +18,7 @@ const MAX_CATCH_UP = 60;   // ticks run at once after the tab was throttled in t
 const $ = (sel) => document.querySelector(sel);
 const rng = new Rng();
 let world = null, game = null, storage = null;
+let areaArt = {};   // area -> picture in the game page's img/
 let ticksSinceSave = 0, onlyEnabled = false;
 const typed = [];   // command history for the arrow keys
 let typedAt = 0;
@@ -102,7 +97,7 @@ const btn = (attrs, label, cls = "") => `<button class="chip ${cls}" ${attrs}>${
 
 function drawRoom() {
   const g = game, r = g.room, w = g.world;
-  const art = AREA_ART[r.area];
+  const art = get(areaArt, r.area, "");
   const banner = $("#banner");
   const url = art ? `url("img/${art}.webp")` : "none";
   if (banner.dataset.art !== url) {
@@ -555,14 +550,21 @@ function create() {
 $("#start").addEventListener("click", create);
 $("#name").addEventListener("keydown", (e) => { if (e.key === "Enter") create(); });
 
-async function boot() {
-  const res = await fetch(`data/${WORLD}.json`);
-  world = makeWorld(await res.json());
-  document.title = world.name;
-  storage = makeStorage(WORLD);
-  showTitle();
+/** Start the game page: `world` names the pack (and its saves), `art` maps areas to pictures. */
+export async function boot({ world: id, art = {} }) {
+  areaArt = art;
+  try {
+    await load(id);
+  } catch (e) {
+    document.body.innerHTML = `<p class="fatal">载入游戏数据失败：${esc(e.message)}</p>`;
+  }
 }
 
-boot().catch((e) => {
-  document.body.innerHTML = `<p class="fatal">载入游戏数据失败：${esc(e.message)}</p>`;
-});
+async function load(id) {
+  const res = await fetch("world.json");
+  if (!res.ok) throw new Error(`world.json: ${res.status}`);
+  world = makeWorld(await res.json());
+  document.title = world.name;
+  storage = makeStorage(id);
+  showTitle();
+}
