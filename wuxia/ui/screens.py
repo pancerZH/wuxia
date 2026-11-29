@@ -90,19 +90,23 @@ class MenuScreen(ModalScreen):
         return Text("\n").join(Text(m.text, style=STYLES.get(m.kind, "")) for m in self.feedback)
 
     def _update(self, menu: Menu | None) -> bool:
-        """Change the texts in place if the layout (title, buttons) stays the same, so no
-        widget is removed under the mouse; False means the menu has to be rebuilt."""
+        """Change texts and button labels in place if the widget structure stays the same, so
+        no widget is removed under the mouse; False means the menu has to be rebuilt."""
         old = self.menu
 
-        def layout(m: Menu):
-            return m.title, bool(m.body), [(o.label, o.command, o.variant, o.stay) for o in m.options]
+        def shape(m: Menu):
+            return m.title, bool(m.body), len(m.options)
 
-        if menu is None or old is None or layout(menu) != layout(old) \
+        if menu is None or old is None or shape(menu) != shape(old) \
                 or bool(self.feedback) != bool(self.query("#menu-feedback")):
             return False
         self.menu = menu
         for body in self.query("#menu-body"):
             body.update(menu.body)
+        for i, opt in enumerate(menu.options):
+            for btn in self.query(f"#opt-{i}"):
+                btn.label = opt.label
+                btn.variant = opt.variant
         for fb in self.query("#menu-feedback"):
             fb.update(self._feedback_text())
         self.call_after_refresh(self._fit)

@@ -139,6 +139,32 @@ class AutoTrainUITest(unittest.IsolatedAsyncioTestCase):
                 self.assertIsNone(g.training)
                 self.assertFalse(app.query_one("#act-stop").display)
 
+    async def test_book_menu_updates_button_and_feedback_when_pot_runs_out(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            save = Path(tmp) / "save.json"
+            p = new_player(DUANFU, "旅人", {"str": 16, "con": 16, "dex": 16, "int": 24})
+            p.room = "fl_inn"
+            p.exp, p.pot = 50000, 12
+            p.inventory["duanbei_manual"] = 1
+            save_player(p, save)
+            app = WuxiaApp(DUANFU, save)
+            async with app.run_test(size=(120, 36)) as pilot:
+                await pilot.pause()
+                app.action_item("duanbei_manual")
+                await pilot.pause()
+                # Click 挂机研读 (opt-2): consumes 10 pot on start, 2 left -> still training
+                await pilot.click("#opt-2")
+                await pilot.pause()
+                self.assertEqual(app.game.training, ("read", "duanbei_manual"))
+                self.assertEqual(str(app.screen.query_one("#opt-2").label), "停止挂机")
+                # Next tick exhausts remaining 2 pot -> stops training and updates open popup in place!
+                app._tick()
+                await pilot.pause()
+                self.assertIsNone(app.game.training)
+                self.assertEqual(str(app.screen.query_one("#opt-2").label), "挂机研读")
+                fb = str(app.screen.query_one("#menu-feedback").render())
+                self.assertIn("潜能已经用完了", fb)
+
 
 if __name__ == "__main__":
     unittest.main()
