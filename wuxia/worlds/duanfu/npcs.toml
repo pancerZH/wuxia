@@ -943,6 +943,12 @@ respawn = 3
 exp = 340
 pot = 150
 money = 95
+loot = [
+  { item = "silver_pouch", chance = 0.45 },
+  { item = "xuelian_powder", chance = 0.22 },
+  { item = "qingxin_dan", chance = 0.12 },
+  { item = "zhanma_blade", chance = 0.10 },
+]
 talk = ["（冷哼一声，手按刀柄）识相的留下买路钱，太岳城里的热闹才轮得到你去看！"]
 defeat = "$N惨哼一声跌落路边草丛，狼狈地爬起身抱头鼠窜。"
 

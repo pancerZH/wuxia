@@ -459,6 +459,23 @@ hp = 360
 neili = 240
 unique = true
 
+[qingxin_dan]
+name = "冰心雪莲子"
+kind = "drug"
+desc = "关内黑骑从太岳采药客手里劫来的雪峰奇珍，晶莹微凉，服下后灵台清明、永久增长悟性。"
+hp = 120
+neili = 120
+attrs = { int = 2 }
+unique = true
+
+[zhanma_blade]
+name = "玄铁斩马刀"
+kind = "weapon"
+desc = "关内黑骑头目秘藏的军中重刀，刀背厚实、血槽深长，一刀劈下连铁甲也能豁开。"
+skill_type = "blade"
+damage = 27
+unique = true
+
 # 秘籍与偷学抄本
 
 [tiexian_manual]

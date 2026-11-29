@@ -264,6 +264,13 @@ class YueChengjunClimaxTest(unittest.TestCase):
         for nid in ("ty_rider", "baiqinghan", "linzhiyuan", "ty_guard_envoy",
                     "ty_library_watch", "yuechengjun", "ty_enforcer", "ty_enforcer_a"):
             self.assertNotIn("force", DUANFU.npcs[nid].enabled)
+        # 关内黑骑 rare loot: 冰心雪莲子 (+2 int) & 玄铁斩马刀
+        rider_loot = {item for item, _ in DUANFU.npcs["ty_rider"].loot}
+        self.assertTrue({"qingxin_dan", "zhanma_blade"} <= rider_loot)
+        before_int = g.player.attrs["int"]
+        g.add_item("qingxin_dan")
+        g.do("用 冰心雪莲子")
+        self.assertEqual(g.player.attrs["int"], before_int + 2)
 
 
 if __name__ == "__main__":
