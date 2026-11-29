@@ -151,7 +151,7 @@ name = "晏清河"
 title = "玉衡老人"
 desc = "一位须发微霜、身着素青长衫的清癯老人，负手立在破庙秋风之中，眉目温润如玉，举手投足自有一股宗师气象。"
 need = ["p0_assassin_beaten"]
-away = ["p0_heard_sects"]
+away = ["p0_done"]
 talk = ["（微微颔首，语气温和）小友年纪轻轻，临危不乱，倒是难得的好苗子。"]
 
 [[yan_qinghe.ask."谢恩"]]
