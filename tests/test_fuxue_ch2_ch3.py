@@ -532,6 +532,10 @@ class FuxueChapter3Test(unittest.TestCase):
             self.assertFalse(npc.once)
             self.assertTrue(any(p < 0.1 for _, p in npc.loot))
 
+        # Money pouches scale up across chapters (28 -> 85 -> 160)
+        self.assertLess(FUXUE.items["silver_pouch"].money, FUXUE.items["heavy_purse"].money)
+        self.assertLess(FUXUE.items["heavy_purse"].money, FUXUE.items["canal_silver_box"].money)
+
         # Eating a permanent attribute pill raises the attribute permanently
         before_dex = g.player.attrs["dex"]
         g.add_item("taihu_lotus")

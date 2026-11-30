@@ -169,8 +169,20 @@ value = 35
 [silver_pouch]
 name = "钱袋"
 kind = "misc"
-desc = "鼓鼓囊囊的粗布钱袋，掂着沉甸甸的。"
+desc = "粗布缝制的钱袋，里头装了些碎银铜钱。"
 money = 28
+
+[heavy_purse]
+name = "沉甸甸的钱囊"
+kind = "misc"
+desc = "江南锦缎缝的厚实钱囊，掂在手里沉甸甸的，装满整块银锞子。"
+money = 85
+
+[canal_silver_box]
+name = "漕帮银匣"
+kind = "misc"
+desc = "大运河黑市流通的巴掌大小铁皮银匣，里头码着几锭足色官银。"
+money = 160
 
 [wolf_pelt]
 name = "灰狼皮"

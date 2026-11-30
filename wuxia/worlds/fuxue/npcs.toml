@@ -1400,7 +1400,7 @@ exp = 320
 pot = 170
 money = 55
 respawn = 50
-loot = [{ item = "silver_pouch", chance = 0.5 }, { item = "jiuzhuan_dan", chance = 0.25 }, { item = "snake_gall", chance = 0.05 }]
+loot = [{ item = "heavy_purse", chance = 0.5 }, { item = "jiuzhuan_dan", chance = 0.25 }, { item = "snake_gall", chance = 0.05 }]
 talk = ["敌袭！列阵迎敌，休放此人进中营！"]
 
 [island_guard_b]
@@ -1421,7 +1421,7 @@ exp = 320
 pot = 170
 money = 55
 respawn = 50
-loot = [{ item = "silver_pouch", chance = 0.45 }, { item = "snake_gall", chance = 0.05 }]
+loot = [{ item = "heavy_purse", chance = 0.45 }, { item = "snake_gall", chance = 0.05 }]
 talk = ["柳将军有令，擅登孤岛者格杀勿论！"]
 
 [island_sword_a]
@@ -1442,7 +1442,7 @@ exp = 380
 pot = 200
 money = 65
 respawn = 55
-loot = [{ item = "silver_pouch", chance = 0.5 }, { item = "snake_gall", chance = 0.07 }, { item = "shuichan_vest", chance = 0.05 }]
+loot = [{ item = "heavy_purse", chance = 0.5 }, { item = "snake_gall", chance = 0.07 }, { item = "shuichan_vest", chance = 0.05 }]
 talk = ["敢闯蛇阵中营？尝尝咱们的毒剑合击！"]
 
 [island_sword_b]
@@ -1464,7 +1464,7 @@ exp = 380
 pot = 200
 money = 65
 respawn = 55
-loot = [{ item = "silver_pouch", chance = 0.5 }, { item = "snake_gall", chance = 0.07 }, { item = "shuichan_vest", chance = 0.05 }]
+loot = [{ item = "heavy_purse", chance = 0.5 }, { item = "snake_gall", chance = 0.07 }, { item = "shuichan_vest", chance = 0.05 }]
 talk = ["听鼓声合围！别让敌人靠近点将台！"]
 
 [island_drummer]
@@ -1924,7 +1924,7 @@ exp = 520
 pot = 270
 money = 85
 respawn = 55
-loot = [{ item = "baidu_pill", chance = 0.25 }, { item = "silver_pouch", chance = 0.5 }, { item = "mind_jade_dew", chance = 0.05 }]
+loot = [{ item = "baidu_pill", chance = 0.25 }, { item = "canal_silver_box", chance = 0.5 }, { item = "mind_jade_dew", chance = 0.05 }]
 talk = ["擅闯养蛊暗径者，拿来喂金蚕再好不过！"]
 
 [bug_cultist_b]
@@ -1945,7 +1945,7 @@ exp = 520
 pot = 270
 money = 85
 respawn = 55
-loot = [{ item = "silver_pouch", chance = 0.45 }, { item = "mind_jade_dew", chance = 0.05 }]
+loot = [{ item = "canal_silver_box", chance = 0.45 }, { item = "mind_jade_dew", chance = 0.05 }]
 talk = ["留下来当蛊肥罢！"]
 
 [bug_keeper]
@@ -1987,7 +1987,7 @@ exp = 580
 pot = 300
 money = 95
 respawn = 60
-loot = [{ item = "jiuzhuan_dan", chance = 0.25 }, { item = "silver_pouch", chance = 0.5 }, { item = "blackwater_gloves", chance = 0.06 }, { item = "heishui_mail", chance = 0.05 }]
+loot = [{ item = "jiuzhuan_dan", chance = 0.25 }, { item = "canal_silver_box", chance = 0.5 }, { item = "blackwater_gloves", chance = 0.06 }, { item = "heishui_mail", chance = 0.05 }]
 talk = ["虫金刚铁殿在此，找死的尽管往上撞！"]
 
 [iron_guard_b]
@@ -2009,7 +2009,7 @@ exp = 580
 pot = 300
 money = 95
 respawn = 60
-loot = [{ item = "silver_pouch", chance = 0.45 }, { item = "blackwater_gloves", chance = 0.06 }, { item = "heishui_mail", chance = 0.05 }]
+loot = [{ item = "canal_silver_box", chance = 0.45 }, { item = "blackwater_gloves", chance = 0.06 }, { item = "heishui_mail", chance = 0.05 }]
 talk = ["连咱们兄弟都过不去，还想见金刚大爷？"]
 
 [tie_jiatuo]
@@ -2155,7 +2155,7 @@ pot = 165
 money = 52
 respawn = 20
 loot = [
-  { item = "silver_pouch", chance = 0.45 },
+  { item = "heavy_purse", chance = 0.45 },
   { item = "jiuzhuan_dan", chance = 0.2 },
   { item = "taihu_lotus", chance = 0.05 },
 ]
@@ -2178,7 +2178,7 @@ pot = 180
 money = 58
 respawn = 22
 loot = [
-  { item = "silver_pouch", chance = 0.45 },
+  { item = "heavy_purse", chance = 0.45 },
   { item = "dahuan_san", chance = 0.2 },
   { item = "shuichan_vest", chance = 0.05 },
 ]
@@ -2203,7 +2203,7 @@ money = 120
 respawn = 55
 arrive = "芦苇丛里忽然滑出一叶细长快舟，$N纵身跃上石滩，冷冷扫了四周一眼。"
 loot = [
-  { item = "silver_pouch", chance = 0.8 },
+  { item = "heavy_purse", chance = 0.8 },
   { item = "taihu_lotus", chance = 0.09 },
   { item = "shuichan_vest", chance = 0.09 },
   { item = "biyue_blade", chance = 0.08 },
@@ -2229,7 +2229,7 @@ pot = 285
 money = 88
 respawn = 22
 loot = [
-  { item = "silver_pouch", chance = 0.5 },
+  { item = "canal_silver_box", chance = 0.5 },
   { item = "jiuzhuan_dan", chance = 0.22 },
   { item = "canal_ginseng", chance = 0.05 },
 ]
@@ -2252,7 +2252,7 @@ pot = 300
 money = 95
 respawn = 24
 loot = [
-  { item = "silver_pouch", chance = 0.5 },
+  { item = "canal_silver_box", chance = 0.5 },
   { item = "baidu_pill", chance = 0.2 },
   { item = "heishui_mail", chance = 0.05 },
 ]
@@ -2277,7 +2277,7 @@ money = 185
 respawn = 60
 arrive = "运河泥滩上传来铁棍顿地的闷响，$N扛着乌沉重棍大步走了过来。"
 loot = [
-  { item = "silver_pouch", chance = 0.85 },
+  { item = "canal_silver_box", chance = 0.85 },
   { item = "canal_ginseng", chance = 0.09 },
   { item = "heishui_mail", chance = 0.08 },
   { item = "river_iron_staff", chance = 0.09 },
