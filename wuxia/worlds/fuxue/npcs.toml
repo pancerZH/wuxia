@@ -2394,6 +2394,22 @@ talk = ["（重刀磕落冰碴）敢踏进老子的冻松林，便拿命来换�
 
 # ---------- 寒山驿集 · 暖炉客栈 ----------
 
+[hanshan_curio_trader]
+name = "贺兰客"
+title = "塞外奇货商"
+desc = "一名裹着雪白狐裘、腰挂西域玉算盘的精明奇货商，在寒山驿集避风墙角摆着两口包铜红木箱，专卖关外珍兵与天材地宝，只做识货豪客的大买卖。"
+sells = [
+  "guanwai_sword", "guanwai_blade", "guanwai_staff", "guanwai_gloves", "guanwai_armor",
+  "tianshan_dragon_marrow", "tianshan_snow_lotus", "guanwai_wind_feather_pill", "kunlun_jade_elixir",
+]
+talk = [
+  "（轻拨玉算盘，含笑拱手）寻常铁器去客栈找北地军器商便好；老贺箱子里只压关外名器与天山奇珍，一分价钱一分底子。",
+  "（拍拍红木箱）银子揣在怀里挡不住寒山冷箭，换一身真材实料的兵甲灵药才算落袋为安。",
+]
+
+[[hanshan_curio_trader.ask."奇货"]]
+text = "（掀开箱角露出一缕寒光与淡淡药香）关外五件名器皆是万里挑一的好货，另四味雪峰龙髓膏、千年天山雪莲、流风碧灵丹、昆仑洗髓玉露更是可遇不可求的天材地宝，服下能洗筋伐髓、实打实抬高先天底子。阁下若囊中宽裕，只管挑看。"
+
 [hanshan_merchant]
 name = "北地军器商"
 title = "寒山行商"

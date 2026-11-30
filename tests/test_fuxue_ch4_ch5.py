@@ -287,6 +287,22 @@ class FuxueChapter4Test(unittest.TestCase):
         self.assertEqual(g.player.inventory["meng_blood_note"], 1)
         self.assertEqual(g.player.inventory["meng_tassel"], 1)
 
+    def test_ch4_curio_trader_sells_rare_gear_and_stat_elixirs(self):
+        g = ch4_game(room="ch4_post_town", money=6500)
+        out = texts(g.do("list"))
+        self.assertIn("寒玉听雪剑", out)
+        self.assertIn("昆仑洗髓玉露", out)
+        self.assertIn("悟性永久 +1", out)
+        # Buy high-priced weapon (2600) and permanent INT elixir (3200)
+        texts(g.do("买 寒玉听雪剑"))
+        self.assertIn("guanwai_sword", g.player.inventory)
+        self.assertEqual(FUXUE.items["guanwai_sword"].damage, 47)
+        before_int = g.player.attrs["int"]
+        texts(g.do("买 昆仑洗髓玉露"))
+        texts(g.do("吃 昆仑洗髓玉露"))
+        self.assertEqual(g.player.attrs["int"], before_int + 1)
+        self.assertEqual(g.player.money, 6500 - 2600 - 3200)
+
 
 class FuxueChapter5Test(unittest.TestCase):
     def test_mouse_flip_diplomacy_and_combat_paths(self):

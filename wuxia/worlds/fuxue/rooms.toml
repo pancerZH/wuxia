@@ -880,8 +880,9 @@ npcs = ["hanshan_bandit", "hanshan_rider", "hanshan_wolf_king"]
 [ch4_post_town]
 name = "寒山驿集"
 area = "寒山古道"
-desc = "寒山脚下一处避风的冬日驿集，青石街面扫出一条窄道。西边挑着暖炉客栈酒旗，东边高墙大院挂着各派旗号作为冬营，往北沿雪坡直上便是寒山古刹。"
+desc = "寒山脚下一处避风的冬日驿集，青石街面扫出一条窄道。街角避风处摆着塞外奇货商的铜箱摊子，西边挑着暖炉客栈酒旗，东边高墙大院挂着各派旗号作为冬营，往北沿雪坡直上便是寒山古刹。"
 exits = { south = "ch4_hanshan_road", west = "ch4_inn", east = "ch4_sect_camp", north = "ch4_temple_foot" }
+npcs = ["hanshan_curio_trader"]
 
 [ch4_inn]
 name = "暖炉客栈"

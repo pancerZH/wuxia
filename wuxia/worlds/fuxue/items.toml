@@ -951,6 +951,81 @@ desc = "赤渊死士头目秘藏的暗红重甲，坚硬异常。"
 defense = 38
 value = 1520
 
+# ---------- 第四章 · 塞外奇货商高价珍品与天材地宝 ----------
+
+[guanwai_sword]
+name = "寒玉听雪剑"
+kind = "weapon"
+desc = "塞外奇匠以昆仑寒铁夹玉锻成的名剑，剑身隐泛清霜，轻灵锋锐胜过寻常军器。"
+skill_type = "sword"
+damage = 47
+value = 2600
+
+[guanwai_blade]
+name = "雪原斩月刀"
+kind = "weapon"
+desc = "关外马贼大首领遗落的重背弯刀，刃口寒光如弯月，劈砍劲力极沉。"
+skill_type = "blade"
+damage = 47
+value = 2600
+
+[guanwai_staff]
+name = "玄冰镇岳棍"
+kind = "weapon"
+desc = "以北地乌沉寒铁浇铸的重棍，两端包以银纹箍，势大力沉。"
+skill_type = "staff"
+damage = 47
+value = 2560
+
+[guanwai_gloves]
+name = "冰蚕玄晶爪"
+kind = "weapon"
+desc = "以天山冰蚕丝混编玄晶细片织就的护手，贴手轻便而指锋破甲。"
+skill_type = "unarmed"
+damage = 47
+value = 2600
+
+[guanwai_armor]
+name = "天蚕雪狐袍"
+kind = "armor"
+desc = "塞外雪狐毛皮内衬天蚕软甲制成的华贵战袍，轻暖御寒且刀剑难透。"
+defense = 33
+value = 2800
+
+[tianshan_dragon_marrow]
+name = "雪峰龙髓膏"
+kind = "drug"
+desc = "天山绝壁石缝间采得的赤玉髓膏，药力刚猛纯厚，服下可壮骨强筋、永久增益膂力。"
+hp = 360
+attrs = { str = 1 }
+value = 2800
+
+[tianshan_snow_lotus]
+name = "千年天山雪莲"
+kind = "drug"
+desc = "生于冰峰雪顶的稀世雪莲，花瓣晶莹如玉，服下气血内力大复、解诸般伤毒，更可永久固本增根骨。"
+hp = 360
+neili = 360
+cures = ["bleed", "venom"]
+attrs = { con = 1 }
+value = 3000
+
+[guanwai_wind_feather_pill]
+name = "流风碧灵丹"
+kind = "drug"
+desc = "西域秘方以碧灵草炼制的轻身奇丹，入口化作一缕清风游走经脉，可永久增进身法。"
+neili = 360
+attrs = { dex = 1 }
+value = 2800
+
+[kunlun_jade_elixir]
+name = "昆仑洗髓玉露"
+kind = "drug"
+desc = "昆仑冰泉钟乳凝结百年的无瑕玉露，一饮灵台通明，可永久增益先天悟性。"
+neili = 420
+attrs = { int = 1 }
+value = 3200
+
 # ---------- 第四、五章剧情与支线关键物 ----------
 
 [guhong_notes]
