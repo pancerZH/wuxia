@@ -479,11 +479,13 @@ grade = 3
 types = ["dodge"]
 desc = "传闻出自奇门逸士的一流绝顶轻功，偏偏被贪生怕死的「鼠神仙」钱老耗练到了出神入化的地步，咫尺之间转瞬天涯。"
 dodge_text = "$N身形诡异一折，一式「咫尺天涯」宛如缩地成寸，轻飘飘滑出了数丈之外"
-traits = { evade = 0.14 }
+traits = { evade = 0.08 }
 perform = { name = "缩地溜云", text = "$N袖口一抖施展「缩地溜云」，身法快得只剩一串模糊残影！", cost = 45, cooldown = 4, apply = [{ effect = "nimble", stacks = 3, on_self = true }] }
 stages = [
-  { level = 50, name = "缩地", desc = "步履难测，闪避大幅精进。", traits = { evade = 0.06 } },
-  { level = 85, name = "天涯", desc = "进退随心，临危亦能从容脱身。", traits = { evade = 0.08, crit = 0.05 } },
+  { level = 25, name = "移步", desc = "步履轻灵诡滑，闪避渐长。", traits = { evade = 0.06 } },
+  { level = 50, name = "缩地", desc = "一步跨出如缩地成寸，闪避与卸劲大进。", traits = { evade = 0.07, guard = 0.05 } },
+  { level = 75, name = "掠影", desc = "身随影转，借轻功抢攻更易击中要害。", traits = { evade = 0.07, crit = 0.07 } },
+  { level = 100, name = "咫尺天涯", desc = "进退随心如缩地千里，纵入死局亦能游刃有余。", traits = { evade = 0.08, power = 0.08 } },
 ]
 
 # ---------- 第三章 · 鬼市暗舱高价秘籍武学 ----------
@@ -494,11 +496,13 @@ grade = 3
 types = ["force"]
 desc = "流传于鬼市暗舱的一流孤本内功，行气如深渊暗流，沉凝绵长，擅护体卸劲与回元疗伤。"
 growth = { hp = 21, neili = 24 }
-traits = { neili_regen = 16, guard = 0.08, absorb = 0.14 }
+traits = { neili_regen = 10, guard = 0.05 }
 perform = { name = "玄渊返息", text = "$N双掌合拢沉入丹田，运起「玄渊返息」，浑厚真气周流百脉，外邪尽退！", cost = 55, cooldown = 5, heal_pct = 20, neili_pct = 15, cleanse = true }
 stages = [
-  { level = 50, name = "归息", desc = "真气绵长如深渊暗流，每回合自生不息。", traits = { neili_regen = 8, hp_bonus = 8 } },
-  { level = 85, name = "玄渊", desc = "内息圆融深沉，护体真气愈发稳固。", traits = { absorb = 0.08, neili_bonus = 12 } },
+  { level = 25, name = "潜息", desc = "内息下沉归元，气血上限与回气渐增。", traits = { hp_bonus = 10, neili_regen = 6 } },
+  { level = 50, name = "玄盾", desc = "真气外凝如深潭暗壁，护体卸劲大进。", traits = { guard = 0.06, absorb = 0.14 } },
+  { level = 75, name = "渊流", desc = "真气奔涌反哺攻势，招式威力与内力上限齐升。", traits = { power = 0.10, neili_bonus = 15, neili_regen = 6 } },
+  { level = 100, name = "归渊不竭", desc = "气海如渊生生不息，危殆之际丹田真气自涌回护。", traits = { absorb = 0.10, hp_bonus = 12, revive = 0.30 } },
 ]
 
 [qiushui_sword]

@@ -571,6 +571,10 @@ class FuxueChapter3Test(unittest.TestCase):
         g.player.attrs["con"] = 20
         self.assertIn("研读了 1 遍", texts(g.do("研读 玄渊归息诀秘本 1")))
         self.assertIn("xuanyuan_force", g.player.skills)
+        # All grade-3 (一流) arts in fuxue have at least 4 distinct realm stages
+        for sk in FUXUE.skills.values():
+            if sk.grade == 3:
+                self.assertGreaterEqual(len(sk.stages), 4, sk.id)
 
         # Buy and read a Tier-2 black market book
         g.do(f"buy {bookman.iid} qiushui_manual")
