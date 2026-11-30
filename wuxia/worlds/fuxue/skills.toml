@@ -861,7 +861,7 @@ stages = [
   { level = 25, name = "破暗", desc = "罡气光明炽烈，命中与招式威力大涨。", traits = { hit = 0.08, power = 0.12 } },
   { level = 50, name = "映海", desc = "气吞沧溟，气血与护体并进。", traits = { hp_bonus = 12, guard = 0.09 } },
   { level = 75, name = "长明", desc = "掌势堂皇霸道，命中、暴击与威力齐升。", traits = { hit = 0.10, power = 0.13, crit = 0.09 } },
-  { level = 100, name = "昭明", desc = "万邪不侵，护身与反攻臻至巅峰。", traits = { power = 0.12, guard = 0.07, crit = 0.07 } },
+  { level = 100, name = "澄宇", desc = "万邪不侵，护身与反攻臻至巅峰。", traits = { power = 0.12, guard = 0.07, crit = 0.07 } },
   { level = 120, name = "大日照沧溟", desc = "大日东升、海岳俯首，正大光明霸绝天下。", traits = { power = 0.16, crit = 0.10, hp_bonus = 10 } },
 ]
 
