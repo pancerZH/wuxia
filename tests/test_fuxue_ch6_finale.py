@@ -117,6 +117,11 @@ class FuxueChapter6Test(unittest.TestCase):
         texts(g.do("问 姜晚舟 散功茶"))
         self.assertIn("ch6_tea_test_needle", g.player.inventory)
 
+        # Xie Xuanyi greets arriving heroes at ch6_mountain_gate before the table flips
+        g.player.room = "ch6_mountain_gate"
+        self.assertIn("xie_xuanyi_gate", [m.npc.id for m in g.mobs_here()])
+        self.assertIn("奉家师之命", texts(g.do("问 谢玄衣 会盟")) + texts(g.do("聊 谢玄衣")))
+
         # Rally all 3 sect masters in ch6_allies_yard
         g.player.room = "ch6_allies_yard"
         texts(g.do("问 厉无涯 结盟"))
@@ -132,6 +137,10 @@ class FuxueChapter6Test(unittest.TestCase):
         texts(g.do("调查 会盟铜茶鼎 查验茶汤"))
         self.assertIn("ch6_tea_exposed", g.player.flags)
         self.assertIn("ch6_poisoned_tea", g.player.inventory)
+        # Challenging Xie Xuanyi at the gate about the poisoned tea draws indignant denial
+        g.player.room = "ch6_mountain_gate"
+        self.assertIn("休得信口雌黄", texts(g.do("问 谢玄衣 散功茶")))
+        g.player.room = "ch6_tea_pavilion"
 
         # Sabotage crossbow ridge & collect Yan injury record
         texts(g.do("北"))
@@ -156,6 +165,10 @@ class FuxueChapter6Test(unittest.TestCase):
         self.assertIn("连弩伏阵", out)
         self.assertIn("散功茶", out)
         self.assertNotIn("plaza_guard", [m.npc.id for m in g.mobs_here()])
+        # Once table flips, Xie Xuanyi leaves the mountain gate to fight on the plaza
+        g.player.room = "ch6_mountain_gate"
+        self.assertNotIn("xie_xuanyi_gate", [m.npc.id for m in g.mobs_here()])
+        g.player.room = "ch6_assembly_plaza"
         play_fight(g, "dari_palm")
         self.assertIn("ch6_done", g.player.flags)
         texts(g.do("捡 玉衡剑首袍"))

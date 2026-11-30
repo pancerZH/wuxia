@@ -1482,8 +1482,9 @@ npcs = ["tianyue_merchant", "jiang_wanzhou_ch6", "tianyue_innkeeper"]
 [ch6_mountain_gate]
 name = "天岳山门"
 area = "天岳会场"
-desc = "巍峨雄峻的青石山门高悬白底「玉衡」锦旗，两侧青衣执事肃立迎客。西边是各派掌门歇脚的群雄别院，东边是备办会盟敬茶的奉茶偏阁，向北直通宽阔的天岳演武大坪。"
+desc = "巍峨雄峻的青石山门高悬白底「玉衡」锦旗，两侧青衣执事肃立阶前唱名迎客。西边是各派掌门歇脚的群雄别院，东边是备办会盟敬茶的奉茶偏阁，向北直通宽阔的天岳演武大坪。"
 exits = { south = "ch6_tianyue_town", west = "ch6_allies_yard", east = "ch6_tea_pavilion", north = "ch6_assembly_plaza" }
+npcs = ["xie_xuanyi_gate"]
 
 [ch6_allies_yard]
 name = "群雄别院"
