@@ -2581,7 +2581,7 @@ text = "（冷笑一声）晏清河约各派在北边寒山古刹「秉公对账
 name = "孟疏桐"
 title = "伤肩剑客"
 desc = "孟疏桐披着一件洗得发白的旧棉袍，伤臂用一条布带兜在胸前，右肩却稳稳背着那口跟了他两年的旧剑。历经淮阴重伤后，他脸上褪尽了当年青石镇书生的青涩，眉宇间只剩沉静与坚毅。"
-need = ["ch4_winter", "!ch4_boss_beaten"]
+need = ["ch4_winter", "!ch4_ambush_sprung", "!ch4_boss_beaten"]
 talk = [
   "（见你进来，右手笑着朝你拱了拱）别看我左臂使不上劲，右手拔剑可比去年稳多了。",
   "（望了眼窗外风雪）听说古刹那边气氛不对，我已托姜姑娘在山北石崖先找好了避风药庐——万一真有变故，咱们也有退路。",
@@ -2597,7 +2597,7 @@ text = "（压低声音）我昨夜绕着古刹山脚走了一圈，看见东边
 name = "姜晚舟"
 title = "随行医者"
 desc = "姜晚舟系着青布防雪头巾，肩背沉甸甸的藤药箱，风霜在眼角刻出几分沉静，正低头将一瓶瓶止血解毒药丸分装进防潮油纸。"
-need = ["ch4_winter", "!ch4_boss_beaten"]
+need = ["ch4_winter", "!ch4_ambush_sprung", "!ch4_boss_beaten"]
 sells = ["jinchuang", "jiuzhuan_dan", "xuelian_elixir", "yuanshen_dan", "baidu_pill"]
 talk = [
   "（抬头递给你两包暖手药囊）寒山雪深，这回山上的风声比淮阴还冷。我在山北断雪桥头备了间风雪药庐，若山上真生变故，记住往西侧暗窖走。",
@@ -2663,11 +2663,11 @@ need = ["!ch4_ambush_sprung", "has:forged_treason_draft"]
 text = "（将你带来的半页底稿与呈文并在灯下。两张纸上，「渊」字都缺了末笔）倒是像同一人写的。可这底稿是从你袖里拿出来的。谁临的谁，外头几位也要问。东岸四十、西岸六十，这是明账。有人指认那张百两票是你亲手交割的。小友，交票的人，你可认得？"
 
 [[yan_qinghe_ch4.ask."对质".replies]]
-label = "账上只有票号。交票那人右手缺了两指，我可说错了？"
+label = "账上只有票号。领票那人右手缺了两指，我可说错了？"
 sets = ["ch4_ambush_sprung", "ch4_yan_slipped"]
 changes = { renown = 3 }
-text = "（脱口而出）左手，五指俱全！从帘子底下递到我手里，我怎么会……（晏清河没有说完。门外有人高声问账验得如何，他收回搭在案沿上的手）小友好快的嘴。诸位稍候。"
-note = "门外有人应道：「听晏前辈的。」门内佛像背后，枯木子已经矮身落地，另一名黑衣人直取你的手腕。"
+text = "（脱口而出，旋即收声）左手，五指俱全！隔着帘子从我手里接过去，我怎么会……小友好快的嘴。诸位稍候。"
+note = "他话说一半便住口。门外正好有人高声问账验得如何，晏清河慢慢收回搭在案沿上的手。外头应道：「听晏前辈的。」门内佛像背后，枯木子已经矮身落地，另一名黑衣人直取你的手腕。"
 
 [[yan_qinghe_ch4.ask."对质".replies]]
 label = "不必再装模作样了！今日这局，我杀出去便是！"
@@ -2680,11 +2680,11 @@ need = ["!ch4_ambush_sprung"]
 text = "（翻开淮阴账簿，指给你看那两行赏银）东岸四十、西岸六十。你取回这本账，原是有功。可三封呈文都指认是你亲手递的票，还说你替师门扣了赤渊秘典。老夫得容你说句话：交票的人，你可认得？"
 
 [[yan_qinghe_ch4.ask."对质".replies]]
-label = "账上只有票号。交票那人右手缺了两指，我可说错了？"
+label = "账上只有票号。领票那人右手缺了两指，我可说错了？"
 sets = ["ch4_ambush_sprung", "ch4_yan_slipped"]
 changes = { renown = 3 }
-text = "（脱口而出）左手，五指俱全！从帘子底下递到我手里，我怎么会……（晏清河没有说完。门外有人高声问账验得如何，他收回搭在案沿上的手）小友好快的嘴。诸位稍候。"
-note = "门外有人应道：「听晏前辈的。」门内佛像背后，枯木子已经矮身落地，另一名黑衣人直取你的手腕。"
+text = "（脱口而出，旋即收声）左手，五指俱全！隔着帘子从我手里接过去，我怎么会……小友好快的嘴。诸位稍候。"
+note = "他话说一半便住口。门外正好有人高声问账验得如何，晏清河慢慢收回搭在案沿上的手。外头应道：「听晏前辈的。」门内佛像背后，枯木子已经矮身落地，另一名黑衣人直取你的手腕。"
 
 [[yan_qinghe_ch4.ask."对质".replies]]
 label = "欲加之罪何患无辞！想拿我，先问过我手中武艺！"
@@ -2784,12 +2784,12 @@ desc = "一名身穿白底暗纹轻甲、蒙着面巾的精锐剑手，奉命封
 need = ["ch4_meng_farewell", "!ch4_meng_sacrificed"]
 once = true
 aggressive = true
-attrs = { str = 26, con = 26, dex = 27, int = 18 }
-hp = 1380
-neili = 540
+attrs = { str = 25, con = 25, dex = 26, int = 18 }
+hp = 1220
+neili = 480
 weapon = "hanshan_sword"
 armor = "hanshan_armor"
-skills = { basic_sword = 85, qiushui_sword = 84, basic_force = 82, qingwei_force = 80, basic_dodge = 82, chuanyun_step = 80, basic_parry = 84 }
+skills = { basic_sword = 82, qiushui_sword = 82, basic_force = 80, qingwei_force = 78, basic_dodge = 80, chuanyun_step = 78, basic_parry = 82 }
 enabled = { sword = "qiushui_sword", parry = "qiushui_sword", force = "qingwei_force", dodge = "chuanyun_step" }
 can_fight = true
 exp = 1120
@@ -2804,12 +2804,12 @@ desc = "另一名配合封桥的蒙面暗卫，剑光在鹅毛大雪里森冷如
 need = ["ch4_meng_farewell", "!ch4_meng_sacrificed"]
 once = true
 aggressive = true
-attrs = { str = 26, con = 25, dex = 27, int = 18 }
-hp = 1340
-neili = 540
+attrs = { str = 25, con = 24, dex = 26, int = 18 }
+hp = 1180
+neili = 480
 weapon = "hanshan_sword"
 armor = "hanshan_armor"
-skills = { basic_sword = 85, qiushui_sword = 84, basic_force = 82, qingwei_force = 80, basic_dodge = 82, chuanyun_step = 80, basic_parry = 84 }
+skills = { basic_sword = 82, qiushui_sword = 82, basic_force = 80, qingwei_force = 78, basic_dodge = 80, chuanyun_step = 78, basic_parry = 82 }
 enabled = { sword = "qiushui_sword", parry = "qiushui_sword", force = "qingwei_force", dodge = "chuanyun_step" }
 can_fight = true
 exp = 1120
@@ -2832,7 +2832,7 @@ talk = [
 need = ["!ch4_done"]
 sets = ["ch4_done"]
 changes = { favor_jiang = 3 }
-text = "（解开油布包，手指停在那个歪歪扭扭的绳结上）他跟我讲过，三碗茶六文，明明都付清了，人家一嚷，倒是他先红了脸。（她把剑穗慢慢系回去）你看这几行：来春，西南赤渊地宫。等你身上的伤收了口，咱们一道去。"
+text = "（解开油布包，手指停在那个歪歪扭扭的绳结上，良久又把剑穗慢慢系了回去）他跟我讲过，三碗茶六文，明明都付清了，人家一嚷，倒是他先红了脸……你看这几行：来春，西南赤渊地宫。等你身上的伤收了口，咱们一道去。"
 note = "姜晚舟把油布包交还给你，起身拨开炉灰。天亮后，本门弟子循着药庐的炊烟找来。弓手已撤，他们用木柱撑起了北岸的闸，把孟疏桐和那柄旧剑一起抬了回来。"
 
 # ============================================================

@@ -1007,10 +1007,21 @@ locks = { south = { need = ["!ch4_boss_beaten"], open_after = ["ch4_done"], text
 [ch4_back_cellar]
 name = "古刹暗窖"
 area = "雪夜遁途"
-desc = "藏在佛龛后的狭长石窖，寒风从北边通往山外断雪石桥的出口灌入，东侧石门通回大殿。"
+desc = "藏在佛龛后的狭长石窖，寒风从北边通往山外断雪石桥的出口灌入，东侧石门通回大殿。石阶角落放着一只防潮油布药囊。"
 exits = { east = "ch4_main_temple", north = "ch4_snow_bridge" }
 npcs = ["meng_shutong_ch4_stand"]
 locks = { north = { need = ["ch4_meng_farewell"], text = "孟疏桐正提剑挡在北口，先听他把话说完。" } }
+
+[[ch4_back_cellar.objects]]
+id = "cellar_herb_pouch"
+name = "备用药囊"
+desc = "姜晚舟提前托孟疏桐放在暗窖石阶旁的防潮药囊，里头装有止血与回气丹药。"
+away = ["ch4_cellar_pouch_taken"]
+
+[[ch4_back_cellar.objects.actions."取用"]]
+sets = ["ch4_cellar_pouch_taken"]
+gives = ["cellar_remedy"]
+text = "你解开防潮油布，取出姜晚舟预备的一枚「姜氏救急丸」收进怀中，药香清冽提神。"
 
 [ch4_snow_bridge]
 name = "断雪石桥"

@@ -213,7 +213,7 @@ class FuxueChapter4Test(unittest.TestCase):
         out = texts(g.do("问 晏清河 对质"))
         self.assertIn("东岸四十、西岸六十", out)
         out = texts(g.do("答 1"))
-        self.assertIn("递到我手里", out)
+        self.assertIn("从我手里接过去", out)
         self.assertIn("ch4_ambush_sprung", g.player.flags)
         self.assertIn("ch4_yan_slipped", g.player.flags)
         self.assertIn("毒烟火油罐", out)
@@ -225,9 +225,12 @@ class FuxueChapter4Test(unittest.TestCase):
         self.assertIn("弓手", texts(g.do("南")))
         self.assertNotIn("ch4_sect_camp", g.reachable(g.player.room))
 
-        # Escape west to back cellar -> Meng Shutong farewell
+        # Escape west to back cellar -> emergency herb pouch + Meng Shutong farewell
         texts(g.do("西"))
         self.assertEqual(g.player.room, "ch4_back_cellar")
+        texts(g.do("调查 备用药囊 取用"))
+        self.assertIn("cellar_remedy", g.player.inventory)
+        self.assertNotIn("cellar_herb_pouch", [o.id for o in g.props_here()])
         self.assertIn("孟疏桐", texts(g.do("北")))  # locked until farewell
         texts(g.do("问 孟疏桐 突围"))
         self.assertEqual(g.player.inventory["meng_blood_note"], 1)
@@ -264,11 +267,16 @@ class FuxueChapter4Test(unittest.TestCase):
         self.assertIn("画押", texts(g.do("北")))
         self.assertTrue(g.open("south"))
         g.do("问 晏清河 对质")
-        self.assertIn("递到我手里", texts(g.do("答 1")))
+        self.assertIn("从我手里接过去", texts(g.do("答 1")))
         g.do("逃跑")
         self.assertEqual(g.player.room, "ch4_temple_courtyard")
         self.assertIn("下山的路断了", texts(g.do("南")))
         self.assertNotIn("ch4_sect_camp", g.reachable(g.player.room))
+        # Once the ambush has sprung, Meng and Jiang have already left sect camp for the north route
+        g.player.room = "ch4_sect_camp"
+        camp_ids = [m.npc.id for m in g.mobs_here()]
+        self.assertNotIn("meng_shutong_ch4", camp_ids)
+        self.assertNotIn("jiang_wanzhou_ch4", camp_ids)
 
     def test_old_farewell_save_still_gets_the_parcel(self):
         g = ch4_game(room="ch4_back_cellar")

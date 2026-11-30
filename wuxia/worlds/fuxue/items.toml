@@ -858,6 +858,15 @@ desc = "以老山参、灵芝精炼的回气圣药，顷刻充盈丹田真气。
 neili = 380
 value = 165
 
+[cellar_remedy]
+name = "姜氏救急丸"
+kind = "drug"
+desc = "姜晚舟提前托孟疏桐藏在古刹暗窖里的救急灵丸，药力雄浑，一口下去气血与内力立时大复，并可止血解毒。"
+hp = 680
+neili = 360
+cures = ["bleed", "venom"]
+unique = true
+
 [chiyuan_panacea]
 name = "赤渊百草丹"
 kind = "drug"
