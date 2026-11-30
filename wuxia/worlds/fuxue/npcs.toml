@@ -813,6 +813,7 @@ last_words = "$N惨叫一声滚落炉台。"
 name = "欧冶衡"
 title = "断指老匠"
 desc = "一位鬓发如雪、左手断了尾指的瘦削老铁匠，虽衣衫破旧，双目却亮得像炉中未熄的炭火。"
+away = ["ch5_spring"]
 looks = [
   { need = ["!sq_forge_ch1_done"], text = "欧冶衡倚在冰冷的残炉旁，左肩伤口泛着诡异的青紫色，呼吸断断续续。" },
   { need = ["sq_forge_ch1_done"], text = "欧冶衡服过七草清蛇散后脸色已见血色，正用仅剩的九指细细摩挲着一柄旧铁锤，神情坚毅。" },
@@ -1537,6 +1538,7 @@ name = "姜晚舟"
 title = "渡口仁医"
 desc = "姜晚舟挽起袖口守在熬药炭炉旁，额角沾着汗尘、青衣下摆溅着干涸血点，神色沉静干练，已全然有了独当一面的医者气度。"
 need = ["ch3_autumn"]
+away = ["ch4_winter"]
 sells = ["jinchuang", "jiuzhuan_dan", "dahuan_san", "baidu_pill"]
 talk = [
   { need = ["!ch3_meng_injured"], text = "（抬头擦了擦汗）西边黑水滩头刚又传来呼救声。你去看看，我把铺位腾出来。" },
@@ -1567,6 +1569,7 @@ name = "孟疏桐"
 title = "负伤侠客"
 desc = "孟疏桐左肩缠着厚厚的浸药白布，斜倚在草铺上，脸色苍白却双目沉静，右手攥着半截芦苇，指缝里的黑泥还没洗净。"
 need = ["ch3_meng_injured"]
+away = ["ch4_winter"]
 talk = [
   { need = ["!ch3_done", "!ch3_meng_visited"], text = "（见你掀帘，撑着右肘想坐起来）最后那个孩子，上船了么？" },
   { need = ["!ch3_done", "ch3_meng_visited"], text = "（朝外头努努嘴）方才听见那小家伙跟船工学喊号子了，嗓门还挺亮。" },
@@ -1665,6 +1668,7 @@ title = "镇河帮帮主"
 desc = "一位五十余岁、虎背熊腰的魁梧大汉，双鬓微霜却精气神如虹，腰悬一口宽背「定澜刀」——正是亲赴淮阴坐镇大运河的镇河帮帮主。"
 sect = "zhenhe"
 need = ["sect:zhenhe"]
+away = ["ch4_winter"]
 skills = { basic_blade = 75, basic_staff = 75, basic_force = 75, basic_dodge = 75, basic_parry = 75, basic_unarmed = 65, shunfeng_blade = 70, chenggao_staff = 70, panshi_force = 70, pilang_blade = 75, suojiang_staff = 75, zhenchuan_force = 75, luebo_step = 75 }
 teaches = ["basic_blade", "basic_staff", "basic_force", "basic_dodge", "basic_parry", "basic_unarmed", "shunfeng_blade", "chenggao_staff", "panshi_force", "pilang_blade", "suojiang_staff", "zhenchuan_force", "luebo_step"]
 talk = [
@@ -2308,3 +2312,1172 @@ loot = [
   { item = "river_iron_staff", chance = 0.09 },
 ]
 talk = ["（铁棍往泥地一顿）虫金刚占黑水滩，老子占这百里运河古道——不服的尽管上来接三棍！"]
+
+# ============================================================
+# 第四章 · 雪夜覆巢 NPC（第二年 · 冬）
+# ============================================================
+
+# ---------- 冻松古林（常驻练级 + 稀有机会头目）----------
+
+[hanshan_bandit]
+name = "寒山悍匪"
+title = "北地散寇"
+desc = "一名裹着破狼皮大氅的北地恶匪，提着厚背寒刀在积雪松林里游荡。"
+attrs = { str = 25, con = 25, dex = 24, int = 14 }
+hp = 1280
+neili = 460
+weapon = "hanshan_blade"
+armor = "huaiyin_armor"
+skills = { basic_blade = 80, gudeng_blade = 78, basic_force = 78, jincan_force = 76, basic_dodge = 75, basic_parry = 78 }
+enabled = { blade = "gudeng_blade", parry = "gudeng_blade", force = "jincan_force" }
+can_fight = true
+exp = 980
+pot = 520
+money = 140
+respawn = 22
+loot = [
+  { item = "hanshan_purse", chance = 0.5 },
+  { item = "xuelian_elixir", chance = 0.22 },
+  { item = "frost_marrow_pill", chance = 0.05 },
+]
+talk = ["寒山雪大，过路的肥羊正好留下一冬酒钱！"]
+
+[hanshan_rider]
+name = "黑甲游骑"
+title = "雪道斥候"
+desc = "一名披着黑铁锁甲、背负长棍的悍勇游骑，行踪诡秘，常在古林边缘截杀落单江湖客。"
+attrs = { str = 26, con = 26, dex = 25, int = 15 }
+hp = 1360
+neili = 500
+weapon = "hanshan_staff"
+armor = "hanshan_armor"
+skills = { basic_staff = 82, hanyue_staff = 80, basic_force = 80, jincan_force = 78, basic_dodge = 78, chuanyun_step = 76, basic_parry = 80 }
+enabled = { staff = "hanyue_staff", parry = "hanyue_staff", force = "jincan_force", dodge = "chuanyun_step" }
+can_fight = true
+exp = 1060
+pot = 560
+money = 155
+respawn = 24
+loot = [
+  { item = "hanshan_purse", chance = 0.5 },
+  { item = "yuanshen_dan", chance = 0.22 },
+  { item = "hanshan_rare_armor", chance = 0.05 },
+]
+talk = ["奉上头之命清扫雪道，少在此地东张西望！"]
+
+[hanshan_wolf_king]
+name = "屠刚"
+title = "雪原铁狼"
+desc = "一名满脸冻疮与刀疤的巨汉头目，肩扛寒铁重刀，只在风雪最急时现身冻松古林分赃。"
+chance = 0.3
+attrs = { str = 28, con = 28, dex = 25, int = 16 }
+hp = 1980
+neili = 640
+weapon = "hanshan_rare_blade"
+armor = "hanshan_rare_armor"
+skills = { basic_blade = 86, yinxue_blade = 84, basic_force = 84, dahe_force = 82, basic_dodge = 80, canglan_step = 78, basic_parry = 84 }
+enabled = { blade = "yinxue_blade", parry = "yinxue_blade", force = "dahe_force", dodge = "canglan_step" }
+can_fight = true
+exp = 1680
+pot = 860
+money = 280
+respawn = 60
+arrive = "积雪松枝扑簌震落，$N扛着寒光凛冽的重刀大步踏出林荫。"
+loot = [
+  { item = "hanshan_purse", chance = 0.85 },
+  { item = "frost_marrow_pill", chance = 0.09 },
+  { item = "wind_spirit_fruit", chance = 0.08 },
+  { item = "hanshan_rare_blade", chance = 0.09 },
+  { item = "hanshan_rare_armor", chance = 0.08 },
+]
+talk = ["（重刀磕落冰碴）敢踏进老子的冻松林，便拿命来换这身雪狼皮！"]
+
+# ---------- 寒山驿集 · 暖炉客栈 ----------
+
+[hanshan_merchant]
+name = "北地军器商"
+title = "寒山行商"
+desc = "一名裹着厚貂裘的精明商贾，炉火旁摊开几口沉重铁箱，专做北地武人的兵器护甲买卖。"
+sells = ["hanshan_sword", "hanshan_blade", "hanshan_staff", "hanshan_gloves", "hanshan_armor", "xuelian_elixir", "yuanshen_dan", "baidu_pill"]
+talk = [
+  "寒山风雪硬，兵器护甲也得换上北地好铁才扛得住。",
+  "听说古刹那边近日多了不少生面孔，客官上山前多备几颗天山玉露丸准没错。",
+]
+
+[hanshan_innkeeper]
+name = "暖炉掌柜"
+title = "客栈东家"
+desc = "一位圆脸红润的老掌柜，正往大铁炉里添着炭块，笑眯眯地招呼着避雪的江湖客。"
+sells = ["dry_ration", "jinchuang", "jiuzhuan_dan"]
+talk = [
+  "外头风雪割脸，进来烤烤火喝碗热汤罢！",
+  "前儿晚上看见一队打着玉衡峰白旗的宿老车马上了寒山古刹，听说冬月里要主持大事呢。",
+]
+
+[xiao_beifeng]
+name = "萧北风"
+title = "关外独刀"
+desc = "一名四十余岁、胡须沾霜的关外刀客，独自坐在炉角擦拭长刀，眉宇间透着孤高与豪气。"
+attrs = { str = 27, con = 26, dex = 26, int = 19 }
+hp = 1650
+neili = 580
+weapon = "hanshan_blade"
+armor = "hanshan_armor"
+skills = { basic_blade = 84, gudeng_blade = 84, basic_force = 82, xuanyuan_force = 80, basic_dodge = 82, chuanyun_step = 80, basic_parry = 82 }
+enabled = { blade = "gudeng_blade", parry = "gudeng_blade", force = "xuanyuan_force", dodge = "chuanyun_step" }
+can_fight = true
+flee_at = 0.2
+exp = 1320
+pot = 680
+respawn = 12
+loot = [
+  { item = "xuelian_elixir", chance = 0.22 },
+  { item = "wind_spirit_fruit", chance = 0.07 },
+  { item = "hanshan_rare_blade", chance = 0.06 },
+]
+talk = [
+  "（头也不抬地摩挲刀脊）风雪夜里闲得骨头发痒。阁下若有兴致，随时可以过两招。",
+  "关外的风比中原的刀还利，守不住心神的人早晚折在雪里。",
+]
+defeat = "$N收刀归鞘，呼出一口白气笑道：「痛快！阁下刀下风骨不凡，萧某佩服。」"
+
+[[xiao_beifeng.ask."切磋"]]
+text = "（横刀起身）点到为止，权当暖身。阁下请吧！"
+
+[[xiao_beifeng.ask."切磋".replies]]
+label = "正有此意，请指教！"
+fight = true
+text = "（长刀出鞘带起一缕寒风）看刀！"
+
+[[xiao_beifeng.ask."切磋".replies]]
+label = "且先歇息，改日再讨教。"
+text = "（重新坐回炉旁）随时奉陪。"
+
+# ---------- 三派冬营（第 4 章正式开放门派一流武学传授至 95 级！）----------
+
+[qx_master_ch4]
+name = "沈明渊"
+title = "栖霞剑宗掌门"
+desc = "一位清癯儒雅、白衣胜雪的中年剑尊，腰悬古朴长剑「清微」，气度雍容沉静——正是栖霞剑宗掌门沈明渊，亲赴寒山冬营主持开坛授艺与查证之约。"
+sect = "qixia"
+need = ["sect:qixia"]
+away = ["ch5_spring"]
+skills = { basic_sword = 95, basic_force = 95, basic_dodge = 95, basic_parry = 95, basic_unarmed = 85, qingzhu_sword = 85, zhaolu_force = 85, shuanglin_sword = 90, lingyan_step = 90, suxia_force = 90, yujing_sword = 95, qingwei_force = 95 }
+teaches = ["basic_sword", "basic_force", "basic_dodge", "basic_parry", "basic_unarmed", "shuanglin_sword", "lingyan_step", "suxia_force", "yujing_sword", "qingwei_force"]
+talk = [
+  { need = ["!ch4_done"], text = "（含笑颔首）贫道栖霞掌门沈明渊。林鹤年与清衡长老多次传书赞你忠勇明辨，你怀中既携真传令，如今冬营已开坛，本宗一流绝学《玉京分光剑》与《清微玉液经》皆可正式向你传授。" },
+  { need = ["ch4_done"], text = "（神色凝重而欣慰）雪夜一变，老夫总算看清是谁在背后操盘。我已暗中联络各派清醒同道转赴西南赤渊——趁动身前，一流功法若有进境之处尽管再来请教。" },
+]
+
+[qx_master_ch4.teach_needs]
+shuanglin_sword = ["var:merit>=12", "skill:basic_sword>=30", "qx_exam_passed"]
+lingyan_step = ["var:merit>=10", "skill:basic_dodge>=28"]
+suxia_force = ["var:merit>=10", "skill:basic_force>=28"]
+yujing_sword = ["item:zhuan_order", "var:merit>=35", "skill:shuanglin_sword>=58", "attr:int>=20"]
+qingwei_force = ["item:zhuan_order", "var:merit>=30", "skill:suxia_force>=58", "attr:con>=20"]
+
+[qx_master_ch4.teach_refuse]
+shuanglin_sword = "（温声道）《霜林剑》须先过外院考校、功勋与剑基俱足。"
+lingyan_step = "（摇头道）《凌烟步》须功勋与轻功底子皆备。"
+suxia_force = "（摇头道）《素霞心经》须基本内功与门派功勋俱足。"
+yujing_sword = "（轻叹道）《玉京分光剑》乃本宗一流真传，须持真传令、立足功勋，且《霜林剑》火候与悟性皆臻上乘方能领会。"
+qingwei_force = "（拂袖道）《清微玉液经》须持真传令、功勋达标，且《素霞心经》火候与根骨俱足方可修习。"
+
+[[qx_master_ch4.ask."寒山之约"]]
+need = ["ch4_done"]
+text = "（轻拍剑柄）寒山之局既破，晏清河已露杀机。你且放心西行赤渊，本宗这边由我亲自清查内鬼，来春我们在赤渊秘道会合。"
+
+[[qx_master_ch4.ask."寒山之约"]]
+sets = ["ch4_heard_summons"]
+text = "（神色肃然）玉衡老人晏清河已先抵北边寒山古刹，传信邀各派代表入冬核验黑水账簿。只是我总觉古刹四周暗流不宁——你先在营中习好真传一流，上山后切记多留心偏廊与地底动静，莫要一头撞进大殿。"
+
+[zh_leader_ch4]
+name = "雷震川"
+title = "镇河帮帮主"
+desc = "镇河帮帮主雷震川披着厚重貂绒大氅立在火盆旁，腰间定澜刀寒光隐隐，既已北上寒山冬营，便正式开坛为帮中真传亲授镇帮一流。"
+sect = "zhenhe"
+need = ["sect:zhenhe"]
+away = ["ch5_spring"]
+skills = { basic_blade = 95, basic_staff = 95, basic_force = 95, basic_dodge = 95, basic_parry = 95, basic_unarmed = 85, shunfeng_blade = 85, chenggao_staff = 85, panshi_force = 85, pilang_blade = 90, suojiang_staff = 90, zhenchuan_force = 90, luebo_step = 90, dahe_force = 95, canglan_step = 95 }
+teaches = ["basic_blade", "basic_staff", "basic_force", "basic_dodge", "basic_parry", "basic_unarmed", "pilang_blade", "suojiang_staff", "zhenchuan_force", "luebo_step", "dahe_force", "canglan_step"]
+talk = [
+  { need = ["!ch4_done"], text = "（拍拍你的肩，声若洪钟）淮阴许你的话，老子雷震川绝不食言！如今寒山冬营已立，你身上既有真传令，帮里镇帮一流《大河归元经》和《沧澜渡》，只要火候资历够了，随时来学！" },
+  { need = ["ch4_done"], text = "（怒目按刀）好一个满口仁义的玉衡老人，险些把老子和帮里弟兄全坑进雪坑里！你先赴赤渊查清枯木老道的底细，帮里内鬼我亲手清理，来春秘道汇合！" },
+]
+
+[zh_leader_ch4.teach_needs]
+pilang_blade = ["var:merit>=12", "skill:basic_blade>=30", "zh_exam_passed"]
+suojiang_staff = ["var:merit>=12", "skill:basic_staff>=30", "zh_exam_passed"]
+zhenchuan_force = ["var:merit>=10", "skill:basic_force>=28"]
+luebo_step = ["var:merit>=10", "skill:basic_dodge>=28"]
+dahe_force = ["item:zhuan_order", "var:merit>=35", "skill:zhenchuan_force>=58", "attr:con>=21"]
+canglan_step = ["item:zhuan_order", "var:merit>=30", "skill:luebo_step>=58", "attr:dex>=20"]
+
+[zh_leader_ch4.teach_refuse]
+pilang_blade = "（沉声道）《劈浪刀》须过校场考校、功勋与刀基俱足。"
+suojiang_staff = "（沉声道）《锁江棍》须过校场考校、功勋与棍基俱足。"
+zhenchuan_force = "（摇头道）《镇川功》须基本内功与帮中功勋双足。"
+luebo_step = "（摇头道）《掠波行》须基本轻功与功勋皆达火候。"
+dahe_force = "（拍拍桌案）《大河归元经》乃镇帮一流内功，须持真传令、立足功勋，且《镇川功》火候与先天根骨俱足方可修习！"
+canglan_step = "（摆手道）《沧澜渡》须持真传令、功勋达标，且《掠波行》火候与身法俱佳才踩得稳！"
+
+[[zh_leader_ch4.ask."寒山之约"]]
+need = ["ch4_done"]
+text = "（冷哼一声）那老狐狸在古刹露了獠牙，倒省得咱们再猜。你尽管去西南赤渊，动身前随时还能回来跟我练功夫。"
+
+[[zh_leader_ch4.ask."寒山之约"]]
+sets = ["ch4_heard_summons"]
+text = "（眉头紧锁）玉衡老人派人送帖，请咱们去北边寒山古刹当众核验黑银账簿。我手下兄弟昨夜踩雪回来，说古刹西廊底下有古怪动静——你先练熟一流功夫，上山后切记先绕西廊探查，别傻愣愣直接进大殿。"
+
+[cm_master_ch4]
+name = "厉无涯"
+title = "沧溟教教主"
+desc = "一名身披暗红旧血衣、发丝间杂几缕霜白的高大男子，神态孤峭霸烈——正是世人口中谈之色变的沧溟教教主「血衣客」厉无涯，暗中亲至寒山冬营主持密坛传艺。"
+sect = "cangming"
+need = ["sect:cangming"]
+away = ["ch5_spring"]
+skills = { basic_unarmed = 95, basic_force = 95, basic_dodge = 95, basic_parry = 95, hanya_hand = 85, qianyuan_force = 85, canxing_hand = 90, anchao_step = 90, hanming_force = 90, chiyuan_palm = 95, taming_step = 95 }
+teaches = ["basic_unarmed", "basic_force", "basic_dodge", "basic_parry", "canxing_hand", "anchao_step", "hanming_force", "chiyuan_palm", "taming_step"]
+talk = [
+  { need = ["!ch4_done"], text = "（目光如炬，微微颔首）我乃沧溟教主厉无涯。花见愁与厉沉舟都已禀明你连破蛇、虫二恶之功。你既有真传令在身，本教一流绝学《赤渊烬海掌》与《踏溟游》，今夜密坛便正式为你敞开。" },
+  { need = ["ch4_done"], text = "（冷笑一声，血衣在风雪中猎猎作响）晏清河三十年前用的就是这招栽赃围杀，今日又想故技重施！你先潜往西南赤渊旧址，待来春我会亲至秘道，把沧溟真正的镇教绝学交予配得上它的人。" },
+]
+
+[cm_master_ch4.teach_needs]
+canxing_hand = ["var:merit>=12", "skill:basic_unarmed>=30", "cm_exam_passed"]
+anchao_step = ["var:merit>=10", "skill:basic_dodge>=28"]
+hanming_force = ["var:merit>=10", "skill:basic_force>=28"]
+chiyuan_palm = ["item:zhuan_order", "var:merit>=35", "skill:canxing_hand>=58", "attr:str>=20"]
+taming_step = ["item:zhuan_order", "var:merit>=30", "skill:anchao_step>=58", "attr:dex>=21"]
+
+[cm_master_ch4.teach_refuse]
+canxing_hand = "（冷声道）《残星手》须过血台考校、功勋与拳脚根基俱足。"
+anchao_step = "（淡然道）《暗潮步》须轻功底子与教中功勋皆备。"
+hanming_force = "（摇头道）《寒溟心经》须基本内功与功勋皆足。"
+chiyuan_palm = "（冷目审视）《赤渊烬海掌》乃本教一流真传，须持真传令、功勋深厚，且《残星手》火候与膂力俱至上乘方可受艺。"
+taming_step = "（沉声道）《踏溟游》须持真传令、功勋达标，且《暗潮步》火候与身法俱臻佳境方能起势。"
+
+[[cm_master_ch4.ask."寒山之约"]]
+need = ["ch4_done"]
+text = "（负手望向西南）既然撕破脸，便不必再演戏。你去赤渊查枯木老道，临行前想精进一流功法随时来找我。"
+
+[[cm_master_ch4.ask."寒山之约"]]
+sets = ["ch4_heard_summons"]
+text = "（冷笑一声）晏清河约各派在北边寒山古刹「秉公对账」，顺道还要审问我沧溟教！天下哪有这么便宜的公道？你先把本教一流练上几分火候，上山后务必先查古刹西廊暗洞——我闻得出枯木那老杂毛的土腥味。"
+
+[meng_shutong_ch4]
+name = "孟疏桐"
+title = "断肩侠客"
+desc = "孟疏桐披着一件洗得发白的旧棉袍，左袖空荡荡地垂在身侧，右肩却稳稳背着那口跟了他两年的旧剑。历经淮阴重伤后，他脸上褪尽了当年青石镇书生的青涩，眉宇间只剩沉静与坚毅。"
+need = ["ch4_winter", "!ch4_boss_beaten"]
+talk = [
+  "（见你进来，右手笑着朝你拱了拱）别看我左臂使不上劲，右手拔剑可比去年稳多了。",
+  "（望了眼窗外风雪）听说古刹那边气氛不对，我已托姜姑娘在山北石崖先找好了避风药庐——万一真有变故，咱们也有退路。",
+]
+
+[[meng_shutong_ch4.ask."伤势"]]
+text = "（拍拍空荡的左袖，神色平静）姜姑娘说骨头接住了，只是往后再难提重剑。其实挺好——当年在青石镇茶肆，我连拔剑的手都在抖；如今单手能护住身后人，已经很值了。"
+
+[[meng_shutong_ch4.ask."古刹"]]
+text = "（压低声音）我昨夜绕着古刹山脚走了一圈，看见东边竹林有座残碑古亭，似乎跟姑苏那位盲眼老琴师托你的玉佩有关。另外山门外守卫换了一批生面孔，你上山一定要万分小心——我随后便在古刹暗窖外策应你。"
+
+[jiang_wanzhou_ch4]
+name = "姜晚舟"
+title = "随行医者"
+desc = "姜晚舟系着青布防雪头巾，肩背沉甸甸的藤药箱，风霜在眼角刻出几分沉静，正低头将一瓶瓶止血解毒药丸分装进防潮油纸。"
+need = ["ch4_winter", "!ch4_boss_beaten"]
+sells = ["jinchuang", "jiuzhuan_dan", "xuelian_elixir", "yuanshen_dan", "baidu_pill"]
+talk = [
+  "（抬头递给你两包暖手药囊）寒山雪深，这回山上的风声比淮阴还冷。我在山北断雪桥头备了间风雪药庐，若山上真生变故，记住往西侧暗窖走。",
+  "（轻叹一口气）孟疏桐那犟脾气劝不住，左肩还没利索就非要跟着上山接应……你们两个都给我好生活着下来。",
+]
+
+# ---------- 寒山古刹地底蚁穴与雪夜大殿反转 ----------
+
+[ant_sapper_a]
+name = "蚁卫死士甲"
+title = "地穴暗卒"
+desc = "一名身穿灰褐紧身衣、手戴漆黑铁指套的瘦削死士，正蹲在毒烟火油罐旁布设铜管。"
+need = ["!ch4_boss_beaten"]
+once = true
+aggressive = true
+attrs = { str = 25, con = 24, dex = 26, int = 17 }
+hp = 1260
+neili = 480
+weapon = "hanshan_gloves"
+armor = "hanshan_armor"
+skills = { basic_unarmed = 82, shigu_finger = 78, basic_force = 80, jincan_force = 76, basic_dodge = 80, chuanyun_step = 78, basic_parry = 80 }
+enabled = { unarmed = "shigu_finger", parry = "shigu_finger", force = "jincan_force", dodge = "chuanyun_step" }
+can_fight = true
+exp = 980
+pot = 520
+money = 140
+talk = ["有人摸进蚁穴了！绝不能让他碰毒烟罐！"]
+last_words = "$N发出一声凄厉短哼，摔倒在冰冷泥水里。"
+
+[ant_sapper_b]
+name = "蚁卫死士乙"
+title = "地穴暗卒"
+desc = "另一名藏在木桩阴影后的枯木子门下死士，出手阴狠迅捷。"
+need = ["!ch4_boss_beaten"]
+once = true
+aggressive = true
+attrs = { str = 24, con = 24, dex = 26, int = 17 }
+hp = 1220
+neili = 480
+weapon = "hanshan_gloves"
+armor = "hanshan_armor"
+skills = { basic_unarmed = 82, shigu_finger = 78, basic_force = 80, jincan_force = 76, basic_dodge = 80, chuanyun_step = 78, basic_parry = 80 }
+enabled = { unarmed = "shigu_finger", parry = "shigu_finger", force = "jincan_force", dodge = "chuanyun_step" }
+can_fight = true
+exp = 980
+pot = 520
+money = 140
+talk = ["枯木道长有令，擅入地道者死！"]
+last_words = "$N蜷缩着倒在木案旁，不再动弹。"
+
+[yan_qinghe_ch4]
+name = "晏清河"
+title = "玉衡老人"
+desc = "玉衡老人晏清河负手立于长案之畔，一袭素净青衫在冷白烛火下纤尘不染，神色依旧温和沉静，宛如当年在青石破庙随手救你时的慈祥长辈。"
+need = ["!ch4_boss_beaten"]
+talk = [
+  { need = ["!ch4_ambush_sprung"], text = "（温和抬手示意）小友一路辛苦了。账簿与各派递来的呈文皆在案上，你过来与老夫当面对质清楚便是。" },
+  { need = ["ch4_ambush_sprung"], text = "（负手退至廊柱后，轻声长叹）可惜了，好好一块璞玉，偏要走到这一步。" },
+]
+
+[[yan_qinghe_ch4.ask."对质"]]
+need = ["!ch4_ambush_sprung", "has:forged_treason_draft"]
+text = "（听你亮出地底搜得的伪信底稿，面色丝毫不乱，只轻叹着合上案头封函）小友，老夫何尝愿信你勾结恶人？可你瞧，黑水账簿里那「东岸四十、西岸六十」的流水尚未公之于众，三派却已收到你私吞秘典、串通外敌的联名举证。即便你手里拿着什么草稿，在各派众目睽睽之下，也须先卸下兵刃随老夫回玉衡峰候审，方能自证清白。"
+
+[[yan_qinghe_ch4.ask."对质".replies]]
+label = "东岸四十、西岸六十的数额我从未对外提过——晏前辈怎么张口就来？"
+sets = ["ch4_ambush_sprung", "ch4_yan_slipped"]
+changes = { renown = 3 }
+text = "（晏清河指尖在青瓷茶盏沿上轻轻一顿，旋即柔和一笑）老夫掌管武林公议三十载，消息自然灵通些。既然小友执意拒捕，老夫也只能依规矩行事了。"
+note = "话音未落，大殿穹梁阴暗处骤然传来一阵干枯怪笑！一名枯瘦老道与黑衣死士凌空扑落，殿外弓弦拉满之声四起！"
+
+[[yan_qinghe_ch4.ask."对质".replies]]
+label = "不必再装模作样了！今日这局，我杀出去便是！"
+sets = ["ch4_ambush_sprung"]
+text = "（晏清河摇头轻叹，缓步退后两步）冥顽不灵，可惜了当年破庙一番缘分。拿下罢。"
+note = "穹梁暗影骤动，瘦干老道携死士飞身落殿，殿门轰然合拢！"
+
+[[yan_qinghe_ch4.ask."对质"]]
+need = ["!ch4_ambush_sprung"]
+text = "（温和叹息，从袖中取出一叠盖着各派暗印的密信摊在案上）小友，青石镇一别才不过一年多，老夫原以为你会是武林栋梁。怎料昨夜三派密探皆呈上铁证，指认你与师门暗中截留赤渊秘典、更与黑水「东岸四十、西岸六十」的血案脱不了干系。你先放下兵刃随老夫上玉衡峰静候发落，老夫自会替你周旋。"
+
+[[yan_qinghe_ch4.ask."对质".replies]]
+label = "东岸四十、西岸六十从未公布，你怎会一字不差地念出来？"
+sets = ["ch4_ambush_sprung", "ch4_yan_slipped"]
+changes = { renown = 3 }
+text = "（晏清河微微垂眸，语气依旧温润如水）老夫既主天下公道，自该比旁人多知几分实情。小友既不肯束手，便休怪老夫无情了。"
+note = "话音方落，佛像背后阴风骤起！一名披着破旧道袍的枯瘦老道怪笑着掠出，与黑衣死士一左一右封死了大殿去路！"
+
+[[yan_qinghe_ch4.ask."对质".replies]]
+label = "欲加之罪何患无辞！想拿我，先问过我手中武艺！"
+sets = ["ch4_ambush_sprung"]
+text = "（晏清河轻轻摇头，袖手退至阶下）执迷不悟。既如此，留活口便罢。"
+note = "佛像后黑影闪动，瘦干老道与死士齐齐现身拦住了你的去路！"
+
+[[yan_qinghe_ch4.ask."对质"]]
+need = ["ch4_ambush_sprung"]
+text = "（负手静立于廊柱之畔，神色依旧温和）事已至此，多说无益。"
+
+[kumu_ch4]
+name = "枯木子"
+title = "蚁道人"
+desc = "一名身穿破旧灰道袍、瘦得如同干柴般的阴森老道，十指干枯发青，嘴角扯出令人毛骨悚然的冷笑。"
+need = ["ch4_ambush_sprung", "!ch4_boss_beaten"]
+once = true
+aggressive = true
+flee_at = 0.35
+attrs = { str = 27, con = 27, dex = 29, int = 26 }
+hp = 2300
+neili = 820
+weapon = "hanshan_gloves"
+armor = "hanshan_rare_armor"
+skills = { basic_unarmed = 88, shigu_finger = 88, basic_force = 86, xuanyuan_force = 84, basic_dodge = 88, chuanyun_step = 86, basic_parry = 86 }
+enabled = { unarmed = "shigu_finger", parry = "shigu_finger", force = "xuanyuan_force", dodge = "chuanyun_step" }
+can_fight = true
+exp = 1850
+pot = 940
+money = 320
+talk = ["（桀桀怪笑）千里之堤，溃于蚁穴！你那点门派功勋，在老道的暗洞与假信面前算个屁！"]
+defeat = "$N见久战不下，阴笑一声甩出三枚寒烟弹，身形诡异缩骨钻进佛座暗槽遁去：「好身手！来春赤渊地宫，老道再拿你的骨头喂毒！」"
+
+[[kumu_ch4.weak]]
+need = ["ch4_ant_trap_broken"]
+text = "地底毒烟火油罐早已被你捣毁，$n按动机关却半缕毒烟也未升起，脸色骤变、攻势顿时乱了章法！"
+apply = [{ effect = "flaw", stacks = 2 }]
+
+[[kumu_ch4.weak]]
+need = ["ch4_forged_found"]
+text = "你冷声喝破枯木子暗穴里未烧尽的伪信暗记，$n心神一凛、唯恐东家怪罪，出手立时露了破绽！"
+apply = [{ effect = "poison_fumes", stacks = 2 }]
+
+[ant_ambush_a]
+name = "黑衣死士"
+title = "大殿伏兵"
+desc = "守在大殿侧翼配合枯木子夹击的精锐黑衣死士，出手狠辣不留余地。"
+need = ["ch4_ambush_sprung", "!ch4_boss_beaten"]
+once = true
+aggressive = true
+attrs = { str = 26, con = 25, dex = 26, int = 16 }
+hp = 1320
+neili = 480
+weapon = "hanshan_sword"
+armor = "hanshan_armor"
+skills = { basic_sword = 84, qiushui_sword = 82, basic_force = 80, jincan_force = 78, basic_dodge = 80, basic_parry = 82 }
+enabled = { sword = "qiushui_sword", parry = "qiushui_sword", force = "jincan_force" }
+can_fight = true
+exp = 1020
+pot = 540
+money = 160
+talk = ["奉命拿下逆贼，格杀勿论！"]
+
+# ---------- 雪夜断后 · 孟疏桐牺牲与姜晚舟庇护 ----------
+
+[meng_shutong_ch4_stand]
+name = "孟疏桐"
+title = "断后侠客"
+desc = "孟疏桐浑身落雪，右手紧握那口微微卷刃的旧长剑，空荡的左袖已被血水浸透，却稳稳站定在暗窖石门前，神情前所未有的平静。"
+need = ["ch4_boss_beaten", "!ch4_meng_sacrificed"]
+talk = [
+  { need = ["!ch4_meng_farewell"], text = "（急促却沉稳地朝你招手）总算等到你冲出来了！快过来，长话短说！" },
+  { need = ["ch4_meng_farewell"], text = "（已转身面向暗窖东口，背影挺得笔直）快往北走过断雪石桥！姜姑娘在那边等你——别回头！" },
+]
+
+[[meng_shutong_ch4_stand.ask."突围"]]
+need = ["!ch4_meng_farewell"]
+sets = ["ch4_meng_farewell"]
+changes = { favor_meng = 3 }
+text = "（把一方浸血的油布小包往暗窖外头指了指，声音在寒风里异常清晰）我方才在山门外听见枯木老道亲口管晏清河叫「玉衡东家」——这天底下最大的伪君子就在山上！外头两路追兵已合围，往北过断雪石桥就是姜姑娘的药庐。我去山门把追兵引开、堵住石门，你带着活命去西南赤渊把这帮狗贼的皮扒干净！"
+
+[[meng_shutong_ch4_stand.ask."突围".replies]]
+label = "你左肩都还没好，要走一起走！"
+changes = { alignment = 2 }
+text = "（笑着摇了摇头，轻轻拍了拍你肩头）一起走，谁也过不去那道桥。当年青石镇茶肆，是你拉了我一把，我才敢提剑学着做侠客。今夜换我替你挡一回风雪——别哭，往前跑！"
+
+[[meng_shutong_ch4_stand.ask."突围".replies]]
+label = "好！这份血债，我替你连本带利向晏清河讨回来！"
+changes = { renown = 2 }
+text = "（朗声一笑，长剑斜指风雪）说定了！若是明年天暖了、千山雪化了，记得去青石镇官道茶肆替我多点一壶热茶！快走！"
+
+[yuheng_pursuer_a]
+name = "玉衡暗卫甲"
+title = "雪夜追兵"
+desc = "一名身穿白底暗纹轻甲、蒙着面巾的精锐剑手，奉命封死断雪石桥不留活口。"
+need = ["ch4_meng_farewell", "!ch4_meng_sacrificed"]
+once = true
+aggressive = true
+attrs = { str = 26, con = 26, dex = 27, int = 18 }
+hp = 1380
+neili = 540
+weapon = "hanshan_sword"
+armor = "hanshan_armor"
+skills = { basic_sword = 85, qiushui_sword = 84, basic_force = 82, qingwei_force = 80, basic_dodge = 82, chuanyun_step = 80, basic_parry = 84 }
+enabled = { sword = "qiushui_sword", parry = "qiushui_sword", force = "qingwei_force", dodge = "chuanyun_step" }
+can_fight = true
+exp = 1120
+pot = 580
+money = 180
+talk = ["玉衡密令，擅离寒山者一律格杀！"]
+
+[yuheng_pursuer_b]
+name = "玉衡暗卫乙"
+title = "雪夜追兵"
+desc = "另一名配合封桥的蒙面暗卫，剑光在鹅毛大雪里森冷如冰。"
+need = ["ch4_meng_farewell", "!ch4_meng_sacrificed"]
+once = true
+aggressive = true
+attrs = { str = 26, con = 25, dex = 27, int = 18 }
+hp = 1340
+neili = 540
+weapon = "hanshan_sword"
+armor = "hanshan_armor"
+skills = { basic_sword = 85, qiushui_sword = 84, basic_force = 82, qingwei_force = 80, basic_dodge = 82, chuanyun_step = 80, basic_parry = 84 }
+enabled = { sword = "qiushui_sword", parry = "qiushui_sword", force = "qingwei_force", dodge = "chuanyun_step" }
+can_fight = true
+exp = 1120
+pot = 580
+money = 180
+talk = ["想过断雪桥？先问过玉衡暗卫的剑！"]
+
+[jiang_wanzhou_ch4_shelter]
+name = "姜晚舟"
+title = "雪夜医者"
+desc = "姜晚舟守在炭炉旁，眼中通红却强忍着没有落泪，双手稳稳替你煎着续命汤药。炉边整整齐齐摆着止血绷带与干净棉衣。"
+need = ["ch4_meng_sacrificed", "!ch5_spring"]
+sells = ["jinchuang", "jiuzhuan_dan", "xuelian_elixir", "yuanshen_dan", "baidu_pill"]
+talk = [
+  { need = ["!ch4_done"], text = "（连忙扶你坐到炉边，声音微颤）你浑身都是血……孟疏桐他……没能跟着过桥，是不是？" },
+  { need = ["ch4_done"], text = "（把药箱重新背上肩，神色沉静坚定）伤养稳了就往西走罢。赤渊那里的毒雾极凶，我随你一道南下西南——孟疏桐用命换来的真相，咱们绝不能埋在这场大雪里。" },
+]
+
+[[jiang_wanzhou_ch4_shelter.ask."雪夜"]]
+need = ["!ch4_done"]
+sets = ["ch4_done"]
+changes = { favor_jiang = 3 }
+text = "（接过那截「青石旧剑穗」指尖微颤，深吸一口气抬眼望向你，泪光已被冷风吹干）青石镇那年深秋，他连欠一碗茶钱都要脸红半天……到头来，却比满嘴仁义的名宿们更有骨头。你的伤我已上好药，遗笺上写着枯木老道来春在西南赤渊地宫交割——等这一冬风雪过去，咱们便西行赤渊，把这笔血债一笔一笔算清。"
+note = "姜晚舟小心将剑穗收进药箱底层。药庐外风雪渐歇，西边通往西南赤渊的山径已然敞开。"
+
+# ============================================================
+# 第五章 · 荒渊残卷 NPC（第三年 · 春）
+# ============================================================
+
+# ---------- 赤灰谷（第五章常驻练级 + 稀有机会头目）----------
+
+[chiyuan_raider]
+name = "赤渊残匪"
+title = "焦土恶徒"
+desc = "一名满脸灰尘、披着暗红旧袍的悍匪，在赤渊古战场的残碑断壁间搜刮旧兵。"
+attrs = { str = 28, con = 28, dex = 27, int = 16 }
+hp = 1850
+neili = 640
+weapon = "chiyuan_blade"
+armor = "hanshan_armor"
+skills = { basic_blade = 94, yinxue_blade = 92, basic_force = 92, dahe_force = 90, basic_dodge = 88, canglan_step = 86, basic_parry = 92 }
+enabled = { blade = "yinxue_blade", parry = "yinxue_blade", force = "dahe_force", dodge = "canglan_step" }
+can_fight = true
+exp = 1650
+pot = 860
+money = 220
+respawn = 22
+loot = [
+  { item = "chiyuan_gold_pouch", chance = 0.5 },
+  { item = "xuelian_elixir", chance = 0.25 },
+  { item = "chiyuan_lotus_core", chance = 0.05 },
+]
+talk = ["赤灰谷里的破烂也是老子先占的，少来分一杯羹！"]
+
+[chiyuan_zealot]
+name = "枯骨死士"
+title = "地宫外哨"
+desc = "一名双目赤红、指爪乌黑的枯木子死士，在灰雾弥漫的谷底静默巡游。"
+attrs = { str = 28, con = 28, dex = 29, int = 18 }
+hp = 1960
+neili = 700
+weapon = "chiyuan_gloves"
+armor = "chiyuan_armor"
+skills = { basic_unarmed = 96, shigu_finger = 94, basic_force = 94, xuanyuan_force = 92, basic_dodge = 92, taming_step = 90, basic_parry = 94 }
+enabled = { unarmed = "shigu_finger", parry = "shigu_finger", force = "xuanyuan_force", dodge = "taming_step" }
+can_fight = true
+exp = 1780
+pot = 920
+money = 240
+respawn = 24
+loot = [
+  { item = "chiyuan_gold_pouch", chance = 0.5 },
+  { item = "chiyuan_panacea", chance = 0.2 },
+  { item = "ancient_jade_dew", chance = 0.05 },
+  { item = "chiyuan_rare_armor", chance = 0.05 },
+]
+talk = ["踏入赤灰谷者，皆归枯骨！"]
+
+[chiyuan_axe_king]
+name = "厉奎"
+title = "赤渊血煞"
+desc = "一名身高八尺、满身暗红刺青的凶煞头目，曾是赤渊外围悍将，偶尔才会在赤灰谷露面巡视。"
+chance = 0.3
+attrs = { str = 32, con = 31, dex = 28, int = 18 }
+hp = 2950
+neili = 920
+weapon = "chiyuan_rare_sword"
+armor = "chiyuan_rare_armor"
+skills = { basic_sword = 102, guhong_sword = 100, basic_force = 100, dahe_force = 98, basic_dodge = 96, canglan_step = 94, basic_parry = 100 }
+enabled = { sword = "guhong_sword", parry = "guhong_sword", force = "dahe_force", dodge = "canglan_step" }
+can_fight = true
+exp = 2850
+pot = 1480
+money = 420
+respawn = 60
+arrive = "谷底灰雾骤然翻卷，$N拖着寒光森森的古剑大步走出乱石阵。"
+loot = [
+  { item = "chiyuan_gold_pouch", chance = 0.85 },
+  { item = "chiyuan_lotus_core", chance = 0.09 },
+  { item = "ancient_jade_dew", chance = 0.09 },
+  { item = "chiyuan_rare_sword", chance = 0.09 },
+  { item = "chiyuan_rare_armor", chance = 0.08 },
+]
+talk = ["（古剑斜指灰雾）能从寒山雪夜活到赤渊的人不多，让老子掂量掂量你的斤两！"]
+
+# ---------- 赤渊石营（姜晚舟、行脚古商、反水钱老耗、欧冶衡）----------
+
+[jiang_wanzhou_ch5]
+name = "姜晚舟"
+title = "悬壶仁医"
+desc = "第三年春风拂过赤渊，姜晚舟一袭素青旧衫沾着焦土药粉，眉眼间早已没了当年青石镇小摊姑娘的稚气，唯有历尽生死后的从容与悲悯。"
+need = ["ch5_spring"]
+sells = ["jiuzhuan_dan", "xuelian_elixir", "yuanshen_dan", "baidu_pill", "chiyuan_panacea"]
+talk = [
+  { need = ["!kill:kumu_ch5"], text = "（轻嗅研钵里的碧绿药粉）枯木老道在西边枯骨地宫布了蚀骨毒阵，进深殿前务必先来找我拿清毒药香炉。" },
+  { need = ["kill:kumu_ch5"], text = "（抬头望向北边晴空，长长吐出一口气）蚁道人伏诛了。这一冬一春的血债，总算讨回了一笔。天岳会盟之时，我随你上山作证。" },
+]
+
+[[jiang_wanzhou_ch5.ask."破毒阵"]]
+need = ["!ch5_poison_array_broken", "!item:ch5_antidote_censer"]
+gives = ["ch5_antidote_censer"]
+changes = { favor_jiang = 2 }
+text = "（将一只温热的青铜小香炉递进你手里）这只「清毒药香炉」是我连夜拿西南七味寒草配成的。地宫千机毒廊北边有间机枢室，你先把香炉投进毒轮中枢毁了毒阵，再进深殿对付枯木子，便不致被毒雾先夺三分真气！"
+
+[[jiang_wanzhou_ch5.ask."破毒阵"]]
+need = ["ch5_poison_array_broken"]
+text = "（点头微笑）地宫毒阵既已瓦解，枯木老道便失了一半倚仗。"
+
+[[jiang_wanzhou_ch5.ask."破毒阵"]]
+text = "（指了指你行囊）清毒药香炉就在你身上，去千机毒廊北边的机枢室用上便是。"
+
+[[jiang_wanzhou_ch5.ask."孟疏桐"]]
+need = ["has:meng_tassel", "!ch5_meng_remembered"]
+sets = ["ch5_meng_remembered"]
+changes = { favor_jiang = 2, alignment = 2 }
+text = "（轻轻拂过那截洗白沾血的青石旧剑穗，缓缓抬头看你，声音低而稳）第一年在青石镇，我笑他连拔剑都手抖；第二年在淮阴，他替船民挨了铁甲陀一棒却只问孩子上船没有；寒山雪夜，他用命把你我送了出来。好人不该白死——等天岳山的事了了，咱们回青石镇官道茶肆，替他斟满两碗热茶。"
+
+[[jiang_wanzhou_ch5.ask."明玉洗髓经"]]
+need = ["kill:kumu_ch5", "var:favor_jiang>=4", "!item:mingyu_manual"]
+gives = ["mingyu_manual"]
+changes = { renown = 3 }
+text = "（从药箱最底层捧出一册装订得整整齐齐的蓝布手抄，郑重递给你）这两年多走南闯北替人疗伤解毒，我把医家经脉秘论和古法吐纳揉在一处，慢慢写成了这本《明玉洗髓经》。我不会杀人武功，这内功只求护命、洗髓、解百毒——你一路替多少素不相识的人挡过刀，此经托付给你，比锁在我药箱里强百倍。拿去罢，活着回来。"
+
+[[jiang_wanzhou_ch5.ask."明玉洗髓经"]]
+need = ["kill:kumu_ch5", "var:alignment>=5", "!item:mingyu_manual"]
+gives = ["mingyu_manual"]
+changes = { renown = 3 }
+text = "（微微一笑，从药箱底层取出一册手抄心法递予你）这本《明玉洗髓经》是我这些年行医悟出的护命内功。看你一路行止端正、宁折不弯，放在你手里我放心。好生参悟罢。"
+
+[[jiang_wanzhou_ch5.ask."明玉洗髓经"]]
+need = ["item:mingyu_manual"]
+text = "（柔声嘱咐）《明玉洗髓经》重在温润守中，切忌急躁。"
+
+[[jiang_wanzhou_ch5.ask."明玉洗髓经"]]
+text = "（收紧药箱带子）眼下地宫里的枯木老道还在，等破了毒阵、除了这桩大患，我再与你细说压箱底的医家心法。"
+
+[ch5_merchant]
+name = "赤渊行商"
+title = "西南货郎"
+desc = "一名胆大包天、专跟各路豪客做买卖的西南老货郎，岩壁下摆着一口口沉重兵甲箱。"
+sells = ["chiyuan_sword", "chiyuan_blade", "chiyuan_staff", "chiyuan_gloves", "chiyuan_armor", "xuelian_elixir", "yuanshen_dan", "chiyuan_panacea"]
+talk = [
+  "赤渊这地方寻常商队不敢来，老汉敢来，自然备的都是百炼好货！",
+  "听说里头枯骨地宫凶险得很，客官进地宫前把兵甲灵药配齐了再走。",
+]
+
+[mouse_ch5]
+name = "钱老耗"
+title = "鼠神仙"
+desc = "鼠神仙钱老耗缩在石营背阴的岩角里，一身锦袍被树枝挂得破破烂烂，两撇鼠须气得一翘一翘，眼珠却依旧机灵得滴溜溜乱转。"
+need = ["ch5_spring"]
+attrs = { str = 20, con = 20, dex = 34, int = 26 }
+hp = 1650
+neili = 780
+skills = { basic_unarmed = 72, cuogu_hand = 70, basic_dodge = 98, zhichi_step = 98, basic_force = 78, basic_parry = 75 }
+enabled = { unarmed = "cuogu_hand", parry = "cuogu_hand", dodge = "zhichi_step" }
+can_fight = true
+flee_at = 0.45
+exp = 1400
+pot = 720
+talk = [
+  { need = ["!ch5_mouse_flipped"], text = "（压低嗓门朝你招手）哎哟我的小祖宗，别急着拔剑！老耗这回不是来坑你的，是来跟你做一笔掀翻玉衡老狗的天大买卖！" },
+  { need = ["ch5_mouse_flipped"], text = "（嗑着一把炒瓜子，贼兮兮地笑）柳青鳞死了，铁甲陀死了，老枯木眼看也活不长咯——这世道，还是做神仙活得久啊。" },
+]
+defeat = "$N惨叫一声甩出烟雾弹，一式「咫尺天涯」踩着岩壁化作残影溜出三丈外，顺手把怀里的旧册子丢在了地上：「别追了别追了！秘录给你就是！」"
+
+[[mouse_ch5.ask."反水"]]
+need = ["!ch5_mouse_flipped"]
+sets = ["ch5_mouse_flipped"]
+gives = ["yuheng_secret_letter"]
+changes = { renown = 4 }
+text = "（把牙咬得咯咯响，从靴筒暗夹里抽出一封盖着朱红私印的密札拍在你手里）妈的，晏清河那伪君子真不是东西！蛇将军、虫金刚刚替他拼死把江湖搅浑，转头他就派人在老耗茶里下绝命散，想把咱们四个白手套一块灭口！老耗这人贪财怕死，可最恨东家赖账还要命——这封「玉衡亲笔密札」记着他三年来单线指使咱们的全盘算计，白送给你去掀他的桌！咱俩账清了，等天岳山开锣，老耗早带着家当出关享清福去咯！"
+
+[[mouse_ch5.ask."反水"]]
+text = "（摆摆手继续嗑瓜子）密札都交给你了，剩下的看你本事。老耗可绝不陪你们上玉衡峰拼命。"
+
+[[mouse_ch5.ask."轻功"]]
+need = ["ch5_mouse_flipped", "!item:zhichi_manual"]
+text = "（两只小眼睛顿时警惕起来，一把捂住胸口）干嘛？你盯着老耗这身《咫尺天涯》的绝顶轻功看什么？那可是老耗保命吃饭的祖宗本事，不卖！"
+
+[[mouse_ch5.ask."轻功".replies]]
+label = "青石镇欠的药钱、姑苏太湖、淮阴鬼市——你栽在我手里几回了，自己掂量。"
+need = ["ch3_mouse_exposed"]
+gives = ["zhichi_manual"]
+changes = { renown = 2 }
+text = "（脸色一垮，肉痛地从贴身棉袄里掏出一本画满歪扭小人的旧册塞进你手里，连连作揖求饶）行行行！算老耗上辈子欠你的！从青石镇一路被你拿捏到赤渊，老耗认栽！压箱底的保命神功抄本归你了，往后见了面可千万高抬贵手啊！"
+
+[[mouse_ch5.ask."轻功".replies]]
+label = "你替晏清河跑了三年腿，拿这本轻功抄本换我放你出关，划算得很。"
+need = ["var:renown>=30"]
+gives = ["zhichi_manual"]
+text = "（眼珠骨碌碌转了三圈，叹口气拍了拍大腿）行吧行吧，留得青山在、不怕没柴烧！反正老耗这身本事已刻在骨头里，这册《咫尺天涯秘录》送你结个善缘——将来江湖上可别通缉老耗啊！"
+
+[[mouse_ch5.ask."轻功".replies]]
+label = "不交也行，让我亲手试试你这缩地轻功有多快！"
+fight = true
+text = "（跳脚大骂）好哇，过河拆桥还带明抢的！看你抓不抓得住神仙爷爷！"
+
+[[mouse_ch5.ask."轻功".replies]]
+label = "罢了，你留着逃命用吧。"
+text = "（长舒一口气，拱手作揖）多谢阁下高抬贵手！"
+
+[[mouse_ch5.ask."轻功"]]
+need = ["item:zhichi_manual"]
+text = "（肉痛地直撇嘴）秘录都让你掏走了，还问什么问……记住逃命时脚尖先点左后跟！"
+
+[[mouse_ch5.ask."轻功"]]
+need = ["!ch5_mouse_flipped"]
+text = "（直摆手压低嗓门）急什么急！先听老耗把「反水」这桩掀翻玉衡老狗的买卖说完，再聊别的！"
+
+[ouye_ch5]
+name = "欧冶衡"
+title = "断指铸师"
+desc = "欧冶衡虽满头白发、左手残缺，精神却比第一年寒潭残炉边矍铄了许多。他在岩洞下支起一座古法风箱与红泥淬火炉，炉火熊熊映红了半边石壁。"
+need = ["ch5_spring", "sq_forge_ch1_done"]
+talk = [
+  { need = ["!sq_forge_done"], text = "（擦去额角汗珠，指向南方红岩矿洞）老朽一路追查当年毁我玄炉的叛徒「火蝎」陆焦，终于在这西南古矿寻着了他的踪迹！洞里深处还有最后一味奇材「地火玄砂」——取回玄砂、除掉那孽畜，老朽便为你重燃古炉铸一把镇世神兵！" },
+  { need = ["sq_forge_done"], text = "（抚着滚烫铁砧，满眼欣慰）玄冰配地火，老朽这辈子最后一口气，总算没白费。愿这柄神兵助你劈开千山风雪！" },
+]
+
+[[ouye_ch5.ask."玄炉"]]
+need = ["!sq_forge_done"]
+text = "（眼神沉痛而炽热）当年陆焦勾结外人偷我《残炉图》、打断老朽尾指、砸塌玄炉，如今竟躲在南边「玄炉古矿」深处霸着地火矿脉。你带着淮阴取回的「玄冰陨铁」，去南边矿洞斩了陆焦、采回「地火玄砂」，回来找我「铸神兵」！"
+
+[[ouye_ch5.ask."铸神兵"]]
+need = ["has:cold_meteor_iron", "has:earthfire_sand", "kill:fire_scorpion", "!sq_forge_done"]
+takes = ["cold_meteor_iron", "earthfire_sand"]
+sets = ["sq_forge_done"]
+changes = { renown = 6 }
+text = "（双手接过玄冰陨铁与地火玄砂，老泪纵横，猛拉风箱将双材投入赤红炉心，百锤千锻之下白气冲霄！）冰火相激，神胚已成！阁下快说，想让老朽将这天下绝品锻成剑、刀、棍，还是拳爪？"
+
+[[ouye_ch5.ask."铸神兵".replies]]
+label = "请锻成「霜华神剑」！"
+sets = ["sq_forge_god_picked"]
+gives = ["god_shuanghua_sword"]
+text = "（一声清越龙吟响彻石营，欧冶衡双手捧出一口寒芒吞吐的长剑）剑成「霜华」！愿它随阁下荡尽天下宵小！"
+
+[[ouye_ch5.ask."铸神兵".replies]]
+label = "请锻成「镇岳宝刀」！"
+sets = ["sq_forge_god_picked"]
+gives = ["god_zhenyue_blade"]
+text = "（刀身出炉虎啸隐隐，欧冶衡郑重递上沉重厚背宝刀）刀成「镇岳」！一刀劈下，山河皆震！"
+
+[[ouye_ch5.ask."铸神兵".replies]]
+label = "请锻成「裂江神棍」！"
+sets = ["sq_forge_god_picked"]
+gives = ["god_liejiang_staff"]
+text = "（玄铁红纹长棍离水刹那雾气翻腾，欧冶衡高举相赠）棍成「裂江」！沉雄无匹，正合大开大合之势！"
+
+[[ouye_ch5.ask."铸神兵".replies]]
+label = "请锻成「寒星玄铁爪」！"
+sets = ["sq_forge_god_picked"]
+gives = ["god_hanxing_gloves"]
+text = "（一对轻若无物却寒星迸射的玄铁护手落入掌中）爪成「寒星」！近身搏杀，坚甲如纸！"
+
+[[ouye_ch5.ask."铸神兵"]]
+need = ["!sq_forge_done"]
+text = "（摇摇头拨旺炭火）铸就镇世神兵缺一不可——须集齐鬼市的「玄冰陨铁」、古矿的「地火玄砂」，并替老朽手刃毁炉叛徒陆焦方能开炉。"
+
+[[ouye_ch5.ask."选神兵"]]
+need = ["sq_forge_done", "!sq_forge_god_picked"]
+text = "（指着炉边尚带余温的神兵剑胚）神胚正等你定形，剑、刀、棍、爪任择其一！"
+
+[[ouye_ch5.ask."选神兵".replies]]
+label = "锻成「霜华神剑」"
+sets = ["sq_forge_god_picked"]
+gives = ["god_shuanghua_sword"]
+text = "（长剑出炉清鸣不止）拿好这柄「霜华神剑」！"
+
+[[ouye_ch5.ask."选神兵".replies]]
+label = "锻成「镇岳宝刀」"
+sets = ["sq_forge_god_picked"]
+gives = ["god_zhenyue_blade"]
+text = "（宝刀出鞘寒风扑面）拿好这口「镇岳宝刀」！"
+
+[[ouye_ch5.ask."选神兵".replies]]
+label = "锻成「裂江神棍」"
+sets = ["sq_forge_god_picked"]
+gives = ["god_liejiang_staff"]
+text = "（玄铁重棍沉稳落手）拿好这根「裂江神棍」！"
+
+[[ouye_ch5.ask."选神兵".replies]]
+label = "锻成「寒星玄铁爪」"
+sets = ["sq_forge_god_picked"]
+gives = ["god_hanxing_gloves"]
+text = "（玄铁拳爪寒光凛冽）拿好这对「寒星玄铁爪」！"
+
+# ---------- 玄炉古矿与孤峰寒洞 NPC ----------
+
+[mine_thug_a]
+name = "矿洞恶徒甲"
+title = "火蝎爪牙"
+desc = "一名赤膊满身煤灰的壮汉，拎着沉重铁镐守在古矿洞口。"
+need = ["!kill:fire_scorpion"]
+attrs = { str = 28, con = 28, dex = 25, int = 14 }
+hp = 1860
+neili = 620
+weapon = "chiyuan_staff"
+armor = "hanshan_armor"
+skills = { basic_staff = 95, qingtian_staff = 92, basic_force = 92, jincan_force = 90, basic_dodge = 88, basic_parry = 92 }
+enabled = { staff = "qingtian_staff", parry = "qingtian_staff", force = "jincan_force" }
+can_fight = true
+aggressive = true
+exp = 1680
+pot = 860
+money = 220
+respawn = 55
+loot = [{ item = "chiyuan_gold_pouch", chance = 0.5 }, { item = "chiyuan_lotus_core", chance = 0.05 }]
+talk = ["火蝎爷的地火矿脉，闲人滚出去！"]
+
+[mine_thug_b]
+name = "矿洞恶徒乙"
+title = "火蝎爪牙"
+desc = "另一名提着弯刀的守矿凶徒，神情暴戾。"
+need = ["!kill:fire_scorpion"]
+attrs = { str = 28, con = 27, dex = 26, int = 14 }
+hp = 1820
+neili = 620
+weapon = "chiyuan_blade"
+armor = "hanshan_armor"
+skills = { basic_blade = 95, yinxue_blade = 92, basic_force = 92, jincan_force = 90, basic_dodge = 88, basic_parry = 92 }
+enabled = { blade = "yinxue_blade", parry = "yinxue_blade", force = "jincan_force" }
+can_fight = true
+aggressive = true
+exp = 1680
+pot = 860
+money = 220
+respawn = 55
+talk = ["来抢玄砂的？宰了扔进矿坑！"]
+
+[fire_scorpion]
+name = "陆焦"
+title = "火蝎叛徒"
+desc = "一名满脸烧伤疤痕、双臂赤红粗壮的中年恶汉，正是当年背叛师门、砸毁欧冶衡玄炉的孽徒陆焦。"
+once = true
+aggressive = true
+attrs = { str = 31, con = 30, dex = 28, int = 18 }
+hp = 2900
+neili = 920
+weapon = "chiyuan_gloves"
+armor = "chiyuan_armor"
+skills = { basic_unarmed = 98, chiyuan_palm = 98, basic_force = 96, dahe_force = 94, basic_dodge = 94, taming_step = 92, basic_parry = 96 }
+enabled = { unarmed = "chiyuan_palm", parry = "chiyuan_palm", force = "dahe_force", dodge = "taming_step" }
+can_fight = true
+exp = 2650
+pot = 1350
+money = 420
+talk = ["（狞笑挥拳）老不死的断指匠居然还活着，还找了个帮手来送死？这地火玄砂归老子了！"]
+last_words = "$N捂着胸口踉跄跌坐矿石堆上，嘶哑咒骂着咽了气。"
+
+[cave_guardian]
+name = "寒崖守碑人"
+title = "顾门旧仆"
+desc = "一位须发全白、衣着简朴的清瘦老者，手拄青竹杖静立于孤峰寒洞拱门前，双目虽浊却隐含精光。"
+attrs = { str = 29, con = 29, dex = 30, int = 24 }
+hp = 2650
+neili = 900
+weapon = "chiyuan_staff"
+armor = "chiyuan_armor"
+skills = { basic_staff = 98, qingtian_staff = 96, basic_force = 96, mingyu_force = 94, basic_dodge = 96, canglan_step = 94, basic_parry = 96 }
+enabled = { staff = "qingtian_staff", parry = "qingtian_staff", force = "mingyu_force", dodge = "canglan_step" }
+can_fight = true
+flee_at = 0.25
+once = true
+talk = [
+  { need = ["!ch5_cave_passed"], text = "（微微躬身，竹杖横在石门前）老奴守此寒洞三十年，只等能承顾老爷遗志的有缘人。欲进四碑石窟，请先接老奴十招试炼。" },
+  { need = ["ch5_cave_passed"], text = "（侧身让开拱门）阁下武艺与心性俱佳，请入北侧四碑窟罢。" },
+]
+defeat = "$N收杖退后三步，欣慰长叹：「好功夫，好心气！顾老爷在天有灵，可安息了。请入四碑窟罢！」"
+
+[[cave_guardian.ask."试炼"]]
+need = ["!ch5_cave_passed"]
+text = "（提杖微笑）顾老爷曾言，赤渊旧案险恶无比，若无一流身手，拿到血盟名录反招杀身之祸。阁下可愿与老奴点到即止过上几招？"
+
+[[cave_guardian.ask."试炼".replies]]
+label = "晚辈愿受考验，请前辈赐招！"
+fight = true
+text = "（青竹杖平平点出，劲风却凌厉非常）请！"
+
+[[cave_guardian.ask."试炼".replies]]
+label = "待我调息片刻再来领教。"
+text = "（重新垂目静立）老奴在此候着便是。"
+
+# ---------- 枯骨地宫与蚁道人终战 ----------
+
+[ant_guard_a]
+name = "千机毒卫甲"
+title = "枯骨亲卫"
+desc = "一名罩着防毒黑纱、十指涂满蓝紫毒液的枯木子亲卫，死守千机毒廊。"
+need = ["!kill:kumu_ch5"]
+attrs = { str = 29, con = 28, dex = 30, int = 20 }
+hp = 2100
+neili = 760
+weapon = "chiyuan_gloves"
+armor = "chiyuan_armor"
+skills = { basic_unarmed = 96, shigu_finger = 96, basic_force = 94, xuanyuan_force = 92, basic_dodge = 94, taming_step = 92, basic_parry = 94 }
+enabled = { unarmed = "shigu_finger", parry = "shigu_finger", force = "xuanyuan_force", dodge = "taming_step" }
+can_fight = true
+aggressive = true
+exp = 1850
+pot = 950
+money = 240
+respawn = 55
+loot = [{ item = "chiyuan_gold_pouch", chance = 0.5 }, { item = "chiyuan_panacea", chance = 0.2 }, { item = "ancient_jade_dew", chance = 0.06 }]
+talk = ["擅闯千机毒廊者，化作枯骨罢！"]
+
+[ant_guard_b]
+name = "千机毒卫乙"
+title = "枯骨亲卫"
+desc = "另一名配合封锁毒廊的枯木子亲卫，一旦北侧机枢室出事便会慌忙撤去救阵。"
+need = ["!kill:kumu_ch5"]
+away = ["ch5_poison_array_broken"]
+attrs = { str = 28, con = 28, dex = 30, int = 20 }
+hp = 2050
+neili = 760
+weapon = "chiyuan_gloves"
+armor = "chiyuan_armor"
+skills = { basic_unarmed = 96, shigu_finger = 96, basic_force = 94, xuanyuan_force = 92, basic_dodge = 94, taming_step = 92, basic_parry = 94 }
+enabled = { unarmed = "shigu_finger", parry = "shigu_finger", force = "xuanyuan_force", dodge = "taming_step" }
+can_fight = true
+aggressive = true
+exp = 1850
+pot = 950
+money = 240
+respawn = 55
+talk = ["借毒阵夹杀！休放此人靠近深殿！"]
+
+[mechanism_keeper]
+name = "机枢毒师"
+title = "阵眼守卫"
+desc = "一名佝偻瘦小、腰挂铜扳手与毒药瓶的怪异道童，专司看守地宫毒阵中枢。"
+need = ["!kill:kumu_ch5"]
+once = true
+aggressive = true
+attrs = { str = 28, con = 29, dex = 29, int = 22 }
+hp = 2350
+neili = 820
+weapon = "chiyuan_gloves"
+armor = "chiyuan_armor"
+skills = { basic_unarmed = 98, shigu_finger = 98, basic_force = 96, xuanyuan_force = 94, basic_dodge = 95, chuanyun_step = 94, basic_parry = 96 }
+enabled = { unarmed = "shigu_finger", parry = "shigu_finger", force = "xuanyuan_force", dodge = "chuanyun_step" }
+can_fight = true
+exp = 2150
+pot = 1100
+money = 280
+talk = ["敢动师父的蚀骨毒阵？！拿你的血来润齿轮！"]
+last_words = "$N发出一声尖啸，仰面摔倒在青铜毒槽旁。"
+
+[kumu_ch5]
+name = "枯木子"
+title = "蚁道人"
+desc = "「蚁道人」枯木子立于青铜毒鼎旁，一身破道袍下贴身穿着泛着暗银微光的千机玄蚕衣，干枯十指毒雾缭绕，眼中满是疯狂与怨毒。"
+once = true
+aggressive = true
+attrs = { str = 32, con = 32, dex = 33, int = 30 }
+hp = 4200
+neili = 1280
+weapon = "chiyuan_gloves"
+armor = "qianji_armor"
+skills = { basic_unarmed = 104, shigu_finger = 104, basic_force = 104, xuanyuan_force = 102, basic_dodge = 102, taming_step = 100, basic_parry = 102 }
+enabled = { unarmed = "shigu_finger", parry = "shigu_finger", force = "xuanyuan_force", dodge = "taming_step" }
+can_fight = true
+exp = 4200
+pot = 2150
+money = 720
+loot = [{ item = "qianji_armor", chance = 1.0 }]
+talk = ["（干笑如夜枭啼哭）寒山雪夜没留住你，居然还真敢追进老道的枯骨地宫？那个断臂穷酸书生替你挡了死，今日你便下去陪他罢！"]
+last_words = "$N捂着断裂的心脉跪倒在毒鼎前，呕出一口黑血却发出凄厉狂笑：「咳咳……好啊，老道死了……晏清河那个老匹夫也别想安生！我的暗账里记清了每一张玉衡官银票号……嘿嘿，千里之堤……这回换老道蛀塌他的玉衡峰……！」"
+
+[[kumu_ch5.weak]]
+need = ["ch5_poison_array_broken"]
+text = "蚀骨毒阵机枢已被彻底捣毁，地宫毒雾尽散，$n借阵行功反遭毒气逆冲，身法与护体顿减！"
+apply = [{ effect = "bug_broken", stacks = 2 }]
+
+[[kumu_ch5.weak]]
+need = ["ch5_mouse_flipped"]
+text = "$N扬手亮出钱老耗反水交出的「玉衡亲笔密札」，冷笑揭穿晏清河早已暗中毒杀灭口，$n心神剧震、破绽大露！"
+apply = [{ effect = "armor_shatter", stacks = 2 }]
+
+[[kumu_ch5.weak]]
+need = ["has:meng_blood_note", "!ch5_mouse_flipped"]
+text = "$N怒喝出「孟疏桐遗笺」所记寒山山门密语，$n惊愕于密谋早已外泄，心神一乱露出破绽！"
+apply = [{ effect = "flaw", stacks = 2 }]
+
+# ---------- 三派禁地绝世传功人与守关试炼（开放 120 级绝世武学！）----------
+
+[qx_master_ch5]
+name = "沈明渊"
+title = "栖霞剑宗掌门"
+desc = "栖霞剑宗掌门沈明渊负剑立于旧盟秘道之中，寒山雪夜之后他已彻底看穿玉衡峰的算计，正坐镇此处清剿叛徒、主持镇派绝世《照雪无尘》的传承。"
+sect = "qixia"
+need = ["sect:qixia", "ch5_spring"]
+skills = { basic_sword = 120, basic_force = 120, basic_dodge = 120, basic_parry = 120, basic_unarmed = 105, shuanglin_sword = 105, lingyan_step = 105, suxia_force = 105, yujing_sword = 105, qingwei_force = 105, zhaoxue_sword = 120 }
+teaches = ["basic_sword", "basic_force", "basic_dodge", "basic_parry", "basic_unarmed", "shuanglin_sword", "lingyan_step", "suxia_force", "yujing_sword", "qingwei_force", "zhaoxue_sword"]
+talk = [
+  { need = ["!ch5_sect_trial_done"], text = "（神色肃然）寒山一变，我栖霞竟也混进了晏清河的暗桩，已潜入西侧「剑冢寒崖」。你若能亲手清理门户、于照雪剑碑前悟透剑意，本宗镇派绝世《照雪无尘》便正式传你！" },
+  { need = ["ch5_sect_trial_done"], text = "（含笑抚剑）剑冢寒崖的冰雪都为你剑意所分——《照雪无尘》全篇，老夫倾囊相授！" },
+]
+
+[qx_master_ch5.teach_needs]
+shuanglin_sword = ["var:merit>=12", "skill:basic_sword>=30", "qx_exam_passed"]
+lingyan_step = ["var:merit>=10", "skill:basic_dodge>=28"]
+suxia_force = ["var:merit>=10", "skill:basic_force>=28"]
+yujing_sword = ["item:zhuan_order", "var:merit>=35", "skill:shuanglin_sword>=58", "attr:int>=20"]
+qingwei_force = ["item:zhuan_order", "var:merit>=30", "skill:suxia_force>=58", "attr:con>=20"]
+zhaoxue_sword = ["ch5_sect_trial_done", "var:merit>=60", "skill:yujing_sword>=82"]
+
+[qx_master_ch5.teach_refuse]
+shuanglin_sword = "（温声道）《霜林剑》须先过外院考校、功勋与剑基俱足。"
+lingyan_step = "（摇头道）《凌烟步》须功勋与轻功底子皆备。"
+suxia_force = "（摇头道）《素霞心经》须基本内功与门派功勋俱足。"
+yujing_sword = "（温声道）《玉京分光剑》须真传令、功勋、《霜林剑》火候与悟性俱足。"
+qingwei_force = "（温声道）《清微玉液经》须真传令、功勋、《素霞心经》火候与根骨俱足。"
+zhaoxue_sword = "（郑重道）《照雪无尘》乃本宗镇派绝世，须先往西侧剑冢寒崖清除内鬼、于照雪剑碑前悟道通过，且功勋与《玉京分光剑》皆臻绝顶火候方可传授！"
+
+[[qx_master_ch5.ask."天岳会盟"]]
+need = ["ch5_done"]
+text = "（目光澄澈如冰）蚁道人伏诛、铁证在手。盛夏将至，晏清河在天岳山摆下会盟大阵——你放心北上，栖霞真正有骨气的同门都会站在你身后！"
+
+[[qx_master_ch5.ask."天岳会盟"]]
+text = "（望向赤渊深处）先除掉枯骨地宫里的蚁道人、再过剑冢试炼，届时上天岳山方有掀桌底气。"
+
+[zh_leader_ch5]
+name = "雷震川"
+title = "镇河帮帮主"
+desc = "镇河帮帮主雷震川按刀守在秘道南口，豪气依旧却多了几分铁血沉稳，正亲自主持帮中镇派刀棍双修绝世《怒涛断岳》的传功。"
+sect = "zhenhe"
+need = ["sect:zhenhe", "ch5_spring"]
+skills = { basic_blade = 120, basic_staff = 120, basic_force = 120, basic_dodge = 120, basic_parry = 120, basic_unarmed = 105, pilang_blade = 105, suojiang_staff = 105, zhenchuan_force = 105, luebo_step = 105, dahe_force = 105, canglan_step = 105, nutao_art = 120 }
+teaches = ["basic_blade", "basic_staff", "basic_force", "basic_dodge", "basic_parry", "basic_unarmed", "pilang_blade", "suojiang_staff", "zhenchuan_force", "luebo_step", "dahe_force", "canglan_step", "nutao_art"]
+talk = [
+  { need = ["!ch5_sect_trial_done"], text = "（沉声道）帮里吃里扒外的叛堂恶徒正企图抢南侧「怒涛铁碑」的旧密图！你替我劈了那叛徒、在铁碑前悟透大河怒涛之势，镇帮绝世《怒涛断岳》老子倾囊相授！" },
+  { need = ["ch5_sect_trial_done"], text = "（放声大笑）好！铁碑都让你震响了！这门刀棍双修的《怒涛断岳》，今后就看你替镇河帮扬名天下了！" },
+]
+
+[zh_leader_ch5.teach_needs]
+pilang_blade = ["var:merit>=12", "skill:basic_blade>=30", "zh_exam_passed"]
+suojiang_staff = ["var:merit>=12", "skill:basic_staff>=30", "zh_exam_passed"]
+zhenchuan_force = ["var:merit>=10", "skill:basic_force>=28"]
+luebo_step = ["var:merit>=10", "skill:basic_dodge>=28"]
+dahe_force = ["item:zhuan_order", "var:merit>=35", "skill:zhenchuan_force>=58", "attr:con>=21"]
+canglan_step = ["item:zhuan_order", "var:merit>=30", "skill:luebo_step>=58", "attr:dex>=20"]
+nutao_art = ["ch5_sect_trial_done", "var:merit>=60"]
+
+[zh_leader_ch5.teach_refuse]
+pilang_blade = "（沉声道）《劈浪刀》须过校场考校、功勋与刀基俱足。"
+suojiang_staff = "（沉声道）《锁江棍》须过校场考校、功勋与棍基俱足。"
+zhenchuan_force = "（摇头道）《镇川功》须基本内功与帮中功勋双足。"
+luebo_step = "（摇头道）《掠波行》须基本轻功与功勋皆达火候。"
+dahe_force = "（摇头道）《大河归元经》须真传令、功勋、《镇川功》火候与根骨俱足。"
+canglan_step = "（摇头道）《沧澜渡》须真传令、功勋、《掠波行》火候与身法俱佳。"
+nutao_art = "（大声道）《怒涛断岳》乃开帮祖师绝世神功，须先去南边怒涛铁碑斩杀叛徒、凭纯熟刀棍武艺碑前悟道，且功勋足够方可来学！"
+
+[[zh_leader_ch5.ask."天岳会盟"]]
+need = ["ch5_done"]
+text = "（哈哈大笑拍刀）老子早就等不及去天岳山拆晏清河的台了！等会儿北上，镇河帮上下给你压阵！"
+
+[[zh_leader_ch5.ask."天岳会盟"]]
+text = "（沉声道）先把赤渊地宫的枯木老道宰了，再去南边铁碑把《怒涛断岳》练出来，咱们堂堂正正掀他老巢！"
+
+[cm_master_ch5]
+name = "厉无涯"
+title = "沧溟教教主"
+desc = "沧溟教教主厉无涯负手立于秘道东口，一身血衣在火把光影下威严孤绝。他已决定启封尘封三十年的寒潭血碑，将真正的镇教绝世《大日照沧溟》传予门下翘楚。"
+sect = "cangming"
+need = ["sect:cangming", "ch5_spring"]
+skills = { basic_unarmed = 120, basic_force = 120, basic_dodge = 120, basic_parry = 120, canxing_hand = 105, anchao_step = 105, hanming_force = 105, chiyuan_palm = 105, taming_step = 105, dari_palm = 120 }
+teaches = ["basic_unarmed", "basic_force", "basic_dodge", "basic_parry", "canxing_hand", "anchao_step", "hanming_force", "chiyuan_palm", "taming_step", "dari_palm"]
+talk = [
+  { need = ["!ch5_sect_trial_done"], text = "（目光沉静如渊）东侧「寒潭血碑」已封了三十年。世人骂我沧溟是阴毒魔教，却不知先祖留下的究竟是什么。你去寒潭过了我的亲试、亲手劈开血碑铁链，便知我教真正的镇教绝世为何物！" },
+  { need = ["ch5_sect_trial_done"], text = "（朗声大笑，眉宇间三十载阴霾尽扫）大日照沧溟，光明正大、海岳俯首！被诬魔教三十年又如何？去学全这门神功，待盛夏天岳会盟，让天下伪君子看看什么叫真正的堂皇正大！" },
+]
+
+[cm_master_ch5.teach_needs]
+canxing_hand = ["var:merit>=12", "skill:basic_unarmed>=30", "cm_exam_passed"]
+anchao_step = ["var:merit>=10", "skill:basic_dodge>=28"]
+hanming_force = ["var:merit>=10", "skill:basic_force>=28"]
+chiyuan_palm = ["item:zhuan_order", "var:merit>=35", "skill:canxing_hand>=58", "attr:str>=20"]
+taming_step = ["item:zhuan_order", "var:merit>=30", "skill:anchao_step>=58", "attr:dex>=21"]
+dari_palm = ["ch5_sect_trial_done", "var:merit>=60", "skill:chiyuan_palm>=82"]
+
+[cm_master_ch5.teach_refuse]
+canxing_hand = "（冷声道）《残星手》须过血台考校、功勋与拳脚根基俱足。"
+anchao_step = "（淡然道）《暗潮步》须轻功底子与教中功勋皆备。"
+hanming_force = "（摇头道）《寒溟心经》须基本内功与功勋皆足。"
+chiyuan_palm = "（冷声道）《赤渊烬海掌》须真传令、功勋、《残星手》火候与膂力俱足。"
+taming_step = "（淡然道）《踏溟游》须真传令、功勋、《暗潮步》火候与身法俱佳。"
+dari_palm = "（沉声道）《大日照沧溟》乃本教镇教绝世，须先往东侧寒潭血碑通过试炼、劈开三十年血碑封印，且功勋与《赤渊烬海掌》皆臻极境方可传授！"
+
+[[cm_master_ch5.ask."天岳会盟"]]
+need = ["ch5_done"]
+text = "（冷笑按袖）三十年前晏清河在赤渊把脏水泼到我沧溟头上；三十年后天岳会盟，咱们带着铁证与《大日照沧溟》登台，亲自替先祖讨回公道！"
+
+[[cm_master_ch5.ask."天岳会盟"]]
+text = "（望向地宫方向）先斩了地宫里的枯木老道，再劈开东侧寒潭血碑，莫急。"
+
+[qx_traitor_elder]
+name = "寒崖内鬼"
+title = "栖霞叛徒"
+desc = "一名蒙面身穿栖霞灰袍的执剑内鬼，正企图毁去剑冢寒崖上的照雪剑碑。"
+once = true
+aggressive = true
+attrs = { str = 30, con = 30, dex = 31, int = 24 }
+hp = 3100
+neili = 980
+weapon = "chiyuan_sword"
+armor = "chiyuan_armor"
+skills = { basic_sword = 102, yujing_sword = 100, basic_force = 100, qingwei_force = 98, basic_dodge = 98, chuanyun_step = 96, basic_parry = 100 }
+enabled = { sword = "yujing_sword", parry = "yujing_sword", force = "qingwei_force", dodge = "chuanyun_step" }
+can_fight = true
+exp = 2800
+pot = 1450
+money = 360
+talk = ["玉衡老人早许了我栖霞掌门之位！敢坏大事，死在剑冢罢！"]
+last_words = "$N长剑折断，惨嚎着跌落寒崖积雪中。"
+
+[zh_traitor_chief]
+name = "叛堂恶徒"
+title = "镇河内鬼"
+desc = "一名私通玉衡峰的镇河帮叛徒头目，挥舞重刀试图炸毁怒涛铁碑。"
+once = true
+aggressive = true
+attrs = { str = 32, con = 31, dex = 28, int = 20 }
+hp = 3300
+neili = 980
+weapon = "chiyuan_blade"
+armor = "chiyuan_armor"
+skills = { basic_blade = 102, yinxue_blade = 100, basic_force = 100, dahe_force = 98, basic_dodge = 96, canglan_step = 94, basic_parry = 100 }
+enabled = { blade = "yinxue_blade", parry = "yinxue_blade", force = "dahe_force", dodge = "canglan_step" }
+can_fight = true
+exp = 2800
+pot = 1450
+money = 360
+talk = ["雷震川老顽固不识时务，投靠玉衡峰才是正路！接刀！"]
+last_words = "$N重刀脱手砸进暗河激流，颓然倒地。"
+
+[cm_trial_master]
+name = "厉无涯"
+title = "血碑亲试"
+desc = "教主厉无涯负手立于寒潭血碑前，双掌微抬，亲自检验前来启封镇教绝世的弟子是否真能承受大日堂皇掌力。"
+once = true
+flee_at = 0.25
+attrs = { str = 32, con = 31, dex = 31, int = 26 }
+hp = 3200
+neili = 1020
+weapon = "chiyuan_gloves"
+armor = "chiyuan_armor"
+skills = { basic_unarmed = 104, chiyuan_palm = 102, basic_force = 100, xuanyuan_force = 98, basic_dodge = 100, taming_step = 98, basic_parry = 102 }
+enabled = { unarmed = "chiyuan_palm", parry = "chiyuan_palm", force = "xuanyuan_force", dodge = "taming_step" }
+can_fight = true
+talk = ["（负手凝视血碑）想劈开这三十年封印，先接住我这几掌试炼！"]
+defeat = "$N收掌大笑，血衣翻飞：「好气魄！你已过关，亲手去劈开那座尘封血碑吧！」"
+
+[[cm_trial_master.ask."试炼"]]
+text = "（扬眉一笑）《大日照沧溟》非心志刚毅、掌力雄浑者不可得。准备好了便出手罢！"
+
+[[cm_trial_master.ask."试炼".replies]]
+label = "请教主赐招检验！"
+fight = true
+text = "（双掌一翻热浪滚滚）来得好！接掌！"
+
+[[cm_trial_master.ask."试炼".replies]]
+label = "待我调息片刻再来。"
+text = "（负手静候）去罢。"

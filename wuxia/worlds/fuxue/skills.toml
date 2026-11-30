@@ -553,3 +553,314 @@ stages = [
   { level = 42, name = "穿云", desc = "纵跃灵动自如，闪避大进。", traits = { evade = 0.05 } },
   { level = 72, name = "踏雾", desc = "步若无根浮云，反手抢攻更为迅捷。", traits = { evade = 0.05, crit = 0.04 } },
 ]
+
+# ============================================================
+# 第三批新增武学（第四章门派一流 + 第五章江湖一流与绝世 · 共 16 门）
+# 一流（grade=3）统一 4 境界（25/50/75/100）；绝世（grade=4）统一 5 境界（25/50/75/100/120）
+# ============================================================
+
+# ---------- 三大门派一流武学（6 门 · 第 4 章凭真传令开传）----------
+
+[yujing_sword]
+name = "玉京分光剑"
+grade = 3
+types = ["sword", "parry"]
+desc = "栖霞剑宗内门真传一流剑法，剑出如天光破云、一剑化分光影，清冽孤高而杀机森然。"
+parry_text = "$N剑锋斜划分光，以「玉京分光剑」将对方攻势化作虚影"
+on_hit = [{ effect = "frost", stacks = 1, chance = 0.30 }]
+moves = [
+  { name = "玉京初霁", text = "$N剑诀轻引，一招「玉京初霁」，$w清光骤绽直点$n的$l", power = 46 },
+  { name = "分光剪影", text = "$N身随剑走，一招「分光剪影」，$w幻出三道剑影交错斩向$n的$l", power = 50 },
+  { name = "九霄垂虹", text = "$N凌空回剑，一招「九霄垂虹」，$w如长虹贯日斜劈$n的$l", power = 54 },
+]
+perform = { name = "玉京分光", text = "$N长剑清吟如龙，一式「玉京分光」化出漫天寒芒，三剑连环直取$n要害！", cost = 75, cooldown = 4, hits = 3, mult = 1.15, apply = [{ effect = "flaw", stacks = 2, chance = 0.9 }] }
+stages = [
+  { level = 25, name = "清光", desc = "剑气澄澈，暴击渐增。", traits = { crit = 0.08 } },
+  { level = 50, name = "分光", desc = "一剑分化虚实，招式威力大进。", traits = { power = 0.11, evade = 0.05 } },
+  { level = 75, name = "垂虹", desc = "剑势连绵无隙，命中易令对手露怯。", traits = { crit = 0.08, guard = 0.06 }, on_hit = [{ effect = "flaw", stacks = 1, chance = 0.28 }] },
+  { level = 100, name = "玉京独照", desc = "剑意澄明如天上玉京，锋芒所指无可避让。", traits = { power = 0.12, crit = 0.07 } },
+]
+
+[qingwei_force]
+name = "清微玉液经"
+grade = 3
+types = ["force"]
+desc = "栖霞剑宗镇山一流内功，采晨露清微之气润养丹田，真气澄净绵长，尤善克制阴邪毒瘴。"
+growth = { hp = 20, neili = 25 }
+traits = { neili_regen = 10, absorb = 0.08 }
+perform = { name = "玉液还丹", text = "$N默运「玉液还丹」，清微真气如甘露遍洒百脉，伤势顿消、神志清明！", cost = 55, cooldown = 5, heal_pct = 24, neili_pct = 15, cleanse = true }
+stages = [
+  { level = 25, name = "清微", desc = "内息澄净，每回合自复真气。", traits = { neili_regen = 6, neili_bonus = 10 } },
+  { level = 50, name = "玉液", desc = "真气润泽四肢，气血与护体并进。", traits = { hp_bonus = 12, absorb = 0.12 } },
+  { level = 75, name = "澄神", desc = "心如止水，临敌出招愈发精准凌厉。", traits = { power = 0.09, crit = 0.06, guard = 0.06 } },
+  { level = 100, name = "道心不坏", desc = "清微真气圆融不竭，命悬一线时自生生机。", traits = { neili_regen = 8, revive = 0.30 } },
+]
+
+[dahe_force]
+name = "大河归元经"
+grade = 3
+types = ["force"]
+desc = "镇河帮历代帮主相传的一流内功，吐纳如大河奔涌、百川归元，气血浑厚如铁堤。"
+growth = { hp = 25, neili = 21 }
+traits = { guard = 0.07, hp_bonus = 8 }
+perform = { name = "百川归元", text = "$N沉喝一声催动「百川归元」，丹田真气轰然翻涌，护体如山、创口止血！", cost = 58, cooldown = 5, heal_pct = 26, cleanse = true, apply = [{ effect = "steadfast", stacks = 2, on_self = true }] }
+stages = [
+  { level = 25, name = "汇流", desc = "气血充沛，内息稳如江流。", traits = { hp_bonus = 12, neili_regen = 5 } },
+  { level = 50, name = "铁堤", desc = "护体真气浑厚，大幅卸去外力。", traits = { guard = 0.09, absorb = 0.12 } },
+  { level = 75, name = "狂澜", desc = "大河奔腾之势化入招式，刚猛无匹。", traits = { power = 0.12, neili_bonus = 12 } },
+  { level = 100, name = "大河不绝", desc = "生机如万里长河不绝，垂危之际真气逆涌回生。", traits = { hp_bonus = 14, guard = 0.06, revive = 0.35 } },
+]
+
+[canglan_step]
+name = "沧澜渡"
+grade = 3
+types = ["dodge"]
+desc = "镇河帮真传一流轻功，观大江惊涛起落所悟，借浪借势、进退大度，在水陆险地如履平地。"
+dodge_text = "$N身形如一叶扁舟随浪起伏，一式「沧澜渡」悠然滑开了来招"
+traits = { evade = 0.08 }
+perform = { name = "踏浪御澜", text = "$N足尖点地借势腾空，施展「踏浪御澜」，周身气流激荡难近其身！", cost = 45, cooldown = 4, apply = [{ effect = "nimble", stacks = 2, on_self = true }, { effect = "steadfast", stacks = 2, on_self = true }] }
+stages = [
+  { level = 25, name = "观潮", desc = "预判来势，闪避渐增。", traits = { evade = 0.06 } },
+  { level = 50, name = "借浪", desc = "借力卸劲，闪避与防身兼备。", traits = { evade = 0.06, guard = 0.06 } },
+  { level = 75, name = "惊涛", desc = "身随涛涌，反手攻势愈烈。", traits = { evade = 0.06, power = 0.08, neili_regen = 4 } },
+  { level = 100, name = "横渡沧澜", desc = "惊涛骇浪如履平地，攻守皆占先机。", traits = { evade = 0.08, crit = 0.06, guard = 0.05 } },
+]
+
+[chiyuan_palm]
+name = "赤渊烬海掌"
+grade = 3
+types = ["unarmed", "parry"]
+desc = "沧溟教真传一流掌法，掌势苍凉炽烈如赤渊残火焚海，既能震裂护体又带灼骨余劲。"
+parry_text = "$N双掌翻涌赤热暗劲，以「赤渊烬海掌」震开了来招"
+on_hit = [{ effect = "bleed", stacks = 1, chance = 0.30 }]
+moves = [
+  { name = "赤渊起火", text = "$N双掌错拍，一招「赤渊起火」掌风灼人直压$n的$l", power = 48 },
+  { name = "残烬漫天", text = "$N欺身疾进，一招「残烬漫天」掌影如火星四溅拍向$n的$l", power = 52 },
+  { name = "焚海归墟", text = "$N真气尽聚双掌，一招「焚海归墟」排山倒海推向$n的$l", power = 56 },
+]
+perform = { name = "烬海焚天", text = "$N双眸寒光暴涨，一式「烬海焚天」双掌连环拍出，灼浪翻卷直撼$n心脉！", cost = 78, cooldown = 4, hits = 2, mult = 1.48, apply = [{ effect = "bleed", stacks = 2, chance = 0.9 }, { effect = "flaw", stacks = 1, chance = 0.85 }] }
+stages = [
+  { level = 25, name = "余烬", desc = "掌劲炽烈，伤敌更重。", traits = { power = 0.09 } },
+  { level = 50, name = "燃潮", desc = "连环掌势难防，暴击大增。", traits = { crit = 0.09, guard = 0.05 } },
+  { level = 75, name = "赤渊", desc = "掌风透骨破防，易令对手露怯。", traits = { power = 0.11 }, on_hit = [{ effect = "flaw", stacks = 1, chance = 0.28 }] },
+  { level = 100, name = "烬海新生", desc = "由死灰中迸发滔天烈势，攻守兼雄。", traits = { power = 0.12, crit = 0.07, hp_bonus = 10 } },
+]
+
+[taming_step]
+name = "踏溟游"
+grade = 3
+types = ["dodge"]
+desc = "沧溟教真传一流轻功，起落如黑鹏掠溟、迅捷诡变，尤善贴身抢攻。"
+dodge_text = "$N肩头微晃化作一道黑影，一式「踏溟游」贴着来招掠至侧翼"
+traits = { evade = 0.08 }
+perform = { name = "沧溟掠影", text = "$N身形骤缩旋即拔起，施展「沧溟掠影」，残影叠生令人目眩！", cost = 45, cooldown = 4, apply = [{ effect = "nimble", stacks = 3, on_self = true }] }
+stages = [
+  { level = 25, name = "浮溟", desc = "起落轻捷无声，闪避渐进。", traits = { evade = 0.06 } },
+  { level = 50, name = "掠影", desc = "贴身折转极快，闪避与暴击同升。", traits = { evade = 0.07, crit = 0.06 } },
+  { level = 75, name = "暗渡", desc = "身形如烟难捉，借势反击威力倍增。", traits = { evade = 0.07, power = 0.09 } },
+  { level = 100, name = "逍遥北溟", desc = "鹏举北溟无拘无束，避锋夺命皆在一念。", traits = { evade = 0.08, crit = 0.07 } },
+]
+
+# ---------- 第五章 · 孤鸿四碑（一流外功四选一）----------
+
+[guhong_sword]
+name = "孤鸿照影剑"
+grade = 3
+types = ["sword", "parry"]
+desc = "散修奇侠顾孤鸿刻于寒洞第一碑的一流剑法，剑意高远苍凉，如雪夜孤鸿独影掠江，一剑绝尘。"
+parry_text = "$N长剑横空掠影，以「孤鸿照影剑」轻巧架开了来招"
+on_hit = [{ effect = "flaw", stacks = 1, chance = 0.30 }]
+moves = [
+  { name = "雪夜惊鸿", text = "$N剑光斜挑，一招「雪夜惊鸿」，$w寒星般掠向$n的$l", power = 48 },
+  { name = "寒江照影", text = "$N步踏孤星，一招「寒江照影」，$w虚实相生直刺$n的$l", power = 52 },
+  { name = "万里独归", text = "$N人剑合一，一招「万里独归」，$w凌空贯落斩向$n的$l", power = 56 },
+]
+perform = { name = "孤鸿绝影", text = "$N长啸一声剑光如雪，一式「孤鸿绝影」连刺三剑，剑气孤峭难当！", cost = 76, cooldown = 4, hits = 3, mult = 1.18, apply = [{ effect = "flaw", stacks = 2, chance = 0.9 }] }
+stages = [
+  { level = 25, name = "惊鸿", desc = "剑速如电，暴击大增。", traits = { crit = 0.09 } },
+  { level = 50, name = "照影", desc = "身剑合一，攻势与闪避俱升。", traits = { power = 0.11, evade = 0.06 } },
+  { level = 75, name = "寒霜", desc = "剑气森寒逼人，命中常带寒意。", traits = { power = 0.10, crit = 0.06 }, on_hit = [{ effect = "frost", stacks = 1, chance = 0.30 }] },
+  { level = 100, name = "孤鸿万里", desc = "一剑破尽万法，潇洒无匹。", traits = { power = 0.12, crit = 0.08 } },
+]
+
+[yinxue_blade]
+name = "饮雪狂刀"
+grade = 3
+types = ["blade", "parry"]
+desc = "顾孤鸿刻于寒洞第二碑的一流刀法，狂放沉雄、大开大合，刀出如风雪卷地，专为破阵斩将而生。"
+parry_text = "$N横刀狂震，以「饮雪狂刀」浑厚刀劲弹开了来招"
+on_hit = [{ effect = "bleed", stacks = 1, chance = 0.32 }]
+moves = [
+  { name = "风雪满刀", text = "$N刀背一沉，一招「风雪满刀」，$w裹着寒风横斩$n的$l", power = 50 },
+  { name = "狂沙饮血", text = "$N大步压进，一招「狂沙饮血」，$w反手烈劈$n的$l", power = 54 },
+  { name = "断云裂雪", text = "$N双手握柄凌空劈落，一招「断云裂雪」，$w势若崩雷斩向$n的$l", power = 58 },
+]
+perform = { name = "雪夜狂斩", text = "$N纵声长啸刀光暴起，一式「雪夜狂斩」两刀连劈，雪浪刀风席卷$n！", cost = 78, cooldown = 4, hits = 2, mult = 1.52, apply = [{ effect = "bleed", stacks = 2, chance = 0.95 }] }
+stages = [
+  { level = 25, name = "饮雪", desc = "刀势沉烈，杀伤大增。", traits = { power = 0.10 } },
+  { level = 50, name = "狂飙", desc = "连劈带压，暴击与护身同进。", traits = { crit = 0.09, guard = 0.06 } },
+  { level = 75, name = "裂甲", desc = "重刀劈下势不可挡，易破敌阵。", traits = { power = 0.12 }, on_hit = [{ effect = "flaw", stacks = 1, chance = 0.28 }] },
+  { level = 100, name = "醉刀天下", desc = "狂刀无羁、一斩定鼎。", traits = { power = 0.12, crit = 0.08, hp_bonus = 8 } },
+]
+
+[qingtian_staff]
+name = "擎天盘龙棍"
+grade = 3
+types = ["staff", "parry"]
+desc = "顾孤鸿刻于寒洞第三碑的一流棍法，棍影盘旋如苍龙擎天，扫、劈、砸、点无一不臻化境。"
+parry_text = "$N长棍舞成圆轮，以「擎天盘龙棍」将对方招式尽数磕飞"
+on_hit = [{ effect = "flaw", stacks = 1, chance = 0.30 }]
+moves = [
+  { name = "盘龙绕柱", text = "$N长棍翻花，一招「盘龙绕柱」，$w呼啸横扫$n的$l", power = 49 },
+  { name = "白龙出渊", text = "$N前踏一步，一招「白龙出渊」，$w如枪直捅$n的$l", power = 53 },
+  { name = "擎天一击", text = "$N双手举棍贯顶砸落，一招「擎天一击」，$w雷霆万钧轰向$n的$l", power = 58 },
+]
+perform = { name = "盘龙镇海", text = "$N长棍疾舞如苍龙翻海，一式「盘龙镇海」重重轰落，震得$n立足不稳！", cost = 80, cooldown = 4, mult = 2.35, stun = 1, apply = [{ effect = "flaw", stacks = 2, chance = 0.95 }] }
+stages = [
+  { level = 25, name = "盘龙", desc = "棍势圆转严密，防身大进。", traits = { guard = 0.08, power = 0.06 } },
+  { level = 50, name = "惊渊", desc = "棍劲贯透，威力骤增。", traits = { power = 0.12, crit = 0.06 } },
+  { level = 75, name = "镇岳", desc = "一棍扫出沉雄稳健，气血护体同升。", traits = { hp_bonus = 10, guard = 0.07 } },
+  { level = 100, name = "擎天破穹", desc = "盘龙升天，刚柔并济无人能撄其锋。", traits = { power = 0.13, crit = 0.08 } },
+]
+
+[hanjiang_palm]
+name = "寒江独钓掌"
+grade = 3
+types = ["unarmed", "parry"]
+desc = "顾孤鸿刻于寒洞第四碑的一流掌法，掌势静如寒江独钓、动如冰裂春潮，以静制动、后发先至。"
+parry_text = "$N拂袖轻引，以「寒江独钓掌」顺势卸去了对方大半力道"
+on_hit = [{ effect = "frost", stacks = 1, chance = 0.32 }]
+moves = [
+  { name = "孤舟垂钓", text = "$N单掌轻垂骤然上翻，一招「孤舟垂钓」阴寒掌劲点向$n的$l", power = 48 },
+  { name = "雪满寒江", text = "$N双袖翻飞，一招「雪满寒江」绵密掌影笼罩$n的$l", power = 52 },
+  { name = "冰河碎玉", text = "$N掌心凝霜猛然推出，一招「冰河碎玉」透骨寒劲轰向$n的$l", power = 56 },
+]
+perform = { name = "独钓寒江雪", text = "$N神色沉静双掌合推，一式「独钓寒江雪」寒潮骤起，连拍两掌封锁$n退路！", cost = 76, cooldown = 4, hits = 2, mult = 1.46, apply = [{ effect = "frost", stacks = 2, chance = 0.95 }, { effect = "flaw", stacks = 1, chance = 0.85 }] }
+stages = [
+  { level = 25, name = "独钓", desc = "以静制动，闪避与防身并进。", traits = { evade = 0.06, guard = 0.06 } },
+  { level = 50, name = "寒江", desc = "掌劲阴寒绵长，威力显著提升。", traits = { power = 0.11, crit = 0.07 } },
+  { level = 75, name = "冰心", desc = "内息不乱，每回合回气且招招破绽。", traits = { neili_regen = 5, guard = 0.05 }, on_hit = [{ effect = "flaw", stacks = 1, chance = 0.28 }] },
+  { level = 100, name = "江雪无尘", desc = "静极生动，一掌寒江万里。", traits = { power = 0.12, crit = 0.08, evade = 0.05 } },
+]
+
+# ---------- 第五章 · 姜晚舟与蚁道人一流武学（2 门）----------
+
+[mingyu_force]
+name = "明玉洗髓经"
+grade = 3
+types = ["force"]
+desc = "姜晚舟结合医家经脉秘论与古法吐纳悟出的一流内功，行气如明玉温润、洗髓易筋，兼顾生机疗伤与清毒护脉。"
+growth = { hp = 23, neili = 23 }
+traits = { neili_regen = 12, hp_bonus = 8 }
+perform = { name = "明玉涤尘", text = "$N轻按膻中运起「明玉涤尘」，温润玉光游走周身经脉，百毒尽去、生机勃发！", cost = 55, cooldown = 5, heal_pct = 28, neili_pct = 18, cleanse = true }
+stages = [
+  { level = 25, name = "通脉", desc = "百脉畅通，回气与气血大进。", traits = { neili_regen = 7, hp_bonus = 10 } },
+  { level = 50, name = "温玉", desc = "真气柔韧护身，大幅化解伤害。", traits = { guard = 0.08, absorb = 0.16 } },
+  { level = 75, name = "洗髓", desc = "脱胎换骨，攻防与内力上限齐升。", traits = { power = 0.10, neili_bonus = 15, evade = 0.05 } },
+  { level = 100, name = "冰肌玉骨", desc = "生机沛然不灭，绝境中真气护心重燃生机。", traits = { hp_bonus = 14, absorb = 0.10, revive = 0.35 } },
+]
+
+[shigu_finger]
+name = "蚀骨千机指"
+grade = 3
+types = ["unarmed", "parry"]
+desc = "「蚁道人」枯木子融机关毒理与阴寒指法创出的一流奇功，指风细若蚁穴钻堤，专蚀经脉破绽。"
+parry_text = "$N屈指轻弹，以「蚀骨千机指」精准点中来招气门"
+on_hit = [{ effect = "venom", stacks = 1, chance = 0.30 }, { effect = "flaw", stacks = 1, chance = 0.25 }]
+moves = [
+  { name = "蚁穴穿堤", text = "$N指影微颤，一招「蚁穴穿堤」阴冷指劲点向$n的$l", power = 47 },
+  { name = "千机暗扣", text = "$N身形矮错，一招「千机暗扣」双指连戳$n的$l", power = 51 },
+  { name = "蚀骨销魂", text = "$N十指齐张旋即并拢，一招「蚀骨销魂」森寒指风贯向$n的$l", power = 55 },
+]
+perform = { name = "千机蚀骨", text = "$N阴笑一声十指翻飞，一式「千机蚀骨」指影如密雨连点$n周身大穴！", cost = 76, cooldown = 4, hits = 3, mult = 1.16, apply = [{ effect = "venom", stacks = 2, chance = 0.9 }, { effect = "flaw", stacks = 2, chance = 0.9 }] }
+stages = [
+  { level = 25, name = "钻隙", desc = "专寻气门空隙，暴击渐长。", traits = { crit = 0.09 } },
+  { level = 50, name = "千机", desc = "指路诡变莫测，杀伤与闪避并进。", traits = { power = 0.10, evade = 0.06 } },
+  { level = 75, name = "蚀骨", desc = "毒劲深入骨髓，破防愈烈。", traits = { power = 0.10, crit = 0.06 } },
+  { level = 100, name = "溃堤千里", desc = "千里之堤溃于一指，无孔不入。", traits = { power = 0.12, crit = 0.08 } },
+]
+
+# ---------- 第五章 · 四门绝世武学（grade=4 · 5 境界 25/50/75/100/120）----------
+
+[taisu_force]
+name = "太素浑天诀"
+grade = 4
+types = ["force"]
+desc = "前朝武学总纲，三十年前赤渊旧乱的真正源头。合璧上中下三卷后方显全貌：返璞归真、浑天为一，兼备绝顶气血、内力、护体与回生之能。"
+growth = { hp = 28, neili = 30 }
+traits = { neili_regen = 16, guard = 0.08, absorb = 0.12 }
+perform = { name = "浑天归一", text = "$N双目微阖运转「浑天归一」，太素真气如星河周流，百邪辟易、元气大复！", cost = 65, cooldown = 5, heal_pct = 32, neili_pct = 24, cleanse = true, apply = [{ effect = "steadfast", stacks = 2, on_self = true }] }
+stages = [
+  { level = 25, name = "太初", desc = "先天元气初醒，气血与回气大涨。", traits = { hp_bonus = 14, neili_regen = 6 } },
+  { level = 50, name = "太始", desc = "真气浑厚圆融，大幅卸去外伤。", traits = { guard = 0.08, absorb = 0.14 } },
+  { level = 75, name = "太素", desc = "万法归素，攻势威力与暴击皆登绝顶。", traits = { power = 0.13, crit = 0.07, neili_bonus = 18 } },
+  { level = 100, name = "浑天", desc = "气海如天穹无垠，身法护体俱至化境。", traits = { hp_bonus = 16, evade = 0.07, neili_regen = 8 } },
+  { level = 120, name = "太素浑天", desc = "天人合一、生灭由心，危局中真气自生回天之力。", traits = { power = 0.12, absorb = 0.10, revive = 0.45 } },
+]
+
+[zhaoxue_sword]
+name = "照雪无尘"
+grade = 4
+types = ["sword", "parry"]
+desc = "栖霞剑宗镇派绝世剑法，须在剑冢寒崖悟尽霜雪澄明之意方能窥得堂奥。一剑照雪、纤尘不染，快绝天下。"
+parry_text = "$N剑光如初雪映月，一式「照雪无尘」将凌厉来招轻描淡写化去"
+on_hit = [{ effect = "frost", stacks = 1, chance = 0.35 }, { effect = "flaw", stacks = 1, chance = 0.30 }]
+moves = [
+  { name = "千山落雪", text = "$N剑势飘举，一招「千山落雪」，$w化作漫天雪芒笼罩$n的$l", power = 58 },
+  { name = "照雪明心", text = "$N长剑直出无华，一招「照雪明心」，$w澄澈剑意直透$n的$l", power = 64 },
+  { name = "一剑无尘", text = "$N身剑化作一线白虹，一招「一剑无尘」，$w快逾惊雷掠过$n的$l", power = 70 },
+]
+perform = { name = "千山照雪", text = "$N白衣猎猎长剑冲霄，一式「千山照雪」剑光如大雪照彻长夜，三剑绝尘直取$n！", cost = 92, cooldown = 4, hits = 3, mult = 1.32, apply = [{ effect = "frost", stacks = 2, chance = 0.95 }, { effect = "flaw", stacks = 2, chance = 0.95 }] }
+stages = [
+  { level = 25, name = "初雪", desc = "剑意澄静，暴击大涨。", traits = { crit = 0.10 } },
+  { level = 50, name = "映月", desc = "剑光流转护体，攻守兼备。", traits = { power = 0.13, evade = 0.07 } },
+  { level = 75, name = "霜明", desc = "锋芒毕露，攻势如雪崩不可阻。", traits = { power = 0.12, crit = 0.08, guard = 0.06 } },
+  { level = 100, name = "无尘", desc = "剑中无垢，招招直指破绽。", traits = { power = 0.12, evade = 0.06, crit = 0.06 } },
+  { level = 120, name = "照雪千山", desc = "剑心通明、千山覆雪，当世剑道极境。", traits = { power = 0.15, crit = 0.10 } },
+]
+
+[nutao_art]
+name = "怒涛断岳"
+grade = 4
+types = ["blade", "staff", "parry"]
+desc = "镇河帮开帮祖师观大河决堤、怒涛拍崖所创的刀棍双修绝世武学。刀出如狂涛裂岸，棍落如巨岳压江，势大力沉无可抵御。"
+parry_text = "$N手中兵刃沉稳横挡，以「怒涛断岳」如山岳铁堤般震飞了来招"
+on_hit = [{ effect = "flaw", stacks = 1, chance = 0.35 }, { effect = "bleed", stacks = 1, chance = 0.30 }]
+moves = [
+  { name = "怒涛裂岸", type = "blade", text = "$N跨步挥刀，一招「怒涛裂岸」，$w携万钧水势狂劈$n的$l", power = 60 },
+  { name = "大河断流", type = "blade", text = "$N刀光滚涌如浪，一招「大河断流」，$w重斩$n的$l", power = 66 },
+  { name = "刀劈千岳", type = "blade", text = "$N凌空翻身暴斩，一招「刀劈千岳」，$w雷霆万钧劈向$n的$l", power = 72 },
+  { name = "狂澜扫堤", type = "staff", text = "$N双手抡棍横扫，一招「狂澜扫堤」，$w带着呼啸狂风砸向$n的$l", power = 60 },
+  { name = "铁柱镇江", type = "staff", text = "$N沉腰贯力，一招「铁柱镇江」，$w如擎天铁柱直捣$n的$l", power = 66 },
+  { name = "棍断山岳", type = "staff", text = "$N怒喝声震四野，一招「棍断山岳」，$w挟崩岳之势轰落$n的$l", power = 72 },
+]
+perform = { name = "怒涛断岳", text = "$N真气奔腾如大河决口，一式「怒涛断岳」兵刃夹带风雷连轰两击，势可开山裂岳！", cost = 95, cooldown = 4, hits = 2, mult = 1.72, stun = 1, apply = [{ effect = "flaw", stacks = 2, chance = 0.95 }, { effect = "bleed", stacks = 2, chance = 0.9 }] }
+stages = [
+  { level = 25, name = "起涛", desc = "劲力沉雄，招式杀伤大进。", traits = { power = 0.12 } },
+  { level = 50, name = "奔流", desc = "气势如江涛连绵，护体与气血俱增。", traits = { guard = 0.09, hp_bonus = 12 } },
+  { level = 75, name = "裂岸", desc = "重击破甲，暴击与威力齐升。", traits = { power = 0.12, crit = 0.09 } },
+  { level = 100, name = "断岳", desc = "一击之力可断山岳，硬拼无敌。", traits = { power = 0.13, guard = 0.07, crit = 0.06 } },
+  { level = 120, name = "江海称尊", desc = "刀棍合一、吞吐江海，雄霸江湖。", traits = { power = 0.15, crit = 0.08, hp_bonus = 12 } },
+]
+
+[dari_palm]
+name = "大日照沧溟"
+grade = 4
+types = ["unarmed", "parry"]
+desc = "沧溟教尘封血碑三十载的真正镇教绝世——世人皆骂沧溟是阴邪魔教，谁料其压箱底神功竟堂皇正大、光明霸道、气象万千，如一轮烈日东升照彻沧溟大海！"
+parry_text = "$N双掌平推如日轮当空，以「大日照沧溟」浩瀚罡气震碎了来招"
+on_hit = [{ effect = "flaw", stacks = 1, chance = 0.35 }]
+moves = [
+  { name = "天光破暗", text = "$N双掌自下而上恢弘一托，一招「天光破暗」炽烈罡风直冲$n的$l", power = 60 },
+  { name = "长河落日", text = "$N身形沉稳踏前，一招「长河落日」堂皇掌力如大日压海拍向$n的$l", power = 66 },
+  { name = "海岳俯首", text = "$N双掌并推气吞万里，一招「海岳俯首」浩荡掌劲轰向$n的$l", power = 70 },
+  { name = "万象昭明", text = "$N周身真气光明大放，一招「万象昭明」无匹掌势正面碾压$n的$l", power = 74 },
+]
+perform = { name = "大日临渊", text = "$N昂首长啸、双掌如托烈日，一式「大日临渊」堂皇霸道、光明浩荡，双掌连环碾压$n！", cost = 95, cooldown = 4, hits = 2, mult = 1.75, apply = [{ effect = "flaw", stacks = 3, chance = 0.95 }] }
+stages = [
+  { level = 25, name = "破暗", desc = "罡气光明炽烈，招式威力大涨。", traits = { power = 0.12 } },
+  { level = 50, name = "映海", desc = "气吞沧溟，气血与护体并进。", traits = { hp_bonus = 12, guard = 0.09 } },
+  { level = 75, name = "长明", desc = "掌势堂皇霸道，暴击与威力齐升。", traits = { power = 0.13, crit = 0.09 } },
+  { level = 100, name = "昭明", desc = "万邪不侵，护身与反攻臻至巅峰。", traits = { power = 0.12, guard = 0.07, crit = 0.07 } },
+  { level = 120, name = "大日照沧溟", desc = "大日东升、海岳俯首，正大光明霸绝天下。", traits = { power = 0.16, crit = 0.10, hp_bonus = 10 } },
+]

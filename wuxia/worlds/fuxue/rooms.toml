@@ -849,13 +849,548 @@ text = "你从暗匣里取出那本《黑水黑银账簿》仔细收好。"
 [ch3_north_pass]
 name = "北归霜道"
 area = "淮阴漕港"
-desc = "淮阴城北一条寒霜覆地的宽阔驿道，路边青石界碑刻着「北通洛阳寒山」。朔风扑面，第二年的大雪已近在眼前。"
-exits = { south = "ch3_warehouse" }
+desc = "淮阴城北一条寒霜覆地的宽阔驿道，路边青石界碑刻着「北通洛阳寒山」。朔风扑面，北边已是茫茫雪野。"
+exits = { south = "ch3_warehouse", north = "ch4_hanshan_road" }
 
 [[ch3_north_pass.objects]]
 id = "north_milestone"
 name = "寒山界碑"
-desc = "覆满白霜的北上官道界碑，远处山影沉沉。"
+desc = "覆满白霜的北上官道界碑，远处寒山雪影沉沉。"
 
 [[ch3_north_pass.objects.actions."远眺"]]
-text = "手里的门派真传令微凉沉手，黑银账簿末尾那句「冬月寒山古刹交割」犹在眼前。第四章「雪夜覆巢」的风雪，正待启幕。"
+text = "向北行去便是洛阳寒山。黑银账簿末页那句「冬月寒山古刹交割」，正待见分晓。"
+
+# ============================================================
+# 第四章 · 雪夜覆巢（第二年 · 冬 · 15 房）
+# ============================================================
+
+[ch4_hanshan_road]
+name = "寒山雪道"
+area = "寒山古道"
+desc = "大雪压弯了官道两旁的枯杨，车辙在积雪里蜿蜒向北。西边一片风雪迷蒙的冻松古林时有悍匪出没，北边灯火微明处便是寒山驿集。"
+exits = { south = "ch3_north_pass", west = "ch4_frost_woods", north = "ch4_post_town" }
+
+[ch4_frost_woods]
+name = "冻松古林"
+area = "寒山古道"
+desc = "古松密布的山坡积雪及膝，松枝间挂满冰棱，林中散落着几处熄灭的篝火灰堆，常有北地流寇与黑甲游骑在此盘踞。"
+exits = { east = "ch4_hanshan_road" }
+npcs = ["hanshan_bandit", "hanshan_rider", "hanshan_wolf_king"]
+
+[ch4_post_town]
+name = "寒山驿集"
+area = "寒山古道"
+desc = "寒山脚下一处避风的冬日驿集，青石街面扫出一条窄道。西边挑着暖炉客栈酒旗，东边高墙大院挂着各派旗号作为冬营，往北沿雪坡直上便是寒山古刹。"
+exits = { south = "ch4_hanshan_road", west = "ch4_inn", east = "ch4_sect_camp", north = "ch4_temple_foot" }
+
+[ch4_inn]
+name = "暖炉客栈"
+area = "寒山古道"
+desc = "屋檐挂满长长冰柱的北地老客栈，大堂中央铁炉烧得通红，热气驱散了满身风雪，商旅与过路武人围着炭火歇脚。"
+exits = { east = "ch4_post_town" }
+npcs = ["hanshan_merchant", "hanshan_innkeeper", "xiao_beifeng"]
+
+[ch4_sect_camp]
+name = "三派冬营"
+area = "寒山古道"
+desc = "背靠山崖搭建的严整大院，火盆排成两列驱散严寒，门派旗帜在北风里猎猎作响，正是各派尊长冬月议事与传艺之所。"
+exits = { west = "ch4_post_town" }
+npcs = ["qx_master_ch4", "zh_leader_ch4", "cm_master_ch4", "meng_shutong_ch4", "jiang_wanzhou_ch4"]
+
+[ch4_temple_foot]
+name = "古刹山脚"
+area = "寒山古刹"
+desc = "寒山半腰一处开阔雪坪，石阶覆冰一路盘旋而上直通古刹山门。东边竹林风雪中隐约立着一座孤零零的残碑古亭。"
+exits = { south = "ch4_post_town", east = "ch4_stele_pavilion", north = "ch4_temple_gate" }
+
+[ch4_stele_pavilion]
+name = "残碑古亭"
+area = "寒山古刹"
+desc = "雪松掩映的一座六角旧石亭，亭心立着半截风蚀青石残碑，四周雪地人迹罕至，唯有寒风穿檐作响。"
+exits = { west = "ch4_temple_foot" }
+
+[[ch4_stele_pavilion.objects]]
+id = "guhong_stele"
+name = "风蚀残碑"
+desc = "残碑正面刻着斑驳古诗，底下几字被积雪半掩，碑座一侧似有细小玉槽。"
+away = ["item:guhong_notes"]
+
+[[ch4_stele_pavilion.objects.actions."嵌入玉佩"]]
+need = ["has:guhong_jade"]
+gives = ["guhong_notes"]
+sets = ["sq_guhong_ch4_done"]
+changes = { renown = 3 }
+text = "你将盲眼老琴师所赠的「孤鸿玉佩」轻轻按入碑座玉槽——玉面雪中孤鸿与残碑「雪满残碑孤亭夜，旧盟血字照寒霜」恰相吻合！咔哒一声轻响，碑腹暗匣弹开，里头躺着一册油布封存的《顾孤鸿手札》，墨迹直指西南赤渊外的「孤峰寒洞」！"
+
+[[ch4_stele_pavilion.objects.actions."细看碑文"]]
+text = "你拂去积雪，只见残碑隐约刻着「雪满残碑孤亭夜，旧盟血字照寒霜」，底座一侧凹着半块玉佩大小的浅槽，若无对应信物一时打不开。"
+
+[ch4_temple_gate]
+name = "寒山古刹山门"
+area = "寒山古刹"
+desc = "朱漆斑驳的高大山门紧扼山道，两尊石狮肩头积满白雪。西侧一条幽暗长廊通向古刹偏院，北边跨过门槛便是大雄宝殿前坪。"
+exits = { south = "ch4_temple_foot", west = "ch4_side_cloister", north = "ch4_temple_courtyard" }
+
+[ch4_side_cloister]
+name = "西廊暗洞"
+area = "寒山古刹"
+desc = "坍塌了半边屋檐的僻静西廊，积雪底下露出一排极不寻常的新翻冻土，墙角竟被人悄无声息掏出一个容人弯腰钻入的黑漆暗洞。"
+exits = { east = "ch4_temple_gate", north = "ch4_ant_tunnel" }
+
+[ch4_ant_tunnel]
+name = "地底蚁穴"
+area = "寒山古刹"
+desc = "蜿蜒在寒山古刹地基下的潮湿地道，木桩撑着四壁，空气里弥漫着刺鼻的硫磺火油与阴寒药烟气味，头顶便是大雄宝殿的青砖地基。"
+exits = { south = "ch4_side_cloister" }
+npcs = ["ant_sapper_a", "ant_sapper_b"]
+
+[[ch4_ant_tunnel.objects]]
+id = "ant_smoke_jars"
+name = "毒烟火油罐"
+desc = "十余口连着细铜管的黑陶毒烟罐，正对着上方大殿地板的透气缝隙。"
+need = ["!ch4_boss_beaten"]
+away = ["ch4_ant_trap_broken"]
+
+[[ch4_ant_tunnel.objects.actions."毁掉毒罐"]]
+need = ["kill:ant_sapper_a", "kill:ant_sapper_b"]
+sets = ["ch4_ant_trap_broken"]
+changes = { renown = 2 }
+text = "你挥掌击碎铜管、泼雪浇熄暗火引信，将枯木子埋在大殿地底的毒烟伏笔一举捣毁！"
+
+[[ch4_ant_tunnel.objects.actions."毁掉毒罐"]]
+text = "地道里的蚁卫死士正虎视眈眈守在罐旁，先放倒他们再动手！"
+
+[[ch4_ant_tunnel.objects]]
+id = "ant_secret_desk"
+name = "暗穴木案"
+desc = "地道拐角一张简陋木案，上面压着半卷未烧尽的信稿与一只漆黑暗匣。"
+need = ["kill:ant_sapper_a", "kill:ant_sapper_b"]
+away = ["item:forged_treason_draft", "item:taisu_vol2"]
+
+[[ch4_ant_tunnel.objects.actions."搜查木案"]]
+need = ["!item:forged_treason_draft"]
+gives = ["forged_treason_draft"]
+sets = ["ch4_forged_found"]
+text = "你从案上拾起那份未烧尽的「栽赃伪信底稿」——上面竟刻意仿冒你与师门笔迹，捏造私吞秘典、勾结恶人的罪证，字尾还印着枯木子的暗记！案角那只漆黑暗匣似有机括锁着，可再细看。"
+
+[[ch4_ant_tunnel.objects.actions."开启暗匣"]]
+need = ["!item:taisu_vol2", "attr:int>=21"]
+gives = ["taisu_vol2"]
+changes = { renown = 2 }
+text = "你细辨匣盖暗榫的八卦错位，屈指连拨三下，暗匣应声弹开！里头赫然藏着一卷泛黄古绢——《太素浑天诀 · 中卷》！"
+
+[[ch4_ant_tunnel.objects.actions."开启暗匣"]]
+need = ["!item:taisu_vol2", "ch4_ant_trap_broken"]
+gives = ["taisu_vol2"]
+changes = { renown = 2 }
+text = "你借方才拆解毒罐机关的手法摸清了暗匣机括，顺势挑开暗扣，取出里头珍藏的《太素浑天诀 · 中卷》！"
+
+[[ch4_ant_tunnel.objects.actions."开启暗匣"]]
+need = ["!item:taisu_vol2"]
+text = "暗匣机括繁复，一时摸不清门道，先细查地道机关或等悟性更深些再试。"
+
+[ch4_temple_courtyard]
+name = "宝殿前坪"
+area = "寒山古刹"
+desc = "古刹大殿前宽阔的青砖院坪，几株枯柏在风雪中发出咯吱轻响。北边大雄宝殿木门微敞，殿内透出几盏摇曳的冷白灯火。"
+exits = { south = "ch4_temple_gate", north = "ch4_main_temple" }
+
+[ch4_main_temple]
+name = "寒山大殿"
+area = "寒山古刹"
+desc = "高大森严的古刹正殿，金身佛像蒙着薄尘，长案上点着数支白烛，殿外风雪撞得窗棂格格作响。西侧佛龛后露出一道通往古刹暗窖的石门。"
+exits = { south = "ch4_temple_courtyard", west = "ch4_back_cellar" }
+npcs = ["yan_qinghe_ch4", "kumu_ch4", "ant_ambush_a"]
+locks = { west = { need = ["ch4_boss_beaten"], text = "殿内杀机四伏、退路被封，先破开眼前的雪夜伏杀才能从西侧暗窖突围！" } }
+
+[ch4_back_cellar]
+name = "古刹暗窖"
+area = "雪夜遁途"
+desc = "藏在佛龛后的狭长石窖，寒风从北边通往山外断雪石桥的出口灌入，东侧石门通回大殿。"
+exits = { east = "ch4_main_temple", north = "ch4_snow_bridge" }
+npcs = ["meng_shutong_ch4_stand"]
+locks = { north = { need = ["ch4_meng_farewell"], text = "孟疏桐正提剑挡在北口，先听他把话说完。" } }
+
+[ch4_snow_bridge]
+name = "断雪石桥"
+area = "雪夜遁途"
+desc = "横跨深涧的一道窄石桥，鹅毛大雪迷住了双眼，桥下黑渊寒风怒号。北边石崖避风处隐约透出一点药炉暖光。"
+exits = { south = "ch4_back_cellar", north = "ch4_herb_cellar" }
+npcs = ["yuheng_pursuer_a", "yuheng_pursuer_b"]
+locks = { north = { need = ["ch4_meng_sacrificed"], text = "桥头追兵正步步紧逼，先杀开血路！" } }
+
+[[ch4_snow_bridge.objects]]
+id = "fallen_meng_relics"
+name = "石栏染血布包"
+desc = "桥头石栏下压着一方被风雪半掩的油布包。"
+need = ["ch4_meng_sacrificed", "!item:meng_blood_note"]
+
+[[ch4_snow_bridge.objects.actions."拾回"]]
+gives = ["meng_blood_note", "meng_tassel"]
+text = "你颤手拾起油布包，里头正是孟疏桐用命护下的「孟疏桐遗笺」与「青石旧剑穗」。"
+
+[ch4_herb_cellar]
+name = "风雪药庐"
+area = "雪夜遁途"
+desc = "藏在山崖背风凹处的一间简陋石屋，炭炉烧得微红，木架上晒着干草与绷带，门外风雪呼啸却吹不进半分。西边一条荒僻山径直通西南赤渊。"
+exits = { south = "ch4_snow_bridge", west = "ch5_chiyuan_pass" }
+npcs = ["jiang_wanzhou_ch4_shelter"]
+locks = { west = { need = ["ch4_done"], text = "伤势未稳、前路未明，先在药庐向姜晚舟交代雪夜变故再动身。" } }
+
+# ============================================================
+# 第五章 · 荒渊残卷（第三年 · 春 · 17 房 + 第六章界碑口 1 房）
+# ============================================================
+
+[ch5_chiyuan_pass]
+name = "赤渊古道"
+area = "赤渊古道"
+desc = "穿出北地冰雪，西南山谷间已是第三年春风。眼前却寸草不生，焦黑山岩间处处留着三十年前大战的刀剑劈痕。北边是常有死士流窜的赤灰谷，西边山坳搭起了石砌避风营。"
+exits = { east = "ch4_herb_cellar", north = "ch5_ash_valley", west = "ch5_refuge_camp" }
+
+[ch5_ash_valley]
+name = "赤灰谷"
+area = "赤渊古道"
+desc = "风沙卷着灰白焦土掠过乱石坡，几座半塌的旧营垒藏在谷底，常有赤渊残匪与枯骨死士在此游荡。"
+exits = { south = "ch5_chiyuan_pass" }
+npcs = ["chiyuan_raider", "chiyuan_zealot", "chiyuan_axe_king"]
+
+[ch5_refuge_camp]
+name = "赤渊石营"
+area = "赤渊古道"
+desc = "几面天然巨岩围成的隐蔽石营，篝火在岩壁下安静燃烧。南通玄炉古矿，北上孤鸿岭，西抵赤渊焦土门，西南暗径通往三派旧盟秘道，西北官道遥指天岳山。"
+exits = { east = "ch5_chiyuan_pass", south = "ch5_mine_entry", north = "ch5_lonely_peak", west = "ch5_bone_gate", southwest = "ch5_trial_shrine", northwest = "ch6_tianyue_road" }
+npcs = ["jiang_wanzhou_ch5", "ch5_merchant", "mouse_ch5", "ouye_ch5"]
+locks = { northwest = { need = ["ch5_done"], text = "赤渊地宫的血债与蚁道人尚未了结，眼下还不是北赴天岳会盟的时候。" } }
+
+# ---------- 大型支线一终章 · 玄炉古矿 ----------
+
+[ch5_mine_entry]
+name = "玄炉古矿口"
+area = "玄炉古矿"
+desc = "荒废多年的红岩矿洞口热气扑面，碎裂矿车倒扣在铁轨旁，往南深入便是滚烫的地火玄矿。"
+exits = { north = "ch5_refuge_camp", south = "ch5_lava_vein" }
+npcs = ["mine_thug_a", "mine_thug_b"]
+
+[ch5_lava_vein]
+name = "地火玄矿"
+area = "玄炉古矿"
+desc = "赤红岩壁渗出阵阵灼热地气，裂隙间隐约闪烁着暗红如星的奇砂微光。"
+exits = { north = "ch5_mine_entry" }
+npcs = ["fire_scorpion"]
+
+[[ch5_lava_vein.objects]]
+id = "earthfire_vein"
+name = "地火矿脉"
+desc = "岩缝深处嵌着一簇暗红温热、隐现金属光泽的奇砂。"
+need = ["kill:fire_scorpion"]
+away = ["item:earthfire_sand"]
+
+[[ch5_lava_vein.objects.actions."采集玄砂"]]
+gives = ["earthfire_sand"]
+text = "你以铁匕小心地从滚烫岩缝间撬下一整袋「地火玄砂」，触手灼热却不伤肤，正是欧冶衡苦寻的铸兵奇材！"
+
+# ---------- 大型支线二终章 · 孤峰寒洞与孤鸿四碑 ----------
+
+[ch5_lonely_peak]
+name = "孤鸿岭"
+area = "孤峰寒洞"
+desc = "绝壁如削的孤峰山脊，山风清冽，云雾在脚下翻涌。北侧崖壁间藏着一道仅容一人侧身的冰裂洞口。"
+exits = { south = "ch5_refuge_camp", north = "ch5_ice_cave" }
+locks = { north = { need = ["ch5_peak_path_open"], text = "绝壁冰裂深藏雾中，不知落脚暗径难以强行攀入。" } }
+
+[[ch5_lonely_peak.objects]]
+id = "lonely_cliff_path"
+name = "绝壁冰裂"
+desc = "云雾半掩的冰壁上，似乎刻着几道极浅的剑痕标记。"
+away = ["ch5_peak_path_open"]
+
+[[ch5_lonely_peak.objects.actions."寻径入洞"]]
+need = ["item:guhong_notes"]
+sets = ["ch5_peak_path_open"]
+text = "你对照《顾孤鸿手札》里画的冰棱剑痕，足尖连点三处暗凸岩脊，稳稳踏入北侧孤峰寒洞！"
+
+[[ch5_lonely_peak.objects.actions."寻径入洞"]]
+need = ["skill:basic_dodge>=78"]
+sets = ["ch5_peak_path_open"]
+text = "你运起极高明的轻功借风提纵，硬生生在光滑冰壁上踏出落脚势，纵身掠进了北侧孤峰寒洞！"
+
+[[ch5_lonely_peak.objects.actions."寻径入洞"]]
+text = "冰壁陡峭湿滑，既无顾孤鸿手札指路、轻功火候又尚差一筹，一时难以上去。"
+
+[ch5_ice_cave]
+name = "孤峰寒洞"
+area = "孤峰寒洞"
+desc = "钟乳垂冰的清幽石洞，洞壁挂着几盏长明冷油灯，北侧一道厚重青石拱门通往孤鸿四碑窟。"
+exits = { south = "ch5_lonely_peak", north = "ch5_four_steles" }
+npcs = ["cave_guardian"]
+locks = { north = { need = ["ch5_cave_passed"], text = "白发守碑人静立拱门之前，须过他这一关检验方能步入四碑石窟。" } }
+
+[ch5_four_steles]
+name = "孤鸿四碑窟"
+area = "孤峰寒洞"
+desc = "豁然开朗的圆形冰窟，正中四面丈高玄石巨碑分立四方，分别刻着剑、刀、棍、掌四门绝学真意，石案上还静静压着一册旧布封存的名录。"
+exits = { south = "ch5_ice_cave" }
+
+[[ch5_four_steles.objects]]
+id = "alliance_list_desk"
+name = "石案旧名录"
+desc = "四碑正中青石案上以镇纸压着一册泛黄名录，封皮题着「赤渊旧盟」。"
+away = ["item:blood_alliance_list"]
+
+[[ch5_four_steles.objects.actions."取阅名录"]]
+gives = ["blood_alliance_list"]
+sets = ["ch5_alliance_list_found"]
+changes = { renown = 4 }
+text = "你展开《赤渊血盟名单抄本》，墨迹森然：三十年前「赤渊旧乱」，竟是晏清河联手数名宿老设计围杀护典一脉、强夺《太素浑天诀》，再反手将幸存的沧溟先祖污作魔教！这份铁证，足以在天下人面前掀翻玉衡虚名！"
+
+[[ch5_four_steles.objects]]
+id = "guhong_four_steles"
+name = "孤鸿四碑"
+desc = "四面玄石巨碑分别刻着《孤鸿照影剑》《饮雪狂刀》《擎天盘龙棍》《寒江独钓掌》四门一流绝学。碑底刻着一行小字：「人之精力有限，贪多必失，唯择一碑可承余志。」"
+away = ["sq_guhong_picked"]
+
+[[ch5_four_steles.objects.actions."拓印孤鸿照影剑"]]
+sets = ["sq_guhong_picked", "sq_guhong_done"]
+gives = ["guhong_sword_manual"]
+changes = { renown = 3 }
+text = "你凝神静观第一碑上的雪夜剑意，以宣纸细细拓下《孤鸿照影剑谱》收入怀中。其余三碑石壁随即缓缓合拢雪霜，封藏深窟。"
+
+[[ch5_four_steles.objects.actions."拓印饮雪狂刀"]]
+sets = ["sq_guhong_picked", "sq_guhong_done"]
+gives = ["yinxue_blade_manual"]
+changes = { renown = 3 }
+text = "你细细揣摩第二碑上狂放沉雄的刀势，拓下《饮雪狂刀谱》收入怀中。其余三碑石壁随即缓缓合拢雪霜，封藏深窟。"
+
+[[ch5_four_steles.objects.actions."拓印擎天盘龙棍"]]
+sets = ["sq_guhong_picked", "sq_guhong_done"]
+gives = ["qingtian_staff_manual"]
+changes = { renown = 3 }
+text = "你沿着第三碑苍劲棍痕逐一临摹，拓下《擎天盘龙棍谱》收入怀中。其余三碑石壁随即缓缓合拢雪霜，封藏深窟。"
+
+[[ch5_four_steles.objects.actions."拓印寒江独钓掌"]]
+sets = ["sq_guhong_picked", "sq_guhong_done"]
+gives = ["hanjiang_palm_manual"]
+changes = { renown = 3 }
+text = "你屏息领悟第四碑以静制动的掌理，拓下《寒江独钓掌谱》收入怀中。其余三碑石壁随即缓缓合拢雪霜，封藏深窟。"
+
+# ---------- 主线高潮 · 赤渊残阁与枯骨地宫 ----------
+
+[ch5_bone_gate]
+name = "赤渊焦土门"
+area = "枯骨地宫"
+desc = "两道焦黑断崖夹出的地宫石门，残旗与断刃深埋在泥沙里。北侧残破高台通往三十年前的赤渊残阁，往西则是毒雾缭绕的千机毒廊。"
+exits = { east = "ch5_refuge_camp", north = "ch5_archive_vault", west = "ch5_poison_hall" }
+
+[ch5_archive_vault]
+name = "赤渊残阁"
+area = "枯骨地宫"
+desc = "半塌的旧藏经石阁，梁柱焦黑却仍矗立不倒。正中一座玄石古案刻着太素八卦纹，墙上还留着三十年前沧溟先祖临终以指力刻下的血书遗刻。"
+exits = { south = "ch5_bone_gate" }
+
+[[ch5_archive_vault.objects]]
+id = "chiyuan_wall_carving"
+name = "先祖指刻"
+desc = "石壁上深逾寸许的苍劲指痕，历经三十年风雨仍清晰可辨。"
+
+[[ch5_archive_vault.objects.actions."细读遗刻"]]
+sets = ["ch5_archive_read"]
+text = "壁上刻着：「吾辈世守太素古卷，未尝妄开杀戒。玉衡率众夜袭赤渊，焚阁夺典，反诬吾族为魔。后来人见此壁，当知光明不在衣冠，而在人心。」"
+
+[[ch5_archive_vault.objects]]
+id = "taisu_wall_cache"
+name = "焦柱暗龛"
+desc = "断柱背阴处一格烧黑的石龛，里头似乎塞着一截防潮铜筒。"
+away = ["item:taisu_vol3"]
+
+[[ch5_archive_vault.objects.actions."取出古卷"]]
+gives = ["taisu_vol3"]
+changes = { renown = 2 }
+text = "你拧开铜筒蜡封，抽出一卷保存完好的泛黄古绢——正是《太素浑天诀 · 下卷》！"
+
+[[ch5_archive_vault.objects]]
+id = "taisu_altar"
+name = "太素玄石案"
+desc = "案面刻着三道浅槽，恰好可平铺三卷古绢对照合璧。"
+away = ["item:taisu_complete"]
+
+[[ch5_archive_vault.objects.actions."合璧三卷残篇"]]
+need = ["has:taisu_vol1", "has:taisu_vol2", "has:taisu_vol3"]
+takes = ["taisu_vol1", "taisu_vol2", "taisu_vol3"]
+gives = ["taisu_complete"]
+sets = ["ch5_taisu_merged"]
+changes = { renown = 5 }
+text = "你将翠微鹤灯、寒山蚁穴与赤渊残阁寻得的上、中、下三卷古绢依次铺于玄石案上——绢边暗纹严丝合缝，三十年前支离破碎的绝世总纲重归完整！你小心装订成册，得《太素浑天诀全本》！"
+
+[[ch5_archive_vault.objects.actions."合璧三卷残篇"]]
+text = "玄石案上刻着三道绢槽，须集齐《太素浑天诀》上、中、下三卷残篇方能对照合璧。"
+
+[ch5_poison_hall]
+name = "千机毒廊"
+area = "枯骨地宫"
+desc = "幽绿鬼火映照的阴冷长廊，石壁布满细密机关孔眼，脚下青砖隐泛暗紫毒泽。北侧小门通往地宫机枢室，往西直抵枯骨深殿。"
+exits = { east = "ch5_bone_gate", north = "ch5_ant_mechanism", west = "ch5_bone_sanctum" }
+npcs = ["ant_guard_a", "ant_guard_b"]
+
+[ch5_ant_mechanism]
+name = "地宫机枢室"
+area = "枯骨地宫"
+desc = "密布青铜齿轮与毒水暗槽的石室，轰隆低鸣声不绝于耳，整座地宫的蚀骨毒雾皆由此处源源不断输往深殿。"
+exits = { south = "ch5_poison_hall" }
+npcs = ["mechanism_keeper"]
+
+[[ch5_ant_mechanism.objects]]
+id = "poison_array_core"
+name = "蚀骨毒阵机枢"
+desc = "一只不停旋转的青铜毒轮，连接着通往深殿的七根毒气铜管。"
+need = ["!kill:kumu_ch5"]
+away = ["ch5_poison_array_broken"]
+
+[[ch5_ant_mechanism.objects.actions."破阵毁枢"]]
+need = ["kill:mechanism_keeper", "has:ch5_antidote_censer"]
+takes = ["ch5_antidote_censer"]
+sets = ["ch5_poison_array_broken"]
+changes = { renown = 3 }
+text = "你将姜晚舟配制的「清毒药香炉」投入青铜毒轮中枢，清苦药雾轰然炸开，瞬间中和满室毒瘴！齿轮咔嚓卡死崩裂，通往深殿的毒阵彻底瘫痪，外廊守卫顿时大乱！"
+
+[[ch5_ant_mechanism.objects.actions."破阵毁枢"]]
+need = ["kill:mechanism_keeper", "attr:int>=23"]
+sets = ["ch5_poison_array_broken"]
+changes = { renown = 3 }
+text = "你凭极高悟性看穿青铜毒轮的逆转暗销，以暗劲震断主轴！毒槽轰然倒灌，蚀骨毒阵立时瓦解，外廊守卫闻变惊散！"
+
+[[ch5_ant_mechanism.objects.actions."破阵毁枢"]]
+need = ["kill:mechanism_keeper"]
+text = "毒轮四周毒雾浓烈逼人，若无姜晚舟的清毒香炉或极高悟性看破机括，贸然伸手极易中招。"
+
+[[ch5_ant_mechanism.objects.actions."破阵毁枢"]]
+text = "机枢守卫正死死守在铜轮前，先放倒他再破阵！"
+
+[ch5_bone_sanctum]
+name = "枯骨深殿"
+area = "枯骨地宫"
+desc = "赤渊地宫最深处的巨大石窟，穹顶倒垂着森白石笋，殿中石台堆满各派暗桩名册与毒蛊铜鼎，阴森刺骨。"
+exits = { east = "ch5_poison_hall" }
+npcs = ["kumu_ch5"]
+
+[[ch5_bone_sanctum.objects]]
+id = "fallen_kumu_notes"
+name = "石台暗账"
+desc = "青铜毒鼎旁散落着一册黑皮密录与泛黄指法图谱。"
+need = ["kill:kumu_ch5", "!item:kumu_confession"]
+
+[[ch5_bone_sanctum.objects.actions."拾回"]]
+gives = ["kumu_confession", "shigu_manual"]
+text = "你从石台旁拾回「枯木密录」与《蚀骨千机指谱》仔细收好。"
+
+# ---------- 三派禁地绝世试炼（第 5 章开启 120 级绝世）----------
+
+[ch5_trial_shrine]
+name = "旧盟秘道"
+area = "三派秘境"
+desc = "隐在赤渊西南绝壁后的幽深石廊，雪夜变故之后，各派真正清醒过来的掌门尊长已暗中聚于此地重整旗鼓，并开启本门压箱底的绝世试炼。"
+exits = { northeast = "ch5_refuge_camp", west = "ch5_qx_cliff", south = "ch5_zh_stele", east = "ch5_cm_blood_stele" }
+npcs = ["qx_master_ch5", "zh_leader_ch5", "cm_master_ch5"]
+locks = { west = { need = ["sect:qixia"], text = "西侧寒崖乃栖霞剑宗剑冢禁地，非本宗弟子不得擅入。" }, south = { need = ["sect:zhenhe"], text = "南侧铁碑乃镇河帮怒涛禁地，非本帮弟子不得擅入。" }, east = { need = ["sect:cangming"], text = "东侧寒潭血碑乃沧溟教禁地，非本教弟子不得擅入。" } }
+
+[ch5_qx_cliff]
+name = "剑冢寒崖"
+area = "三派秘境"
+desc = "孤悬云海的积雪绝崖，崖面插满历代栖霞先辈的残剑，寒风过处剑鸣清越如雪落冰湖。"
+exits = { east = "ch5_trial_shrine" }
+npcs = ["qx_traitor_elder"]
+
+[[ch5_qx_cliff.objects]]
+id = "qx_sword_tomb"
+name = "照雪剑碑"
+desc = "寒崖尽头一块覆满霜雪的无字白石碑，静立碑前顿觉心神澄澈。"
+need = ["kill:qx_traitor_elder"]
+away = ["ch5_sect_trial_done"]
+
+[[ch5_qx_cliff.objects.actions."悟剑试炼"]]
+need = ["var:merit>=60", "skill:yujing_sword>=82"]
+sets = ["ch5_sect_trial_done"]
+changes = { renown = 4 }
+text = "你立于照雪剑碑之前，回想三年风雪与寒山一夜，手中长剑随心轻划——漫天飞雪竟似为剑意所分！心中豁然贯通，已得栖霞镇派绝世《照雪无尘》入门真意，速回秘道请掌门沈明渊印证传授！"
+
+[[ch5_qx_cliff.objects.actions."悟剑试炼"]]
+text = "你在剑碑前凝神细悟，却觉门派资历或《玉京分光剑》火候尚差一线，暂未能窥破「照雪无尘」的极境。"
+
+[ch5_zh_stele]
+name = "怒涛铁碑"
+area = "三派秘境"
+desc = "暗河咆哮冲刷的地下峡谷，一块三丈高的生铁巨碑迎浪而立，碑身深深刻着刀劈棍砸的惊世旧痕。"
+exits = { north = "ch5_trial_shrine" }
+npcs = ["zh_traitor_chief"]
+
+[[ch5_zh_stele.objects]]
+id = "zh_iron_stele"
+name = "怒涛铁碑"
+desc = "迎着地下激流岿然不动的玄铁巨碑，铁痕间透着大河奔涌的磅礴气势。"
+need = ["kill:zh_traitor_chief"]
+away = ["ch5_sect_trial_done"]
+
+[[ch5_zh_stele.objects.actions."碑前悟道"]]
+need = ["var:merit>=60", "skill:yinxue_blade>=82"]
+sets = ["ch5_sect_trial_done"]
+changes = { renown = 4 }
+text = "你听着地下怒涛轰鸣，以狂刀之势印证碑上旧痕——刀光如大河决堤、声震峡谷！你已窥得镇河帮刀棍双修绝世《怒涛断岳》真意，速回秘道向雷震川帮主请授全篇！"
+
+[[ch5_zh_stele.objects.actions."碑前悟道"]]
+need = ["var:merit>=60", "skill:qingtian_staff>=82"]
+sets = ["ch5_sect_trial_done"]
+changes = { renown = 4 }
+text = "你迎着激流挥动长棍，盘龙棍势与碑上断岳奇劲蓦然相合！你已窥得镇河帮刀棍双修绝世《怒涛断岳》真意，速回秘道向雷震川帮主请授全篇！"
+
+[[ch5_zh_stele.objects.actions."碑前悟道"]]
+need = ["var:merit>=60", "skill:pilang_blade>=82"]
+sets = ["ch5_sect_trial_done"]
+changes = { renown = 4 }
+text = "你以纯熟至极的劈浪刀意对照铁碑深痕，豁然悟出由浪化涛、断岳开山之境！速回秘道向雷震川帮主请授绝世《怒涛断岳》！"
+
+[[ch5_zh_stele.objects.actions."碑前悟道"]]
+need = ["var:merit>=60", "skill:suojiang_staff>=82"]
+sets = ["ch5_sect_trial_done"]
+changes = { renown = 4 }
+text = "你以纯熟至极的锁江棍法印证铁碑深痕，豁然悟出江涛镇岳之境！速回秘道向雷震川帮主请授绝世《怒涛断岳》！"
+
+[[ch5_zh_stele.objects.actions."碑前悟道"]]
+text = "铁碑刀棍旧痕磅礴霸道，你眼下帮中功勋或刀棍武学火候尚欠一筹，一时难以引动共鸣。"
+
+[ch5_cm_blood_stele]
+name = "寒潭血碑"
+area = "三派秘境"
+desc = "一汪终年不冻的幽深寒潭，潭心巨石上立着一座尘封三十年的赤红石碑，碑前水雾氤氲。"
+exits = { west = "ch5_trial_shrine" }
+npcs = ["cm_trial_master"]
+
+[[ch5_cm_blood_stele.objects]]
+id = "cm_blood_monolith"
+name = "尘封血碑"
+desc = "被厚重黑苔与铁链封住三十年的赤红巨碑，隐约透出奇异的金红微光。"
+need = ["kill:cm_trial_master"]
+away = ["ch5_sect_trial_done"]
+
+[[ch5_cm_blood_stele.objects.actions."劈开血碑"]]
+need = ["var:merit>=60", "skill:chiyuan_palm>=82"]
+sets = ["ch5_sect_trial_done"]
+changes = { renown = 4 }
+text = "你催动《赤渊烬海掌》全力一掌震断封碑铁链——黑苔剥落处，石碑竟映出一轮堂皇正大、光明炽烈的金色大日浮雕！世人咒骂三十年的沧溟「魔教」，压箱底镇教绝世竟是气象万千、霸道无匹的《大日照沧溟》！速回秘道向教主厉无涯请授全篇！"
+
+[[ch5_cm_blood_stele.objects.actions."劈开血碑"]]
+text = "铁链沉重异常，你眼下教中功勋或《赤渊烬海掌》火候尚浅，一时震不断这三十年封印。"
+
+# ---------- 第六章入口界碑（衔接第四批）----------
+
+[ch6_tianyue_road]
+name = "天岳北道口"
+area = "赤渊古道"
+desc = "走出焦黑赤渊，北望中原已是第三年盛夏将至。官道边新立着一块镀金木牌，上书「天岳会盟 · 玉衡亲召」。"
+exits = { southeast = "ch5_refuge_camp" }
+
+[[ch6_tianyue_road.objects]]
+id = "tianyue_summons_board"
+name = "天岳会盟榜"
+desc = "玉衡峰发往天下各派的会盟告示，措辞冠冕堂皇。"
+
+[[ch6_tianyue_road.objects.actions."细看会盟榜"]]
+text = "榜文称玉衡老人晏清河将于盛夏在天岳山召开天下会盟，「整肃江湖、永绝魔患」。你按住怀中沉甸甸的铁证，唇边冷冷一哂——这一局，该去天岳山当众掀桌了。"

@@ -15,7 +15,7 @@ start_money = 50
 start_pot = 180
 start_items = ["dry_ration", "dry_ration", "jinchuang"]
 
-area_respawn = { "青石官道" = "qs_inn", "青石镇" = "qs_inn", "栖霞外院" = "qs_inn", "镇河分堂" = "qs_inn", "沧溟暗堂" = "qs_inn", "风雪驿道" = "ch1_post_inn", "寒潭铁炉" = "ch1_post_inn", "卧虎涧" = "ch1_post_inn", "姑苏城外" = "ch2_teahouse", "姑苏城" = "ch2_teahouse", "翠微山庄" = "ch2_teahouse", "太湖孤岛" = "ch2_teahouse", "淮阴漕港" = "ch3_inn", "鬼市沉船" = "ch3_inn", "黑水滩" = "ch3_inn" }
+area_respawn = { "青石官道" = "qs_inn", "青石镇" = "qs_inn", "栖霞外院" = "qs_inn", "镇河分堂" = "qs_inn", "沧溟暗堂" = "qs_inn", "风雪驿道" = "ch1_post_inn", "寒潭铁炉" = "ch1_post_inn", "卧虎涧" = "ch1_post_inn", "姑苏城外" = "ch2_teahouse", "姑苏城" = "ch2_teahouse", "翠微山庄" = "ch2_teahouse", "太湖孤岛" = "ch2_teahouse", "淮阴漕港" = "ch3_inn", "鬼市沉船" = "ch3_inn", "黑水滩" = "ch3_inn", "寒山古道" = "ch4_inn", "寒山古刹" = "ch4_inn", "雪夜遁途" = "ch4_inn", "赤渊古道" = "ch5_refuge_camp", "玄炉古矿" = "ch5_refuge_camp", "孤峰寒洞" = "ch5_refuge_camp", "枯骨地宫" = "ch5_refuge_camp", "三派秘境" = "ch5_refuge_camp" }
 
 grades = [
   { name = "入门" },
@@ -341,6 +341,106 @@ steps = [
 ]
 end = "你识破鼠神仙的掉包伎俩，终于夺回了货真价实的「玄冰陨铁」。待来年深入西南赤渊寻得「地火玄砂」，便可请欧冶衡重燃古炉！"
 
+# ---------- 第四章主线（第二年 · 冬 · 雪夜覆巢）----------
+
+[[quests]]
+id = "ch4_snow_night"
+title = "雪夜覆巢"
+exp = 9800
+pot = 4200
+money = 900
+start = ["ch4_winter"]
+steps = [
+  { done = ["ch4_heard_summons"], text = [
+    { need = ["ch4_boss_beaten"], text = "你未及赴冬营听信，便已在寒山大殿识破伏局。" },
+    { text = "第二年隆冬飞雪漫天。先入寒山驿集东边的三派冬营拜会本门掌门，修习一流真传并打听「寒山之约」的动静。" },
+  ] },
+  { done = ["ch4_boss_beaten"], text = [
+    { need = ["ch4_ant_trap_broken", "ch4_forged_found"], text = "地底毒烟火油罐已毁，栽赃伪信底稿也在手。北上寒山大殿与玉衡老人当面对质，静待变局。" },
+    { need = ["ch4_ant_trap_broken"], text = "地底毒烟罐已毁，案上似还有未查尽的物证。查罢便可北上寒山大殿与玉衡老人对质。" },
+    { text = "北上寒山古刹赴约对质。进大殿前不妨先绕西廊暗洞查探地底动静，切莫贸然落入圈套。" },
+  ] },
+  { done = ["ch4_meng_farewell"], text = [
+    { text = "雪夜惊变，玉衡老人露出真容、蚁道人遁走。速从大殿西侧佛龛暗门退入古刹暗窖，与守在北口的孟疏桐汇合。" },
+  ] },
+  { done = ["ch4_meng_sacrificed"], text = [
+    { text = "孟疏桐已提剑折返山门为你引开追兵。趁风雪未歇，杀穿北边断雪石桥上的玉衡暗卫！" },
+  ] },
+  { done = ["ch4_done"], text = [
+    { text = "冲过断雪石桥，北侧石崖下的风雪药庐正亮着微弱灯火。入内寻姜晚舟包扎伤势，商议西行赤渊之计。" },
+  ] },
+]
+end = "寒山大雪埋尽了多少虚名与性命。孟疏桐以断肩之躯为你换来一线生机，如今玉衡老人的假面已裂，唯待来年开春直捣西南赤渊。"
+
+# ---------- 大型跨章支线二 · 孤鸿遗卷（第 2 环 · 第 4 章）----------
+
+[[quests]]
+id = "sq_guhong_2"
+title = "孤鸿遗卷 · 残碑古亭"
+exp = 2600
+pot = 1200
+money = 280
+start = ["ch4_winter", "sq_guhong_ch2_done"]
+steps = [
+  { text = "姑苏盲眼老琴师所赠「孤鸿玉佩」指向北方风雪残碑。寒山古刹山脚东边的竹林里似有一座残碑古亭，带着玉佩去看看。", done = ["sq_guhong_ch4_done"] },
+]
+end = "残碑暗匣开启，你取得了《顾孤鸿手札》。三十年前顾孤鸿藏下的真正铁证与四门绝学，正静候在西南赤渊外的孤峰寒洞之中。"
+
+# ---------- 第五章主线（第三年 · 春 · 荒渊残卷）----------
+
+[[quests]]
+id = "ch5_chiyuan"
+title = "荒渊残卷"
+exp = 14500
+pot = 6200
+money = 1400
+start = ["ch5_spring"]
+steps = [
+  { done = ["ch5_poison_array_broken"], text = [
+    { need = ["ch5_done"], text = "你强闯枯骨深殿，直接斩杀了蚁道人枯木子。" },
+    { need = ["has:ch5_antidote_censer"], text = "清毒药香炉已在行囊中。西入赤渊焦土门、经千机毒廊北上地宫机枢室，彻底毁掉蚀骨毒阵；石营里鼠神仙也似有要事相商。" },
+    { text = "第三年春入西南赤渊。先在西边赤渊石营寻姜晚舟索取破毒阵之法，并听听鼠神仙钱老耗缘何反水；随后西进枯骨地宫破其毒阵。" },
+  ] },
+  { done = ["ch5_done"], text = [
+    { need = ["ch5_mouse_flipped"], text = "地宫毒阵已破，玉衡亲笔密札亦在手中。直入千机毒廊尽头的枯骨深殿，斩杀「蚁道人」枯木子，替孟疏桐与三十年冤魂讨回血债！" },
+    { text = "地宫毒阵已破。若尚未在赤渊石营与鼠神仙细谈，不妨先去问清他的反水底细，再入枯骨深殿手刃枯木子。" },
+  ] },
+]
+end = "「蚁道人」枯木子伏诛赤渊，三十年旧案的最后一块拼图终于齐备。盛夏将至，天岳会盟的战书已贴满官道——待在旧盟秘道悟透本门绝世、重铸神兵，便可北上天岳当众掀桌！"
+
+# ---------- 大型跨章支线一 · 寒铁铸锋（第 3 环 · 第 5 章）----------
+
+[[quests]]
+id = "sq_forge_3"
+title = "寒铁铸锋 · 重燃霜锋"
+exp = 3800
+pot = 1800
+money = 450
+start = ["ch5_spring", "sq_forge_ch3_done"]
+steps = [
+  { done = ["kill:fire_scorpion", "item:earthfire_sand"], text = [
+    { need = ["kill:fire_scorpion"], text = "叛徒陆焦已伏诛，别忘了在滚烫岩缝间采集「地火玄砂」。" },
+    { text = "欧冶衡已在赤渊石营重支古炉。向南深入玄炉古矿，手刃毁炉叛徒「火蝎」陆焦并采回「地火玄砂」。" },
+  ] },
+  { text = "玄冰陨铁与地火玄砂俱全，叛徒已除。回赤渊石营请欧冶衡重燃古炉，为你亲手锻造镇世神兵！", done = ["sq_forge_god_picked"] },
+]
+end = "冰火相激，寒光冲霄。欧冶衡倾尽毕生心血为你铸成镇世神兵，断指老匠三十载心愿终得圆满。"
+
+# ---------- 大型跨章支线二 · 孤鸿遗卷（第 3 环 · 第 5 章）----------
+
+[[quests]]
+id = "sq_guhong_3"
+title = "孤鸿遗卷 · 孤峰四碑"
+exp = 3800
+pot = 1800
+money = 450
+start = ["ch5_spring", "sq_guhong_ch4_done"]
+steps = [
+  { text = "携《顾孤鸿手札》从赤渊石营北上孤鸿岭，寻冰裂暗径步入孤峰寒洞，通过白发守碑人的试炼。", done = ["ch5_cave_passed"] },
+  { text = "守碑人已然让路。步入孤鸿四碑窟，取走三十年前的《赤渊血盟名单抄本》，并从剑、刀、棍、掌四碑中择一门一流绝学拓印传承。", done = ["sq_guhong_done"] },
+]
+end = "血盟旧案铁证在手，孤鸿绝学后继有人。三十年前顾孤鸿埋在冰雪孤峰下的后手，终于重见天日。"
+
 # ---------- 奇遇与剧情事件 ----------
 
 [events.p0_return_to_inn]
@@ -583,3 +683,78 @@ on = "won"
 need = ["kill:tie_jiatuo", "ch3_silver_note_seen"]
 title = ""
 text = "你的手指停在「淮字十七」上。沉船里那个船工攥着的正是这张票的一半。东岸四十，西岸六十，凑的刚好是一张整票。他跑这趟船，带出来的竟是两桩血案的凭据。"
+
+# ---------- 第四章事件 ----------
+
+[events.ch4_winter_arrived]
+room = "ch4_hanshan_road"
+on = "enter"
+need = ["ch3_done"]
+sets = ["ch4_winter"]
+title = "第二年 · 冬"
+text = "北风一夜吹白了百里官道，已是第二年隆冬。沿途驿站贴满了玉衡峰发出的邀帖，称寒山古刹将当众核验淮阴黑银账簿、厘清正魔旧怨。风雪更深处，各派冬营的篝火隐约可见。"
+
+[events.ch4_temple_escape]
+room = "ch4_main_temple"
+on = "won"
+need = ["kill:kumu_ch4", "kill:ant_ambush_a"]
+sets = ["ch4_boss_beaten"]
+changes = { merit = 12, renown = 6 }
+title = "雪夜惊变"
+text = "烟雾散尽，枯木子已从佛座暗槽缩骨遁去，长案后的晏清河也不知何时退出了大殿。门外火把骤亮、马蹄踏雪声四面合围——大殿西侧佛龛后一道窄石门微微震开，正是一线生机！"
+
+[events.ch4_meng_sacrifice_event]
+room = "ch4_snow_bridge"
+on = "won"
+need = ["kill:yuheng_pursuer_a", "kill:yuheng_pursuer_b", "ch4_meng_farewell"]
+sets = ["ch4_meng_sacrificed"]
+gives = ["meng_blood_note", "meng_tassel"]
+changes = { renown = 6 }
+title = "雪夜折桐"
+text = "最后一名暗卫翻身坠入雪涧。身后寒山山门的方向，冲天火光映红了半边雪夜，随后归于死寂——你回望苍茫风雪，唯见石栏下压着孟疏桐提前替你塞好的「孟疏桐遗笺」与那截沾血洗白的「青石旧剑穗」。风雪无声，你攥紧遗物，咬牙踏向北岸灯火微明的风雪药庐。"
+
+# ---------- 第五章事件 ----------
+
+[events.ch5_spring_arrived]
+room = "ch5_chiyuan_pass"
+on = "enter"
+need = ["ch4_done"]
+sets = ["ch5_spring"]
+title = "第三年 · 春"
+text = "冰雪消融，转眼已是第三年开春。西南山谷间吹过带着淡淡硫磺与焦土气息的春风——三十年前那场震动武林的「赤渊旧乱」旧址，此刻静默地横亘在眼前。焦黑断崖深处，一切因果正待水落石出。"
+
+[events.ch5_mouse_beaten_full]
+room = "ch5_refuge_camp"
+on = "won"
+need = ["kill:mouse_ch5", "!ch5_mouse_flipped", "!item:zhichi_manual"]
+sets = ["ch5_mouse_flipped"]
+gives = ["zhichi_manual", "yuheng_secret_letter"]
+title = ""
+text = "钱老耗踩着岩壁溜出三丈外，气急败坏地把《咫尺天涯秘录》和靴筒里的「玉衡亲笔密札」一并抛过来：「别打别打！老耗原本就是要把晏老狗的罪证送你的，轻功秘录也归你，咱们两清了！」"
+
+[events.ch5_mouse_beaten]
+room = "ch5_refuge_camp"
+on = "won"
+need = ["kill:mouse_ch5", "ch5_mouse_flipped", "!item:zhichi_manual"]
+gives = ["zhichi_manual"]
+title = ""
+text = "钱老耗见真甩不掉你，肉痛地把怀里那本《咫尺天涯秘录》抛在脚边，一溜烟钻回岩角喘气去了。"
+
+[events.ch5_cave_guardian_won]
+room = "ch5_ice_cave"
+on = "won"
+need = ["kill:cave_guardian"]
+sets = ["ch5_cave_passed"]
+changes = { renown = 3 }
+title = ""
+text = "白发守碑人退步收杖，侧身让开北侧青石拱门：「顾老爷苦候三十年的传人，今日总算来了。请进四碑窟罢。」"
+
+[events.ch5_kumu_defeated]
+room = "ch5_bone_sanctum"
+on = "won"
+need = ["kill:kumu_ch5"]
+sets = ["ch5_done"]
+gives = ["kumu_confession", "shigu_manual"]
+changes = { merit = 16, renown = 12 }
+title = "蚁道人伏诛"
+text = "「蚁道人」枯木子倒在冰冷的青铜毒鼎旁，再无声息。你从石台暗格里搜出记录着玉衡暗桩与官银票号的「枯木密录」，连同一卷《蚀骨千机指谱》一并收入怀中。寒山雪夜与三十年前的血账，如今终于铁证如山，只待盛夏北上天岳会盟！"

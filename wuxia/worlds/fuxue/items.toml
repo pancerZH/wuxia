@@ -713,3 +713,381 @@ cap = 80
 value = 1120
 need = ["skill:basic_dodge>=42", "attr:dex>=19"]
 need_text = "步图腾挪起落极快，眼下基本轻功火候或身法仍不够轻灵，一时踩不准步点。"
+
+# ============================================================
+# 第四、五章 · 商店兵器护甲、灵药、阶梯钱袋、稀有掉落、神兵与顶级秘籍
+# ============================================================
+
+# ---------- 第四、五章商店兵器（42 / 52 伤害）----------
+
+[hanshan_sword]
+name = "寒山青霜剑"
+kind = "weapon"
+desc = "北地名匠淬雪锻成的精钢长剑，剑脊冷硬，破风有霜鸣。"
+skill_type = "sword"
+damage = 42
+value = 720
+
+[hanshan_blade]
+name = "朔风厚背刀"
+kind = "weapon"
+desc = "关外边军制式厚背长刀，耐寒不易崩口，劈砍刚猛。"
+skill_type = "blade"
+damage = 42
+value = 720
+
+[hanshan_staff]
+name = "寒铁浑金棍"
+kind = "weapon"
+desc = "以寒铁芯外裹熟铜的沉重长棍，抡动间势大力沉。"
+skill_type = "staff"
+damage = 42
+value = 700
+
+[hanshan_gloves]
+name = "玄霜铁骨护手"
+kind = "weapon"
+desc = "北地铁匠打造的精钢连节护手，指骨关节加固，震劲极强。"
+skill_type = "unarmed"
+damage = 42
+value = 720
+
+[chiyuan_sword]
+name = "赤渊龙吟剑"
+kind = "weapon"
+desc = "以赤渊铁砂掺百炼精钢铸成的重剑，刃口隐现赤芒。"
+skill_type = "sword"
+damage = 52
+value = 1150
+
+[chiyuan_blade]
+name = "烈火断魂刀"
+kind = "weapon"
+desc = "西南行商高价收来的百炼斩马宝刀，削铁如泥。"
+skill_type = "blade"
+damage = 52
+value = 1150
+
+[chiyuan_staff]
+name = "赤铜盘龙棍"
+kind = "weapon"
+desc = "通体赤铜玄铁合铸的重棍，寻常兵器一磕即断。"
+skill_type = "staff"
+damage = 52
+value = 1120
+
+[chiyuan_gloves]
+name = "赤金裂甲爪"
+kind = "weapon"
+desc = "精锻赤金乌钢护手，爪尖寒光凛冽，最宜近身搏杀。"
+skill_type = "unarmed"
+damage = 52
+value = 1150
+
+# ---------- 第四、五章商店护甲（29 / 35 防御）与 Boss 唯一护甲（42）----------
+
+[hanshan_armor]
+name = "寒山玄铁锁甲"
+kind = "armor"
+desc = "双层精铁环织就的北地重锁甲，御寒挡刃俱佳。"
+defense = 29
+value = 760
+
+[chiyuan_armor]
+name = "赤鳞玄钢宝甲"
+kind = "armor"
+desc = "以赤渊玄铁片缀成鳞纹的精良宝甲，轻便而坚固异常。"
+defense = 35
+value = 1200
+
+[qianji_armor]
+name = "千机玄蚕衣"
+kind = "armor"
+desc = "蚁道人枯木子贴身穿着的天蚕玄丝宝衣，刀剑难透、毒气难侵。"
+defense = 42
+unique = true
+
+# ---------- 《寒铁铸锋》终章 · 三派镇世神兵（64 伤害，全本最强）----------
+
+[god_shuanghua_sword]
+name = "霜华神剑"
+kind = "weapon"
+desc = "欧冶衡以玄冰陨铁配地火玄砂重燃古炉锻成的镇世神剑。剑身如一泓秋霜映雪，寒芒吞吐，乃天下剑器绝品。"
+skill_type = "sword"
+damage = 64
+unique = true
+
+[god_zhenyue_blade]
+name = "镇岳宝刀"
+kind = "weapon"
+desc = "欧冶衡以玄冰陨铁配地火玄砂锻成的镇世重刀。刀背冷焰暗流、刃口吹毛断发，挥动间似有镇岳断河之威。"
+skill_type = "blade"
+damage = 64
+unique = true
+
+[god_liejiang_staff]
+name = "裂江神棍"
+kind = "weapon"
+desc = "欧冶衡以玄冰陨铁配地火玄砂浇铸的镇世重棍。通体漆黑如墨却隐含赤纹，沉雄无比，一棍挥出江岳震动。"
+skill_type = "staff"
+damage = 64
+unique = true
+
+[god_hanxing_gloves]
+name = "寒星玄铁爪"
+kind = "weapon"
+desc = "欧冶衡以玄冰陨铁配地火玄砂淬炼的镇世拳爪。贴手如无物，五指收拢间寒星迸射，坚甲巨石触之即裂。"
+skill_type = "unarmed"
+damage = 64
+unique = true
+
+# ---------- 第四、五章高阶补药、阶梯钱袋与稀有掉落 ----------
+
+[xuelian_elixir]
+name = "天山玉露丸"
+kind = "drug"
+desc = "北地药行珍藏的续命灵丸，入口生津，瞬间回复大量气血并除流血与蛇毒。"
+hp = 420
+cures = ["bleed", "venom"]
+value = 160
+
+[yuanshen_dan]
+name = "紫府归元丹"
+kind = "drug"
+desc = "以老山参、灵芝精炼的回气圣药，顷刻充盈丹田真气。"
+neili = 380
+value = 165
+
+[chiyuan_panacea]
+name = "赤渊百草丹"
+kind = "drug"
+desc = "姜晚舟在西南赤渊采珍稀药草炼成的灵丹，气血内力双补，更可涤荡诸般恶毒与破绽。"
+hp = 560
+neili = 300
+cures = ["venom", "bleed", "flaw", "frost"]
+value = 260
+
+[hanshan_purse]
+name = "寒山银票袋"
+kind = "misc"
+desc = "厚实鹿皮缝制的银票袋，里头折着几张北地商号通兑银票。"
+money = 260
+
+[chiyuan_gold_pouch]
+name = "赤渊金叶袋"
+kind = "misc"
+desc = "沉甸甸的暗红锦囊，装满赤渊死士藏匿的碎金叶与官银。"
+money = 380
+
+[frost_marrow_pill]
+name = "寒髓玉膏"
+kind = "drug"
+desc = "北地古林冰隙间凝结的珍奇玉膏，服之筋骨倍健、膂力大增。"
+hp = 240
+attrs = { str = 1 }
+value = 320
+
+[wind_spirit_fruit]
+name = "朔风灵果"
+kind = "drug"
+desc = "生于寒山峭壁间的冰晶野果，入口清冽化气，令身法更加飘逸。"
+neili = 240
+attrs = { dex = 1 }
+value = 320
+
+[chiyuan_lotus_core]
+name = "赤渊火莲心"
+kind = "drug"
+desc = "赤渊焦土深处地火滋养出的赤金莲心，大补先天根骨与真气。"
+hp = 300
+neili = 300
+attrs = { con = 1 }
+value = 420
+
+[ancient_jade_dew]
+name = "太虚灵露"
+kind = "drug"
+desc = "赤渊古洞石乳滴聚百年的清澈灵露，服之神台澄明、悟性顿增。"
+neili = 320
+attrs = { int = 1 }
+value = 420
+
+[hanshan_rare_blade]
+name = "铁狼斩雪刀"
+kind = "weapon"
+desc = "寒山悍匪头目屠刚惯用的重背寒铁刀，杀气凛然，锋锐远胜寻常边军刀。"
+skill_type = "blade"
+damage = 46
+value = 880
+
+[hanshan_rare_armor]
+name = "玄霜虎纹甲"
+kind = "armor"
+desc = "以北地熟铁片与雪虎筋鞣制的轻重兼备战甲，防护极佳。"
+defense = 32
+value = 900
+
+[chiyuan_rare_sword]
+name = "焚霜古剑"
+kind = "weapon"
+desc = "赤渊古战场遗落的百炼青铜玄铁古剑，历经三十年尘沙仍寒光逼人。"
+skill_type = "sword"
+damage = 57
+value = 1480
+
+[chiyuan_rare_armor]
+name = "赤血玄铁甲"
+kind = "armor"
+desc = "赤渊死士头目秘藏的暗红重甲，坚硬异常。"
+defense = 38
+value = 1520
+
+# ---------- 第四、五章剧情与支线关键物 ----------
+
+[guhong_notes]
+name = "顾孤鸿手札"
+kind = "misc"
+desc = "藏于寒山残碑古亭暗匣的泛黄手札，字迹苍凉洒脱，记下三十年前赤渊旧盟真相的一角与「西南孤峰寒洞」所在。"
+unique = true
+
+[forged_treason_draft]
+name = "栽赃伪信底稿"
+kind = "misc"
+desc = "从寒山古刹地底蚁穴搜出的未烧尽伪信草稿，仿冒你与门派尊长的笔迹捏造勾结恶人之事，字尾竟印着枯木子的暗记。"
+unique = true
+
+[taisu_vol2]
+name = "太素浑天诀·中卷"
+kind = "misc"
+desc = "藏于寒山古刹地底暗穴的泛黄古绢，记载着《太素浑天诀》行气周天之中篇。"
+unique = true
+
+[meng_blood_note]
+name = "孟疏桐遗笺"
+kind = "misc"
+desc = "孟疏桐临终以油布层层护在怀中的染血纸笺，歪斜字迹写着：「山门外听枯木老道亲唤晏清河为『玉衡东家』……约于来春赤渊地宫交割余党……万不可信玉衡……」"
+unique = true
+
+[meng_tassel]
+name = "青石旧剑穗"
+kind = "misc"
+desc = "孟疏桐从第一年青石镇起便系在剑柄上的洗白布剑穗，边缘已被风雪磨毛，如今沾着干涸的暗红血迹。"
+unique = true
+
+[earthfire_sand]
+name = "地火玄砂"
+kind = "misc"
+desc = "从赤渊玄炉古矿深处采得的暗红奇砂，触手滚烫却不灼皮，正是欧冶衡《残炉图》所载的第二味铸兵奇材。"
+unique = true
+
+[ch5_antidote_censer]
+name = "清毒药香炉"
+kind = "misc"
+desc = "姜晚舟连夜以西南七味克毒奇草配制的铜香炉，燃之可破蚁道人地宫中的蚀骨毒阵。"
+unique = true
+
+[yuheng_secret_letter]
+name = "玉衡亲笔密札"
+kind = "misc"
+desc = "鼠神仙钱老耗反水交出的晏清河亲笔密札，详录三年来单线指使蛇虫鼠蚁制造血案、消耗三派元气的全盘算计，并盖有玉衡私印。"
+unique = true
+
+[blood_alliance_list]
+name = "赤渊血盟名单抄本"
+kind = "misc"
+desc = "顾孤鸿藏于孤峰寒洞的当年旧盟名单抄本，铁证如山，详载三十年前晏清河联手夺宝、构陷沧溟先祖为魔教的始末。"
+unique = true
+
+[taisu_vol3]
+name = "太素浑天诀·下卷"
+kind = "misc"
+desc = "从赤渊残阁暗壁中起出的最后一片古绢，记载着《太素浑天诀》浑天归一之终篇。"
+unique = true
+
+[kumu_confession]
+name = "枯木密录"
+kind = "misc"
+desc = "蚁道人枯木子贴身收着的暗账与临终供状，逐笔核对玉衡官银票号与三派内鬼联络暗记。"
+unique = true
+
+# ---------- 第五章 · 一流与绝世秘籍（高门槛 Item.need）----------
+
+[guhong_sword_manual]
+name = "孤鸿照影剑谱"
+kind = "book"
+desc = "拓自孤峰寒洞第一碑的一流剑法真传，笔意孤峭凌厉。"
+skill = "guhong_sword"
+cap = 105
+unique = true
+need = ["skill:basic_sword>=60", "attr:int>=21"]
+need_text = "碑文剑意高远孤绝，需基本剑法火候深厚且悟性过人方能参悟。"
+
+[yinxue_blade_manual]
+name = "饮雪狂刀谱"
+kind = "book"
+desc = "拓自孤峰寒洞第二碑的一流刀法真传，刀意狂放如风雪卷地。"
+skill = "yinxue_blade"
+cap = 105
+unique = true
+need = ["skill:basic_blade>=60", "attr:str>=21"]
+need_text = "刀谱招招沉雄狂放，眼下基本刀法火候或膂力尚浅，难以驾驭。"
+
+[qingtian_staff_manual]
+name = "擎天盘龙棍谱"
+kind = "book"
+desc = "拓自孤峰寒洞第三碑的一流棍法真传，刚柔并济、如龙擎天。"
+skill = "qingtian_staff"
+cap = 105
+unique = true
+need = ["skill:basic_staff>=60", "attr:str>=21"]
+need_text = "棍谱势沉力雄，眼下基本棍法火候或膂力仍差一筹，一时领会不透。"
+
+[hanjiang_palm_manual]
+name = "寒江独钓掌谱"
+kind = "book"
+desc = "拓自孤峰寒洞第四碑的一流掌法真传，静如寒江、动如春潮。"
+skill = "hanjiang_palm"
+cap = 105
+unique = true
+need = ["skill:basic_unarmed>=60", "attr:dex>=21"]
+need_text = "掌谱讲求以静制动、轻灵后发，眼下基本拳脚火候或身法未到火候。"
+
+[zhichi_manual]
+name = "咫尺天涯秘录"
+kind = "book"
+desc = "从鼠神仙钱老耗袖里敲诈出的压箱轻功秘本，纸边画满歪扭小人却步步暗合缩地奇门。"
+skill = "zhichi_step"
+cap = 105
+unique = true
+need = ["skill:basic_dodge>=65", "attr:dex>=22"]
+need_text = "秘录步法诡绝迅捷，眼下基本轻功火候或身法尚欠，强练极易扭伤筋脉。"
+
+[mingyu_manual]
+name = "明玉洗髓经"
+kind = "book"
+desc = "姜晚舟郑重相托的一流内功心法手抄，墨迹清秀工整，字里行间尽是护命济世之心。"
+skill = "mingyu_force"
+cap = 105
+unique = true
+need = ["skill:basic_force>=65", "attr:con>=22"]
+need_text = "洗髓经脉极重先天根骨与内功修为，你眼下火候未足，还参悟不透其中关窍。"
+
+[shigu_manual]
+name = "蚀骨千机指谱"
+kind = "book"
+desc = "破译蚁道人枯木子笔记后整理出的完整一流指法图谱，阴狠精准、专破气门。"
+skill = "shigu_finger"
+cap = 105
+unique = true
+need = ["skill:basic_unarmed>=65", "attr:int>=22"]
+need_text = "指谱融机关毒理于点穴之术，眼下基本拳脚火候或悟性仍差一筹。"
+
+[taisu_complete]
+name = "太素浑天诀全本"
+kind = "book"
+desc = "上、中、下三卷残绢合璧而成的绝世内功总纲。返璞归真、浑天为一，乃武林三十年风波的终极秘典。"
+skill = "taisu_force"
+cap = 120
+unique = true
+need = ["skill:basic_force>=88", "attr:int>=25"]
+need_text = "《太素浑天诀》乃前朝武学总纲，玄奥浩瀚，非深厚至极的基本内功与绝顶悟性绝难参透。"
