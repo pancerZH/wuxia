@@ -10,7 +10,7 @@ from textual.markup import escape
 
 from ..engine import Game
 from ..engine.combat import usable_performs
-from ..engine.game import item_brief
+from ..engine.game import item_brief, stock_left
 from ..engine.save import SAVE_SLOTS, slot_path, slot_summary
 from ..engine.loader import TRAITS
 from ..engine.model import Apply, Effect, Perform, World
@@ -132,8 +132,13 @@ def shop_menu(g: Game, iid: str) -> Menu | None:
     lines = [f"你身上有 [b]{p.money}[/b] 两银子。", "", "[b]买[/b]"]
     for item_id in m.npc.sells:
         it = w.items[item_id]
-        if it.kind == "book" and item_id in p.inventory:
+        left = stock_left(p, m.npc, item_id)
+        if left == 0:
+            actions = "[dim]（已售罄）[/]"
+        elif it.kind == "book" and item_id in p.inventory:
             actions = "[dim]（已有）[/]"
+        elif left is not None:
+            actions = f"{run(f'buy {iid} {item_id}', '买')} [dim]（余 {left}）[/]"
         elif it.kind in ("weapon", "armor", "book"):
             actions = run(f"buy {iid} {item_id}", "买")
         else:

@@ -835,6 +835,12 @@ def _sellers(g: Game) -> list[Mob]:
     return [m for m in g.mobs_here() if m.npc.sells]
 
 
+def stock_left(p: Player, npc, iid: str) -> int | None:
+    if iid not in npc.stock:
+        return None
+    return max(0, npc.stock[iid] - p.bought.get(f"{npc.id}:{iid}", 0))
+
+
 def _match_vendor(sellers: list[Mob], token: str) -> Mob | None:
     for m in sellers:
         if token in (m.iid, m.npc.id, m.name) or (m.npc.title and token == m.npc.title):
@@ -859,7 +865,9 @@ def list_(g: Game, args: list[str]) -> None:
         for iid in v.npc.sells:
             it = g.world.items[iid]
             brief = item_brief(g.world, it)
-            g.say(f"  {it.name}  {it.value} 两" + (f"  （{brief}）" if brief else ""))
+            left = stock_left(g.player, v.npc, iid)
+            tag = "" if left is None else ("  [已售罄]" if left == 0 else f"  [余 {left}]")
+            g.say(f"  {it.name}  {it.value} 两{tag}" + (f"  （{brief}）" if brief else ""))
 
 
 @command("buy", "买", help="买东西，例如「买 金创药 3」")
@@ -888,11 +896,22 @@ def buy(g: Game, args: list[str]) -> None:
     if it.kind == "book" and (n > 1 or it.id in g.player.inventory):
         g.say(f"{v.name}说道：「{it.name}本店只此一册。」", "say")
         return
+    left = stock_left(g.player, v.npc, it.id)
+    if left is not None:
+        if left <= 0:
+            g.say(f"{v.name}说道：「{it.name}已经卖光了。」", "say")
+            return
+        if n > left:
+            g.say(f"{v.name}说道：「{it.name}眼下只剩 {left} 件了。」", "say")
+            return
     cost = it.value * n
     if g.player.money < cost:
         g.say(f"{v.name}说道：「客官，您的银子不够啊。」", "say")
         return
     g.player.money -= cost
+    if left is not None:
+        key = f"{v.npc.id}:{it.id}"
+        g.player.bought[key] = g.player.bought.get(key, 0) + n
     g.add_item(it.id, n)
     g.say(f"你花 {cost} 两银子买下了{_with_count(it.name, n)}。")
 

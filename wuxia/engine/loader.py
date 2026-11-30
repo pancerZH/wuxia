@@ -220,6 +220,12 @@ def check_world(w: World) -> list[str]:
         for iid in n.sells:
             if iid in w.items and w.items[iid].unique:
                 p.append(f"{where}: sells unique item '{iid}'")
+        for iid, limit in n.stock.items():
+            need(w.items, iid, where, "item")
+            if iid not in n.sells:
+                p.append(f"{where}: stock limit for '{iid}', which is not in sells")
+            if limit <= 0:
+                p.append(f"{where}: stock limit for '{iid}' must be positive")
     for r in w.rooms.values():
         where = f"room {r.id}"
         for d, dest in r.exits.items():

@@ -886,6 +886,11 @@ export function itemBrief(w, it) {
 
 const sellersHere = (g) => g.mobsHere().filter((m) => m.npc.sells.length);
 
+export function stockLeft(p, npc, iid) {
+  if (!npc.stock || !has(npc.stock, iid)) return null;
+  return Math.max(0, npc.stock[iid] - get(p.bought || {}, `${npc.id}:${iid}`, 0));
+}
+
 function matchVendor(sellers, token) {
   return sellers.find((m) => [m.iid, m.npc.id, m.name].includes(token) || (m.npc.title && token === m.npc.title))
     ?? sellers.find((m) => token && (m.name.includes(token) || m.npc.title.includes(token))) ?? null;
@@ -910,7 +915,9 @@ command(["list", "货物", "买什么"], (g, args) => {
     for (const iid of v.npc.sells) {
       const it = g.world.items[iid];
       const brief = itemBrief(g.world, it);
-      g.say(`  ${it.name}  ${it.value} 两` + (brief ? `  （${brief}）` : ""));
+      const left = stockLeft(g.player, v.npc, iid);
+      const tag = left === null ? "" : (left === 0 ? "  [已售罄]" : `  [余 ${left}]`);
+      g.say(`  ${it.name}  ${it.value} 两${tag}` + (brief ? `  （${brief}）` : ""));
     }
   }
 }, { help: "看看店里卖什么", passive: true });
@@ -956,12 +963,28 @@ command(["buy", "买"], (g, args) => {
     g.say(`${v.name}说道：「${it.name}本店只此一册。」`, "say");
     return;
   }
+  const left = stockLeft(g.player, v.npc, it.id);
+  if (left !== null) {
+    if (left <= 0) {
+      g.say(`${v.name}说道：「${it.name}已经卖光了。」`, "say");
+      return;
+    }
+    if (n > left) {
+      g.say(`${v.name}说道：「${it.name}眼下只剩 ${left} 件了。」`, "say");
+      return;
+    }
+  }
   const cost = it.value * n;
   if (g.player.money < cost) {
     g.say(`${v.name}说道：「客官，您的银子不够啊。」`, "say");
     return;
   }
   g.player.money -= cost;
+  if (left !== null) {
+    const key = `${v.npc.id}:${it.id}`;
+    g.player.bought ||= {};
+    g.player.bought[key] = get(g.player.bought, key, 0) + n;
+  }
   g.addItem(it.id, n);
   g.say(`你花 ${cost} 两银子买下了${withCount(it.name, n)}。`);
 }, { help: "买东西，例如「买 金创药 3」" });

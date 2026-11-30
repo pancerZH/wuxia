@@ -114,7 +114,7 @@ class WebEngineTest(unittest.TestCase):
         self.replay([rec.finish()])
 
     def test_hit_gear_and_keen_eye_pill_match_js(self):
-        p = fx_ch4_game(room="ch4_post_town", money=6500).player
+        p = fx_ch4_game(room="ch4_post_town", money=20000).player
         rec = Recorder("hit_gear_and_pill", "fuxue", p, 19)
         g = rec.start(FUXUE)
         for cmd in [
@@ -122,7 +122,12 @@ class WebEngineTest(unittest.TestCase):
             "看 寒玉听雪剑",
             "看 明目凝神丹",
             "看 天山明瞳果",
+            "买 昆仑洗髓玉露",
+            "买 昆仑洗髓玉露",
+            "买 天山明瞳果 5",
+            "买 天山明瞳果 3",
             "买 天山明瞳果",
+            "list",
             "吃 天山明瞳果",
             "状态",
             "买 寒玉听雪剑",

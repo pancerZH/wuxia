@@ -2402,6 +2402,7 @@ sells = [
   "guanwai_sword", "guanwai_blade", "guanwai_staff", "guanwai_gloves", "guanwai_armor",
   "keen_eye_pill", "tianshan_dragon_marrow", "tianshan_snow_lotus", "guanwai_wind_feather_pill", "kunlun_jade_elixir", "tianshan_mingtong_fruit",
 ]
+stock = { tianshan_dragon_marrow = 1, tianshan_snow_lotus = 1, guanwai_wind_feather_pill = 1, kunlun_jade_elixir = 1, tianshan_mingtong_fruit = 3 }
 talk = [
   "（轻拨玉算盘，含笑拱手）寻常铁器去客栈找北地军器商便好；老贺箱子里只压关外名器与天山奇珍，一分价钱一分底子。",
   "（拍拍红木箱）银子揣在怀里挡不住寒山冷箭，换一身真材实料的兵甲灵药才算落袋为安。",

@@ -288,14 +288,17 @@ class FuxueChapter4Test(unittest.TestCase):
         self.assertEqual(g.player.inventory["meng_tassel"], 1)
 
     def test_ch4_curio_trader_sells_rare_gear_and_stat_elixirs(self):
-        g = ch4_game(room="ch4_post_town", money=9500)
+        from wuxia.ui.menus import shop_menu
+        g = ch4_game(room="ch4_post_town", money=20000)
         out = texts(g.do("list"))
         self.assertIn("寒玉听雪剑", out)
         self.assertIn("昆仑洗髓玉露", out)
+        self.assertIn("[余 1]", out)
         self.assertIn("悟性永久 +1", out)
         self.assertIn("天山明瞳果", out)
+        self.assertIn("[余 3]", out)
         self.assertIn("永久命中几率 +3%", out)
-        # Buy high-priced weapon (2600), permanent INT elixir (3200), and permanent HIT elixir (3000)
+        # Buy high-priced weapon (2600), permanent INT elixir (3200, stock 1), and 3x HIT elixir (3000 each, stock 3)
         texts(g.do("买 寒玉听雪剑"))
         self.assertIn("guanwai_sword", g.player.inventory)
         self.assertEqual(FUXUE.items["guanwai_sword"].damage, 47)
@@ -303,18 +306,27 @@ class FuxueChapter4Test(unittest.TestCase):
         self.assertIn("明目凝神丹", out)
         before_int = g.player.attrs["int"]
         texts(g.do("买 昆仑洗髓玉露"))
+        # Buying a 2nd INT elixir must be rejected (stock = 1)
+        self.assertIn("已经卖光了", texts(g.do("买 昆仑洗髓玉露")))
         texts(g.do("吃 昆仑洗髓玉露"))
         self.assertEqual(g.player.attrs["int"], before_int + 1)
 
-        # Equipping guanwai_sword adds +0.15 hit; tianshan_mingtong_fruit adds permanent +0.03 hit
+        # Trying to buy 5 HIT elixirs must be rejected (stock = 3); buying 3 works, 4th rejected
+        self.assertIn("只剩 3 件", texts(g.do("买 天山明瞳果 5")))
         from wuxia.engine.skills import trait
         base_hit = trait(FUXUE, g.player, "hit")
-        texts(g.do("买 天山明瞳果"))
+        texts(g.do("买 天山明瞳果 3"))
+        self.assertIn("已经卖光了", texts(g.do("买 天山明瞳果")))
         eat_out = texts(g.do("吃 天山明瞳果"))
         self.assertIn("永久命中几率 +3%", eat_out)
         self.assertAlmostEqual(g.player.traits["hit"], 0.03)
         self.assertIn("命中几率 +3%", texts(g.do("状态")))
-        self.assertEqual(g.player.money, 9500 - 2600 - 3200 - 3000)
+        self.assertEqual(g.player.money, 20000 - 2600 - 3200 - 9000)
+        # Shop menu shows 已售罄 and no bulk 买 5 for limited elixirs
+        trader = next(m for m in g.mobs_here() if m.npc.id == "hanshan_curio_trader")
+        menu = shop_menu(g, trader.iid)
+        self.assertIn("（已售罄）", menu.body)
+        self.assertIn("（余 1）", menu.body)
         texts(g.do("装备 寒玉听雪剑"))
         self.assertAlmostEqual(trait(FUXUE, g.player, "hit"), base_hit + 0.03 + 0.15)
         texts(g.do("买 明目凝神丹"))

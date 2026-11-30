@@ -2,7 +2,7 @@
 // ordinary command string; bodies are HTML, with buttons that run commands in place.
 
 import { usablePerforms } from "../engine/combat.js";
-import { SAVE_SLOTS, itemBrief } from "../engine/game.js";
+import { SAVE_SLOTS, itemBrief, stockLeft } from "../engine/game.js";
 import { get, selfOnly } from "../engine/model.js";
 import { div } from "../engine/py.js";
 import { eff, needFor } from "../engine/skills.js";
@@ -105,9 +105,14 @@ export function shopMenu(g, iid) {
     const brief = itemBrief(w, it);
     const lock = it.kind === "book" && it.need?.length && !g.check(it.need) ? " · 眼下火候未到" : "";
     const sub = brief ? `<div class="dim">${esc(brief + lock)}</div>` : "";
+    const left = stockLeft(p, m.npc, id);
     let actions;
-    if (it.kind === "book" && Object.hasOwn(p.inventory, id)) {
+    if (left === 0) {
+      actions = `<span class="dim">（已售罄）</span>`;
+    } else if (it.kind === "book" && Object.hasOwn(p.inventory, id)) {
       actions = `<span class="dim">（已有）</span>`;
+    } else if (left !== null) {
+      actions = `${run(`buy ${iid} ${id}`, "买")} <span class="dim">（余 ${left}）</span>`;
     } else if (["weapon", "armor", "book"].includes(it.kind)) {
       actions = run(`buy ${iid} ${id}`, "买");
     } else {

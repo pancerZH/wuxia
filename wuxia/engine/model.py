@@ -241,6 +241,7 @@ class NPC:
     teach_refuse: dict[str, str] = field(default_factory=dict)        # per-skill refusal lines
     price: int = 0                                    # silver per lesson
     sells: list[str] = field(default_factory=list)
+    stock: dict[str, int] = field(default_factory=dict)  # optional per-item purchase limit at this vendor
     sect: str = ""                                    # teaches only members of this sect
     master: bool = False                              # accepts apprentices
     requires_item: str = ""
@@ -356,6 +357,7 @@ class Player(Actor):
     flags: list[str] = field(default_factory=list)          # story progress, see conditions above
     vars: dict[str, int] = field(default_factory=dict)      # numeric counters (karma, favor, reputation, ...)
     traits: dict[str, float] = field(default_factory=dict)  # permanent innate traits from elixirs
+    bought: dict[str, int] = field(default_factory=dict)    # "npc_id:item_id" -> count bought from limited stock
     visited: list[str] = field(default_factory=list)        # rooms been to: where 去往 can take you
 
 
