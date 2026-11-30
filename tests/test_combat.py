@@ -193,6 +193,29 @@ class PerformTest(unittest.TestCase):
         self.assertIn("蛇毒又深了一分", out)
         self.assertIn("气血 -15", out)
 
+    def test_perform_and_stun_raise_hit_rate(self):
+        from wuxia.engine.combat import PERFORM_HIT_BONUS, strike
+
+        def measure(hit_bonus: float, stunned: bool) -> int:
+            g = self.sect_player(seed=42)
+            m = mob(g, "rabbit")
+            m.skills["basic_dodge"] = 60
+            m.attrs["dex"] = 20
+            hits = 0
+            for _ in range(300):
+                m.hp = m.max_hp = 5000
+                m.stun = 1 if stunned else 0
+                strike(g, g.player, m, hit_bonus=hit_bonus)
+                if m.hp < m.max_hp:
+                    hits += 1
+            return hits
+
+        plain = measure(0.0, False)
+        pfm = measure(PERFORM_HIT_BONUS, False)
+        stunned = measure(0.0, True)
+        self.assertGreater(pfm, plain + 40)
+        self.assertGreater(stunned, plain + 40)
+
 
 class FightGainTest(unittest.TestCase):
     """Fighting trains the arts in use and their basic skills; performs by hand train more."""

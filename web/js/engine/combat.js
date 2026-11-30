@@ -21,6 +21,8 @@ const WOUNDS = [  // [fraction of max hp, text]
   [9.99, "结果$n「哇」地喷出一大口鲜血！"],
 ];
 const NPC_PERFORM_CHANCE = 0.3;
+const PERFORM_HIT_BONUS = 0.25;  // performs are harder to dodge than plain attacks
+const STUN_HIT_BONUS = 0.25;     // a stunned defender is much easier to hit
 const RARE = 0.1;  // loot below this chance is announced as a rare find
 
 const nameOf = (g, a) => (a === g.player ? "你" : a.name);
@@ -88,7 +90,7 @@ function effectsRound(g, a) {
 }
 
 /** One attack from a to d, reported as one combat line. */
-export function strike(g, a, d, mult = 1.0, skill = null) {
+export function strike(g, a, d, mult = 1.0, skill = null, hitBonus = 0) {
   const w = g.world, rng = g.rng;
   const t = attackType(w, a);
   skill = skill || activeSkill(w, a, t);
@@ -98,7 +100,7 @@ export function strike(g, a, d, mult = 1.0, skill = null) {
   let text = fmt(g, move.text, a, d);
   const ap = eff(w, a, t) * 2 + attr(w, a, "str");
   const dp = eff(w, d, "dodge") * 2 + attr(w, d, "dex");
-  const hit = Math.min(0.9, Math.max(0.15, ap / (ap + dp))) - trait(w, d, "evade");
+  const hit = Math.min(0.9, Math.max(0.15, ap / (ap + dp))) - trait(w, d, "evade") + hitBonus + (d.stun ? STUN_HIT_BONUS : 0);
   if (rng.random() > Math.min(0.95, Math.max(0.05, hit))) {
     const dodge = activeSkill(w, d, "dodge").dodge_text;
     g.say(text + "，" + fmt(g, dodge && rng.random() < 0.7 ? dodge : rng.choice(DODGES), d, a), "combat");
@@ -165,7 +167,7 @@ function doPerform(g, a, d, skill) {
     return;
   }
   for (let i = 0; i < pf.hits; i++) {
-    strike(g, a, d, pf.mult, skill);
+    strike(g, a, d, pf.mult, skill, PERFORM_HIT_BONUS);
     if (d.hp <= 0) return;
   }
   if (pf.stun) {

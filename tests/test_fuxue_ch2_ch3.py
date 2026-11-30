@@ -4,7 +4,7 @@ import random
 import unittest
 
 from wuxia.engine import Game, load_world, new_player
-from wuxia.engine.skills import refresh
+from wuxia.engine.skills import neili_cap, refresh
 
 from .helpers import texts
 from .test_chapter5 import fight_out
@@ -68,6 +68,8 @@ def ch2_game(room: str = "ch2_suzhou_road", sect: str = "qixia", **kw) -> Game:
     for k, v in kw.items():
         setattr(p, k, v)
     refresh(FUXUE, p)
+    if "max_neili" not in kw:
+        p.max_neili = neili_cap(FUXUE, p)
     p.hp, p.neili, p.jing = p.max_hp, p.max_neili, p.max_jing
     return Game(FUXUE, p, random.Random(0))
 

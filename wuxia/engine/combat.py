@@ -25,6 +25,8 @@ WOUNDS = [  # (fraction of max hp, text)
     (9.99, "结果$n「哇」地喷出一大口鲜血！"),
 ]
 NPC_PERFORM_CHANCE = 0.3
+PERFORM_HIT_BONUS = 0.25    # performs are harder to dodge than plain attacks
+STUN_HIT_BONUS = 0.25       # a stunned defender is much easier to hit
 RARE = 0.1          # loot below this chance is announced as a rare find
 
 
@@ -88,7 +90,8 @@ def _effects_round(g: Game, a: Actor) -> None:
     a.effects = {e: [n, r - 1] for e, (n, r) in a.effects.items() if r > 1}
 
 
-def strike(g: Game, a: Actor, d: Actor, mult: float = 1.0, skill: Skill | None = None) -> None:
+def strike(g: Game, a: Actor, d: Actor, mult: float = 1.0, skill: Skill | None = None,
+           hit_bonus: float = 0.0) -> None:
     """One attack from a to d, reported as one combat line."""
     w, rng = g.world, g.rng
     t = attack_type(w, a)
@@ -98,7 +101,7 @@ def strike(g: Game, a: Actor, d: Actor, mult: float = 1.0, skill: Skill | None =
     text = fmt(g, move.text, a, d)
     ap = eff(w, a, t) * 2 + attr(w, a, "str")
     dp = eff(w, d, "dodge") * 2 + attr(w, d, "dex")
-    hit = min(0.9, max(0.15, ap / (ap + dp))) - trait(w, d, "evade")
+    hit = min(0.9, max(0.15, ap / (ap + dp))) - trait(w, d, "evade") + hit_bonus + (STUN_HIT_BONUS if d.stun else 0.0)
     if rng.random() > min(0.95, max(0.05, hit)):
         dodge = active_skill(w, d, "dodge").dodge_text
         g.say(text + "，" + fmt(g, dodge if dodge and rng.random() < 0.7 else rng.choice(DODGES), d, a), "combat")
@@ -164,7 +167,7 @@ def do_perform(g: Game, a: Actor, d: Actor | None, skill: Skill) -> None:
         _perform_applies(g, a, a, pf.apply)
         return
     for _ in range(pf.hits):
-        strike(g, a, d, pf.mult, skill)
+        strike(g, a, d, pf.mult, skill, hit_bonus=PERFORM_HIT_BONUS)
         if d.hp <= 0:
             return
     if pf.stun:
