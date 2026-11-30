@@ -543,6 +543,37 @@ class FuxueChapter3Test(unittest.TestCase):
         self.assertIn("身法 +1", out)
         self.assertEqual(g.player.attrs["dex"], before_dex + 1)
 
+    def test_ch3_ghost_market_bookman_prices_stats_and_read_gates(self):
+        from wuxia.ui.menus import shop_menu
+
+        g = ch3_game(room="ch3_auction_hold", money=8000,
+                     skills={"basic_force": 50, "basic_sword": 45, "basic_unarmed": 45, "basic_dodge": 45},
+                     attrs={"str": 19, "con": 18, "dex": 19, "int": 18})
+        bookman = next(m for m in g.mobs_here() if m.npc.id == "ghost_bookman")
+        menu = shop_menu(g, bookman.iid)
+        self.assertIsNotNone(menu)
+        # Shows tier, cap, and lock hint for unmet book need
+        self.assertIn("秘籍（一流）· 「玄渊归息诀」至 95 级 · 眼下火候未到", menu.body)
+        self.assertIn("4400 两", menu.body)
+        self.assertIn("1240 两", menu.body)
+        self.assertIn("1160 两", menu.body)
+        self.assertIn("1120 两", menu.body)
+
+        # Buy and test read gate on xuanyuan_manual (needs basic_force>=58, attr:con>=20)
+        g.do(f"buy {bookman.iid} xuanyuan_manual")
+        self.assertEqual(g.player.money, 8000 - 4400)
+        self.assertIn("根基尚浅", texts(g.do("研读 玄渊归息诀秘本 1")))
+        g.player.skills["basic_force"] = 60
+        g.player.attrs["con"] = 20
+        self.assertIn("研读了 1 遍", texts(g.do("研读 玄渊归息诀秘本 1")))
+        self.assertIn("xuanyuan_force", g.player.skills)
+
+        # Buy and read a Tier-2 black market book
+        g.do(f"buy {bookman.iid} qiushui_manual")
+        self.assertEqual(g.player.money, 8000 - 4400 - 1240)
+        self.assertIn("研读了 1 遍", texts(g.do("研读 秋水惊鸿剑谱 1")))
+        self.assertIn("qiushui_sword", g.player.skills)
+
 
 if __name__ == "__main__":
     unittest.main()

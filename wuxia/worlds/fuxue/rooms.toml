@@ -726,9 +726,9 @@ npcs = ["yan_sandao"]
 [ch3_auction_hold]
 name = "暗舱宝市"
 area = "鬼市沉船"
-desc = "光线昏暗的底舱木厅，四周摆满来路不明的古玩奇石与暗器铁盒，几名蒙面买主正围在一个贼眉鼠眼的摊主面前讨价还价。"
+desc = "光线昏暗的底舱木厅，木案上摆满来路不明的古玩奇石、暗器铁盒与油布封存的泛黄旧册，几名蒙面买主正低声询价。"
 exits = { east = "ch3_sunken_ship" }
-npcs = ["mouse_ch3"]
+npcs = ["ghost_bookman", "mouse_ch3"]
 
 [ch3_blackwater_bank]
 name = "黑水滩头"

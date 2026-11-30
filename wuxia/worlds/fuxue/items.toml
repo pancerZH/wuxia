@@ -669,3 +669,47 @@ kind = "armor"
 desc = "黑水重甲卫私藏的精锻铁心甲，护住前胸后背要害，沉稳异常。"
 defense = 24
 value = 540
+
+# ============================================================
+# 第三章 · 鬼市暗舱高价秘籍
+# ============================================================
+
+[xuanyuan_manual]
+name = "玄渊归息诀秘本"
+kind = "book"
+desc = "以油布层层封存的一流内功孤本，字迹苍劲古拙，行气法门深沉绵长，非深厚内功根基不可轻试。"
+skill = "xuanyuan_force"
+cap = 95
+value = 4400
+need = ["skill:basic_force>=58", "attr:con>=20"]
+need_text = "秘本中所载周天行气极耗根骨与内功火候，你眼下根基尚浅，强行照练只怕真气逆冲。"
+
+[qiushui_manual]
+name = "秋水惊鸿剑谱"
+kind = "book"
+desc = "鬼市暗舱流出的细绢剑谱，绘满轻灵刁钻的刺击步位与点破要害之法。"
+skill = "qiushui_sword"
+cap = 80
+value = 1240
+need = ["skill:basic_sword>=42", "attr:int>=18"]
+need_text = "剑谱变招极繁、讲求临机悟变，眼下基本剑法火候或悟性仍差一筹，一时参悟不透。"
+
+[suibei_manual]
+name = "碎碑重拳谱"
+kind = "book"
+desc = "一册纸页发黄的刚猛拳谱，图上招招沉肩坠肘、蓄劲发力，透着军阵搏杀的狠辣气势。"
+skill = "suibei_fist"
+cap = 80
+value = 1160
+need = ["skill:basic_unarmed>=42", "attr:str>=19"]
+need_text = "拳谱纯以刚猛重劲压人，眼下基本拳脚火候或膂力尚欠，强练难以发出力道。"
+
+[chuanyun_manual]
+name = "穿云踏雾步图"
+kind = "book"
+desc = "一卷水墨勾勒的轻功步法残图，步点飘逸疏朗，细看暗合腾挪换气之妙。"
+skill = "chuanyun_step"
+cap = 80
+value = 1120
+need = ["skill:basic_dodge>=42", "attr:dex>=19"]
+need_text = "步图腾挪起落极快，眼下基本轻功火候或身法仍不够轻灵，一时踩不准步点。"

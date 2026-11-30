@@ -485,3 +485,67 @@ stages = [
   { level = 50, name = "缩地", desc = "步履难测，闪避大幅精进。", traits = { evade = 0.06 } },
   { level = 85, name = "天涯", desc = "进退随心，临危亦能从容脱身。", traits = { evade = 0.08, crit = 0.05 } },
 ]
+
+# ---------- 第三章 · 鬼市暗舱高价秘籍武学 ----------
+
+[xuanyuan_force]
+name = "玄渊归息诀"
+grade = 3
+types = ["force"]
+desc = "流传于鬼市暗舱的一流孤本内功，行气如深渊暗流，沉凝绵长，擅护体卸劲与回元疗伤。"
+growth = { hp = 21, neili = 24 }
+traits = { neili_regen = 16, guard = 0.08, absorb = 0.14 }
+perform = { name = "玄渊返息", text = "$N双掌合拢沉入丹田，运起「玄渊返息」，浑厚真气周流百脉，外邪尽退！", cost = 55, cooldown = 5, heal_pct = 20, neili_pct = 15, cleanse = true }
+stages = [
+  { level = 50, name = "归息", desc = "真气绵长如深渊暗流，每回合自生不息。", traits = { neili_regen = 8, hp_bonus = 8 } },
+  { level = 85, name = "玄渊", desc = "内息圆融深沉，护体真气愈发稳固。", traits = { absorb = 0.08, neili_bonus = 12 } },
+]
+
+[qiushui_sword]
+name = "秋水惊鸿剑"
+grade = 2
+types = ["sword", "parry"]
+desc = "不知出自哪家没落名门的二流剑法，剑意清寒灵动，出剑如惊鸿掠水，专刺破绽。"
+parry_text = "$N腕底轻翻，以「秋水惊鸿剑」如水剑光滑开了来招"
+on_hit = [{ effect = "flaw", stacks = 1, chance = 0.30 }]
+moves = [
+  { name = "秋水映寒", text = "$N长剑微振，一招「秋水映寒」，$w化作一泓寒光点向$n的$l", power = 36 },
+  { name = "掠波惊鸿", text = "$N足下轻旋，一招「掠波惊鸿」，$w斜掠而上疾刺$n的$l", power = 39 },
+  { name = "寒潭落影", text = "$N剑光骤聚，一招「寒潭落影」，$w如流星坠水直取$n的$l", power = 42 },
+]
+perform = { name = "惊鸿照水", text = "$N剑光如秋水映鸿，一式「惊鸿照水」连刺两剑，专挑对手破绽！", cost = 56, cooldown = 4, hits = 2, mult = 1.26, apply = [{ effect = "flaw", stacks = 2, chance = 0.9 }] }
+stages = [
+  { level = 42, name = "映水", desc = "剑势轻灵精准，暴击大增。", traits = { crit = 0.09 } },
+  { level = 72, name = "惊鸿", desc = "剑出如电，威力更进一层。", traits = { power = 0.08, evade = 0.04 } },
+]
+
+[suibei_fist]
+name = "碎碑重拳"
+grade = 2
+types = ["unarmed", "parry"]
+desc = "流传于北地悍将之间的刚猛拳法，不求花巧，只凭千钧重劲直捣中宫、震裂护体。"
+parry_text = "$N沉肘横架，以「碎碑重拳」硬生生震偏了来招"
+on_hit = [{ effect = "flaw", stacks = 1, chance = 0.28 }]
+moves = [
+  { name = "沉雷捣岳", text = "$N塌腰坐马，一招「沉雷捣岳」重拳如铁锤砸向$n的$l", power = 37 },
+  { name = "崩山震壁", text = "$N双拳连环压进，一招「崩山震壁」刚劲透体轰向$n的$l", power = 40 },
+  { name = "碎碑开石", text = "$N吐气开声，一招「碎碑开石」倾力一拳捣向$n的$l", power = 43 },
+]
+perform = { name = "一拳裂碑", text = "$N沉肩坠肘蓄尽全身刚劲，一式「一拳裂碑」如闷雷炸响，直轰$n胸腹！", cost = 60, cooldown = 4, mult = 2.05, stun = 1, apply = [{ effect = "flaw", stacks = 2, chance = 0.85 }] }
+stages = [
+  { level = 42, name = "沉劲", desc = "拳劲凝而不散，硬拼占优。", traits = { power = 0.08 } },
+  { level = 72, name = "裂石", desc = "重拳所向披靡，重击惊人。", traits = { crit = 0.07, guard = 0.05 } },
+]
+
+[chuanyun_step]
+name = "穿云踏雾步"
+grade = 2
+types = ["dodge"]
+desc = "云游散修遗落的二流轻功，身形起落如轻烟穿云、踏雾无痕，极善腾挪避锋。"
+dodge_text = "$N衣袂轻扬，一式「穿云踏雾步」如一缕青烟滑出战圈"
+traits = { evade = 0.08 }
+perform = { name = "云踪雾影", text = "$N提气轻纵施展「云踪雾影」，身形如青烟穿云，飘忽难测！", cost = 38, cooldown = 4, apply = [{ effect = "nimble", stacks = 2, on_self = true }] }
+stages = [
+  { level = 42, name = "穿云", desc = "纵跃灵动自如，闪避大进。", traits = { evade = 0.05 } },
+  { level = 72, name = "踏雾", desc = "步若无根浮云，反手抢攻更为迅捷。", traits = { evade = 0.05, crit = 0.04 } },
+]
