@@ -1200,3 +1200,155 @@ cap = 120
 unique = true
 need = ["skill:basic_force>=88", "attr:int>=25"]
 need_text = "《太素浑天诀》乃前朝武学总纲，玄奥浩瀚，非深厚至极的基本内功与绝顶悟性绝难参透。"
+
+# ============================================================
+# 第四批新增物品（第六章天岳会盟 · 终章玉衡巅顶）
+# ============================================================
+
+# ---------- 第六章常规换装与高阶补给 ----------
+
+[tianyue_sword]
+name = "天岳青锋剑"
+kind = "weapon"
+desc = "天岳山麓名匠锻造的精钢长剑，重心极稳，剑走偏锋亦不失准头。"
+skill_type = "sword"
+damage = 58
+traits = { hit = 0.12 }
+value = 2000
+
+[tianyue_blade]
+name = "天岳镇山刀"
+kind = "weapon"
+desc = "宽背厚刃的关中名刀，挥舞如风，势沉而难躲。"
+skill_type = "blade"
+damage = 58
+traits = { hit = 0.12 }
+value = 2000
+
+[tianyue_staff]
+name = "天岳盘云棍"
+kind = "weapon"
+desc = "乌铁冷锻而成的长棍，棍身刻云纹防滑，横扫千军。"
+skill_type = "staff"
+damage = 58
+traits = { hit = 0.12 }
+value = 1950
+
+[tianyue_gloves]
+name = "天岳玄钢爪"
+kind = "weapon"
+desc = "以千锤百炼精钢丝编成的战爪，抓扣迅捷而破甲极强。"
+skill_type = "unarmed"
+damage = 58
+traits = { hit = 0.12 }
+value = 2000
+
+[tianyue_armor]
+name = "天岳玄麟宝甲"
+kind = "armor"
+desc = "天岳商号压箱的精工鳞甲，兼顾护身与轻便。"
+defense = 40
+traits = { hit = 0.06 }
+value = 2100
+
+[tianyue_mingtong_elixir]
+name = "天岳澄神丹"
+kind = "drug"
+desc = "天岳山巅采七叶冰芝炼成的珍品奇丹，服下心明眼亮，永久提升命中几率。"
+neili = 420
+traits = { hit = 0.04 }
+value = 3600
+
+# ---------- 第六章钱袋、稀有掉落与 Boss 唯一装备 ----------
+
+[tianyue_gold_pouch]
+name = "天岳金锭袋"
+kind = "misc"
+desc = "绣着暗云纹的厚实锦袋，里头装满玉衡暗哨分发的足赤金银。"
+money = 520
+
+[tianyue_spirit_pill]
+name = "天岳灵芝膏"
+kind = "drug"
+desc = "云松绝壁间采得的百年紫灵芝浓缩而成的玉膏，服下筋骨大壮、永久增益膂力。"
+hp = 380
+neili = 380
+attrs = { str = 1 }
+unique = true
+
+[yuheng_lotus_seed]
+name = "玉衡雪莲子"
+kind = "drug"
+desc = "玉衡山阴冷泉旁结出的雪白莲子，入口轻灵生风，服下可永久增进身法。"
+hp = 380
+neili = 380
+attrs = { dex = 1 }
+unique = true
+
+[tianyue_rare_blade]
+name = "断云血战刀"
+kind = "weapon"
+desc = "断云血刀秦煞佩刀，刀脊泛着暗红血纹，凶悍凌厉。"
+skill_type = "blade"
+damage = 60
+traits = { hit = 0.15 }
+value = 2400
+
+[tianyue_rare_armor]
+name = "云松玄铁宝甲"
+kind = "armor"
+desc = "以云松峡谷玄铁精炼而成的黑鳞宝甲，轻沉合宜、防御极强。"
+defense = 41
+traits = { hit = 0.08 }
+value = 2400
+
+[xie_cloud_armor]
+name = "玉衡剑首袍"
+kind = "armor"
+desc = "玉衡大弟子谢玄衣贴身所穿的素白暗纹软甲袍，内衬玄铁丝网，刀剑难透且轻灵护身。"
+defense = 44
+traits = { hit = 0.10, evade = 0.05 }
+unique = true
+
+[yuheng_jade_sword]
+name = "玉衡青霜剑"
+kind = "weapon"
+desc = "玉衡老人晏清河佩剑三十载的天下名剑，青光澄澈如秋水，剑意森寒迫人。"
+skill_type = "sword"
+damage = 62
+traits = { hit = 0.18 }
+unique = true
+
+[yuheng_cloud_robe]
+name = "玉衡云纹袍"
+kind = "armor"
+desc = "一袭纤尘不染的素青云纹长袍，内织金蚕宝丝，寻常兵刃难伤分毫。"
+defense = 45
+traits = { hit = 0.10, evade = 0.06 }
+unique = true
+
+# ---------- 第六章与终章剧情关键物 ----------
+
+[ch6_tea_test_needle]
+name = "试毒银针"
+kind = "misc"
+desc = "姜晚舟特制的乌银细针，浸过江南七味辨毒草汁，遇散功奇毒便会瞬间发蓝。"
+unique = true
+
+[ch6_poisoned_tea]
+name = "散功茶渣"
+kind = "misc"
+desc = "从奉茶偏阁铜鼎底捞出的湿茶叶，银针一探便泛出幽蓝——里头混了专散江湖高手真气的无色软筋散。"
+unique = true
+
+[yan_injury_record]
+name = "晏清河旧伤医案"
+kind = "misc"
+desc = "断云哨岗暗箱里藏着的残破脉案：三十年前赤渊夺典当夜，晏清河左肺经脉曾遭沧溟先祖以大日掌劲重创，每逢深秋寒气入骨，左胁便留有一线闭气破绽。"
+unique = true
+
+[yuheng_network_ledger]
+name = "玉衡暗网总录"
+kind = "misc"
+desc = "玉衡暗阁密匣中珍藏的厚重黑册，详录三十年来玉衡峰安插在天下各派的暗桩、把柄与银钱往来。毁之则江湖清朗，握之则可执棋换天。"
+unique = true

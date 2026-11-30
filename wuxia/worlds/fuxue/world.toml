@@ -15,7 +15,7 @@ start_money = 50
 start_pot = 180
 start_items = ["dry_ration", "dry_ration", "jinchuang"]
 
-area_respawn = { "青石官道" = "qs_inn", "青石镇" = "qs_inn", "栖霞外院" = "qs_inn", "镇河分堂" = "qs_inn", "沧溟暗堂" = "qs_inn", "风雪驿道" = "ch1_post_inn", "寒潭铁炉" = "ch1_post_inn", "卧虎涧" = "ch1_post_inn", "姑苏城外" = "ch2_teahouse", "姑苏城" = "ch2_teahouse", "翠微山庄" = "ch2_teahouse", "太湖孤岛" = "ch2_teahouse", "淮阴漕港" = "ch3_inn", "鬼市沉船" = "ch3_inn", "黑水滩" = "ch3_inn", "寒山古道" = "ch4_inn", "寒山古刹" = "ch4_inn", "雪夜遁途" = "ch4_back_cellar", "赤渊古道" = "ch5_refuge_camp", "玄炉古矿" = "ch5_refuge_camp", "孤峰寒洞" = "ch5_refuge_camp", "枯骨地宫" = "ch5_refuge_camp", "三派秘境" = "ch5_refuge_camp" }
+area_respawn = { "青石官道" = "qs_inn", "青石镇" = "qs_inn", "栖霞外院" = "qs_inn", "镇河分堂" = "qs_inn", "沧溟暗堂" = "qs_inn", "风雪驿道" = "ch1_post_inn", "寒潭铁炉" = "ch1_post_inn", "卧虎涧" = "ch1_post_inn", "姑苏城外" = "ch2_teahouse", "姑苏城" = "ch2_teahouse", "翠微山庄" = "ch2_teahouse", "太湖孤岛" = "ch2_teahouse", "淮阴漕港" = "ch3_inn", "鬼市沉船" = "ch3_inn", "黑水滩" = "ch3_inn", "寒山古道" = "ch4_inn", "寒山古刹" = "ch4_inn", "雪夜遁途" = "ch4_back_cellar", "赤渊古道" = "ch5_refuge_camp", "玄炉古矿" = "ch5_refuge_camp", "孤峰寒洞" = "ch5_refuge_camp", "枯骨地宫" = "ch5_refuge_camp", "三派秘境" = "ch5_refuge_camp", "天岳山麓" = "ch6_tianyue_inn", "天岳会场" = "ch6_tianyue_inn", "玉衡峰" = "ch7_yuheng_trail", "天涯尾声" = "ch7_jiangnan_tea" }
 
 grades = [
   { name = "入门" },
@@ -452,6 +452,47 @@ steps = [
 ]
 end = "顾孤鸿的武学有了传人。冰窟里那张石案，也终于等到了能读懂旧盟名姓的人。"
 
+# ---------- 第六章主线（第三年 · 夏 · 天岳会盟）----------
+
+[[quests]]
+id = "ch6_tianyue"
+title = "天岳会盟"
+exp = 18000
+pot = 8000
+money = 1800
+start = ["ch6_summer"]
+steps = [
+  { done = ["ch6_table_flipped"], text = [
+    { need = ["ch6_tea_exposed", "ch6_ambush_broken", "ch6_three_sects_united"], text = "三派掌门已齐心结盟，散功茶渣在手，山后连弩伏阵亦已捣毁。北上天岳演武大坪，与晏清河当众对质！" },
+    { need = ["ch6_tea_exposed"], text = "散功茶毒计已查实。不妨顺道在群雄别院联合三派掌门、或循偏阁北边密林栈道清除山后伏阵，再赴天岳演武大坪与晏清河当众对质。" },
+    { text = "第三年盛夏抵天岳山。先在会盟客栈听姜晚舟说清「散功茶」隐患、到山门西边群雄别院联络三派掌门结盟，并探查东边奉茶偏阁与山后栈道，再赴天岳演武大坪当众掀桌！" },
+  ] },
+  { done = ["ch6_done"], text = [
+    { text = "晏清河拂袖退往玉衡主峰，玉衡大弟子「玉衡剑首」谢玄衣已拔剑拦住大坪。正面击溃他，彻底撕碎玉衡峰的盛夏棋局！" },
+  ] },
+]
+end = "玉衡剑首败退，天岳会盟彻底翻盘。三十年伪善清名碎裂一地，唯待入秋北上玉衡主峰，与晏清河了断这盘下了三年的棋局。"
+
+# ---------- 终章主线（第三年 · 深秋 · 三年棋尽）----------
+
+[[quests]]
+id = "ch7_finale"
+title = "千山覆雪 · 三年棋尽"
+exp = 25000
+pot = 12000
+money = 2500
+start = ["ch7_autumn"]
+steps = [
+  { done = ["ch7_boss_beaten"], text = [
+    { need = ["ch7_array_broken"], text = "玉衡暗阁的聚气铜炉已毁，暗网总录亦已入手。穿过问心长阶与玉衡天门，直赴玉衡巅顶大殿，与晏清河做最后了断！" },
+    { text = "第三年深秋霜降，正满三年。沿玉衡山道踏上问心长阶——上巅顶大殿前，不妨先探东边听雪残亭与长阶西侧的玉衡暗阁，断去晏清河的暗中倚仗。" },
+  ] },
+  { done = ["ch7_done"], text = [
+    { text = "三年棋局尘埃落定。穿过大殿向北踏上观雪台，在漫天初雪之中，落下属于你的最后一子。" },
+  ] },
+]
+end = "三年千山覆雪，因果终得尘埃落定。观雪台东侧石径直通江南官道茶棚，不妨下山喝完这最后一碗热茶，看看是谁笑到了最后。"
+
 # ---------- 奇遇与剧情事件 ----------
 
 [events.p0_return_to_inn]
@@ -783,3 +824,39 @@ gives = ["kumu_confession", "shigu_manual"]
 changes = { merit = 16, renown = 12 }
 title = "蚁道人伏诛"
 text = "毒鼎底下传来滴水声。你循着铜管摸到石台背后的暗格，从里面抽出「枯木密录」和一卷《蚀骨千机指谱》。翻到「淮字十七」，六月初八、七月初二两笔赏银下头，各有领银人的花押。两笔核销处，盖的是同一方玉衡小印。"
+
+# ---------- 第六章与终章事件 ----------
+
+[events.ch6_summer_arrived]
+room = "ch6_tianyue_town"
+on = "enter"
+need = ["ch5_done"]
+sets = ["ch6_summer"]
+title = "第三年 · 夏"
+text = "蝉鸣阵阵，热风拂过天岳山脚，转眼已是第三年盛夏。山麓集镇上旗幡林立，天下各派齐聚于此赴晏清河的「天岳会盟」。白底玉衡旗猎猎作响，一场酝酿了三年的大摊牌，此刻近在眼前。"
+
+[events.ch6_assembly_won]
+room = "ch6_assembly_plaza"
+on = "won"
+need = ["kill:xie_xuanyi"]
+sets = ["ch6_done"]
+changes = { merit = 20, renown = 15 }
+title = "天岳翻盘"
+text = "「玉衡剑首」谢玄衣拄剑颓然跪地，大坪四周顿时爆发出山呼海啸般的议论与喝彩！白玉高台上的「天下公道」巨幡在烈风中轰然折断。三派掌门率群雄稳住会场，通往北方玉衡主峰的石道已再无阻拦——这一局，晏清河再躲不过去了。"
+
+[events.ch7_autumn_arrived]
+room = "ch7_yuheng_trail"
+on = "enter"
+need = ["ch6_done"]
+sets = ["ch7_autumn"]
+title = "第三年 · 深秋"
+text = "霜风卷着枯叶擦过玉衡山道，距离三年前深秋背着旧行囊走出青石镇，如今恰满三年。山巅初雪已落，玉衡老人晏清河正在大殿棋案前静候这最后一步棋。"
+
+[events.ch7_yan_defeated]
+room = "ch7_summit_hall"
+on = "won"
+need = ["kill:yan_qinghe_final"]
+sets = ["ch7_boss_beaten"]
+changes = { merit = 25, renown = 20 }
+title = "玉衡倾覆"
+text = "清脆的剑鸣戛然而止，「玉衡青霜剑」脱手插落大殿青砖，犹自微颤。纵横中原武林三十年的玉衡老人晏清河单膝扶柱、素青袍袖染血，终于彻底输掉了这盘棋局。殿北雕门敞开，漫天秋雪正落满云海之上的观雪台——去那里，替这三年江湖落下最后一子罢。"

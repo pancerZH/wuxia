@@ -864,3 +864,27 @@ stages = [
   { level = 100, name = "昭明", desc = "万邪不侵，护身与反攻臻至巅峰。", traits = { power = 0.12, guard = 0.07, crit = 0.07 } },
   { level = 120, name = "大日照沧溟", desc = "大日东升、海岳俯首，正大光明霸绝天下。", traits = { power = 0.16, crit = 0.10, hp_bonus = 10 } },
 ]
+
+# ---------- 终章 · 玉衡峰绝世剑学（晏清河与玉衡剑首专用）----------
+
+[yuheng_sword]
+name = "玉衡天机剑"
+grade = 4
+types = ["sword", "parry"]
+desc = "玉衡老人晏清河纵横武林三十载的不传绝世剑学，剑势如星盘落子、算尽天机，温润雍容之下杀招步步紧逼。"
+parry_text = "$N青袍微拂长剑轻画圆弧，以「玉衡天机剑」如弈者劫杀般化解了来招"
+on_hit = [{ effect = "flaw", stacks = 1, chance = 0.35 }, { effect = "frost", stacks = 1, chance = 0.25 }]
+moves = [
+  { name = "星移斗转", text = "$N长剑轻引如落子定星，一招「星移斗转」，$w清辉一闪直刺$n的$l", power = 58 },
+  { name = "玉衡悬空", text = "$N身形飘举不带烟火，一招「玉衡悬空」，$w居高临下斜削$n的$l", power = 64 },
+  { name = "天机断路", text = "$N剑光忽分七道星芒，一招「天机断路」，$w封死退路直取$n的$l", power = 70 },
+  { name = "执白镇岳", text = "$N长叹一声剑势骤变森寒，一招「执白镇岳」，$w携泰山压顶之势贯向$n的$l", power = 74 },
+]
+perform = { name = "七星落玉衡", text = "$N素袖轻扬长剑嗡鸣，一式「七星落玉衡」剑影如北斗坠天，三剑连环算尽$n生路！", cost = 92, cooldown = 4, hits = 3, mult = 1.28, apply = [{ effect = "flaw", stacks = 2, chance = 0.95 }, { effect = "frost", stacks = 2, chance = 0.9 }] }
+stages = [
+  { level = 25, name = "定星", desc = "剑路算度精准，命中与暴击俱升。", traits = { hit = 0.08, crit = 0.09 } },
+  { level = 50, name = "悬衡", desc = "进退有度，护体与闪避渐进。", traits = { guard = 0.08, evade = 0.06 } },
+  { level = 75, name = "天机", desc = "招招抢占先手，命中与杀伤倍增。", traits = { hit = 0.08, power = 0.13, crit = 0.08 } },
+  { level = 100, name = "覆盘", desc = "剑意纵横星野，攻守俱臻极境。", traits = { power = 0.12, guard = 0.07, evade = 0.06 } },
+  { level = 120, name = "玉衡独弈", desc = "一剑定天下棋局，锋芒无可阻挡。", traits = { power = 0.15, crit = 0.10 } },
+]

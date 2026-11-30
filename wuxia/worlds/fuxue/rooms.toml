@@ -1427,13 +1427,15 @@ text = "你催动《赤渊烬海掌》全力一掌震断封碑铁链——黑苔
 [[ch5_cm_blood_stele.objects.actions."劈开血碑"]]
 text = "铁链沉重异常，你眼下教中功勋或《赤渊烬海掌》火候尚浅，一时震不断这三十年封印。"
 
-# ---------- 第六章入口界碑（衔接第四批）----------
+# ============================================================
+# 第六章 · 天岳会盟（第三年 · 夏 · 10 房含北道口）
+# ============================================================
 
 [ch6_tianyue_road]
 name = "天岳北道口"
 area = "赤渊古道"
-desc = "走出焦黑赤渊，北望中原已是第三年盛夏将至。官道边新立着一块镀金木牌，上书「天岳会盟 · 玉衡亲召」。"
-exits = { southeast = "ch5_refuge_camp" }
+desc = "走出焦黑赤渊，北望中原已是第三年盛夏将至。官道边新立着一块镀金木牌，上书「天岳会盟 · 玉衡亲召」。往北沿官道直抵天岳山麓集。"
+exits = { southeast = "ch5_refuge_camp", north = "ch6_tianyue_town" }
 
 [[ch6_tianyue_road.objects]]
 id = "tianyue_summons_board"
@@ -1446,3 +1448,299 @@ text = "榜首写着「天下会盟，永绝魔患」。你翻开旧盟抄本，
 
 [[ch6_tianyue_road.objects.actions."细看会盟榜"]]
 text = "榜上写着「天下会盟，永绝魔患」。你用指腹按住枯木账上的两枚销账印。到了天岳，先请两岸的苦主上前认一认。"
+
+[ch6_tianyue_town]
+name = "天岳山麓集"
+area = "天岳山麓"
+desc = "天岳山脚下人声鼎沸的盛夏集镇，各路武人佩刀挎剑往来穿梭，旗幡映日。西侧幽深云松峡谷常有生面孔暗哨出没，东边是灯火通明的会盟客栈，向北拾级而上便是天岳山门。"
+exits = { south = "ch6_tianyue_road", west = "ch6_pine_gorge", east = "ch6_tianyue_inn", north = "ch6_mountain_gate" }
+
+[ch6_pine_gorge]
+name = "云松峡谷"
+area = "天岳山麓"
+desc = "天岳西麓雾气缭绕的深谷，古松蔽日、蝉鸣阵阵，不少身穿灰衣黑甲的玉衡暗哨与亡命刀客在林间暗自游弋。"
+exits = { east = "ch6_tianyue_town" }
+npcs = ["tianyue_guard_a", "tianyue_guard_b", "tianyue_blade_king"]
+
+[ch6_tianyue_inn]
+name = "会盟客栈"
+area = "天岳山麓"
+desc = "专为赴会各派搭设的宽敞木楼客栈，大堂茶烟袅袅，商贾与江湖客低声议论着明日演武大坪的盟主盛会。"
+exits = { west = "ch6_tianyue_town" }
+npcs = ["tianyue_merchant", "jiang_wanzhou_ch6", "tianyue_innkeeper"]
+
+[ch6_mountain_gate]
+name = "天岳山门"
+area = "天岳会场"
+desc = "巍峨雄峻的青石山门高悬白底「玉衡」锦旗，两侧青衣执事肃立迎客。西边是各派掌门歇脚的群雄别院，东边是备办会盟敬茶的奉茶偏阁，向北直通宽阔的天岳演武大坪。"
+exits = { south = "ch6_tianyue_town", west = "ch6_allies_yard", east = "ch6_tea_pavilion", north = "ch6_assembly_plaza" }
+
+[ch6_allies_yard]
+name = "群雄别院"
+area = "天岳会场"
+desc = "山门西侧一处清幽宽敞的大院，栖霞剑宗、镇河帮与沧溟教的旗号分列三隅，各派掌门尊长正凝神静候演武大坪开锣。"
+exits = { east = "ch6_mountain_gate" }
+npcs = ["qx_master_ch6", "zh_leader_ch6", "cm_master_ch6"]
+
+[ch6_tea_pavilion]
+name = "奉茶偏阁"
+area = "天岳会场"
+desc = "弥漫着浓郁龙井茶香的幽静偏阁，两口硕大的青铜茶鼎正冒着白雾，专备稍后端上大坪供各派掌门共饮「同心茶」。北侧竹门虚掩，隐约通向山后密林栈道。"
+exits = { west = "ch6_mountain_gate", north = "ch6_back_path" }
+npcs = ["tea_steward"]
+
+[[ch6_tea_pavilion.objects]]
+id = "assembly_tea_urn"
+name = "会盟铜茶鼎"
+desc = "翻滚着碧绿茶汤的大铜鼎，茶香之下似藏着一丝极淡的苦杏仁涩味。"
+need = ["!ch6_done"]
+away = ["ch6_tea_exposed"]
+
+[[ch6_tea_pavilion.objects.actions."查验茶汤"]]
+need = ["kill:tea_steward", "has:ch6_tea_test_needle"]
+sets = ["ch6_tea_exposed"]
+gives = ["ch6_poisoned_tea"]
+changes = { renown = 4 }
+text = "你将姜晚舟的「试毒银针」探入茶鼎，抽出刹那针尖已蓝得发黑！你迅速从鼎底捞出一把湿茶叶以油纸包好——正是混了无色软筋散的「散功茶渣」！晏清河竟打算借同心茶一举废去群雄半数真气！"
+
+[[ch6_tea_pavilion.objects.actions."查验茶汤"]]
+need = ["kill:tea_steward", "attr:int>=25"]
+sets = ["ch6_tea_exposed"]
+gives = ["ch6_poisoned_tea"]
+changes = { renown = 4 }
+text = "你借极高悟性与历年见识细嗅茶沫底层的淡苦涩味，立时识破这是专散内力的无色软筋散！你捞出鼎底一把湿叶包好收起，得「散功茶渣」作为当众铁证！"
+
+[[ch6_tea_pavilion.objects.actions."查验茶汤"]]
+need = ["kill:tea_steward"]
+text = "茶汤清亮无色，仅凭肉眼一时辨不出究竟。客栈里的姜晚舟最通药毒，先去请她配枚试毒物件再查。"
+
+[[ch6_tea_pavilion.objects.actions."查验茶汤"]]
+text = "玉衡管事正寸步不离地守在铜鼎旁，不放倒他根本近不得茶鼎半步。"
+
+[ch6_back_path]
+name = "密林栈道"
+area = "天岳会场"
+desc = "紧贴天岳东崖架设的隐蔽木栈道，林叶间隐约可见通往演武大坪后方高坡的暗哨足迹。"
+exits = { south = "ch6_tea_pavilion", north = "ch6_ambush_ridge" }
+npcs = ["ridge_archer_a", "ridge_archer_b"]
+
+[ch6_ambush_ridge]
+name = "断云哨岗"
+area = "天岳会场"
+desc = "俯瞰整座天岳演武大坪的险峻高坡，木架上密密麻麻排着十几具上弦的精铁连弩，坡后铁箱旁散落着几页泛黄的脉案。"
+exits = { south = "ch6_back_path" }
+npcs = ["ridge_captain"]
+
+[[ch6_ambush_ridge.objects]]
+id = "crossbow_rack"
+name = "连弩伏阵"
+desc = "一排瞄准下方演武大坪的重机连弩，只待号箭一响便能封死整个会场。"
+need = ["!ch6_done"]
+away = ["ch6_ambush_broken"]
+
+[[ch6_ambush_ridge.objects.actions."捣毁弩阵"]]
+need = ["kill:ridge_captain"]
+sets = ["ch6_ambush_broken"]
+changes = { renown = 3 }
+text = "你挥力震断连弩主弦、劈碎机括木架，把晏清河埋在会场后方的杀招彻底毁去！"
+
+[[ch6_ambush_ridge.objects.actions."捣毁弩阵"]]
+text = "弩阵统领正死死守在机括前，先放倒他再动手！"
+
+[[ch6_ambush_ridge.objects]]
+id = "ridge_iron_box"
+name = "哨岗暗箱"
+desc = "木案底下压着一只上了铜锁的暗盒，似乎藏着玉衡峰私密文书。"
+need = ["kill:ridge_captain"]
+away = ["item:yan_injury_record"]
+
+[[ch6_ambush_ridge.objects.actions."翻查暗箱"]]
+gives = ["yan_injury_record"]
+changes = { renown = 2 }
+text = "你震开铜锁，在几卷换防名册底下摸出一份贴身抄存的《晏清河旧伤医案》——三十年前赤渊夺典当夜，晏清河左肺经脉曾遭沧溟先祖一掌重创，每逢深秋寒气入骨，左胁便留有一线闭气破绽！"
+
+[ch6_assembly_plaza]
+name = "天岳演武大坪"
+area = "天岳会场"
+desc = "气势恢宏的千人青石大坪，白玉高台上垂着「天下公道」四字巨幡，四面八方站满了各派名宿与弟子。向北越过高台背后石阶，便是遥指玉衡主峰的陡峭山道。"
+exits = { south = "ch6_mountain_gate", north = "ch7_yuheng_trail" }
+npcs = ["yan_qinghe_ch6", "xie_xuanyi", "plaza_guard", "jiang_wanzhou_ch6_plaza"]
+locks = { north = { need = ["ch6_done"], text = "会盟大局未定，山北通往玉衡峰的石道重兵封锁，先在演武大坪当众了断这局！" } }
+
+# ============================================================
+# 终章 · 三年棋尽（第三年 · 深秋 · 8 房含多结局观雪台与尾声茶棚）
+# ============================================================
+
+[ch7_yuheng_trail]
+name = "玉衡山道"
+area = "玉衡峰"
+desc = "深秋的霜叶铺满陡峭石阶，寒风卷过松涛发出低沉长啸。距离三年前深秋独自走出青石镇，如今恰满三年。东边荒径尽头立着一座听雪残亭，向北盘旋直上便是问心长阶。"
+exits = { south = "ch6_assembly_plaza", east = "ch7_old_pavilion", north = "ch7_heart_steps" }
+npcs = ["jiang_wanzhou_ch7"]
+
+[ch7_old_pavilion]
+name = "听雪残亭"
+area = "玉衡峰"
+desc = "玉衡半山腰一座积满枯叶的六角旧亭，亭中立着三十年前玉衡峰自刻的「平乱纪功碑」，石凳上落着几片早到的碎雪。"
+exits = { west = "ch7_yuheng_trail" }
+
+[[ch7_old_pavilion.objects]]
+id = "yuheng_monument"
+name = "平乱纪功碑"
+desc = "高大规整的青石碑，详述三十年前玉衡老人率众平定赤渊之功，字字冠冕堂皇。"
+
+[[ch7_old_pavilion.objects.actions."细读碑文"]]
+need = ["has:blood_alliance_list", "has:yan_injury_record", "!ch7_monument_checked"]
+sets = ["ch7_monument_checked"]
+changes = { renown = 3 }
+text = "你将碑文日期与顾孤鸿抄本、旧伤医案逐一对照——碑上盛赞晏清河「身先士卒、未损分毫」，医案却记明他三更调走西门守卫后在藏阁被沧溟先祖一掌伤了左肺！三十年清名，原是用谎话砌成的空壳。"
+
+[[ch7_old_pavilion.objects.actions."细读碑文"]]
+text = "碑文把三十年前赤渊一夜写得大义凛然，字里行间却绝口不提当夜守阁弟子的姓氏。寒风刮过碑面，只觉得分外刺眼。"
+
+[[ch7_old_pavilion.objects]]
+id = "meng_tea_stone"
+name = "落雪石案"
+desc = "亭角一方被秋雪打湿的青石小案，静得只能听见松风。"
+need = ["has:meng_tassel"]
+away = ["ch7_meng_vow_made"]
+
+[[ch7_old_pavilion.objects.actions."系穗默誓"]]
+sets = ["ch7_meng_vow_made"]
+changes = { alignment = 2, favor_meng = 2 }
+text = "你将那截洗白沾血的「青石旧剑穗」轻轻按在石案落雪上。第一年青石镇茶肆三碗六文的热茶，第二年寒山暗窖那声震落领口积雪的砸闸……你收好剑穗起身望向玉衡巅顶——这一战，该替你把账算清了。"
+
+[ch7_heart_steps]
+name = "问心长阶"
+area = "玉衡峰"
+desc = "三百六十级青玉石阶直插云雾，秋霜在阶面凝出薄冰。西侧一道幽深石廊通向戒备森严的玉衡暗阁，向北拾阶尽头便是玉衡天门。"
+exits = { south = "ch7_yuheng_trail", west = "ch7_scripture_hall", north = "ch7_gate_arch" }
+npcs = ["yuheng_elder_a", "yuheng_elder_b"]
+
+[ch7_scripture_hall]
+name = "玉衡暗阁"
+area = "玉衡峰"
+desc = "凿山建成的幽冷密阁，四壁铁架排满各派密档，阁心一座青铜聚气铜炉正幽幽吞吐山岚灵气，遥遥呼应着巅顶大殿。"
+exits = { east = "ch7_heart_steps" }
+npcs = ["archive_keeper"]
+
+[[ch7_scripture_hall.objects]]
+id = "yuheng_chess_ledger"
+name = "玉衡密匣与铜炉"
+desc = "聚气铜炉旁供着一只沉重黑漆密匣，炉身连着通往巅顶大殿地底的七道铜脉。"
+need = ["kill:archive_keeper"]
+away = ["ch7_array_broken"]
+
+[[ch7_scripture_hall.objects.actions."毁炉取录"]]
+sets = ["ch7_array_broken"]
+gives = ["yuheng_network_ledger"]
+changes = { renown = 4 }
+text = "你一掌震碎聚气铜炉、断绝通往巅顶的借势地脉，随即启开黑漆密匣，取出厚重冰冷的「玉衡暗网总录」——三十年来安插在天下各派的暗桩与把柄，此刻尽在掌中！"
+
+[ch7_gate_arch]
+name = "玉衡天门"
+area = "玉衡峰"
+desc = "云海翻涌之上的巍峨白玉牌坊，横匾「玉衡」二字历经三十年风雨犹自生寒。穿门而北，便是玉衡老人晏清河坐镇的巅顶大殿。"
+exits = { south = "ch7_heart_steps", north = "ch7_summit_hall" }
+locks = { north = { need = ["kill:yuheng_elder_a"], text = "问心长阶上的玉衡执剑长老仍挡在身后，先过长阶一关再踏入天门！" } }
+
+[ch7_summit_hall]
+name = "玉衡巅顶大殿"
+area = "玉衡峰"
+desc = "空旷高峻的白玉正殿，四面落地雕窗敞开，深秋细雪随风飘落大殿青砖。殿心摆着一方纹枰棋案，一袭素青长衫的玉衡老人晏清河正独坐案旁，静静望着殿门。穿殿向北便是孤悬云海的观雪台。"
+exits = { south = "ch7_gate_arch", north = "ch7_snow_terrace" }
+npcs = ["yan_qinghe_final"]
+locks = { north = { need = ["ch7_boss_beaten"], text = "晏清河仍端坐棋案之前，这盘下了三年的棋局还未分出胜负。" } }
+
+[ch7_snow_terrace]
+name = "观雪台"
+area = "玉衡峰"
+desc = "玉衡峰极顶一方伸入云海的宽阔青石露台，深秋的雪片纷纷扬扬落满千山。台边石桌上摆着半盘残棋与一枚温润白玉盟令，东侧石径下山遥通江南官道。"
+exits = { south = "ch7_summit_hall", east = "ch7_jiangnan_tea" }
+locks = { east = { need = ["ch7_done"], text = "千山覆雪，三年因果正悬于台前残局，先定下你的最终抉择。" } }
+
+[[ch7_snow_terrace.objects]]
+id = "yuheng_chessboard"
+name = "山巅残局"
+desc = "半盘黑白交错的残棋压着白玉盟令与三十年旧档。晏清河重伤倚栏，三派与整个江湖的走向，此刻尽系于你落下的最后一子。"
+need = ["ch7_boss_beaten"]
+away = ["ch7_done"]
+
+[[ch7_snow_terrace.objects.actions."公开铁证共立新约"]]
+need = ["var:alignment>=15", "var:renown>=75", "has:blood_alliance_list", "has:yuheng_secret_letter", "has:kumu_confession", "ch6_three_sects_united", "var:favor_jiang>=5"]
+sets = ["ch7_done", "ending_true"]
+changes = { renown = 20 }
+note = "【隐藏真结局 · 千山旧雪清】"
+text = "你将顾孤鸿的《赤渊血盟名单抄本》、钱老耗靴底的「玉衡亲笔密札」与枯木暗账一并铺展在千山风雪与各派掌门眼前。三十年前三更撤守西门的私令、去年盛夏「淮字十七」买凶挑拨两岸的铁证无一可辩，晏清河闭目长叹，三十载玉衡虚名一夜崩塌！沧溟先祖洗清三十年魔教冤名，沈明渊、雷震川、厉无涯于玉衡巅顶共毁旧盟暗令、重立天岳新约——不设暗网、不称独尊，唯以公心守江湖。次年春暖雪融，姜晚舟回青石镇重开药肆，你与她在官道茶肆并坐，为孟疏桐斟满两碗六文钱的热茶。千山覆雪终见晴日，江湖虽仍有风浪，却再无藏于云后的黑手。"
+
+[[ch7_snow_terrace.objects.actions."斩断棋案荡清伪神"]]
+sets = ["ch7_done", "ending_sword"]
+changes = { renown = 12 }
+note = "【结局一 · 剑荡伪神】"
+text = "你冷然拔刃，一击将青玉棋案连同白玉盟令劈作两半，顺手把三十年暗账尽数投入火盆！冲天火光映照着重伤倒地的晏清河——你说得不错，没了这双幕后黑手，江湖兴许会乱上几年，可那也是天下人自己走出来的路，总好过跪在伪神脚下苟活！风雪之中，各派掌门默然拱手，从此天下再无「玉衡公道」。你收起兵刃转身走入漫天秋雪，任凭身后毁誉如潮，唯觉胸口前所未有地畅快。"
+
+[[ch7_snow_terrace.objects.actions."收起总录执棋换天"]]
+need = ["var:alignment<=-5"]
+sets = ["ch7_done", "ending_dominate"]
+changes = { renown = 10, alignment = -5 }
+note = "【结局二 · 执棋换天】"
+text = "你俯身拾起地上的白玉盟令，连同各派把柄一并收入袖中。晏清河看着你，竟罕见地露出一丝复杂笑意：「原来……你也看懂了这盘棋。」你没有回答，只是独自坐上那张空出来的青玉棋椅，俯瞰脚下翻涌云海。三十年来是他执白子俯视众生；从今往后，这盘天下江湖棋，换你来下。"
+
+[[ch7_snow_terrace.objects.actions."收起总录执棋换天"]]
+need = ["has:yuheng_network_ledger"]
+sets = ["ch7_done", "ending_dominate"]
+changes = { renown = 10, alignment = -5 }
+note = "【结局二 · 执棋换天】"
+text = "你展开怀中沉甸甸的「玉衡暗网总录」，三十年来安插在各派的暗桩名姓历历在目。与其让别人再造一座玉衡峰，不如由你自己握紧这把无形的刀。晏清河倒在雪地里低笑一声闭上了眼。你缓缓拂去棋案上的残雪，独自坐上玉衡之位——天下依然太平，只是执棋的人换了姓氏。"
+
+[[ch7_snow_terrace.objects.actions."掷令深崖拂衣远去"]]
+sets = ["ch7_done", "ending_wander"]
+changes = { renown = 8 }
+note = "【结局三 · 拂衣远去】"
+text = "你拿起那枚惹出三十年腥风血雨的白玉盟令，反手抛入了观雪台外的万丈云海。血债已偿，伪君子已倒，至于往后武林谁称盟主、谁立新规，与你再无干系。你最后看了一眼漫天飞雪，转身踏上下山石阶——去青石镇替故人叫一碗热茶，此后泛舟山海，拂衣远去，不再回头。"
+
+[[ch7_snow_terrace.objects]]
+id = "summit_snow_view"
+name = "千山雪景"
+desc = "极目远眺，中原千山已被第三年深秋初雪覆上一层素白。"
+need = ["ch7_done"]
+
+[[ch7_snow_terrace.objects.actions."极目远眺"]]
+need = ["ending_true"]
+text = "云开雪霁，三派同道正陆续下山，千山旧雪终于迎来久违的晴光。东边石径可下山前往江南官道茶棚看看尾声。"
+
+[[ch7_snow_terrace.objects.actions."极目远眺"]]
+need = ["ending_shadow_pact"]
+text = "白玉盟令静静躺在你袖中，玉衡峰依旧香火鼎盛、秩序森严——只是如今山顶多了一位并肩落子的新东家。东边石径可往江南官道茶棚一看。"
+
+[[ch7_snow_terrace.objects.actions."极目远眺"]]
+need = ["ending_dominate"]
+text = "脚下云海翻涌，各派密信正源源不断送往玉衡峰。旧的棋手倒下了，新的棋局才刚刚开盘。东边石径可往江南官道茶棚一看。"
+
+[[ch7_snow_terrace.objects.actions."极目远眺"]]
+need = ["ending_wander"]
+text = "盟令已沉万丈云海，肩头压了三年的重担终于彻底卸下。往东下山，去江南官道茶棚喝最后一杯茶罢。"
+
+[[ch7_snow_terrace.objects.actions."极目远眺"]]
+text = "断案残雪间寒风猎猎，从此江湖再无伪神压顶。东边石径可下山前往江南官道茶棚看看尾声。"
+
+[ch7_jiangnan_tea]
+name = "江南官道茶棚"
+area = "天涯尾声"
+desc = "暖阳融融的江南官道旁搭着一间简陋茅草茶棚，桂花微香、茶炉咕嘟作响。三年风雪已落幕，墙角一张旧木桌旁却蹲着个眼熟的矮小身影，正嗑着瓜子笑眯眯地遥望北方烟云。"
+exits = { west = "ch7_snow_terrace" }
+npcs = ["mouse_epilogue"]
+
+[[ch7_jiangnan_tea.objects]]
+id = "meng_tea_table"
+name = "官道旧茶桌"
+desc = "一张刷着陈旧桐油的木茶桌，桌上摆着两只粗糙青瓷茶碗，恍惚间像极了三年前青石镇官道茶肆的模样。"
+
+[[ch7_jiangnan_tea.objects.actions."斟茶敬故人"]]
+need = ["!ch7_tea_poured"]
+sets = ["ch7_tea_poured"]
+changes = { alignment = 1 }
+text = "你摸出六文铜钱压在桌角，亲手斟满两碗滚烫清茶，把其中一碗轻轻推向对面的空座。三年前深秋，青石镇茶肆里那个连拔剑都手抖的寒酸书生，终究成了你走完这三年江湖最难忘的故人。风过茶棚，碗中热气袅袅升向晴空——全剧终，感谢游玩《千山覆雪》。"
+
+[[ch7_jiangnan_tea.objects.actions."斟茶敬故人"]]
+text = "两碗热茶犹带余温。千山雪尽，江湖路远，你随时仍可四处游历切磋、重温旧地。"

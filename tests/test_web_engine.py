@@ -22,6 +22,7 @@ from .test_duanfu_ch4 import ch4_game, endgame_hero
 from .test_duanfu_p0 import DUANFU, duanfu_game
 from .test_fuxue_ch2_ch3 import ch2_game as fx_ch2_game, ch3_game as fx_ch3_game
 from .test_fuxue_ch4_ch5 import ch4_game as fx_ch4_game, ch5_game as fx_ch5_game
+from .test_fuxue_ch6_finale import ch6_game as fx_ch6_game, finale_game as fx_finale_game
 from .test_fuxue_p0_ch1 import FUXUE, fuxue_game
 from .webdiff import Mulberry, Recorder, monkey_trace
 
@@ -217,6 +218,8 @@ class WebEngineTest(unittest.TestCase):
             "ch3-huaiyin": lambda: fx_ch3_game(room="ch3_warehouse", sect="zhenhe"),
             "ch4-hanshan": lambda: fx_ch4_game(room="ch4_sect_camp", sect="qixia"),
             "ch5-chiyuan": lambda: fx_ch5_game(room="ch5_refuge_camp", sect="cangming"),
+            "ch6-tianyue": lambda: fx_ch6_game(room="ch6_tianyue_town", sect="zhenhe"),
+            "ch7-finale": lambda: fx_finale_game(room="ch7_yuheng_trail", sect="qixia"),
         }
         traces = [monkey_trace(f"fuxue {name} seed {seed}", FUXUE, "fuxue", start().player, seed, 600)
                   for name, start in starts.items() for seed in (1, 2)]
