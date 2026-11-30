@@ -5,6 +5,7 @@ import unittest
 from wuxia.engine import Game, load_world
 
 from .helpers import texts
+from .test_fuxue_ch2_ch3 import ch2_game
 from .test_fuxue_ch4_ch5 import ch5_game, play_fight
 
 FUXUE = load_world("fuxue")
@@ -163,6 +164,7 @@ class FuxueChapter6Test(unittest.TestCase):
         out = texts(g.do("北"))
         self.assertEqual(g.player.room, "ch7_yuheng_trail")
         self.assertIn("第三年 · 深秋", out)
+        self.assertIn("山仓陶九", out)
         self.assertIn("ch7_autumn", g.player.flags)
 
 
@@ -194,7 +196,7 @@ class FuxueFinaleTest(unittest.TestCase):
         g.player.hp, g.player.neili = g.player.max_hp, g.player.max_neili
         texts(g.do("北"))
         self.assertEqual(g.player.room, "ch7_summit_hall")
-        texts(g.do("问 晏清河 三年棋局"))
+        self.assertNotIn("开个价", texts(g.do("问 晏清河 三年棋局")))
         out = texts(g.do("答 1"))
         self.assertIn("聚气铜炉", out)
         self.assertIn("左肺旧伤", out)
@@ -205,10 +207,12 @@ class FuxueFinaleTest(unittest.TestCase):
         self.assertIn("yuheng_jade_sword", g.player.inventory)
 
         # Snow terrace: choose Hidden True Ending!
-        texts(g.do("北"))
+        self.assertIn("未损分毫", texts(g.do("北")))
         self.assertEqual(g.player.room, "ch7_snow_terrace")
         out = texts(g.do("调查 山巅残局 公开铁证共立新约"))
         self.assertIn("千山旧雪清", out)
+        self.assertIn("守阁弟子的名字", out)
+        self.assertNotIn("茶", out.split("【记事】")[0])
         self.assertIn("ending_true", g.player.flags)
         self.assertIn("ch7_done", g.player.flags)
 
@@ -222,9 +226,13 @@ class FuxueFinaleTest(unittest.TestCase):
         self.assertIn("咫尺天涯", texts(g.do("问 钱老耗 江湖")))
         out = texts(g.do("调查 官道旧茶桌 斟茶敬故人"))
         self.assertIn("全剧终", out)
+        self.assertIn("三碗，六文", out)
+        self.assertIsNotNone(g.find_mob("姜晚舟"))
+        self.assertIsNone(g.find_mob("钱老耗"))
+        self.assertNotIn("全剧终", texts(g.do("调查 官道旧茶桌 斟茶敬故人")))
         self.assertIn("ch7_tea_poured", g.player.flags)
 
-    def test_other_endings_and_dark_recruitment_branches(self):
+    def test_other_terrace_endings(self):
         # Ending 1 (Sword), Ending 2 (Dominate), Ending 3 (Wander)
         for action, flag, title in [
             ("斩断棋案荡清伪神", "ending_sword", "剑荡伪神"),
@@ -238,22 +246,60 @@ class FuxueFinaleTest(unittest.TestCase):
             self.assertIn(flag, g.player.flags)
             self.assertIn("ch7_done", g.player.flags)
 
-        # Dark Recruitment Path A: 双弈遮天 (alignment <= -15, direct pact without combat)
-        g_pact = finale_game(room="ch7_summit_hall", vars={"merit": 80, "renown": 60, "alignment": -18, "favor_jiang": 2})
-        texts(g_pact.do("问 晏清河 三年棋局"))
-        out = texts(g_pact.do("答 2"))
-        self.assertIn("双弈遮天", out)
-        self.assertIn("ending_shadow_pact", g_pact.player.flags)
-        self.assertIn("ch7_done", g_pact.player.flags)
-        self.assertFalse(g_pact.fighting)
+            texts(g.do("东"))
+            self.assertIsNone(g.find_mob("姜晚舟"))
+            self.assertNotIn("掀翻", texts(g.do("交谈 钱老耗")))
+            self.assertIn("四文", texts(g.do("调查 官道旧茶桌 斟茶敬故人")))
 
-        # Dark Recruitment Path B: 佯顺反噬 (alignment <= -15, sneak-attack bonus + combat)
-        g_stab = finale_game(room="ch7_summit_hall", vars={"merit": 80, "renown": 60, "alignment": -18, "favor_jiang": 2})
-        texts(g_stab.do("问 晏清河 三年棋局"))
-        out = texts(g_stab.do("答 3"))
-        self.assertIn("ch7_backstab_yan", g_stab.player.flags)
-        self.assertIn("近身暴起反噬", out)
-        self.assertTrue(g_stab.fighting)
+    def test_recruitment_earned_through_choices_and_mouse_departure(self):
+        # Keep the same player's counters across chapter checkpoints. Chapter 2
+        # starts with the positive alignment earned while helping people in year one.
+        g = ch2_game(room="ch2_teahouse")
+        self.assertGreater(g.player.vars["alignment"], 0)
+        g.set_flag("ch2_cuiwei_checked")
+        g.do("问 钱老耗 太湖")
+        self.assertIn("指印", texts(g.do("答 按上指印")))
+        g.player.room = "ch3_sunken_ship"
+        g.do("调查 半张银票 辨认")
+        g.do("调查 半张银票 逼船工画押")
+        balance = g.player.vars["alignment"]
+        g.do("调查 半张银票 逼船工画押")
+        self.assertEqual(g.player.vars["alignment"], balance)
+        g.player.room = "ch5_refuge_camp"
+        g.set_flag("ch5_spring")
+        g.do("问 钱老耗 反水")
+        g.do("问 钱老耗 轻功")
+        self.assertIn("前一个东家", texts(g.do("答 已经死了")))
+        self.assertLessEqual(g.player.vars["alignment"], -15)
+
+        g.player.room = "ch7_yuheng_trail"
+        g.set_flag("ch6_done")
+        g.do("南")
+        self.assertIn("最后一车", texts(g.do("北")))
+        g.player.room = "ch7_summit_hall"
+        g.do("问 晏清河 三年棋局")
+        self.assertIn("山仓点卯簿", texts(g.do("答 开个价")))
+        self.assertNotIn("ch7_done", g.player.flags)
+        self.assertIn("双弈遮天", texts(g.do("答 我签")))
+        self.assertFalse(g.fighting)
+        g.do("北")
+        g.do("东")
+        self.assertIn("白玉暗令", texts(g.do("问 钱老耗 江湖")))
+        self.assertIsNone(g.find_mob("钱老耗"))
+        self.assertNotIn("白玉暗令", texts(g.do("问 钱老耗 江湖")))
+        self.assertIn("全剧终", texts(g.do("调查 官道旧茶桌 斟茶敬故人")))
+
+    def test_recruitment_can_backstab_or_refuse_at_the_register(self):
+        for reply, backstab in [("我指给你看", True), ("没脸签", False)]:
+            with self.subTest(reply=reply):
+                g = finale_game(room="ch7_summit_hall", vars={"alignment": -15})
+                g.do("问 晏清河 三年棋局")
+                g.do("答 开个价")
+                out = texts(g.do(f"答 {reply}"))
+                self.assertEqual("近身暴起反噬" in out, backstab)
+                self.assertEqual("ch7_backstab_yan" in g.player.flags, backstab)
+                self.assertTrue(g.fighting)
+                self.assertNotIn("ch7_done", g.player.flags)
 
     def test_ch6_grinding_rare_elite_and_final_standards(self):
         self.assertEqual(FUXUE.npcs["tianyue_blade_king"].chance, 0.3)
