@@ -461,6 +461,7 @@ class FuxueChapter3Test(unittest.TestCase):
                 out = play_fight(g, "pilang_blade")
                 self.assertIn("淮字十七", out)
                 self.assertEqual("沉船里那个船工" in out, visit_market)
+                self.assertEqual("【残票对账】" in out, visit_market)
                 g.player.room = "ch3_warehouse"
                 g.do("问 雷震川 账簿")
                 self.assertIn("zhuan_order", g.player.inventory)
