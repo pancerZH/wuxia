@@ -859,6 +859,9 @@ def buy(g: Game, args: list[str]) -> None:
     if it is None:
         g.say(f"{v.name}说道：「小店没有这样东西。」", "say")
         return
+    if it.kind == "book" and (n > 1 or it.id in g.player.inventory):
+        g.say(f"{v.name}说道：「{it.name}本店只此一册。」", "say")
+        return
     cost = it.value * n
     if g.player.money < cost:
         g.say(f"{v.name}说道：「客官，您的银子不够啊。」", "say")

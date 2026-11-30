@@ -911,6 +911,10 @@ command(["buy", "买"], (g, args) => {
     g.say(`${v.name}说道：「小店没有这样东西。」`, "say");
     return;
   }
+  if (it.kind === "book" && (n > 1 || has(g.player.inventory, it.id))) {
+    g.say(`${v.name}说道：「${it.name}本店只此一册。」`, "say");
+    return;
+  }
   const cost = it.value * n;
   if (g.player.money < cost) {
     g.say(`${v.name}说道：「客官，您的银子不够啊。」`, "say");

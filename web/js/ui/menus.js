@@ -104,7 +104,15 @@ export function shopMenu(g, iid) {
     const brief = itemBrief(w, it);
     const lock = it.kind === "book" && it.need?.length && !g.check(it.need) ? " · 眼下火候未到" : "";
     const sub = brief ? `<div class="dim">${esc(brief + lock)}</div>` : "";
-    return `<tr><td>${esc(it.name)}${sub}</td><td class="num">${it.value} 两</td><td>${run(`buy ${iid} ${id}`, "买 1")} ${run(`buy ${iid} ${id} 5`, "买 5")}</td></tr>`;
+    let actions;
+    if (it.kind === "book" && Object.hasOwn(p.inventory, id)) {
+      actions = `<span class="dim">（已有）</span>`;
+    } else if (["weapon", "armor", "book"].includes(it.kind)) {
+      actions = run(`buy ${iid} ${id}`, "买");
+    } else {
+      actions = `${run(`buy ${iid} ${id}`, "买 1")} ${run(`buy ${iid} ${id} 5`, "买 5")}`;
+    }
+    return `<tr><td>${esc(it.name)}${sub}</td><td class="num">${it.value} 两</td><td>${actions}</td></tr>`;
   });
   const sellable = Object.entries(p.inventory).map(([i, n]) => [w.items[i], n]).filter(([it]) => it.value && !it.unique);
   const sell = sellable.map(([it, n]) => `<tr><td>${esc(it.name)} ×${n}</td><td class="num">${Math.max(1, div(it.value, 2))} 两</td>`

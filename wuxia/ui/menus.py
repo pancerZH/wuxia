@@ -132,8 +132,13 @@ def shop_menu(g: Game, iid: str) -> Menu | None:
     lines = [f"你身上有 [b]{p.money}[/b] 两银子。", "", "[b]买[/b]"]
     for item_id in m.npc.sells:
         it = w.items[item_id]
-        lines.append(f"  {pad(escape(it.name), 12)}{it.value:>4} 两  "
-                     f"{run(f'buy {iid} {item_id}', '买 1')} {run(f'buy {iid} {item_id} 5', '买 5')}")
+        if it.kind == "book" and item_id in p.inventory:
+            actions = "[dim]（已有）[/]"
+        elif it.kind in ("weapon", "armor", "book"):
+            actions = run(f"buy {iid} {item_id}", "买")
+        else:
+            actions = f"{run(f'buy {iid} {item_id}', '买 1')} {run(f'buy {iid} {item_id} 5', '买 5')}"
+        lines.append(f"  {pad(escape(it.name), 12)}{it.value:>4} 两  {actions}")
         if (brief := item_brief(w, it)):
             lock = " · 眼下火候未到" if it.kind == "book" and it.need and not g.check(it.need) else ""
             lines.append(f"    [dim]{escape(brief + lock)}[/]")
