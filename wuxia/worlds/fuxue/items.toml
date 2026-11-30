@@ -458,7 +458,7 @@ name = "碧鳞剑全谱"
 kind = "book"
 desc = "蛇将军柳青鳞贴身收着的完整毒剑谱，比陈蝮那本残抄精深得多。"
 skill = "bilin_sword"
-cap = 75
+cap = 90
 unique = true
 need = ["skill:basic_sword>=45", "attr:dex>=19"]
 need_text = "全谱剑势蜿蜒刁钻，极重腕力灵巧与身法迅捷。眼下基本剑法火候或身法仍差一筹，一时参悟不透。"
