@@ -584,6 +584,13 @@ class FuxueChapter3Test(unittest.TestCase):
         self.assertIn("研读了 1 遍", texts(g.do("研读 秋水惊鸿剑谱 1")))
         self.assertIn("qiushui_sword", g.player.skills)
 
+        # Taking vault_key from den_floor_key first does not repeat key text when burning censer
+        g_den = ch3_game(room="ch3_bug_den", flags=["ch3_autumn", "kill:bug_keeper"])
+        self.assertIn("黑水私库铜钥", texts(g_den.do("调查 台底铜钥")))
+        burn_out = texts(g_den.do("调查 母蛊香炉"))
+        self.assertIn("ch3_bug_burned", g_den.player.flags)
+        self.assertNotIn("黑水私库铜钥", burn_out)
+
 
 if __name__ == "__main__":
     unittest.main()

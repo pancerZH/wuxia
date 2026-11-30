@@ -775,9 +775,15 @@ npcs = ["bug_keeper"]
 [[ch3_bug_den.objects]]
 id = "mother_bug_censer"
 name = "母蛊香炉"
-desc = "石台上燃着一只青铜大炉，炉灰里密密麻麻蠕动着数只暗金色母蛊，炉座底下似乎还压着什么金属物。"
+desc = "石台上燃着一只青铜大炉，炉灰里密密麻麻蠕动着数只暗金色母蛊。"
 need = ["!kill:tie_jiatuo"]
 away = ["ch3_bug_burned"]
+
+[[ch3_bug_den.objects.actions."捣毁焚烧"]]
+need = ["kill:bug_keeper", "item:vault_key"]
+sets = ["ch3_bug_burned"]
+changes = { renown = 2 }
+text = "你一脚踹翻青铜香炉，泼上油灯烈火将暗金母蛊烧作一团黑烟！石殿深处顿时传来铁甲陀一声惊怒交加的闷吼。"
 
 [[ch3_bug_den.objects.actions."捣毁焚烧"]]
 need = ["kill:bug_keeper"]
