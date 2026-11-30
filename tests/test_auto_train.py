@@ -125,7 +125,10 @@ class AutoTrainEngineTest(unittest.TestCase):
             skills={"basic_force": 110, "taisu_force": 100},
             inventory={"taisu_complete": 1},
         )
-        g.do("研读 太素浑天诀全本 挂机")
+        out = texts(g.do("研读 太素浑天诀全本 挂机"))
+        self.assertIn("时间加速", out)
+        self.assertIn("倍速", out)
+        self.assertIn("时间加速", menus.item_menu(g, "taisu_complete").body)
         ticks = 0
         while g.player.skills["taisu_force"] < 101 and ticks < 10:
             g.tick()
@@ -157,9 +160,11 @@ class AutoTrainUITest(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(g.training, ("learn", "basic_unarmed"))
                 m2 = menus.learn_menu(g, coach_iid)
                 self.assertIn("停止挂机", m2.body)
+                self.assertIn("时间加速 10倍速", m2.body)
                 self.assertTrue(app.query_one("#act-stop").display)
                 status = str(app.query_one(StatusPanel).render())
                 self.assertIn("正在挂机学习", status)
+                self.assertIn("时间加速 10倍速", status)
                 # Clicking #act-stop stops it
                 await pilot.click("#act-stop")
                 await pilot.pause()

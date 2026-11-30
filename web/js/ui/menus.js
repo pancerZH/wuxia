@@ -5,7 +5,7 @@ import { usablePerforms } from "../engine/combat.js";
 import { SAVE_SLOTS, itemBrief, stockLeft } from "../engine/game.js";
 import { get, selfOnly } from "../engine/model.js";
 import { div } from "../engine/py.js";
-import { eff, needFor } from "../engine/skills.js";
+import { eff, needFor, trainingSpeed } from "../engine/skills.js";
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -141,7 +141,8 @@ export function learnMenu(g, iid) {
     if (g.check(skillNeed)) {
       const learningHere = training(g, "learn", sid) && (!g.train_teacher || g.train_teacher === iid);
       const auto = learningHere ? run("stop", "停止挂机") : run(`learn ${iid} ${sid} auto`, "挂机学");
-      actions = `${run(`learn ${iid} ${sid} 1`, "学 1 次")} ${run(`learn ${iid} ${sid} 10`, "学 10 次")} ${auto}`;
+      const speed = learningHere ? ` <small class="dim">（时间加速 ${trainingSpeed(g)}倍速）</small>` : "";
+      actions = `${run(`learn ${iid} ${sid} 1`, "学 1 次")} ${run(`learn ${iid} ${sid} 10`, "学 10 次")} ${auto}${speed}`;
     } else {
       actions = `<span class="dim">（未达传授条件）</span> ${run(`learn ${iid} ${sid} 1`, "请教")}`;
     }
@@ -189,7 +190,11 @@ export function itemMenu(g, itemId) {
     }
   }
   if (!it.unique) opts.push(option("丢掉", `drop ${itemId}`, { variant: "danger" }));
-  return { title: it.name, body: esc(g.describeItem(it)) + `\n\n你有 ${p.inventory[itemId]} 件。`, options: opts };
+  let body = esc(g.describeItem(it)) + `\n\n你有 ${p.inventory[itemId]} 件。`;
+  if (it.kind === "book" && training(g, "read", itemId)) {
+    body += `\n<small class="dim">（正在挂机研读 · 时间加速 ${trainingSpeed(g)}倍速）</small>`;
+  }
+  return { title: it.name, body, options: opts };
 }
 
 export function skillMenu(g, skillId) {
@@ -235,6 +240,9 @@ export function skillMenu(g, skillId) {
     if (s.perform && selfOnly(s.perform) && isEnabled) {
       opts.push(option(`施展「${s.perform.name}」`, `perform ${skillId}`, { stay: true, variant: "success" }));
     }
+  }
+  if (training(g, "practice", skillId)) {
+    lines.push("", `<small class="dim">（正在挂机练习 · 时间加速 ${trainingSpeed(g)}倍速）</small>`);
   }
   return { title: s.name, body: lines.join("\n"), options: opts };
 }

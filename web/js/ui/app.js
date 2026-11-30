@@ -5,7 +5,7 @@ import { usablePerforms } from "../engine/combat.js";
 import { Game, SAVE_SLOTS, newPlayer, playerFromSave, questLog, rollAttrs, savedPlayer } from "../engine/game.js";
 import { ATTRS, DIRECTIONS, get, makeWorld } from "../engine/model.js";
 import { Rng } from "../engine/py.js";
-import { attr, needFor, refresh, trainingStatus } from "../engine/skills.js";
+import { attr, needFor, refresh, trainingSpeed, trainingStatus } from "../engine/skills.js";
 import * as menus from "./menus.js";
 import { esc, gradeLabel, typeSummary } from "./menus.js";
 
@@ -144,7 +144,7 @@ function drawStatus() {
     Object.keys(w.vars).length ? `<div class="stats">${Object.entries(w.vars).map(([k, label]) => `<span>${esc(label)} <b>${get(p.vars, k, 0)}</b></span>`).join("")}</div>` : "",
     `<div class="stats"><span>兵器 ${esc(p.weapon ? w.items[p.weapon].name : "空手")}</span><span>护具 ${esc(p.armor ? w.items[p.armor].name : "无")}</span></div>`,
     p.meditating && !g.training ? `<div class="busy neili">正在打坐运功……</div>` : "",
-    trainingStatus(g) ? `<div class="busy">${esc(trainingStatus(g))}</div>` : "",
+    trainingStatus(g) ? `<div class="busy">${esc(trainingStatus(g))}${trainingSpeed(g) ? ` <small class="speed">时间加速 ${trainingSpeed(g)}倍速</small>` : ""}</div>` : "",
     effectsLine(p),
     ...g.fighting.map((iid) => {
       const m = g.mobs[iid];

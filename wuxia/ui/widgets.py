@@ -12,7 +12,7 @@ from textual.widgets import Button, Static
 from ..engine import Game, Msg
 from ..engine.game import quest_log
 from ..engine.model import ATTRS, DIRECTIONS
-from ..engine.skills import attr, need_for, training_status
+from ..engine.skills import attr, need_for, training_speed, training_status
 from .menus import grade_label, link, type_summary
 
 STYLES = {"info": "", "room": "bold", "say": "cyan", "combat": "", "gain": "bold yellow",
@@ -104,7 +104,9 @@ class StatusPanel(Static):
         if p.meditating and not g.training:
             lines.append("[dodgerblue]正在打坐运功……[/]")
         if (train := training_status(g)):
-            lines.append(f"[green]{escape(train)}[/]")
+            speed = training_speed(g)
+            tag = f" [dim]时间加速 {speed}倍速[/]" if speed else ""
+            lines.append(f"[green]{escape(train)}[/]{tag}")
         lines.append(effects_line(g, p))
         for iid in g.fighting:
             m = g.mobs[iid]

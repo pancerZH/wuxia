@@ -185,6 +185,12 @@ export function autoBatch(world, skill, level) {
   return Math.min(AUTO_BATCH_MAX, AUTO_BATCH + Math.trunc((level - 15) * cost));
 }
 
+export function autoSpeed(g, mode, skill) {
+  const lv = get(g.player.skills, skill.id, 0);
+  const jingCost = mode === "practice" ? PRACTICE_JING : LEARN_JING;
+  return Math.min(autoBatch(g.world, skill, lv), Math.max(1, div(g.player.max_jing, jingCost)));
+}
+
 function count(args) {
   const [n, rest] = splitCount(args, MAX_REPEAT);
   return [n, rest.join(" ")];
@@ -511,7 +517,10 @@ function startTraining(g, mode, target, label, teacher = "") {
   }
   g.training = [mode, target];
   g.train_teacher = teacher;
-  g.say(`你开始挂机${label}——精神足够时会自动修习，直至上限或潜能用尽。（点「停止挂机」或任意行动即可停止）`, "dim");
+  const w = g.world;
+  const skill = mode === "read" ? w.skills[w.items[target].skill] : w.skills[target];
+  const speed = autoSpeed(g, mode, skill);
+  g.say(`你开始挂机${label}（时间加速 ${speed}倍速）——精神足够时会自动修习，直至上限或潜能用尽。（点「停止挂机」或任意行动即可停止）`, "dim");
   trainTick(g);
 }
 
@@ -619,6 +628,14 @@ export function stopTraining(g, reason = "") {
   const w = g.world, p = g.player;
   const skill = mode === "read" ? w.skills[w.items[target].skill] : w.skills[target];
   g.say(`${reason}挂机修习结束，${levelText(p, skill)}`, reason ? "warn" : "dim");
+}
+
+export function trainingSpeed(g) {
+  if (!g.training) return 0;
+  const [mode, target] = g.training;
+  const w = g.world;
+  const skill = mode === "read" ? w.skills[w.items[target].skill] : w.skills[target];
+  return autoSpeed(g, mode, skill);
 }
 
 export function trainingStatus(g) {

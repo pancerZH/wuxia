@@ -218,6 +218,13 @@ def auto_batch(world: World, skill: Skill, level: int) -> int:
     return min(AUTO_BATCH_MAX, AUTO_BATCH + int((level - 15) * cost))
 
 
+def auto_speed(g: Game, mode: str, skill: Skill) -> int:
+    """Effective steps per tick (time-acceleration multiplier) for auto-training."""
+    lv = g.player.skills.get(skill.id, 0)
+    jing_cost = PRACTICE_JING if mode == "practice" else LEARN_JING
+    return min(auto_batch(g.world, skill, lv), max(1, g.player.max_jing // jing_cost))
+
+
 def _count(args: list[str]) -> tuple[int, str]:
     n, rest = split_count(args, MAX_REPEAT)
     return n, " ".join(rest)
@@ -540,7 +547,10 @@ def _start_training(g: Game, mode: str, target: str, label: str, teacher: str = 
         return
     g.training = (mode, target)
     g.train_teacher = teacher
-    g.say(f"你开始挂机{label}——精神足够时会自动修习，直至上限或潜能用尽。（点「停止挂机」或任意行动即可停止）", "dim")
+    w = g.world
+    skill = w.skills[w.items[target].skill] if mode == "read" else w.skills[target]
+    speed = auto_speed(g, mode, skill)
+    g.say(f"你开始挂机{label}（时间加速 {speed}倍速）——精神足够时会自动修习，直至上限或潜能用尽。（点「停止挂机」或任意行动即可停止）", "dim")
     train_tick(g)
 
 
@@ -655,6 +665,15 @@ def stop_training(g: Game, reason: str = "") -> None:
     skill = w.skills[w.items[target].skill] if mode == "read" else w.skills[target]
     prefix = f"{reason}" if reason else ""
     g.say(f"{prefix}挂机修习结束，{_level_text(p, skill)}", "warn" if reason else "dim")
+
+
+def training_speed(g: Game) -> int:
+    if not g.training:
+        return 0
+    mode, target = g.training
+    w = g.world
+    skill = w.skills[w.items[target].skill] if mode == "read" else w.skills[target]
+    return auto_speed(g, mode, skill)
 
 
 def training_status(g: Game) -> str:

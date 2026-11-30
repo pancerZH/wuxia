@@ -211,6 +211,7 @@ small { color: var(--muted); font-size: 0.85em; }
 .stats { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 14px; }
 .stats b { color: var(--gold); font-weight: 600; }
 .busy { color: var(--green); font-size: 14px; }
+.busy .speed { color: var(--dim); font-size: 12px; margin-left: 4px; }
 .busy.neili { color: var(--blue); }
 .effects { font-size: 14px; }
 .buff { color: var(--green); }

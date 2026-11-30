@@ -14,7 +14,7 @@ from ..engine.game import item_brief, stock_left
 from ..engine.save import SAVE_SLOTS, slot_path, slot_summary
 from ..engine.loader import TRAITS
 from ..engine.model import Apply, Effect, Perform, World
-from ..engine.skills import eff, need_for
+from ..engine.skills import eff, need_for, training_speed
 
 
 @dataclass
@@ -169,7 +169,8 @@ def learn_menu(g: Game, iid: str) -> Menu | None:
         if g.check(m.npc.teach_needs.get(sid, [])):
             learning_here = g.training == ("learn", sid) and (not g.train_teacher or g.train_teacher == iid)
             auto = run("stop", "停止挂机") if learning_here else run(f"learn {iid} {sid} auto", "挂机学")
-            actions = f"{run(f'learn {iid} {sid} 1', '学 1 次')} {run(f'learn {iid} {sid} 10', '学 10 次')} {auto}"
+            speed = f" [dim]（时间加速 {training_speed(g)}倍速）[/]" if learning_here else ""
+            actions = f"{run(f'learn {iid} {sid} 1', '学 1 次')} {run(f'learn {iid} {sid} 10', '学 10 次')} {auto}{speed}"
         else:
             actions = f"[dim]（未达传授条件）[/] {run(f'learn {iid} {sid} 1', '请教')}"
         lines.append(f"{pad(escape(s.name), 10)} {mine:>3} / {theirs:<3} 级  {actions}")
@@ -223,6 +224,8 @@ def item_menu(g: Game, item_id: str) -> Menu | None:
     if not it.unique:
         opts.append(Option("丢掉", f"drop {item_id}", variant="error"))
     body = escape(g.describe_item(it)) + f"\n\n你有 {p.inventory[item_id]} 件。"
+    if it.kind == "book" and g.training == ("read", item_id):
+        body += f"\n[dim]（正在挂机研读 · 时间加速 {training_speed(g)}倍速）[/]"
     return Menu(it.name, body, opts)
 
 
@@ -270,6 +273,8 @@ def skill_menu(g: Game, skill_id: str) -> Menu | None:
                 opts.append(Option("挂机练习", f"practice {skill_id} auto", stay=True, variant="primary"))
         if s.perform and s.perform.self_only and skill_id in p.enabled.values():
             opts.append(Option(f"施展「{s.perform.name}」", f"perform {skill_id}", stay=True, variant="success"))
+    if g.training == ("practice", skill_id):
+        lines += ["", f"[dim]（正在挂机练习 · 时间加速 {training_speed(g)}倍速）[/]"]
     return Menu(s.name, "\n".join(lines), opts)
 
 
