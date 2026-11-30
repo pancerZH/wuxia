@@ -322,6 +322,41 @@ class FuxueFinaleTest(unittest.TestCase):
         self.assertFalse(FUXUE.npcs["tianyue_guard_a"].aggressive)
         self.assertEqual(len(FUXUE.skills["yuheng_sword"].stages), 5)
 
+    def test_additional_ruthless_alignment_paths(self):
+        # 1. Ch 1 peddler extortion (-4 + peddler_hush_purse)
+        g = ch6_game(room="ch1_post_inn", flags=["p0_done", "ch1_winter"],
+                     inventory={"merchant_pouch": 1}, vars={"alignment": 8, "renown": 20})
+        texts(g.do("问 过路货郎 索要重酬"))
+        self.assertEqual(g.player.vars["alignment"], 4)
+        self.assertIn("peddler_hush_purse", g.player.inventory)
+        self.assertIn("sq_thief_extorted", g.player.flags)
+
+        # 2. Ch 4 ant tunnel redirect toxic smoke (-6, still sets ch4_ant_trap_broken)
+        g.player.room = "ch4_ant_tunnel"
+        g.set_flag("kill:ant_sapper_a")
+        g.set_flag("kill:ant_sapper_b")
+        texts(g.do("调查 毒烟火油罐 反引毒烟"))
+        self.assertEqual(g.player.vars["alignment"], -2)
+        self.assertIn("ch4_ant_trap_broken", g.player.flags)
+        self.assertIn("ch4_smoke_reversed", g.player.flags)
+
+        # 3. Ch 5 bone sanctum pocket blackmail files (-6)
+        g.player.room = "ch5_bone_sanctum"
+        g.set_flag("kill:kumu_ch5")
+        texts(g.do("调查 各派暗桩私册 抄录私藏"))
+        self.assertEqual(g.player.vars["alignment"], -8)
+        self.assertIn("ch5_blackmail_kept", g.player.flags)
+
+        # 4. Ch 6 tea steward extortion (-6 + poisoned tea + hush gold, steward flees)
+        g.player.room = "ch6_tea_pavilion"
+        g.set_flag("ch6_summer")
+        texts(g.do("问 玉衡奉茶管事 敲诈封口"))
+        self.assertEqual(g.player.vars["alignment"], -14)
+        self.assertIn("ch6_tea_exposed", g.player.flags)
+        self.assertIn("ch6_poisoned_tea", g.player.inventory)
+        self.assertIn("steward_hush_gold", g.player.inventory)
+        self.assertNotIn("tea_steward", [m.npc.id for m in g.mobs_here()])
+
 
 if __name__ == "__main__":
     unittest.main()

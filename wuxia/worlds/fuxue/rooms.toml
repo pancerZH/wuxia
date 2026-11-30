@@ -971,6 +971,15 @@ text = "你挥掌击碎铜管、泼雪浇熄暗火引信，将枯木子埋在大
 [[ch4_ant_tunnel.objects.actions."毁掉毒罐"]]
 text = "地道里的蚁卫死士正虎视眈眈守在罐旁，先放倒他们再动手！"
 
+[[ch4_ant_tunnel.objects.actions."反引毒烟"]]
+need = ["kill:ant_sapper_a", "kill:ant_sapper_b"]
+sets = ["ch4_ant_trap_broken", "ch4_smoke_reversed"]
+changes = { alignment = -6, renown = 2 }
+text = "你没有浇灭引信，反而掰偏铜管口，将毒烟引向大殿侧廊与前坪守门弟子的夹道，随后才抽身退开。等会儿殿上无论谁先动手，外头都得先乱半刻。"
+
+[[ch4_ant_tunnel.objects.actions."反引毒烟"]]
+text = "地道里的蚁卫死士正虎视眈眈守在罐旁，先放倒他们再动手！"
+
 [[ch4_ant_tunnel.objects]]
 id = "ant_secret_desk"
 name = "暗穴木案"
@@ -1339,6 +1348,23 @@ need = ["kill:kumu_ch5", "!item:kumu_confession"]
 [[ch5_bone_sanctum.objects.actions."拾回"]]
 gives = ["kumu_confession", "shigu_manual"]
 text = "你从石台旁拾回「枯木密录」与《蚀骨千机指谱》仔细收好。"
+
+[[ch5_bone_sanctum.objects]]
+id = "kumu_blackmail_files"
+name = "各派暗桩私册"
+desc = "石台一侧摞着几本浸了潮气的薄册，记满三派边缘弟子与家眷的私事把柄，是枯木子平日用来胁迫眼线的脏底。"
+need = ["kill:kumu_ch5"]
+away = ["ch5_blackmail_handled"]
+
+[[ch5_bone_sanctum.objects.actions."焚毁私册"]]
+sets = ["ch5_blackmail_handled"]
+changes = { alignment = 2, renown = 2 }
+text = "你将这些拿门人亲眷做要挟的脏册尽数投入火盆，看着纸灰随暗风散尽，免得日后再落进旁人手里。"
+
+[[ch5_bone_sanctum.objects.actions."抄录私藏"]]
+sets = ["ch5_blackmail_handled", "ch5_blackmail_kept"]
+changes = { alignment = -6 }
+text = "你没有点灯烧掉，反而将几页最要紧的姓名与把柄贴身收进怀里。江湖上光靠讲理压不住人，留几枚暗子在手，总有用得着的时候。"
 
 # ---------- 三派禁地绝世试炼（第 5 章开启 120 级绝世）----------
 

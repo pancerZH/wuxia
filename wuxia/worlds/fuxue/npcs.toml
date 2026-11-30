@@ -714,6 +714,7 @@ name = "过路货郎"
 desc = "一个冻得直搓手的矮胖货郎，对着空荡荡的货担急得团团转。"
 talk = [
   { need = ["!sq_thief_done"], text = "哎哟我的娘呀！刚歇脚打了个盹，绣花锦囊就被个瘦猴子顺走了，往北边寒松北坡跑啦！" },
+  { need = ["sq_thief_extorted"], text = "（见你走近，下意识捂紧空荡荡的腰带缩到柱子后头，不敢抬头）" },
   { need = ["sq_thief_done"], text = "多谢大侠找回锦囊，祝您一路顺风！" },
 ]
 
@@ -728,6 +729,14 @@ takes = ["merchant_pouch"]
 sets = ["sq_thief_done"]
 changes = { renown = 1, alignment = 2 }
 text = "（千恩万谢地接过锦囊，硬塞给你几两碎银）少侠真乃活菩萨！这几个钱不成敬意，万望收下！"
+
+[[peddler_wang.ask."索要重酬"]]
+need = ["has:merchant_pouch", "!sq_thief_done"]
+takes = ["merchant_pouch"]
+gives = ["peddler_hush_purse"]
+sets = ["sq_thief_done", "sq_thief_extorted"]
+changes = { alignment = -4 }
+text = "（哆嗦着翻出贴身钱囊塞进你怀里，声音发颤）大侠饶命、大侠饶命……这一年的本钱都在里头了，只求您把货单还给小人……"
 
 [hu_qingyan]
 name = "胡轻烟"
@@ -3925,6 +3934,7 @@ name = "玉衡奉茶管事"
 title = "偏阁心腹"
 desc = "一名面色白净、眼神闪烁的青衣中年管事，寸步不离地守在两口青铜茶鼎之前，袖口隐约透出一股苦杏仁药气。"
 need = ["!ch6_done"]
+away = ["ch6_steward_extorted"]
 once = true
 attrs = { str = 32, con = 32, dex = 33, int = 24 }
 hp = 3150
@@ -3951,6 +3961,14 @@ text = "（眼神陡然转狠，抽剑直刺）找死！既然撞破了机密，
 [[tea_steward.ask."验茶".replies]]
 label = "是我多心了，这就告辞。"
 text = "（重新垂手而立）阁下明白规矩便好。"
+
+[[tea_steward.ask."敲诈封口"]]
+need = ["!ch6_tea_exposed"]
+gives = ["ch6_poisoned_tea", "steward_hush_gold"]
+sets = ["ch6_tea_exposed", "ch6_steward_extorted"]
+changes = { alignment = -6, renown = 2 }
+text = "（脸色刷地惨白，哆嗦着从袖底摸出一只沉甸甸的锦袋和油纸包着的毒茶渣塞进你手里，连滚带爬钻出北侧竹门）爷饶命、爷饶命！这包软筋散原样和金锭您全拿去，小人这就滚下山，绝不跟峰主吐露半个字！"
+note = "你掂了掂金锭袋，把毒茶渣收进袖中，却没有倾倒那口仍在翻滚的铜茶鼎——大坪上谁先喝下这碗同心茶，那是他们自己眼拙。"
 
 [ridge_archer_a]
 name = "玉衡伏弩手甲"
