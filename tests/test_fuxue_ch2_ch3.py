@@ -555,7 +555,7 @@ class FuxueChapter3Test(unittest.TestCase):
         # Shows tier, cap, and lock hint for unmet book need; no bulk-buy button for books
         self.assertIn("秘籍（一流）· 「玄渊归息诀」至 95 级 · 眼下火候未到", menu.body)
         self.assertNotIn("买 5", menu.body)
-        self.assertIn("4400 两", menu.body)
+        self.assertIn("6000 两", menu.body)
         self.assertIn("1240 两", menu.body)
         self.assertIn("1160 两", menu.body)
         self.assertIn("1120 两", menu.body)
@@ -563,7 +563,7 @@ class FuxueChapter3Test(unittest.TestCase):
         # Bulk-buying a book is refused; buying once marks it as owned
         self.assertIn("只此一册", texts(g.do(f"buy {bookman.iid} xuanyuan_manual 5")))
         g.do(f"buy {bookman.iid} xuanyuan_manual")
-        self.assertEqual(g.player.money, 8000 - 4400)
+        self.assertEqual(g.player.money, 8000 - 6000)
         self.assertIn("（已有）", shop_menu(g, bookman.iid).body)
         self.assertIn("只此一册", texts(g.do(f"buy {bookman.iid} xuanyuan_manual")))
         self.assertIn("根基尚浅", texts(g.do("研读 玄渊归息诀秘本 1")))
@@ -578,7 +578,7 @@ class FuxueChapter3Test(unittest.TestCase):
 
         # Buy and read a Tier-2 black market book
         g.do(f"buy {bookman.iid} qiushui_manual")
-        self.assertEqual(g.player.money, 8000 - 4400 - 1240)
+        self.assertEqual(g.player.money, 8000 - 6000 - 1240)
         self.assertIn("研读了 1 遍", texts(g.do("研读 秋水惊鸿剑谱 1")))
         self.assertIn("qiushui_sword", g.player.skills)
 

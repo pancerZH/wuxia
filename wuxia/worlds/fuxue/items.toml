@@ -680,7 +680,7 @@ kind = "book"
 desc = "以油布层层封存的一流内功孤本，字迹苍劲古拙，行气法门深沉绵长，非深厚内功根基不可轻试。"
 skill = "xuanyuan_force"
 cap = 95
-value = 4400
+value = 6000
 need = ["skill:basic_force>=58", "attr:con>=20"]
 need_text = "秘本中所载周天行气极耗根骨与内功火候，你眼下根基尚浅，强行照练只怕真气逆冲。"
 
