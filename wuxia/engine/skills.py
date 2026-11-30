@@ -20,7 +20,7 @@ LEARN_POT = 1           # 潜能 per lesson / per reading
 PRACTICE_JING = 5
 IDLE_FORCE_SHARE = 0.5  # an inner art that is not enabled still gives this share of its growth
 JING_PER_LEVEL = 2      # max 精神 grows with the level cap experience allows
-JING_REGEN = 5          # out of combat, 1/JING_REGEN of max 精神 comes back every tick
+JING_REGEN = 1          # out of combat, 1/JING_REGEN of max 精神 comes back every tick
 PRACTICE_NEILI = 5
 FIGHT_SHARE = 1.0      # each round of a fight: one practice for every art in use and its basic skill
 PERFORM_SHARE = 5      # a perform used by hand in a fight: five practices for its art and basic skill
@@ -206,6 +206,16 @@ def fight_gain(g: Game, types: list[str], share: float) -> None:
 
 AUTO_WORDS = {"auto", "挂机", "自动"}
 AUTO_BATCH = 10
+AUTO_BATCH_MAX = 80
+
+
+def auto_batch(world: World, skill: Skill, level: int) -> int:
+    """Steps per auto-training tick: stays at AUTO_BATCH early on, then scales up with
+    level and grade cost so high-level arts do not stall."""
+    if level < 20:
+        return AUTO_BATCH
+    cost = world.grades[skill.grade].cost
+    return min(AUTO_BATCH_MAX, AUTO_BATCH + int((level - 15) * cost))
 
 
 def _count(args: list[str]) -> tuple[int, str]:
@@ -538,7 +548,7 @@ def _auto_study(g: Game, skill: Skill, limit: int, limit_text: str, money: int, 
     p = g.player
     before = p.skills.get(skill.id, 0)
     stop_reason = ""
-    for _ in range(AUTO_BATCH):
+    for _ in range(auto_batch(g.world, skill, before)):
         lv = p.skills.get(skill.id, 0)
         if lv >= limit:
             stop_reason = limit_text
@@ -606,7 +616,7 @@ def train_tick(g: Game) -> None:
         basic_lv = p.skills.get(basic.id, 0)
         before = p.skills[target]
         stop_reason = ""
-        for _ in range(AUTO_BATCH):
+        for _ in range(auto_batch(w, skill, before)):
             lv = p.skills[target]
             if lv >= basic_lv:
                 stop_reason = f"你的「{basic.name}」火候不够，再练「{skill.name}」也难有进境。"

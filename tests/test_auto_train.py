@@ -6,6 +6,7 @@ from pathlib import Path
 
 from wuxia.engine import Game, new_player
 from wuxia.engine.save import save_player
+from wuxia.engine.skills import AUTO_BATCH, AUTO_BATCH_MAX, auto_batch
 from wuxia.ui import menus
 from wuxia.ui.app import WuxiaApp
 from wuxia.ui.screens import MenuScreen
@@ -13,6 +14,7 @@ from wuxia.ui.widgets import ActionBar, LogView, StatusPanel
 
 from .helpers import texts
 from .test_duanfu_p0 import DUANFU, duanfu_game
+from .test_fuxue_p0_ch1 import FUXUE, fuxue_game
 
 
 class AutoTrainEngineTest(unittest.TestCase):
@@ -106,6 +108,30 @@ class AutoTrainEngineTest(unittest.TestCase):
         self.assertEqual(g.player.skills["yilu_fist"], 25)
         self.assertIn("内力已复，继续挂机练习", joined)
         self.assertNotIn("内功修为已到瓶颈", joined)
+
+    def test_high_level_peerless_auto_train_scales_fast_and_fuxue_cost(self):
+        taisu = FUXUE.skills["taisu_force"]
+        self.assertEqual(FUXUE.grades[taisu.grade].name, "绝世")
+        self.assertEqual(FUXUE.grades[taisu.grade].cost, 2.4)
+        self.assertEqual(auto_batch(FUXUE, taisu, 0), AUTO_BATCH)
+        self.assertEqual(auto_batch(FUXUE, taisu, 19), AUTO_BATCH)
+        self.assertGreater(auto_batch(FUXUE, taisu, 20), AUTO_BATCH)
+        self.assertEqual(auto_batch(FUXUE, taisu, 100), AUTO_BATCH_MAX)
+
+        # Lv 100 -> 101 Peerless reading should finish in <= 6 ticks (down from ~33 ticks)
+        g = fuxue_game(
+            room="ch6_tianyue_inn", exp=200000, pot=5000,
+            attrs={"str": 22, "con": 22, "dex": 22, "int": 30},
+            skills={"basic_force": 110, "taisu_force": 100},
+            inventory={"taisu_complete": 1},
+        )
+        g.do("研读 太素浑天诀全本 挂机")
+        ticks = 0
+        while g.player.skills["taisu_force"] < 101 and ticks < 10:
+            g.tick()
+            ticks += 1
+        self.assertGreaterEqual(g.player.skills["taisu_force"], 101)
+        self.assertLessEqual(ticks, 6)
 
 
 class AutoTrainUITest(unittest.IsolatedAsyncioTestCase):

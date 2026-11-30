@@ -145,6 +145,28 @@ class WebEngineTest(unittest.TestCase):
         g.tick()
         self.replay([rec.finish()])
 
+    def test_high_level_auto_train_matches_js(self):
+        p = fuxue_game(
+            room="ch6_tianyue_inn", exp=200000, pot=2000,
+            attrs={"str": 22, "con": 22, "dex": 22, "int": 30},
+            skills={"basic_force": 110, "taisu_force": 100},
+            enabled={"force": "taisu_force"},
+            inventory={"taisu_complete": 1},
+        ).player
+        p.neili = p.max_neili = 1000
+        rec = Recorder("fuxue_high_auto_train", "fuxue", p, 23)
+        g = rec.start(FUXUE)
+        g.do("研读 太素浑天诀全本 挂机")
+        for _ in range(5):
+            g.tick()
+        g.do("停")
+        g.do("练 太素浑天诀 挂机")
+        for _ in range(5):
+            g.tick()
+        g.do("停")
+        self.assertGreaterEqual(g.player.skills["taisu_force"], 101)
+        self.replay([rec.finish()])
+
     def test_multi_vendor_trading_matches_js(self):
         rec = Recorder(
             "ch2_market_vendors", "fuxue",

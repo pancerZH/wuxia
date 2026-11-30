@@ -22,7 +22,7 @@ grades = [
   { name = "三流", color = "green" },
   { name = "二流", cost = 1.5, color = "dodgerblue" },
   { name = "一流", cost = 2.0, color = "gold" },
-  { name = "绝世", cost = 3.0, color = "red" },
+  { name = "绝世", cost = 2.4, color = "red" },
 ]
 
 [skill_types]

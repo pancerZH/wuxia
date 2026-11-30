@@ -12,7 +12,7 @@ export const LEARN_POT = 1;         // 潜能 per lesson / per reading
 export const PRACTICE_JING = 5;
 export const IDLE_FORCE_SHARE = 0.5;  // an inner art that is not enabled still gives this share of its growth
 export const JING_PER_LEVEL = 2;    // max 精神 grows with the level cap experience allows
-export const JING_REGEN = 5;        // out of combat, 1/JING_REGEN of max 精神 comes back every tick
+export const JING_REGEN = 1;        // out of combat, 1/JING_REGEN of max 精神 comes back every tick
 export const PRACTICE_NEILI = 5;
 export const FIGHT_SHARE = 1.0;     // each round of a fight: one practice for every art in use and its basic skill
 export const PERFORM_SHARE = 5;     // a perform used by hand in a fight: five practices for its art and basic skill
@@ -177,6 +177,13 @@ export function fightGain(g, types, share) {
 
 const AUTO_WORDS = new Set(["auto", "挂机", "自动"]);
 const AUTO_BATCH = 10;
+const AUTO_BATCH_MAX = 80;
+
+export function autoBatch(world, skill, level) {
+  if (level < 20) return AUTO_BATCH;
+  const cost = world.grades[skill.grade].cost;
+  return Math.min(AUTO_BATCH_MAX, AUTO_BATCH + Math.trunc((level - 15) * cost));
+}
 
 function count(args) {
   const [n, rest] = splitCount(args, MAX_REPEAT);
@@ -512,7 +519,8 @@ function autoStudy(g, skill, limit, limitText, money, verb) {
   const p = g.player;
   const before = get(p.skills, skill.id, 0);
   let stopReason = "";
-  for (let i = 0; i < AUTO_BATCH; i++) {
+  const batch = autoBatch(g.world, skill, before);
+  for (let i = 0; i < batch; i++) {
     const lv = get(p.skills, skill.id, 0);
     if (lv >= limit) stopReason = limitText;
     else if (lv >= expCap(p.exp)) stopReason = "你的实战经验不足，再学下去也领悟不了，先去江湖上历练历练吧。";
@@ -577,7 +585,8 @@ export function trainTick(g) {
     const basicLv = get(p.skills, basic.id, 0);
     const before = p.skills[target];
     let stopReason = "";
-    for (let i = 0; i < AUTO_BATCH; i++) {
+    const batch = autoBatch(w, skill, before);
+    for (let i = 0; i < batch; i++) {
       const lv = p.skills[target];
       if (lv >= basicLv) stopReason = `你的「${basic.name}」火候不够，再练「${skill.name}」也难有进境。`;
       else if (lv >= expCap(p.exp)) stopReason = "你的实战经验不足，练来练去总是不得要领。";
