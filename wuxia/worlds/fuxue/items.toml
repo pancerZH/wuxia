@@ -571,7 +571,7 @@ kind = "drug"
 desc = "寒松深雪中苍熊所结的赤金熊胆，苦香扑鼻，服下可壮筋骨、添膂力。"
 hp = 80
 attrs = { str = 1 }
-value = 120
+unique = true
 
 [taihu_lotus]
 name = "太湖碧莲子"
@@ -580,7 +580,7 @@ desc = "生于太湖深湾冷泉边的碧色老莲子，入口甘凉轻灵，能
 hp = 120
 neili = 120
 attrs = { dex = 1 }
-value = 160
+unique = true
 
 [snake_gall]
 name = "青蛇灵胆"
@@ -589,7 +589,7 @@ desc = "以百草药酒泡制过的青蛇内胆，虽微带苦腥却大补元气
 hp = 100
 cures = ["venom"]
 attrs = { con = 1 }
-value = 160
+unique = true
 
 [canal_ginseng]
 name = "百年寒参露"
@@ -598,7 +598,7 @@ desc = "北运河暗船里夹带的辽东老山参原露，药力醇厚绵长，
 hp = 180
 neili = 180
 attrs = { con = 1 }
-value = 220
+unique = true
 
 [mind_jade_dew]
 name = "清心玄露"
@@ -606,7 +606,7 @@ kind = "drug"
 desc = "以雪莲与空青石精炼的清心灵露，滴入口中灵台清明，悟性顿增。"
 neili = 200
 attrs = { int = 1 }
-value = 240
+unique = true
 
 [wolf_tooth_gloves]
 name = "霜狼骨刺套"
@@ -899,7 +899,7 @@ kind = "drug"
 desc = "北地古林冰隙间凝结的珍奇玉膏，服之筋骨倍健、膂力大增。"
 hp = 240
 attrs = { str = 1 }
-value = 320
+unique = true
 
 [wind_spirit_fruit]
 name = "朔风灵果"
@@ -907,7 +907,7 @@ kind = "drug"
 desc = "生于寒山峭壁间的冰晶野果，入口清冽化气，令身法更加飘逸。"
 neili = 240
 attrs = { dex = 1 }
-value = 320
+unique = true
 
 [chiyuan_lotus_core]
 name = "赤渊火莲心"
@@ -916,7 +916,7 @@ desc = "赤渊焦土深处地火滋养出的赤金莲心，大补先天根骨与
 hp = 300
 neili = 300
 attrs = { con = 1 }
-value = 420
+unique = true
 
 [ancient_jade_dew]
 name = "太虚灵露"
@@ -924,7 +924,7 @@ kind = "drug"
 desc = "赤渊古洞石乳滴聚百年的清澈灵露，服之神台澄明、悟性顿增。"
 neili = 320
 attrs = { int = 1 }
-value = 420
+unique = true
 
 [hanshan_rare_blade]
 name = "铁狼斩雪刀"

@@ -545,6 +545,11 @@ class FuxueChapter5Test(unittest.TestCase):
                 self.assertGreaterEqual(len(sk.stages), 4, f"{sid} has <4 stages")
             elif sk.grade == 4:
                 self.assertEqual(len(sk.stages), 5, f"{sid} has !=5 stages")
+        # Every mob-dropped permanent stat elixir (not sold by a vendor) is unique (once per playthrough)
+        sold = {iid for n in FUXUE.npcs.values() for iid in n.sells}
+        for iid, it in FUXUE.items.items():
+            if it.kind == "drug" and (it.attrs or it.traits) and iid not in sold:
+                self.assertTrue(it.unique, f"dropped stat elixir {iid} should be unique")
 
 
 if __name__ == "__main__":
