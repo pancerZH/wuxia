@@ -64,11 +64,12 @@ def attr(world: World, a: Actor, name: str) -> int:
 
 def trait(world: World, a: Actor, name: str) -> float:
     """Sum of a passive trait over the enabled skills, the stages reached in them,
-    equipped gear, and the states (effects) on the actor, stack by stack."""
+    equipped gear, innate player traits, and the states (effects) on the actor, stack by stack."""
     gear = sum(world.items[iid].traits.get(name, 0) for iid in (a.weapon, a.armor) if iid)
+    innate = a.traits.get(name, 0) if isinstance(a, Player) else 0
     return (sum(s.traits.get(name, 0) + sum(st.traits.get(name, 0) for st in unlocked(a, s))
                 for s in enabled_skills(world, a))
-            + gear
+            + gear + innate
             + sum(world.effects[e].traits.get(name, 0) * n for e, (n, _) in a.effects.items()))
 
 

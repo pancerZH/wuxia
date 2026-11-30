@@ -1043,6 +1043,14 @@ neili = 420
 attrs = { int = 1 }
 value = 3200
 
+[tianshan_mingtong_fruit]
+name = "天山明瞳果"
+kind = "drug"
+desc = "生于天山冰湖畔的稀世紫晶异果，入口清冽透脑、目明神清，服下可永久提升命中几率。"
+neili = 360
+traits = { hit = 0.03 }
+value = 3000
+
 # ---------- 第四、五章剧情与支线关键物 ----------
 
 [guhong_notes]

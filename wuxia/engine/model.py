@@ -355,6 +355,7 @@ class Player(Actor):
     obtained: list[str] = field(default_factory=list)       # unique items ever picked up
     flags: list[str] = field(default_factory=list)          # story progress, see conditions above
     vars: dict[str, int] = field(default_factory=dict)      # numeric counters (karma, favor, reputation, ...)
+    traits: dict[str, float] = field(default_factory=dict)  # permanent innate traits from elixirs
     visited: list[str] = field(default_factory=list)        # rooms been to: where 去往 can take you
 
 

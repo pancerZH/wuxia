@@ -288,12 +288,14 @@ class FuxueChapter4Test(unittest.TestCase):
         self.assertEqual(g.player.inventory["meng_tassel"], 1)
 
     def test_ch4_curio_trader_sells_rare_gear_and_stat_elixirs(self):
-        g = ch4_game(room="ch4_post_town", money=6500)
+        g = ch4_game(room="ch4_post_town", money=9500)
         out = texts(g.do("list"))
         self.assertIn("寒玉听雪剑", out)
         self.assertIn("昆仑洗髓玉露", out)
         self.assertIn("悟性永久 +1", out)
-        # Buy high-priced weapon (2600) and permanent INT elixir (3200)
+        self.assertIn("天山明瞳果", out)
+        self.assertIn("永久命中几率 +3%", out)
+        # Buy high-priced weapon (2600), permanent INT elixir (3200), and permanent HIT elixir (3000)
         texts(g.do("买 寒玉听雪剑"))
         self.assertIn("guanwai_sword", g.player.inventory)
         self.assertEqual(FUXUE.items["guanwai_sword"].damage, 47)
@@ -303,20 +305,25 @@ class FuxueChapter4Test(unittest.TestCase):
         texts(g.do("买 昆仑洗髓玉露"))
         texts(g.do("吃 昆仑洗髓玉露"))
         self.assertEqual(g.player.attrs["int"], before_int + 1)
-        self.assertEqual(g.player.money, 6500 - 2600 - 3200)
 
-        # Equipping guanwai_sword adds +0.15 hit; keen_eye_pill refuses out of combat, works in combat
+        # Equipping guanwai_sword adds +0.15 hit; tianshan_mingtong_fruit adds permanent +0.03 hit
         from wuxia.engine.skills import trait
         base_hit = trait(FUXUE, g.player, "hit")
+        texts(g.do("买 天山明瞳果"))
+        eat_out = texts(g.do("吃 天山明瞳果"))
+        self.assertIn("永久命中几率 +3%", eat_out)
+        self.assertAlmostEqual(g.player.traits["hit"], 0.03)
+        self.assertIn("命中几率 +3%", texts(g.do("状态")))
+        self.assertEqual(g.player.money, 9500 - 2600 - 3200 - 3000)
         texts(g.do("装备 寒玉听雪剑"))
-        self.assertAlmostEqual(trait(FUXUE, g.player, "hit"), base_hit + 0.15)
+        self.assertAlmostEqual(trait(FUXUE, g.player, "hit"), base_hit + 0.03 + 0.15)
         texts(g.do("买 明目凝神丹"))
         self.assertIn("须在交手时服用", texts(g.do("吃 明目凝神丹")))
         self.assertEqual(g.player.inventory.get("keen_eye_pill"), 1)
         g.player.room = "ch4_frost_woods"
         texts(g.do("杀 寒山悍匪"))
         self.assertIn("明目", texts(g.do("吃 明目凝神丹")))
-        self.assertAlmostEqual(trait(FUXUE, g.player, "hit"), base_hit + 0.15 + 0.25)
+        self.assertAlmostEqual(trait(FUXUE, g.player, "hit"), base_hit + 0.03 + 0.15 + 0.25)
 
 
 class FuxueChapter5Test(unittest.TestCase):

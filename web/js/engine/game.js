@@ -516,6 +516,7 @@ export class Game {
       const effects = [it.hp ? `气血 +${it.hp}` : "", it.neili ? `内力 +${it.neili}` : "",
         ...it.cures.map((e) => `可除${w.effects[e].name}`),
         ...Object.entries(it.attrs).map(([a, n]) => `${ATTRS[a]}永久 +${n}`),
+        ...Object.entries(it.traits || {}).map(([k, v]) => `永久${TRAIT_FMT[k](v)}`),
         ...(it.apply || []).map((ap) => drugApplyBrief(w, ap))];
       lines.push("药品 · " + effects.filter(Boolean).join("，"));
     } else if (it.kind === "book") {
@@ -655,6 +656,7 @@ command(["score", "hp", "状态"], (g) => {
     + (bonus[a] ? `（先天 ${p.attrs[a]}，武功 +${bonus[a]}）` : "")).join("  "));
   g.say(`气血 ${p.hp}/${p.max_hp}  内力 ${p.neili}/${p.max_neili}  精神 ${p.jing}/${p.max_jing}`);
   g.say(`经验 ${p.exp}  潜能 ${p.pot}  银两 ${p.money}`);
+  if (Object.keys(p.traits || {}).length) g.say(`天赋  ${itemTraitsBrief(p.traits)}`);
   if (Object.keys(w.vars).length) g.say(Object.entries(w.vars).map(([k, label]) => `${label} ${get(p.vars, k, 0)}`).join("  "));
 }, { help: "查看自己的状态", passive: true });
 
@@ -792,7 +794,8 @@ command(["eat", "use", "服用", "吃", "喝", "用"], (g, args) => {
     return;
   }
   const applies = it.apply || [];
-  if (applies.length && !g.fighting.length && !(it.hp || it.neili || it.cures.length || Object.keys(it.attrs).length)) {
+  const traits = it.traits || {};
+  if (applies.length && !g.fighting.length && !(it.hp || it.neili || it.cures.length || Object.keys(it.attrs).length || Object.keys(traits).length)) {
     g.say(`${it.name}须在交手时服用。`, "warn");
     return;
   }
@@ -806,7 +809,9 @@ command(["eat", "use", "服用", "吃", "喝", "用"], (g, args) => {
     return had;
   }).map((e) => g.world.effects[e].name);
   for (const [a, n] of Object.entries(it.attrs)) p.attrs[a] += n;
-  if (Object.keys(it.attrs).length) {
+  p.traits ||= {};
+  for (const [k, v] of Object.entries(traits)) p.traits[k] = Math.round((get(p.traits, k, 0) + v) * 10000) / 10000;
+  if (Object.keys(it.attrs).length || Object.keys(traits).length) {
     skills.refresh(g.world, p);
     g.say("你只觉一股热流直冲四肢百骸，浑身骨节噼啪作响，脱胎换骨一般。", "gain");
   }
@@ -815,7 +820,9 @@ command(["eat", "use", "服用", "吃", "喝", "用"], (g, args) => {
     if (combat.addEffect(g, p, p, ap)) applied.push(`获得「${g.world.effects[ap.effect].name}」`);
   }
   const gains = [hp ? `气血 +${hp}` : "", neili ? `内力 +${neili}` : "", cured.length ? `${cured.join("、")}已除` : "",
-    ...Object.entries(it.attrs).map(([a, n]) => `${ATTRS[a]} +${n}`), ...applied];
+    ...Object.entries(it.attrs).map(([a, n]) => `${ATTRS[a]} +${n}`),
+    ...Object.entries(traits).map(([k, v]) => `永久${TRAIT_FMT[k](v)}`),
+    ...applied];
   g.say(`你服下${it.name}，` + (gains.filter(Boolean).join("，") || "可惜没什么效果") + "。", "gain");
 }, { help: "服用药品或食物" });
 
@@ -864,6 +871,7 @@ export function itemBrief(w, it) {
     return [it.hp ? `气血 +${it.hp}` : "", it.neili ? `内力 +${it.neili}` : "",
       ...it.cures.map((e) => `解${w.effects[e].name}`),
       ...Object.entries(it.attrs).map(([a, n]) => `${ATTRS[a]}永久 +${n}`),
+      ...Object.entries(it.traits || {}).map(([k, v]) => `永久${TRAIT_FMT[k](v)}`),
       ...(it.apply || []).map((ap) => drugApplyBrief(w, ap))].filter(Boolean).join("、");
   }
   if (it.kind === "book") {

@@ -483,6 +483,7 @@ class Game:
             effects = [f"气血 +{it.hp}" if it.hp else "", f"内力 +{it.neili}" if it.neili else "",
                        *(f"可除{w.effects[e].name}" for e in it.cures),
                        *(f"{ATTRS[a]}永久 +{n}" for a, n in it.attrs.items()),
+                       *(f"永久{TRAITS[k](v)}" for k, v in it.traits.items()),
                        *(_drug_apply_brief(w, ap) for ap in it.apply)]
             lines.append("药品 · " + "，".join(e for e in effects if e))
         elif it.kind == "book":
@@ -619,6 +620,8 @@ def score(g: Game, args: list[str]) -> None:
                     for a, label in ATTRS.items()))
     g.say(f"气血 {p.hp}/{p.max_hp}  内力 {p.neili}/{p.max_neili}  精神 {p.jing}/{p.max_jing}")
     g.say(f"经验 {p.exp}  潜能 {p.pot}  银两 {p.money}")
+    if p.traits:
+        g.say("天赋  " + "、".join(TRAITS[k](v) for k, v in p.traits.items()))
     if w.vars:
         g.say("  ".join(f"{label} {p.vars.get(k, 0)}" for k, label in w.vars.items()))
 
@@ -757,7 +760,7 @@ def eat(g: Game, args: list[str]) -> None:
     if it is None:
         g.say("你身上没有能吃的这样东西。", "warn")
         return
-    if it.apply and not g.fighting and not (it.hp or it.neili or it.cures or it.attrs):
+    if it.apply and not g.fighting and not (it.hp or it.neili or it.cures or it.attrs or it.traits):
         g.say(f"{it.name}须在交手时服用。", "warn")
         return
     g.remove_item(it.id)
@@ -767,7 +770,9 @@ def eat(g: Game, args: list[str]) -> None:
     cured = [g.world.effects[e].name for e in it.cures if p.effects.pop(e, None)]
     for a, n in it.attrs.items():
         p.attrs[a] += n
-    if it.attrs:
+    for k, v in it.traits.items():
+        p.traits[k] = round(p.traits.get(k, 0.0) + v, 4)
+    if it.attrs or it.traits:
         skills.refresh(g.world, p)
         g.say("你只觉一股热流直冲四肢百骸，浑身骨节噼啪作响，脱胎换骨一般。", "gain")
     applied = []
@@ -776,6 +781,7 @@ def eat(g: Game, args: list[str]) -> None:
             applied.append(f"获得「{g.world.effects[ap.effect].name}」")
     gains = [f"气血 +{hp}" if hp else "", f"内力 +{neili}" if neili else "",
              f"{'、'.join(cured)}已除" if cured else "", *(f"{ATTRS[a]} +{n}" for a, n in it.attrs.items()),
+             *(f"永久{TRAITS[k](v)}" for k, v in it.traits.items()),
              *applied]
     g.say(f"你服下{it.name}，" + ("，".join(x for x in gains if x) or "可惜没什么效果") + "。", "gain")
 
@@ -812,6 +818,7 @@ def item_brief(w: World, it: Item) -> str:
         effects = [f"气血 +{it.hp}" if it.hp else "", f"内力 +{it.neili}" if it.neili else "",
                    *(f"解{w.effects[e].name}" for e in it.cures),
                    *(f"{ATTRS[a]}永久 +{n}" for a, n in it.attrs.items()),
+                   *(f"永久{TRAITS[k](v)}" for k, v in it.traits.items()),
                    *(_drug_apply_brief(w, ap) for ap in it.apply)]
         return "、".join(e for e in effects if e)
     if it.kind == "book":
