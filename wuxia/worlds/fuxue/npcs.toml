@@ -1615,11 +1615,15 @@ text = "暗语就是「三更灯暗，沉舟问货」，去大河货栈南边的
 [qx_elder_ch3]
 name = "清衡长老"
 title = "栖霞剑宗长老"
-desc = "一位鬓角斑白、背负古剑的栖霞长老，神色清峻，奉掌门之命南下坐镇淮阴。"
+desc = "一位鬓角斑白、背负古剑的栖霞剑宗内门长老，神色清峻，奉掌门之命南下坐镇淮阴，兼为外出历练的门下弟子指点剑道。"
 sect = "qixia"
 need = ["sect:qixia"]
 skills = { basic_sword = 75, basic_force = 75, basic_dodge = 75, basic_parry = 75, basic_unarmed = 65, qingzhu_sword = 70, zhaolu_force = 70, shuanglin_sword = 75, lingyan_step = 75, suxia_force = 75 }
 teaches = ["basic_sword", "basic_force", "basic_dodge", "basic_parry", "basic_unarmed", "qingzhu_sword", "zhaolu_force", "shuanglin_sword", "lingyan_step", "suxia_force"]
+talk = [
+  { need = ["!ch3_done"], text = "（拂袖微颔）老夫栖霞内门长老清衡，奉掌门之命坐镇淮阴。林鹤年已来信提起你在姑苏与青石镇的历练——行旅在外不便回山，本门三流、二流功法若有疑难，尽管来向老夫请教。" },
+  { need = ["ch3_done"], text = "（捋须含笑）你在淮阴连番血战，剑意沉稳了许多。待入冬回山开坛，老夫再把真传一流倾囊相授。" },
+]
 
 [qx_elder_ch3.teach_needs]
 shuanglin_sword = ["var:merit>=12", "skill:basic_sword>=30", "qx_exam_passed"]
@@ -1658,11 +1662,15 @@ text = "（温声叮嘱）真传令既已赐你，入冬回山开坛便正式传
 [zh_leader_ch3]
 name = "雷震川"
 title = "镇河帮帮主"
-desc = "一位五十余岁、虎背熊腰的魁梧大汉，双鬓微霜却精气神如虹，腰悬一口宽背「定澜刀」，不怒自威。"
+desc = "一位五十余岁、虎背熊腰的魁梧大汉，双鬓微霜却精气神如虹，腰悬一口宽背「定澜刀」——正是亲赴淮阴坐镇大运河的镇河帮帮主。"
 sect = "zhenhe"
 need = ["sect:zhenhe"]
 skills = { basic_blade = 75, basic_staff = 75, basic_force = 75, basic_dodge = 75, basic_parry = 75, basic_unarmed = 65, shunfeng_blade = 70, chenggao_staff = 70, panshi_force = 70, pilang_blade = 75, suojiang_staff = 75, zhenchuan_force = 75, luebo_step = 75 }
 teaches = ["basic_blade", "basic_staff", "basic_force", "basic_dodge", "basic_parry", "basic_unarmed", "shunfeng_blade", "chenggao_staff", "panshi_force", "pilang_blade", "suojiang_staff", "zhenchuan_force", "luebo_step"]
+talk = [
+  { need = ["!ch3_done"], text = "（抱拳朗笑）我便是镇河帮帮主雷震川。戚铁山早把你的事飞鸽传给我了——好样的！漕道上风大浪急，眼下回不去青石分堂，帮里的刀棍内轻功夫，尽管找我来练！" },
+  { need = ["ch3_done"], text = "（拍拍腰间定澜刀）黑水滩这一仗打出了镇河帮的威风！趁入冬前再把二流功夫打磨纯熟，等北上安顿好，老子亲自传你镇帮一流！" },
+]
 
 [zh_leader_ch3.teach_needs]
 pilang_blade = ["var:merit>=12", "skill:basic_blade>=30", "zh_exam_passed"]
@@ -1703,11 +1711,15 @@ text = "（哈哈摆手）真传令既在手，跑不了你的《大河归元经
 [cm_envoy_ch3]
 name = "厉沉舟"
 title = "沧溟教右使"
-desc = "一名身着玄黑鹤氅的冷峻中年人，目光如鹰隼般锐利，隐在货栈后院静观淮阴风云。"
+desc = "一名身着玄黑鹤氅的冷峻中年人，目光如鹰隼般锐利。他是沧溟教右使，奉教主密令统领江南与淮阴一线暗线，也是花见愁的直属上司。"
 sect = "cangming"
 need = ["sect:cangming"]
 skills = { basic_unarmed = 75, basic_force = 75, basic_dodge = 75, basic_parry = 75, hanya_hand = 70, qianyuan_force = 70, canxing_hand = 75, anchao_step = 75, hanming_force = 75 }
 teaches = ["basic_unarmed", "basic_force", "basic_dodge", "basic_parry", "hanya_hand", "qianyuan_force", "canxing_hand", "anchao_step", "hanming_force"]
+talk = [
+  { need = ["!ch3_done"], text = "（冷冷扫你一眼，微微颔首）我乃沧溟教右使厉沉舟，总领淮阴暗线。花见愁早已密报，说你从青石镇一路查到太湖，胆识与身手都不错。既离了暗堂，在淮阴这段日子，本教拳脚、内轻功法有进境之处，可以直接来向我请教。" },
+  { need = ["ch3_done"], text = "（收起名册，目光略缓）能把黑水滩掀翻，花见愁倒没看走眼。趁入冬北上密坛前把二流根基再夯实些，到时真传一流自然不会少你一份。" },
+]
 
 [cm_envoy_ch3.teach_needs]
 canxing_hand = ["var:merit>=12", "skill:basic_unarmed>=30", "cm_exam_passed"]
