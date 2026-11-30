@@ -147,6 +147,7 @@ class Lock:
     need: list[str]
     text: str = "这个方向的路走不通。"
     hidden: bool = False   # not shown at all until the conditions hold
+    open_after: list[str] = field(default_factory=list)  # reopen once a temporary blockade ends
 
 
 @dataclass

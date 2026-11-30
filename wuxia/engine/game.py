@@ -163,7 +163,7 @@ class Game:
 
     def open(self, direction: str, room: str = "") -> bool:
         lock = self.world.rooms[room or self.player.room].locks.get(direction)
-        return lock is None or self.check(lock.need)
+        return lock is None or self.check(lock.need) or bool(lock.open_after and self.check(lock.open_after))
 
     def exits(self, room: str = "") -> dict[str, str]:
         """Exits the player can see here (or in `room`): hidden ones only once they are open."""
@@ -520,8 +520,8 @@ def go(g: Game, args: list[str]) -> None:
     if d is None or d not in g.exits():
         g.say("这个方向没有路。", "warn")
         return
-    if (lock := g.room.locks.get(d)) and not g.check(lock.need):
-        g.say(lock.text, "warn")
+    if not g.open(d):
+        g.say(g.room.locks[d].text, "warn")
         return
     _step(g, d, f"你往{DIRECTIONS[d]}走去，来到了「{g.world.rooms[g.room.exits[d]].name}」。")
 

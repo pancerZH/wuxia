@@ -190,7 +190,7 @@ export class Game {
 
   open(direction, room = "") {
     const lock = get(this.world.rooms[room || this.player.room].locks, direction, null);
-    return lock === null || this.check(lock.need);
+    return lock === null || this.check(lock.need) || Boolean(lock.open_after?.length && this.check(lock.open_after));
   }
 
   /** Exits the player can see here (or in `room`): hidden ones only once they are open. */
@@ -554,9 +554,8 @@ function go(g, args) {
     g.say("这个方向没有路。", "warn");
     return;
   }
-  const lock = get(g.room.locks, d, null);
-  if (lock && !g.check(lock.need)) {
-    g.say(lock.text, "warn");
+  if (!g.open(d)) {
+    g.say(g.room.locks[d].text, "warn");
     return;
   }
   step(g, d, `你往${DIRECTIONS[d]}走去，来到了「${g.world.rooms[g.room.exits[d]].name}」。`);

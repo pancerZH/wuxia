@@ -994,6 +994,7 @@ name = "宝殿前坪"
 area = "寒山古刹"
 desc = "古刹大殿前宽阔的青砖院坪，几株枯柏在风雪中发出咯吱轻响。北边大雄宝殿木门微敞，殿内透出几盏摇曳的冷白灯火。"
 exits = { south = "ch4_temple_gate", north = "ch4_main_temple" }
+locks = { south = { need = ["!ch4_ambush_sprung"], open_after = ["ch4_done"], text = "石阶下两排火把封住山门。刚探出半步，一支箭就擦着廊柱飞过。下山的路断了。" } }
 
 [ch4_main_temple]
 name = "寒山大殿"
@@ -1001,7 +1002,7 @@ area = "寒山古刹"
 desc = "高大森严的古刹正殿，金身佛像蒙着薄尘，长案上点着数支白烛，殿外风雪撞得窗棂格格作响。西侧佛龛后露出一道通往古刹暗窖的石门。"
 exits = { south = "ch4_temple_courtyard", west = "ch4_back_cellar" }
 npcs = ["yan_qinghe_ch4", "kumu_ch4", "ant_ambush_a"]
-locks = { west = { need = ["ch4_boss_beaten"], text = "殿内杀机四伏、退路被封，先破开眼前的雪夜伏杀才能从西侧暗窖突围！" } }
+locks = { south = { need = ["!ch4_boss_beaten"], open_after = ["ch4_done"], text = "几支箭钉在门缝里。前坪的弓手仍守着正门，只能从西侧佛龛后的暗门走。" }, west = { need = ["ch4_boss_beaten"], text = "殿内杀机四伏、退路被封，先破开眼前的雪夜伏杀才能从西侧暗窖突围！" } }
 
 [ch4_back_cellar]
 name = "古刹暗窖"
@@ -1014,20 +1015,20 @@ locks = { north = { need = ["ch4_meng_farewell"], text = "孟疏桐正提剑挡�
 [ch4_snow_bridge]
 name = "断雪石桥"
 area = "雪夜遁途"
-desc = "横跨深涧的一道窄石桥，鹅毛大雪迷住了双眼，桥下黑渊寒风怒号。北边石崖避风处隐约透出一点药炉暖光。"
+desc = "窄石桥横跨深涧，南岸绞盘的铁索穿过桥栏，在北岸闸楼上绕了几匝。闸楼外，背风的石崖下隐约透出一点药炉暖光。"
 exits = { south = "ch4_back_cellar", north = "ch4_herb_cellar" }
 npcs = ["yuheng_pursuer_a", "yuheng_pursuer_b"]
-locks = { north = { need = ["ch4_meng_sacrificed"], text = "桥头追兵正步步紧逼，先杀开血路！" } }
+locks = { south = { need = ["!ch4_meng_sacrificed"], open_after = ["ch4_done"], text = "闸石已经落到底，隔断了回暗窖的路。北岸的药庐还亮着灯。" }, north = { need = ["ch4_meng_sacrificed"], text = "桥头追兵正步步紧逼，先杀开血路！" } }
 
 [[ch4_snow_bridge.objects]]
 id = "fallen_meng_relics"
-name = "石栏染血布包"
-desc = "桥头石栏下压着一方被风雪半掩的油布包。"
+name = "怀中油布包"
+desc = "你衣襟里有一方油布，露出半截旧剑穗。"
 need = ["ch4_meng_sacrificed", "!item:meng_blood_note"]
 
 [[ch4_snow_bridge.objects.actions."拾回"]]
 gives = ["meng_blood_note", "meng_tassel"]
-text = "你颤手拾起油布包，里头正是孟疏桐用命护下的「孟疏桐遗笺」与「青石旧剑穗」。"
+text = "你解开怀里的油布，将孟疏桐写的纸笺和系在包上的旧剑穗一并收好。"
 
 [ch4_herb_cellar]
 name = "风雪药庐"
@@ -1138,10 +1139,17 @@ desc = "四碑正中青石案上以镇纸压着一册泛黄名录，封皮题着
 away = ["item:blood_alliance_list"]
 
 [[ch5_four_steles.objects.actions."取阅名录"]]
+need = ["sq_guhong_picked"]
+gives = ["blood_alliance_list"]
+sets = ["ch5_alliance_list_found", "sq_guhong_done"]
+changes = { renown = 4 }
+text = "收好碑谱，你俯身去看石案上的旧册。守阁人的签押里竟有沧溟弟子的名字。再翻一页，是顾孤鸿抄下的调令：三更撤去西门各派守卫，独留沧溟护卷。落款是晏清河。顾孤鸿还在旁边记了当晚进门的三个人，连谁提的灯都写得清楚。你把抄本包好。"
+
+[[ch5_four_steles.objects.actions."取阅名录"]]
 gives = ["blood_alliance_list"]
 sets = ["ch5_alliance_list_found"]
 changes = { renown = 4 }
-text = "你展开《赤渊血盟名单抄本》，墨迹森然：三十年前「赤渊旧乱」，竟是晏清河联手数名宿老设计围杀护典一脉、强夺《太素浑天诀》，再反手将幸存的沧溟先祖污作魔教！这份铁证，足以在天下人面前掀翻玉衡虚名！"
+text = "你展开《赤渊血盟名单抄本》。沧溟先人的名字列在守阁一栏，旁边有人替一个不会写字的同伴记了名，底下两枚指印挨在一起。末页夹抄着晏清河当夜亲署的调令：三更撤去西门各派守卫，独留沧溟护卷。落款下，顾孤鸿记了开门时亲见的三人姓名。那一夜，谁奉命留下、谁带人进门，如今都有名字可问了。"
 
 [[ch5_four_steles.objects]]
 id = "guhong_four_steles"
@@ -1150,25 +1158,53 @@ desc = "四面玄石巨碑分别刻着《孤鸿照影剑》《饮雪狂刀》《
 away = ["sq_guhong_picked"]
 
 [[ch5_four_steles.objects.actions."拓印孤鸿照影剑"]]
+need = ["ch5_alliance_list_found"]
 sets = ["sq_guhong_picked", "sq_guhong_done"]
+gives = ["guhong_sword_manual"]
+changes = { renown = 3 }
+text = "你把选中的碑文拓在纸上，与怀里的血盟抄本分开包好。其余三碑缓缓没入石壁。"
+
+[[ch5_four_steles.objects.actions."拓印孤鸿照影剑"]]
+sets = ["sq_guhong_picked"]
 gives = ["guhong_sword_manual"]
 changes = { renown = 3 }
 text = "你凝神静观第一碑上的雪夜剑意，以宣纸细细拓下《孤鸿照影剑谱》收入怀中。其余三碑石壁随即缓缓合拢雪霜，封藏深窟。"
 
 [[ch5_four_steles.objects.actions."拓印饮雪狂刀"]]
+need = ["ch5_alliance_list_found"]
 sets = ["sq_guhong_picked", "sq_guhong_done"]
+gives = ["yinxue_blade_manual"]
+changes = { renown = 3 }
+text = "你把选中的碑文拓在纸上，与怀里的血盟抄本分开包好。其余三碑缓缓没入石壁。"
+
+[[ch5_four_steles.objects.actions."拓印饮雪狂刀"]]
+sets = ["sq_guhong_picked"]
 gives = ["yinxue_blade_manual"]
 changes = { renown = 3 }
 text = "你细细揣摩第二碑上狂放沉雄的刀势，拓下《饮雪狂刀谱》收入怀中。其余三碑石壁随即缓缓合拢雪霜，封藏深窟。"
 
 [[ch5_four_steles.objects.actions."拓印擎天盘龙棍"]]
+need = ["ch5_alliance_list_found"]
 sets = ["sq_guhong_picked", "sq_guhong_done"]
+gives = ["qingtian_staff_manual"]
+changes = { renown = 3 }
+text = "你把选中的碑文拓在纸上，与怀里的血盟抄本分开包好。其余三碑缓缓没入石壁。"
+
+[[ch5_four_steles.objects.actions."拓印擎天盘龙棍"]]
+sets = ["sq_guhong_picked"]
 gives = ["qingtian_staff_manual"]
 changes = { renown = 3 }
 text = "你沿着第三碑苍劲棍痕逐一临摹，拓下《擎天盘龙棍谱》收入怀中。其余三碑石壁随即缓缓合拢雪霜，封藏深窟。"
 
 [[ch5_four_steles.objects.actions."拓印寒江独钓掌"]]
+need = ["ch5_alliance_list_found"]
 sets = ["sq_guhong_picked", "sq_guhong_done"]
+gives = ["hanjiang_palm_manual"]
+changes = { renown = 3 }
+text = "你把选中的碑文拓在纸上，与怀里的血盟抄本分开包好。其余三碑缓缓没入石壁。"
+
+[[ch5_four_steles.objects.actions."拓印寒江独钓掌"]]
+sets = ["sq_guhong_picked"]
 gives = ["hanjiang_palm_manual"]
 changes = { renown = 3 }
 text = "你屏息领悟第四碑以静制动的掌理，拓下《寒江独钓掌谱》收入怀中。其余三碑石壁随即缓缓合拢雪霜，封藏深窟。"
@@ -1393,4 +1429,8 @@ name = "天岳会盟榜"
 desc = "玉衡峰发往天下各派的会盟告示，措辞冠冕堂皇。"
 
 [[ch6_tianyue_road.objects.actions."细看会盟榜"]]
-text = "榜文称玉衡老人晏清河将于盛夏在天岳山召开天下会盟，「整肃江湖、永绝魔患」。你按住怀中沉甸甸的铁证，唇边冷冷一哂——这一局，该去天岳山当众掀桌了。"
+need = ["has:blood_alliance_list"]
+text = "榜首写着「天下会盟，永绝魔患」。你翻开旧盟抄本，对着末页那道撤守令又认了一遍落款。如今要在天下人面前念出沧溟守阁人的名字了。"
+
+[[ch6_tianyue_road.objects.actions."细看会盟榜"]]
+text = "榜上写着「天下会盟，永绝魔患」。你用指腹按住枯木账上的两枚销账印。到了天岳，先请两岸的苦主上前认一认。"

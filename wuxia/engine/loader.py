@@ -321,6 +321,7 @@ def check_world(w: World) -> list[str]:
             if d not in r.exits:
                 p.append(f"room {r.id}: lock on missing exit '{d}'")
             conds(f"room {r.id} lock {d}", lock.need)
+            conds(f"room {r.id} lock {d} open_after", lock.open_after)
         seen_props: set[str] = set()
         for pr in r.objects:
             where = f"room {r.id} object {pr.id or '(missing id)'}"

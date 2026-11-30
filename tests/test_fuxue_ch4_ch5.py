@@ -213,6 +213,7 @@ class FuxueChapter4Test(unittest.TestCase):
         out = texts(g.do("问 晏清河 对质"))
         self.assertIn("东岸四十、西岸六十", out)
         out = texts(g.do("答 1"))
+        self.assertIn("递到我手里", out)
         self.assertIn("ch4_ambush_sprung", g.player.flags)
         self.assertIn("ch4_yan_slipped", g.player.flags)
         self.assertIn("毒烟火油罐", out)
@@ -221,12 +222,16 @@ class FuxueChapter4Test(unittest.TestCase):
         # Fight Kumu (flee_at=0.35) + ambush guard
         play_fight(g, "yujing_sword")
         self.assertIn("ch4_boss_beaten", g.player.flags)
+        self.assertIn("弓手", texts(g.do("南")))
+        self.assertNotIn("ch4_sect_camp", g.reachable(g.player.room))
 
         # Escape west to back cellar -> Meng Shutong farewell
         texts(g.do("西"))
         self.assertEqual(g.player.room, "ch4_back_cellar")
         self.assertIn("孟疏桐", texts(g.do("北")))  # locked until farewell
         texts(g.do("问 孟疏桐 突围"))
+        self.assertEqual(g.player.inventory["meng_blood_note"], 1)
+        self.assertEqual(g.player.inventory["meng_tassel"], 1)
         texts(g.do("答 1"))
         self.assertIn("ch4_meng_farewell", g.player.flags)
 
@@ -235,8 +240,9 @@ class FuxueChapter4Test(unittest.TestCase):
         self.assertEqual(g.player.room, "ch4_snow_bridge")
         play_fight(g, "yujing_sword")
         self.assertIn("ch4_meng_sacrificed", g.player.flags)
-        self.assertIn("meng_blood_note", g.player.inventory)
-        self.assertIn("meng_tassel", g.player.inventory)
+        self.assertEqual(g.player.inventory["meng_blood_note"], 1)
+        self.assertEqual(g.player.inventory["meng_tassel"], 1)
+        self.assertIn("闸石", texts(g.do("南")))
         # Safety fallback object must NOT appear when event already gave relics
         self.assertNotIn("fallen_meng_relics", [o.id for o in g.props_here()])
 
@@ -246,11 +252,32 @@ class FuxueChapter4Test(unittest.TestCase):
         self.assertIn("姜晚舟", texts(g.do("西")))
         texts(g.do("问 姜晚舟 雪夜"))
         self.assertIn("ch4_done", g.player.flags)
+        self.assertIn("ch4_sect_camp", g.reachable(g.player.room))
         # West now opens into Ch 5 and sets ch5_spring!
         out = texts(g.do("西"))
         self.assertEqual(g.player.room, "ch5_chiyuan_pass")
         self.assertIn("第三年 · 春", out)
         self.assertIn("ch5_spring", g.player.flags)
+
+    def test_temple_witnesses_and_retreat_without_the_draft(self):
+        g = ch4_game(room="ch4_temple_courtyard")
+        self.assertIn("画押", texts(g.do("北")))
+        self.assertTrue(g.open("south"))
+        g.do("问 晏清河 对质")
+        self.assertIn("递到我手里", texts(g.do("答 1")))
+        g.do("逃跑")
+        self.assertEqual(g.player.room, "ch4_temple_courtyard")
+        self.assertIn("下山的路断了", texts(g.do("南")))
+        self.assertNotIn("ch4_sect_camp", g.reachable(g.player.room))
+
+    def test_old_farewell_save_still_gets_the_parcel(self):
+        g = ch4_game(room="ch4_back_cellar")
+        for flag in ("ch4_boss_beaten", "ch4_meng_farewell"):
+            g.set_flag(flag)
+        g.do("北")
+        play_fight(g, "yujing_sword")
+        self.assertEqual(g.player.inventory["meng_blood_note"], 1)
+        self.assertEqual(g.player.inventory["meng_tassel"], 1)
 
 
 class FuxueChapter5Test(unittest.TestCase):
@@ -314,6 +341,7 @@ class FuxueChapter5Test(unittest.TestCase):
         self.assertEqual(g.player.room, "ch5_four_steles")
         texts(g.do("调查 石案旧名录 取阅名录"))
         self.assertIn("blood_alliance_list", g.player.inventory)
+        self.assertNotIn("sq_guhong_done", g.player.flags)
         texts(g.do("调查 孤鸿四碑 拓印孤鸿照影剑"))
         self.assertIn("guhong_sword_manual", g.player.inventory)
         self.assertIn("sq_guhong_done", g.player.flags)
@@ -334,6 +362,44 @@ class FuxueChapter5Test(unittest.TestCase):
         # Reading taisu_complete teaches taisu_force (since basic_force>=85 & int>=22)
         texts(g.do("读 太素浑天诀全本"))
         self.assertGreater(g.player.skills.get("taisu_force", 0), 0)
+
+    def test_rubbing_first_waits_for_the_list_and_rewards_only_once(self):
+        for art in ("孤鸿照影剑", "饮雪狂刀", "擎天盘龙棍", "寒江独钓掌"):
+            with self.subTest(art=art):
+                g = ch5_game(room="ch5_four_steles")
+                g.set_flag("ch5_cave_passed")
+                g.do(f"调查 孤鸿四碑 拓印{art}")
+                self.assertNotIn("sq_guhong_done", g.player.flags)
+                self.assertNotIn("blood_alliance_list", g.player.inventory)
+                self.assertIn("碑谱已拓", texts(g.do("任务")))
+                out = texts(g.do("调查 石案旧名录 取阅名录"))
+                self.assertIn("孤峰四碑」完成", out)
+                self.assertIn("blood_alliance_list", g.player.inventory)
+                self.assertNotIn("孤峰四碑」完成", texts(g.do("调查 石案旧名录 取阅名录")))
+
+        # Before this revision a rubbing alone had already paid the quest reward.
+        g = ch5_game(room="ch5_four_steles")
+        g.player.flags.extend(["sq_guhong_picked", "sq_guhong_done"])
+        g.reload(g.player)
+        self.assertNotIn("孤峰四碑」完成", texts(g.do("调查 石案旧名录 取阅名录")))
+        self.assertIn("blood_alliance_list", g.player.inventory)
+
+    def test_recent_accounts_and_old_alliance_evidence_on_the_road(self):
+        g = ch5_game(room="ch5_poison_hall")
+        g.do("西")
+        out = play_fight(g, "yujing_sword")
+        self.assertIn("淮字十七", out)
+        self.assertNotIn("三十年旧案", out)
+        self.assertNotIn("blood_alliance_list", g.player.inventory)
+        self.assertNotIn("ch5_mouse_flipped", g.player.flags)
+        g.player.room = "ch5_refuge_camp"
+        g.do("西北")
+        read = "调查 天岳会盟榜 细看会盟榜"
+        self.assertIn("两岸的苦主", texts(g.do(read)))
+        g.player.room = "ch5_four_steles"
+        g.do("调查 石案旧名录 取阅名录")
+        g.player.room = "ch6_tianyue_road"
+        self.assertIn("撤守令", texts(g.do(read)))
 
     def test_ch5_poison_array_kumu_finale_and_jiang_manual(self):
         g = ch5_game(room="ch5_refuge_camp")

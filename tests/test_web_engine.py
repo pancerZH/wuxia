@@ -100,6 +100,19 @@ class WebEngineTest(unittest.TestCase):
             traces.append(rec.finish())
         self.replay(traces)
 
+    def test_hanshan_blockade_lifts_at_daybreak(self):
+        p = fx_ch4_game(room="ch4_snow_bridge").player
+        p.flags.extend(["ch4_ambush_sprung", "ch4_boss_beaten", "ch4_meng_farewell", "ch4_meng_sacrificed"])
+        p.inventory.update(meng_tassel=1, meng_blood_note=1)
+        rec = Recorder("hanshan gate", "fuxue", p, 7)
+        g = rec.start(FUXUE)
+        g.do("南")
+        self.assertEqual(g.player.room, "ch4_snow_bridge")
+        for cmd in ("北", "问 姜晚舟 雪夜", "南", "南", "东", "南", "南"):
+            g.do(cmd)
+        self.assertEqual(g.player.room, "ch4_temple_gate")
+        self.replay([rec.finish()])
+
     def test_multi_vendor_trading_matches_js(self):
         rec = Recorder(
             "ch2_market_vendors", "fuxue",
