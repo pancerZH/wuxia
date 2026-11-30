@@ -113,6 +113,28 @@ class WebEngineTest(unittest.TestCase):
         self.assertEqual(g.player.room, "ch4_temple_gate")
         self.replay([rec.finish()])
 
+    def test_hit_gear_and_keen_eye_pill_match_js(self):
+        p = fx_ch4_game(room="ch4_post_town", money=3500).player
+        rec = Recorder("hit_gear_and_pill", "fuxue", p, 19)
+        g = rec.start(FUXUE)
+        for cmd in [
+            "list",
+            "看 寒玉听雪剑",
+            "看 明目凝神丹",
+            "买 寒玉听雪剑",
+            "装备 寒玉听雪剑",
+            "买 明目凝神丹",
+            "吃 明目凝神丹",
+            "南",
+            "西",
+            "杀 寒山悍匪",
+            "吃 明目凝神丹",
+        ]:
+            g.do(cmd)
+        g.tick()
+        g.tick()
+        self.replay([rec.finish()])
+
     def test_multi_vendor_trading_matches_js(self):
         rec = Recorder(
             "ch2_market_vendors", "fuxue",

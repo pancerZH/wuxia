@@ -509,12 +509,14 @@ export class Game {
   describeItem(it) {
     const w = this.world;
     const lines = [it.name, it.desc];
-    if (it.kind === "weapon") lines.push(`兵器 · ${get(w.skill_types, it.skill_type, "")} · 伤害 +${it.damage}`);
-    else if (it.kind === "armor") lines.push(`护具 · 防御 +${it.defense}`);
+    const extra = itemTraitsBrief(it.traits);
+    if (it.kind === "weapon") lines.push(`兵器 · ${get(w.skill_types, it.skill_type, "")} · 伤害 +${it.damage}` + (extra ? ` · ${extra}` : ""));
+    else if (it.kind === "armor") lines.push(`护具 · 防御 +${it.defense}` + (extra ? ` · ${extra}` : ""));
     else if (it.kind === "drug") {
       const effects = [it.hp ? `气血 +${it.hp}` : "", it.neili ? `内力 +${it.neili}` : "",
         ...it.cures.map((e) => `可除${w.effects[e].name}`),
-        ...Object.entries(it.attrs).map(([a, n]) => `${ATTRS[a]}永久 +${n}`)];
+        ...Object.entries(it.attrs).map(([a, n]) => `${ATTRS[a]}永久 +${n}`),
+        ...(it.apply || []).map((ap) => drugApplyBrief(w, ap))];
       lines.push("药品 · " + effects.filter(Boolean).join("，"));
     } else if (it.kind === "book") {
       lines.push(`秘籍 · 可研读「${w.skills[it.skill].name}」至 ${it.cap} 级`);
@@ -789,6 +791,11 @@ command(["eat", "use", "服用", "吃", "喝", "用"], (g, args) => {
     g.say("你身上没有能吃的这样东西。", "warn");
     return;
   }
+  const applies = it.apply || [];
+  if (applies.length && !g.fighting.length && !(it.hp || it.neili || it.cures.length || Object.keys(it.attrs).length)) {
+    g.say(`${it.name}须在交手时服用。`, "warn");
+    return;
+  }
   g.removeItem(it.id);
   const hp = Math.min(it.hp, p.max_hp - p.hp), neili = Math.min(it.neili, Math.max(0, p.max_neili - p.neili));
   p.hp += hp;
@@ -803,8 +810,12 @@ command(["eat", "use", "服用", "吃", "喝", "用"], (g, args) => {
     skills.refresh(g.world, p);
     g.say("你只觉一股热流直冲四肢百骸，浑身骨节噼啪作响，脱胎换骨一般。", "gain");
   }
+  const applied = [];
+  for (const ap of applies) {
+    if (combat.addEffect(g, p, p, ap)) applied.push(`获得「${g.world.effects[ap.effect].name}」`);
+  }
   const gains = [hp ? `气血 +${hp}` : "", neili ? `内力 +${neili}` : "", cured.length ? `${cured.join("、")}已除` : "",
-    ...Object.entries(it.attrs).map(([a, n]) => `${ATTRS[a]} +${n}`)];
+    ...Object.entries(it.attrs).map(([a, n]) => `${ATTRS[a]} +${n}`), ...applied];
   g.say(`你服下${it.name}，` + (gains.filter(Boolean).join("，") || "可惜没什么效果") + "。", "gain");
 }, { help: "服用药品或食物" });
 
@@ -824,13 +835,36 @@ command(["open", "打开", "拆开"], (g, args) => {
   g.say(`你解开${it.name}${n > 1 ? ` ×${n}` : ""}，倒出 ${it.money * n} 两银子。`, "gain");
 }, { help: "打开钱袋之类的东西，例如「打开 钱袋」" });
 
+const pct = (v) => `${Math.round(v * 100)}%`;
+const signed = (v, text) => (v >= 0 ? "+" : "") + text;
+const TRAIT_FMT = {
+  hp_bonus: (v) => `气血上限 ${signed(v, `${v}`)}%`,
+  neili_bonus: (v) => `内力上限 ${signed(v, `${v}`)}%`,
+  neili_regen: (v) => `每回合内力 ${signed(v, `${v}`)}`,
+  power: (v) => `招式伤害 ${signed(v, pct(v))}`,
+  crit: (v) => `出招有 ${pct(v)} 的机会正中要害，伤害加五成`,
+  hit: (v) => `命中几率 ${signed(v, pct(v))}`,
+  evade: (v) => `闪避几率 ${signed(v, pct(v))}`,
+  guard: (v) => `所受伤害 ${signed(-v, pct(-v))}`,
+  absorb: (v) => `所受伤害的 ${pct(v)} 由内力抵挡`,
+  revive: (v) => `每场战斗一次，气血将尽时回复 ${pct(v)} 气血`,
+};
+const itemTraitsBrief = (traits) => Object.entries(traits || {}).map(([k, v]) => TRAIT_FMT[k](v)).join("、");
+const drugApplyBrief = (w, ap) => {
+  const ef = w.effects[ap.effect];
+  const t = itemTraitsBrief(ef.traits);
+  return t ? `${ef.name}（${t}，${ef.rounds}回合）` : ef.name;
+};
+
 export function itemBrief(w, it) {
-  if (it.kind === "weapon") return `${get(w.skill_types, it.skill_type, "")} · 伤害 +${it.damage}`;
-  if (it.kind === "armor") return `护具 · 防御 +${it.defense}`;
+  const extra = itemTraitsBrief(it.traits);
+  if (it.kind === "weapon") return `${get(w.skill_types, it.skill_type, "")} · 伤害 +${it.damage}` + (extra ? ` · ${extra}` : "");
+  if (it.kind === "armor") return `护具 · 防御 +${it.defense}` + (extra ? ` · ${extra}` : "");
   if (it.kind === "drug") {
     return [it.hp ? `气血 +${it.hp}` : "", it.neili ? `内力 +${it.neili}` : "",
       ...it.cures.map((e) => `解${w.effects[e].name}`),
-      ...Object.entries(it.attrs).map(([a, n]) => `${ATTRS[a]}永久 +${n}`)].filter(Boolean).join("、");
+      ...Object.entries(it.attrs).map(([a, n]) => `${ATTRS[a]}永久 +${n}`),
+      ...(it.apply || []).map((ap) => drugApplyBrief(w, ap))].filter(Boolean).join("、");
   }
   if (it.kind === "book") {
     const sk = w.skills[it.skill];

@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .commands import COMMANDS, DIR_ALIASES, HELP, PASSIVE, command, parse, split_count
+from .loader import TRAITS
 from .model import ATTRS, DIRECTIONS, Item, Mob, Player, Prop, Skill, Step, Topic, World, split_cmp
 from .save import SAVE_SLOTS, load_player, save_player, slot_path
 from .text import said, speech
@@ -473,14 +474,16 @@ class Game:
     def describe_item(self, it: Item) -> str:
         w = self.world
         lines = [it.name, it.desc]
+        extra = "、".join(TRAITS[k](v) for k, v in it.traits.items())
         if it.kind == "weapon":
-            lines.append(f"兵器 · {w.skill_types.get(it.skill_type, '')} · 伤害 +{it.damage}")
+            lines.append(f"兵器 · {w.skill_types.get(it.skill_type, '')} · 伤害 +{it.damage}" + (f" · {extra}" if extra else ""))
         elif it.kind == "armor":
-            lines.append(f"护具 · 防御 +{it.defense}")
+            lines.append(f"护具 · 防御 +{it.defense}" + (f" · {extra}" if extra else ""))
         elif it.kind == "drug":
             effects = [f"气血 +{it.hp}" if it.hp else "", f"内力 +{it.neili}" if it.neili else "",
                        *(f"可除{w.effects[e].name}" for e in it.cures),
-                       *(f"{ATTRS[a]}永久 +{n}" for a, n in it.attrs.items())]
+                       *(f"{ATTRS[a]}永久 +{n}" for a, n in it.attrs.items()),
+                       *(_drug_apply_brief(w, ap) for ap in it.apply)]
             lines.append("药品 · " + "，".join(e for e in effects if e))
         elif it.kind == "book":
             sk = w.skills[it.skill]
@@ -754,6 +757,9 @@ def eat(g: Game, args: list[str]) -> None:
     if it is None:
         g.say("你身上没有能吃的这样东西。", "warn")
         return
+    if it.apply and not g.fighting and not (it.hp or it.neili or it.cures or it.attrs):
+        g.say(f"{it.name}须在交手时服用。", "warn")
+        return
     g.remove_item(it.id)
     hp, neili = min(it.hp, p.max_hp - p.hp), min(it.neili, max(0, p.max_neili - p.neili))
     p.hp += hp
@@ -764,8 +770,13 @@ def eat(g: Game, args: list[str]) -> None:
     if it.attrs:
         skills.refresh(g.world, p)
         g.say("你只觉一股热流直冲四肢百骸，浑身骨节噼啪作响，脱胎换骨一般。", "gain")
+    applied = []
+    for ap in it.apply:
+        if combat.add_effect(g, p, p, ap):
+            applied.append(f"获得「{g.world.effects[ap.effect].name}」")
     gains = [f"气血 +{hp}" if hp else "", f"内力 +{neili}" if neili else "",
-             f"{'、'.join(cured)}已除" if cured else "", *(f"{ATTRS[a]} +{n}" for a, n in it.attrs.items())]
+             f"{'、'.join(cured)}已除" if cured else "", *(f"{ATTRS[a]} +{n}" for a, n in it.attrs.items()),
+             *applied]
     g.say(f"你服下{it.name}，" + ("，".join(x for x in gains if x) or "可惜没什么效果") + "。", "gain")
 
 
@@ -784,16 +795,24 @@ def open_(g: Game, args: list[str]) -> None:
     g.say(f"你解开{it.name}{f' ×{n}' if n > 1 else ''}，倒出 {it.money * n} 两银子。", "gain")
 
 
+def _drug_apply_brief(w: World, ap) -> str:
+    ef = w.effects[ap.effect]
+    t = "、".join(TRAITS[k](v) for k, v in ef.traits.items())
+    return f"{ef.name}（{t}，{ef.rounds}回合）" if t else ef.name
+
+
 def item_brief(w: World, it: Item) -> str:
     """Short one-line summary of an item's stats for shop menus and listings."""
+    extra = "、".join(TRAITS[k](v) for k, v in it.traits.items())
     if it.kind == "weapon":
-        return f"{w.skill_types.get(it.skill_type, '')} · 伤害 +{it.damage}"
+        return f"{w.skill_types.get(it.skill_type, '')} · 伤害 +{it.damage}" + (f" · {extra}" if extra else "")
     if it.kind == "armor":
-        return f"护具 · 防御 +{it.defense}"
+        return f"护具 · 防御 +{it.defense}" + (f" · {extra}" if extra else "")
     if it.kind == "drug":
         effects = [f"气血 +{it.hp}" if it.hp else "", f"内力 +{it.neili}" if it.neili else "",
                    *(f"解{w.effects[e].name}" for e in it.cures),
-                   *(f"{ATTRS[a]}永久 +{n}" for a, n in it.attrs.items())]
+                   *(f"{ATTRS[a]}永久 +{n}" for a, n in it.attrs.items()),
+                   *(_drug_apply_brief(w, ap) for ap in it.apply)]
         return "、".join(e for e in effects if e)
     if it.kind == "book":
         sk = w.skills[it.skill]

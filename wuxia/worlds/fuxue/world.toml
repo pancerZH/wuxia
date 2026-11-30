@@ -103,6 +103,13 @@ name = "破甲寒硝"
 rounds = 999
 traits = { guard = -0.12 }
 
+[effects.keen_eye]
+name = "明目"
+buff = true
+rounds = 20
+max = 1
+traits = { hit = 0.25 }
+
 # ---------- 序章主线任务（第一年 · 秋 · 初踏风尘）----------
 
 [[quests]]

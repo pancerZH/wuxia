@@ -297,11 +297,26 @@ class FuxueChapter4Test(unittest.TestCase):
         texts(g.do("买 寒玉听雪剑"))
         self.assertIn("guanwai_sword", g.player.inventory)
         self.assertEqual(FUXUE.items["guanwai_sword"].damage, 47)
+        self.assertIn("命中几率 +15%", out)
+        self.assertIn("明目凝神丹", out)
         before_int = g.player.attrs["int"]
         texts(g.do("买 昆仑洗髓玉露"))
         texts(g.do("吃 昆仑洗髓玉露"))
         self.assertEqual(g.player.attrs["int"], before_int + 1)
         self.assertEqual(g.player.money, 6500 - 2600 - 3200)
+
+        # Equipping guanwai_sword adds +0.15 hit; keen_eye_pill refuses out of combat, works in combat
+        from wuxia.engine.skills import trait
+        base_hit = trait(FUXUE, g.player, "hit")
+        texts(g.do("装备 寒玉听雪剑"))
+        self.assertAlmostEqual(trait(FUXUE, g.player, "hit"), base_hit + 0.15)
+        texts(g.do("买 明目凝神丹"))
+        self.assertIn("须在交手时服用", texts(g.do("吃 明目凝神丹")))
+        self.assertEqual(g.player.inventory.get("keen_eye_pill"), 1)
+        g.player.room = "ch4_frost_woods"
+        texts(g.do("杀 寒山悍匪"))
+        self.assertIn("明目", texts(g.do("吃 明目凝神丹")))
+        self.assertAlmostEqual(trait(FUXUE, g.player, "hit"), base_hit + 0.15 + 0.25)
 
 
 class FuxueChapter5Test(unittest.TestCase):

@@ -101,7 +101,8 @@ def strike(g: Game, a: Actor, d: Actor, mult: float = 1.0, skill: Skill | None =
     text = fmt(g, move.text, a, d)
     ap = eff(w, a, t) * 2 + attr(w, a, "str")
     dp = eff(w, d, "dodge") * 2 + attr(w, d, "dex")
-    hit = min(0.9, max(0.15, ap / (ap + dp))) - trait(w, d, "evade") + hit_bonus + (STUN_HIT_BONUS if d.stun else 0.0)
+    hit = (min(0.9, max(0.15, ap / (ap + dp))) + trait(w, a, "hit") - trait(w, d, "evade")
+           + hit_bonus + (STUN_HIT_BONUS if d.stun else 0.0))
     if rng.random() > min(0.95, max(0.05, hit)):
         dodge = active_skill(w, d, "dodge").dodge_text
         g.say(text + "，" + fmt(g, dodge if dodge and rng.random() < 0.7 else rng.choice(DODGES), d, a), "combat")

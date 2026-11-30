@@ -2400,7 +2400,7 @@ title = "塞外奇货商"
 desc = "一名裹着雪白狐裘、腰挂西域玉算盘的精明奇货商，在寒山驿集避风墙角摆着两口包铜红木箱，专卖关外珍兵与天材地宝，只做识货豪客的大买卖。"
 sells = [
   "guanwai_sword", "guanwai_blade", "guanwai_staff", "guanwai_gloves", "guanwai_armor",
-  "tianshan_dragon_marrow", "tianshan_snow_lotus", "guanwai_wind_feather_pill", "kunlun_jade_elixir",
+  "keen_eye_pill", "tianshan_dragon_marrow", "tianshan_snow_lotus", "guanwai_wind_feather_pill", "kunlun_jade_elixir",
 ]
 talk = [
   "（轻拨玉算盘，含笑拱手）寻常铁器去客栈找北地军器商便好；老贺箱子里只压关外名器与天山奇珍，一分价钱一分底子。",
@@ -2414,7 +2414,7 @@ text = "（掀开箱角露出一缕寒光与淡淡药香）关外五件名器皆
 name = "北地军器商"
 title = "寒山行商"
 desc = "一名裹着厚貂裘的精明商贾，炉火旁摊开几口沉重铁箱，专做北地武人的兵器护甲买卖。"
-sells = ["hanshan_sword", "hanshan_blade", "hanshan_staff", "hanshan_gloves", "hanshan_armor", "xuelian_elixir", "yuanshen_dan", "baidu_pill"]
+sells = ["hanshan_sword", "hanshan_blade", "hanshan_staff", "hanshan_gloves", "hanshan_armor", "xuelian_elixir", "yuanshen_dan", "baidu_pill", "keen_eye_pill"]
 talk = [
   "寒山风雪硬，兵器护甲也得换上北地好铁才扛得住。",
   "听说古刹那边近日多了不少生面孔，客官上山前多备几颗天山玉露丸准没错。",
@@ -2986,7 +2986,7 @@ text = "（收紧药箱带子）眼下地宫里的枯木老道还在，等破了
 name = "赤渊行商"
 title = "西南货郎"
 desc = "一名胆大包天、专跟各路豪客做买卖的西南老货郎，岩壁下摆着一口口沉重兵甲箱。"
-sells = ["chiyuan_sword", "chiyuan_blade", "chiyuan_staff", "chiyuan_gloves", "chiyuan_armor", "xuelian_elixir", "yuanshen_dan", "chiyuan_panacea"]
+sells = ["chiyuan_sword", "chiyuan_blade", "chiyuan_staff", "chiyuan_gloves", "chiyuan_armor", "xuelian_elixir", "yuanshen_dan", "chiyuan_panacea", "keen_eye_pill"]
 talk = [
   "赤渊这地方寻常商队不敢来，老汉敢来，自然备的都是百炼好货！",
   "听说里头枯骨地宫凶险得很，客官进地宫前把兵甲灵药配齐了再走。",

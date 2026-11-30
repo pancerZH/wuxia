@@ -519,7 +519,7 @@ moves = [
 ]
 perform = { name = "惊鸿照水", text = "$N剑光如秋水映鸿，一式「惊鸿照水」连刺两剑，专挑对手破绽！", cost = 56, cooldown = 4, hits = 2, mult = 1.26, apply = [{ effect = "flaw", stacks = 2, chance = 0.9 }] }
 stages = [
-  { level = 42, name = "映水", desc = "剑势轻灵精准，暴击大增。", traits = { crit = 0.09 } },
+  { level = 42, name = "映水", desc = "剑势轻灵精准，命中与暴击大增。", traits = { hit = 0.08, crit = 0.09 } },
   { level = 72, name = "惊鸿", desc = "剑出如电，威力更进一层。", traits = { power = 0.08, evade = 0.04 } },
 ]
 
@@ -537,7 +537,7 @@ moves = [
 ]
 perform = { name = "一拳裂碑", text = "$N沉肩坠肘蓄尽全身刚劲，一式「一拳裂碑」如闷雷炸响，直轰$n胸腹！", cost = 60, cooldown = 4, mult = 2.05, stun = 1, apply = [{ effect = "flaw", stacks = 2, chance = 0.85 }] }
 stages = [
-  { level = 42, name = "沉劲", desc = "拳劲凝而不散，硬拼占优。", traits = { power = 0.08 } },
+  { level = 42, name = "沉劲", desc = "拳劲凝而不散，命中与硬拼占优。", traits = { hit = 0.08, power = 0.08 } },
   { level = 72, name = "裂石", desc = "重拳所向披靡，重击惊人。", traits = { crit = 0.07, guard = 0.05 } },
 ]
 
@@ -575,9 +575,9 @@ moves = [
 ]
 perform = { name = "玉京分光", text = "$N长剑清吟如龙，一式「玉京分光」化出漫天寒芒，三剑连环直取$n要害！", cost = 75, cooldown = 4, hits = 3, mult = 1.15, apply = [{ effect = "flaw", stacks = 2, chance = 0.9 }] }
 stages = [
-  { level = 25, name = "清光", desc = "剑气澄澈，暴击渐增。", traits = { crit = 0.08 } },
+  { level = 25, name = "清光", desc = "剑气澄澈，命中与暴击渐增。", traits = { hit = 0.06, crit = 0.08 } },
   { level = 50, name = "分光", desc = "一剑分化虚实，招式威力大进。", traits = { power = 0.11, evade = 0.05 } },
-  { level = 75, name = "垂虹", desc = "剑势连绵无隙，命中易令对手露怯。", traits = { crit = 0.08, guard = 0.06 }, on_hit = [{ effect = "flaw", stacks = 1, chance = 0.28 }] },
+  { level = 75, name = "垂虹", desc = "剑势连绵无隙，命中易令对手露怯。", traits = { hit = 0.06, crit = 0.08, guard = 0.06 }, on_hit = [{ effect = "flaw", stacks = 1, chance = 0.28 }] },
   { level = 100, name = "玉京独照", desc = "剑意澄明如天上玉京，锋芒所指无可避让。", traits = { power = 0.12, crit = 0.07 } },
 ]
 
@@ -640,9 +640,9 @@ moves = [
 ]
 perform = { name = "烬海焚天", text = "$N双眸寒光暴涨，一式「烬海焚天」双掌连环拍出，灼浪翻卷直撼$n心脉！", cost = 78, cooldown = 4, hits = 2, mult = 1.48, apply = [{ effect = "bleed", stacks = 2, chance = 0.9 }, { effect = "flaw", stacks = 1, chance = 0.85 }] }
 stages = [
-  { level = 25, name = "余烬", desc = "掌劲炽烈，伤敌更重。", traits = { power = 0.09 } },
+  { level = 25, name = "余烬", desc = "掌劲炽烈，命中与伤敌俱进。", traits = { hit = 0.06, power = 0.09 } },
   { level = 50, name = "燃潮", desc = "连环掌势难防，暴击大增。", traits = { crit = 0.09, guard = 0.05 } },
-  { level = 75, name = "赤渊", desc = "掌风透骨破防，易令对手露怯。", traits = { power = 0.11 }, on_hit = [{ effect = "flaw", stacks = 1, chance = 0.28 }] },
+  { level = 75, name = "赤渊", desc = "掌风透骨破防，更难闪避。", traits = { hit = 0.06, power = 0.11 }, on_hit = [{ effect = "flaw", stacks = 1, chance = 0.28 }] },
   { level = 100, name = "烬海新生", desc = "由死灰中迸发滔天烈势，攻守兼雄。", traits = { power = 0.12, crit = 0.07, hp_bonus = 10 } },
 ]
 
@@ -677,9 +677,9 @@ moves = [
 ]
 perform = { name = "孤鸿绝影", text = "$N长啸一声剑光如雪，一式「孤鸿绝影」连刺三剑，剑气孤峭难当！", cost = 76, cooldown = 4, hits = 3, mult = 1.18, apply = [{ effect = "flaw", stacks = 2, chance = 0.9 }] }
 stages = [
-  { level = 25, name = "惊鸿", desc = "剑速如电，暴击大增。", traits = { crit = 0.09 } },
+  { level = 25, name = "惊鸿", desc = "剑速如电，命中与暴击大增。", traits = { hit = 0.06, crit = 0.09 } },
   { level = 50, name = "照影", desc = "身剑合一，攻势与闪避俱升。", traits = { power = 0.11, evade = 0.06 } },
-  { level = 75, name = "寒霜", desc = "剑气森寒逼人，命中常带寒意。", traits = { power = 0.10, crit = 0.06 }, on_hit = [{ effect = "frost", stacks = 1, chance = 0.30 }] },
+  { level = 75, name = "寒霜", desc = "剑气森寒逼人，极难闪避。", traits = { hit = 0.06, power = 0.10, crit = 0.06 }, on_hit = [{ effect = "frost", stacks = 1, chance = 0.30 }] },
   { level = 100, name = "孤鸿万里", desc = "一剑破尽万法，潇洒无匹。", traits = { power = 0.12, crit = 0.08 } },
 ]
 
@@ -697,9 +697,9 @@ moves = [
 ]
 perform = { name = "雪夜狂斩", text = "$N纵声长啸刀光暴起，一式「雪夜狂斩」两刀连劈，雪浪刀风席卷$n！", cost = 78, cooldown = 4, hits = 2, mult = 1.52, apply = [{ effect = "bleed", stacks = 2, chance = 0.95 }] }
 stages = [
-  { level = 25, name = "饮雪", desc = "刀势沉烈，杀伤大增。", traits = { power = 0.10 } },
+  { level = 25, name = "饮雪", desc = "刀势沉烈，命中与杀伤大增。", traits = { hit = 0.06, power = 0.10 } },
   { level = 50, name = "狂飙", desc = "连劈带压，暴击与护身同进。", traits = { crit = 0.09, guard = 0.06 } },
-  { level = 75, name = "裂甲", desc = "重刀劈下势不可挡，易破敌阵。", traits = { power = 0.12 }, on_hit = [{ effect = "flaw", stacks = 1, chance = 0.28 }] },
+  { level = 75, name = "裂甲", desc = "重刀劈下势不可挡，易破敌阵。", traits = { hit = 0.06, power = 0.12 }, on_hit = [{ effect = "flaw", stacks = 1, chance = 0.28 }] },
   { level = 100, name = "醉刀天下", desc = "狂刀无羁、一斩定鼎。", traits = { power = 0.12, crit = 0.08, hp_bonus = 8 } },
 ]
 
@@ -717,9 +717,9 @@ moves = [
 ]
 perform = { name = "盘龙镇海", text = "$N长棍疾舞如苍龙翻海，一式「盘龙镇海」重重轰落，震得$n立足不稳！", cost = 80, cooldown = 4, mult = 2.35, stun = 1, apply = [{ effect = "flaw", stacks = 2, chance = 0.95 }] }
 stages = [
-  { level = 25, name = "盘龙", desc = "棍势圆转严密，防身大进。", traits = { guard = 0.08, power = 0.06 } },
+  { level = 25, name = "盘龙", desc = "棍势圆转严密，命中与防身大进。", traits = { hit = 0.06, guard = 0.08, power = 0.06 } },
   { level = 50, name = "惊渊", desc = "棍劲贯透，威力骤增。", traits = { power = 0.12, crit = 0.06 } },
-  { level = 75, name = "镇岳", desc = "一棍扫出沉雄稳健，气血护体同升。", traits = { hp_bonus = 10, guard = 0.07 } },
+  { level = 75, name = "镇岳", desc = "一棍扫出沉雄稳健，难被闪避。", traits = { hit = 0.06, hp_bonus = 10, guard = 0.07 } },
   { level = 100, name = "擎天破穹", desc = "盘龙升天，刚柔并济无人能撄其锋。", traits = { power = 0.13, crit = 0.08 } },
 ]
 
@@ -737,9 +737,9 @@ moves = [
 ]
 perform = { name = "独钓寒江雪", text = "$N神色沉静双掌合推，一式「独钓寒江雪」寒潮骤起，连拍两掌封锁$n退路！", cost = 76, cooldown = 4, hits = 2, mult = 1.46, apply = [{ effect = "frost", stacks = 2, chance = 0.95 }, { effect = "flaw", stacks = 1, chance = 0.85 }] }
 stages = [
-  { level = 25, name = "独钓", desc = "以静制动，闪避与防身并进。", traits = { evade = 0.06, guard = 0.06 } },
+  { level = 25, name = "独钓", desc = "以静制动，命中、闪避与防身并进。", traits = { hit = 0.06, evade = 0.06, guard = 0.06 } },
   { level = 50, name = "寒江", desc = "掌劲阴寒绵长，威力显著提升。", traits = { power = 0.11, crit = 0.07 } },
-  { level = 75, name = "冰心", desc = "内息不乱，每回合回气且招招破绽。", traits = { neili_regen = 5, guard = 0.05 }, on_hit = [{ effect = "flaw", stacks = 1, chance = 0.28 }] },
+  { level = 75, name = "冰心", desc = "内息不乱，后发先至招招难避。", traits = { hit = 0.06, neili_regen = 5, guard = 0.05 }, on_hit = [{ effect = "flaw", stacks = 1, chance = 0.28 }] },
   { level = 100, name = "江雪无尘", desc = "静极生动，一掌寒江万里。", traits = { power = 0.12, crit = 0.08, evade = 0.05 } },
 ]
 
@@ -774,9 +774,9 @@ moves = [
 ]
 perform = { name = "千机蚀骨", text = "$N阴笑一声十指翻飞，一式「千机蚀骨」指影如密雨连点$n周身大穴！", cost = 76, cooldown = 4, hits = 3, mult = 1.16, apply = [{ effect = "venom", stacks = 2, chance = 0.9 }, { effect = "flaw", stacks = 2, chance = 0.9 }] }
 stages = [
-  { level = 25, name = "钻隙", desc = "专寻气门空隙，暴击渐长。", traits = { crit = 0.09 } },
+  { level = 25, name = "钻隙", desc = "专寻气门空隙，命中与暴击渐长。", traits = { hit = 0.06, crit = 0.09 } },
   { level = 50, name = "千机", desc = "指路诡变莫测，杀伤与闪避并进。", traits = { power = 0.10, evade = 0.06 } },
-  { level = 75, name = "蚀骨", desc = "毒劲深入骨髓，破防愈烈。", traits = { power = 0.10, crit = 0.06 } },
+  { level = 75, name = "蚀骨", desc = "毒劲深入骨髓，破防愈烈。", traits = { hit = 0.06, power = 0.10, crit = 0.06 } },
   { level = 100, name = "溃堤千里", desc = "千里之堤溃于一指，无孔不入。", traits = { power = 0.12, crit = 0.08 } },
 ]
 
@@ -812,9 +812,9 @@ moves = [
 ]
 perform = { name = "千山照雪", text = "$N白衣猎猎长剑冲霄，一式「千山照雪」剑光如大雪照彻长夜，三剑绝尘直取$n！", cost = 92, cooldown = 4, hits = 3, mult = 1.32, apply = [{ effect = "frost", stacks = 2, chance = 0.95 }, { effect = "flaw", stacks = 2, chance = 0.95 }] }
 stages = [
-  { level = 25, name = "初雪", desc = "剑意澄静，暴击大涨。", traits = { crit = 0.10 } },
+  { level = 25, name = "初雪", desc = "剑意澄静，命中与暴击大涨。", traits = { hit = 0.08, crit = 0.10 } },
   { level = 50, name = "映月", desc = "剑光流转护体，攻守兼备。", traits = { power = 0.13, evade = 0.07 } },
-  { level = 75, name = "霜明", desc = "锋芒毕露，攻势如雪崩不可阻。", traits = { power = 0.12, crit = 0.08, guard = 0.06 } },
+  { level = 75, name = "霜明", desc = "锋芒毕露，攻势如雪崩不可阻。", traits = { hit = 0.10, power = 0.12, crit = 0.08, guard = 0.06 } },
   { level = 100, name = "无尘", desc = "剑中无垢，招招直指破绽。", traits = { power = 0.12, evade = 0.06, crit = 0.06 } },
   { level = 120, name = "照雪千山", desc = "剑心通明、千山覆雪，当世剑道极境。", traits = { power = 0.15, crit = 0.10 } },
 ]
@@ -836,9 +836,9 @@ moves = [
 ]
 perform = { name = "怒涛断岳", text = "$N真气奔腾如大河决口，一式「怒涛断岳」兵刃夹带风雷连轰两击，势可开山裂岳！", cost = 95, cooldown = 4, hits = 2, mult = 1.72, stun = 1, apply = [{ effect = "flaw", stacks = 2, chance = 0.95 }, { effect = "bleed", stacks = 2, chance = 0.9 }] }
 stages = [
-  { level = 25, name = "起涛", desc = "劲力沉雄，招式杀伤大进。", traits = { power = 0.12 } },
+  { level = 25, name = "起涛", desc = "劲力沉雄，命中与招式杀伤大进。", traits = { hit = 0.08, power = 0.12 } },
   { level = 50, name = "奔流", desc = "气势如江涛连绵，护体与气血俱增。", traits = { guard = 0.09, hp_bonus = 12 } },
-  { level = 75, name = "裂岸", desc = "重击破甲，暴击与威力齐升。", traits = { power = 0.12, crit = 0.09 } },
+  { level = 75, name = "裂岸", desc = "重击破甲，命中、暴击与威力齐升。", traits = { hit = 0.10, power = 0.12, crit = 0.09 } },
   { level = 100, name = "断岳", desc = "一击之力可断山岳，硬拼无敌。", traits = { power = 0.13, guard = 0.07, crit = 0.06 } },
   { level = 120, name = "江海称尊", desc = "刀棍合一、吞吐江海，雄霸江湖。", traits = { power = 0.15, crit = 0.08, hp_bonus = 12 } },
 ]
@@ -858,9 +858,9 @@ moves = [
 ]
 perform = { name = "大日临渊", text = "$N昂首长啸、双掌如托烈日，一式「大日临渊」堂皇霸道、光明浩荡，双掌连环碾压$n！", cost = 95, cooldown = 4, hits = 2, mult = 1.75, apply = [{ effect = "flaw", stacks = 3, chance = 0.95 }] }
 stages = [
-  { level = 25, name = "破暗", desc = "罡气光明炽烈，招式威力大涨。", traits = { power = 0.12 } },
+  { level = 25, name = "破暗", desc = "罡气光明炽烈，命中与招式威力大涨。", traits = { hit = 0.08, power = 0.12 } },
   { level = 50, name = "映海", desc = "气吞沧溟，气血与护体并进。", traits = { hp_bonus = 12, guard = 0.09 } },
-  { level = 75, name = "长明", desc = "掌势堂皇霸道，暴击与威力齐升。", traits = { power = 0.13, crit = 0.09 } },
+  { level = 75, name = "长明", desc = "掌势堂皇霸道，命中、暴击与威力齐升。", traits = { hit = 0.10, power = 0.13, crit = 0.09 } },
   { level = 100, name = "昭明", desc = "万邪不侵，护身与反攻臻至巅峰。", traits = { power = 0.12, guard = 0.07, crit = 0.07 } },
   { level = 120, name = "大日照沧溟", desc = "大日东升、海岳俯首，正大光明霸绝天下。", traits = { power = 0.16, crit = 0.10, hp_bonus = 10 } },
 ]

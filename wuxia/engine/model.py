@@ -210,6 +210,8 @@ class Item:
     need_text: str = ""                             # book: shown when `need` does not hold
     cures: list[str] = field(default_factory=list)  # drug: states (effect ids) it removes
     attrs: dict[str, int] = field(default_factory=dict)  # drug: permanent attribute gains
+    traits: dict[str, float] = field(default_factory=dict)  # weapon/armor: passive traits while equipped
+    apply: list[Apply] = field(default_factory=list)        # drug: states applied to self when eaten
     money: int = 0     # silver inside, taken out with 打开 (a purse)
     unique: bool = False  # one per playthrough: drops only once, cannot be dropped or sold
 

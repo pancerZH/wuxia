@@ -16,6 +16,7 @@ TRAITS = {   # passive effects of enabled skills, their stages and states; value
     "neili_regen": lambda v: f"每回合内力 {v:+g}",
     "power": lambda v: f"招式伤害 {v:+.0%}",
     "crit": lambda v: f"出招有 {v:.0%} 的机会正中要害，伤害加五成",
+    "hit": lambda v: f"命中几率 {v:+.0%}",
     "evade": lambda v: f"闪避几率 {v:+.0%}",
     "guard": lambda v: f"所受伤害 {-v:+.0%}",
     "absorb": lambda v: f"所受伤害的 {v:.0%} 由内力抵挡",
@@ -104,8 +105,10 @@ def load_world(name_or_path: str = "yunxiu") -> World:
                         on_hit=_applies(d, "on_hit"))):
             skills[sid] = s
 
-    items = {iid: i for iid, d in _read(folder, "items.toml").items()
-             if (i := _build(Item, iid, d, problems))}
+    items = {}
+    for iid, d in _read(folder, "items.toml").items():
+        if (i := _build(Item, iid, d, problems, apply=_applies(d, "apply"))):
+            items[iid] = i
 
     npcs = {}
     for nid, d in _read(folder, "npcs.toml").items():
@@ -366,6 +369,9 @@ def check_world(w: World) -> list[str]:
         applies(f"npc {n.id}", [*n.on_hit, *(ap for wk in n.weak for ap in wk.apply)])
     for e in w.effects.values():
         traits(f"effect {e.id}", e.traits)
+    for i in w.items.values():
+        traits(f"item {i.id}", i.traits)
+        applies(f"item {i.id}", i.apply)
 
     need(w.rooms, w.start, "world", "start room")
     need(w.rooms, w.respawn, "world", "respawn room")

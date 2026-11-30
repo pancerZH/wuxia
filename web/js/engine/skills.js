@@ -46,10 +46,13 @@ export function attrBonus(world, p) {
 /** An attribute as it stands now. NPCs are written with theirs as they are. */
 export const attr = (world, a, name) => a.attrs[name] + (isPlayer(a) ? attrBonus(world, a)[name] : 0);
 
-/** Sum of a passive trait over the enabled skills, the stages reached in them and the states. */
+/** Sum of a passive trait over the enabled skills, stages, equipped gear and states. */
 export function trait(world, a, name) {
+  const gear = (a.weapon ? get(world.items[a.weapon].traits || {}, name, 0) : 0)
+    + (a.armor ? get(world.items[a.armor].traits || {}, name, 0) : 0);
   return (
     pysum(enabledSkills(world, a).map((s) => get(s.traits, name, 0) + pysum(unlocked(a, s).map((st) => get(st.traits, name, 0)))))
+    + gear
     + pysum(Object.entries(a.effects).map(([e, [n]]) => get(world.effects[e].traits, name, 0) * n))
   );
 }

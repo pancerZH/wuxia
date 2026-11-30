@@ -24,6 +24,7 @@ const TRAITS = {
   neili_regen: (v) => `每回合内力 ${signed(v, `${v}`)}`,
   power: (v) => `招式伤害 ${signed(v, pct(v))}`,
   crit: (v) => `出招有 ${pct(v)} 的机会正中要害，伤害加五成`,
+  hit: (v) => `命中几率 ${signed(v, pct(v))}`,
   evade: (v) => `闪避几率 ${signed(v, pct(v))}`,
   guard: (v) => `所受伤害 ${signed(-v, pct(-v))}`,
   absorb: (v) => `所受伤害的 ${pct(v)} 由内力抵挡`,

@@ -100,7 +100,8 @@ export function strike(g, a, d, mult = 1.0, skill = null, hitBonus = 0) {
   let text = fmt(g, move.text, a, d);
   const ap = eff(w, a, t) * 2 + attr(w, a, "str");
   const dp = eff(w, d, "dodge") * 2 + attr(w, d, "dex");
-  const hit = Math.min(0.9, Math.max(0.15, ap / (ap + dp))) - trait(w, d, "evade") + hitBonus + (d.stun ? STUN_HIT_BONUS : 0);
+  const hit = Math.min(0.9, Math.max(0.15, ap / (ap + dp))) + trait(w, a, "hit") - trait(w, d, "evade")
+    + hitBonus + (d.stun ? STUN_HIT_BONUS : 0);
   if (rng.random() > Math.min(0.95, Math.max(0.05, hit))) {
     const dodge = activeSkill(w, d, "dodge").dodge_text;
     g.say(text + "，" + fmt(g, dodge && rng.random() < 0.7 ? dodge : rng.choice(DODGES), d, a), "combat");

@@ -805,6 +805,7 @@ name = "千机玄蚕衣"
 kind = "armor"
 desc = "蚁道人枯木子贴身穿着的天蚕玄丝宝衣，刀剑难透、毒气难侵。"
 defense = 42
+traits = { hit = 0.10 }
 unique = true
 
 # ---------- 《寒铁铸锋》终章 · 三派镇世神兵（64 伤害，全本最强）----------
@@ -815,6 +816,7 @@ kind = "weapon"
 desc = "欧冶衡以玄冰陨铁配地火玄砂重燃古炉锻成的镇世神剑。剑身如一泓秋霜映雪，寒芒吞吐，乃天下剑器绝品。"
 skill_type = "sword"
 damage = 64
+traits = { hit = 0.20 }
 unique = true
 
 [god_zhenyue_blade]
@@ -823,6 +825,7 @@ kind = "weapon"
 desc = "欧冶衡以玄冰陨铁配地火玄砂锻成的镇世重刀。刀背冷焰暗流、刃口吹毛断发，挥动间似有镇岳断河之威。"
 skill_type = "blade"
 damage = 64
+traits = { hit = 0.20 }
 unique = true
 
 [god_liejiang_staff]
@@ -831,6 +834,7 @@ kind = "weapon"
 desc = "欧冶衡以玄冰陨铁配地火玄砂浇铸的镇世重棍。通体漆黑如墨却隐含赤纹，沉雄无比，一棍挥出江岳震动。"
 skill_type = "staff"
 damage = 64
+traits = { hit = 0.20 }
 unique = true
 
 [god_hanxing_gloves]
@@ -839,6 +843,7 @@ kind = "weapon"
 desc = "欧冶衡以玄冰陨铁配地火玄砂淬炼的镇世拳爪。贴手如无物，五指收拢间寒星迸射，坚甲巨石触之即裂。"
 skill_type = "unarmed"
 damage = 64
+traits = { hit = 0.20 }
 unique = true
 
 # ---------- 第四、五章高阶补药、阶梯钱袋与稀有掉落 ----------
@@ -953,43 +958,55 @@ value = 1520
 
 # ---------- 第四章 · 塞外奇货商高价珍品与天材地宝 ----------
 
+[keen_eye_pill]
+name = "明目凝神丹"
+kind = "drug"
+desc = "以西域空青石粉与雪参合炼的临战奇丹，交手时服下顿觉目力清澈、洞察对手身法虚实，大幅提升命中。"
+apply = [{ effect = "keen_eye", on_self = true }]
+value = 180
+
 [guanwai_sword]
 name = "寒玉听雪剑"
 kind = "weapon"
-desc = "塞外奇匠以昆仑寒铁夹玉锻成的名剑，剑身隐泛清霜，轻灵锋锐胜过寻常军器。"
+desc = "塞外奇匠以昆仑寒铁夹玉锻成的名剑，剑身隐泛清霜，轻灵锋锐且极易封锁对手身法。"
 skill_type = "sword"
 damage = 47
+traits = { hit = 0.15 }
 value = 2600
 
 [guanwai_blade]
 name = "雪原斩月刀"
 kind = "weapon"
-desc = "关外马贼大首领遗落的重背弯刀，刃口寒光如弯月，劈砍劲力极沉。"
+desc = "关外马贼大首领遗落的重背弯刀，刃口寒光如弯月，刀势沉稳难避。"
 skill_type = "blade"
 damage = 47
+traits = { hit = 0.15 }
 value = 2600
 
 [guanwai_staff]
 name = "玄冰镇岳棍"
 kind = "weapon"
-desc = "以北地乌沉寒铁浇铸的重棍，两端包以银纹箍，势大力沉。"
+desc = "以北地乌沉寒铁浇铸的重棍，两端包以银纹箍，扫击范围极广、势大力沉。"
 skill_type = "staff"
 damage = 47
+traits = { hit = 0.15 }
 value = 2560
 
 [guanwai_gloves]
 name = "冰蚕玄晶爪"
 kind = "weapon"
-desc = "以天山冰蚕丝混编玄晶细片织就的护手，贴手轻便而指锋破甲。"
+desc = "以天山冰蚕丝混编玄晶细片织就的护手，贴手轻便、出手迅疾难闪。"
 skill_type = "unarmed"
 damage = 47
+traits = { hit = 0.15 }
 value = 2600
 
 [guanwai_armor]
 name = "天蚕雪狐袍"
 kind = "armor"
-desc = "塞外雪狐毛皮内衬天蚕软甲制成的华贵战袍，轻暖御寒且刀剑难透。"
+desc = "塞外雪狐毛皮内衬天蚕软甲制成的华贵战袍，轻暖贴身毫不碍手，进退之间皆占先机。"
 defense = 33
+traits = { hit = 0.08, evade = 0.05 }
 value = 2800
 
 [tianshan_dragon_marrow]
