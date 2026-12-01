@@ -7,7 +7,7 @@ import { ATTRS, DIRECTIONS, get, makeWorld } from "../engine/model.js";
 import { Rng } from "../engine/py.js";
 import { attr, needFor, refresh, trainingSpeed, trainingStatus } from "../engine/skills.js";
 import * as menus from "./menus.js";
-import { esc, gradeLabel, typeSummary } from "./menus.js";
+import { esc, gradeLabel, typeSummaryHtml } from "./menus.js";
 
 const ATTR_HINTS = { str: "伤害", con: "气血", dex: "闪避", int: "学武" };
 const LOG_LIMIT = 400;
@@ -19,7 +19,7 @@ const $ = (sel) => document.querySelector(sel);
 const rng = new Rng();
 let world = null, game = null, storage = null;
 let areaArt = {};   // area -> picture in the game page's img/
-let ticksSinceSave = 0, onlyEnabled = false;
+let ticksSinceSave = 0, onlyEnabled = false, roomCompact = false, lastRoomId = null;
 const typed = [];   // command history for the arrow keys
 let typedAt = 0;
 
@@ -95,6 +95,12 @@ function patch(a, b) {
 
 const btn = (attrs, label, cls = "") => `<button class="chip ${cls}" ${attrs}>${esc(label)}</button>`;
 
+function updateRoomMore() {
+  const room = $("#room"), more = $("#room-more");
+  if (!room || !more) return;
+  more.hidden = room.scrollHeight - room.scrollTop - room.clientHeight <= 6;
+}
+
 function drawRoom() {
   const g = game, r = g.room, w = g.world;
   const art = get(areaArt, r.area, "");
@@ -104,7 +110,8 @@ function drawRoom() {
     banner.dataset.art = url;
     banner.style.backgroundImage = url;
   }
-  morph($("#room-title"), `<h2>${esc(r.name)}</h2>${r.area ? `<span>${esc(r.area)}</span>` : ""}`);
+  const toggleBtn = `<button class="room-compact-btn" type="button" data-ui="toggle-room">${roomCompact ? "展开描述" : "收起描述"}</button>`;
+  morph($("#room-title"), `<h2>${esc(r.name)}</h2>${r.area ? `<span>${esc(r.area)}</span>` : ""}${toggleBtn}`);
   $("#topbar-room").textContent = r.area ? `${r.name} · ${r.area}` : r.name;
   const exits = Object.entries(g.exits()).map(([d, dest]) =>
     btn(`data-cmd="go ${d}"`, `${DIRECTIONS[d]} · ${w.rooms[dest].name}`, g.open(d) ? "exit" : "exit locked"));
@@ -117,6 +124,11 @@ function drawRoom() {
   const things = Object.entries(g.groundHere()).map(([i, n]) => btn(`data-ground="${esc(i)}"`, w.items[i].name + (n > 1 ? `×${n}` : ""), "thing"));
   if (things.length) lines.push(`<div class="row-label"><b>地上</b>${things.join("")}</div>`);
   morph($("#room-body"), lines.join(""));
+  if (r.id !== lastRoomId) {
+    lastRoomId = r.id;
+    $("#room").scrollTop = 0;
+  }
+  updateRoomMore();
 }
 
 function bar(value, max, cls) {
@@ -165,7 +177,7 @@ function drawInventory() {
 
 function drawSkills() {
   const p = game.player, w = game.world;
-  const html = [`<p class="dim">有效等级：${esc(typeSummary(game))}</p>`];
+  const html = [`<div class="type-summary dim"><span>有效等级：</span>${typeSummaryHtml(game)}</div>`];
   if (!Object.keys(p.skills).length) {
     html.push(`<p class="dim">还什么武功都不会。四处走走，找人请教些基本功夫吧。</p>`);
     morph($("#tab-skills"), html.join(""));
@@ -415,6 +427,10 @@ function uiAction(what) {
   if (what === "toggle-skills") {
     onlyEnabled = !onlyEnabled;
     drawSkills();
+  } else if (what === "toggle-room") {
+    roomCompact = !roomCompact;
+    $("#room").classList.toggle("compact", roomCompact);
+    drawRoom();
   } else if (what === "export") exportSave();
   else if (what === "import") $("#import-file").click();
   else if (what.startsWith("delete:")) {
@@ -457,6 +473,18 @@ $("#cmd").addEventListener("keydown", (e) => {
 
 $("#toggle-side").addEventListener("click", () => $("#side").classList.add("open"));
 $("#close-side").addEventListener("click", () => $("#side").classList.remove("open"));
+$("#toggle-cmd")?.addEventListener("click", () => {
+  const open = $("#bottom").classList.toggle("show-cmd");
+  $("#toggle-cmd").classList.toggle("primary", open);
+  if (open) $("#cmd").focus();
+  updateRoomMore();
+});
+$("#room").addEventListener("scroll", updateRoomMore, { passive: true });
+$("#room-more")?.addEventListener("click", () => {
+  const room = $("#room");
+  room.scrollBy({ top: Math.max(120, room.clientHeight * 0.65), behavior: "smooth" });
+});
+addEventListener("resize", updateRoomMore);
 document.addEventListener("visibilitychange", () => { if (document.hidden) autosave(); });
 addEventListener("pagehide", autosave);
 
@@ -512,8 +540,15 @@ function showTitle() {
   const slots = [];
   for (let slot = 1; slot <= SAVE_SLOTS; slot++) {
     const s = storage.summary(slot, world);
-    if (s) slots.push(`<div class="slot-row"><button class="link" data-slot="${slot}">存档位 ${slot}：${esc(s)}</button>`
-      + `<button class="link danger" data-delete-slot="${slot}">删除</button></div>`);
+    if (s) {
+      const parts = s.split(" · ");
+      const when = parts.length >= 3 ? parts.pop() : "";
+      const label = parts.join(" · ");
+      slots.push(`<div class="slot-row"><button class="link slot-load" data-slot="${slot}">`
+        + `<span class="slot-main"><b>存档位 ${slot}</b> · ${esc(label)}</span>`
+        + (when ? `<small class="slot-time">${esc(when)}</small>` : "")
+        + `</button><button class="link danger" data-delete-slot="${slot}">删除</button></div>`);
+    }
   }
   $("#slots-box").hidden = !slots.length;
   $("#slot-list").innerHTML = slots.join("");
@@ -523,12 +558,14 @@ function showTitle() {
 
 function startGame(player, greeting) {
   game = new Game(world, player, rng, storage);
+  lastRoomId = null;
   $("#title-screen").hidden = true;
   $("#game").hidden = false;
   $("#log").innerHTML = "";
   autosave();
   log(greeting);
   drawAll();
+  requestAnimationFrame(updateRoomMore);
   focusInput();
 }
 

@@ -132,8 +132,12 @@ export function learnMenu(g, iid) {
   const m = here(g, iid);
   if (!m) return null;
   const w = g.world, p = g.player;
-  let head = `潜能 <b>${p.pot}</b>　精神 <b>${p.jing}/${p.max_jing}</b>　银两 <b>${p.money}</b>`;
-  if (m.npc.price) head += `　学费每次 ${m.npc.price} 两`;
+  const stats = [
+    `<span>潜能 <b>${p.pot}</b></span>`,
+    `<span>精神 <b>${p.jing}/${p.max_jing}</b></span>`,
+    `<span>银两 <b>${p.money}</b></span>`,
+    ...(m.npc.price ? [`<span>学费每次 <b>${m.npc.price}</b> 两</span>`] : []),
+  ];
   const rows = m.npc.teaches.map((sid) => {
     const s = w.skills[sid];
     const skillNeed = m.npc.teach_needs ? get(m.npc.teach_needs, sid, []) : [];
@@ -148,7 +152,7 @@ export function learnMenu(g, iid) {
     }
     return `<tr><td>${esc(s.name)}</td><td class="num">${get(p.skills, sid, 0)} / ${get(m.skills, sid, 0)} 级</td><td>${actions}</td></tr>`;
   });
-  return { title: `向${m.name}学艺`, body: `<p>${head}</p><table class="rows">${rows.join("")}</table>`, options: [] };
+  return { title: `向${m.name}学艺`, body: `<div class="menu-stats">${stats.join("")}</div><table class="rows">${rows.join("")}</table>`, options: [] };
 }
 
 export function groundMenu(g, itemId) {
@@ -287,13 +291,15 @@ export function saveMenu(g, storage) {
       + `<td>${run(`save ${slot}`, "存入")}${info ? leave(`load ${slot}`, "读取")
         + `<button class="link danger" data-ui="delete:${slot}">删除</button>` : ""}</td></tr>`);
   }
-  const body = `<p>当前：<b>${esc(p.name)}</b> · ${esc(g.room.name)}　${run("save", "快速存档")}</p>`
+  const body = `<div class="menu-bar"><span>当前：<b>${esc(p.name)}</b> · ${esc(g.room.name)}</span>${run("save", "快速存档")}</div>`
     + "<p class=\"dim\">进度每次行动后都会自动保存在本浏览器里。重要抉择前可先存入手动存档位，随时读取，体验不同路线与结局。</p>"
-    + `<table class="rows">${rows.join("")}</table>`
+    + `<table class="rows save-rows">${rows.join("")}</table>`
     + "<p class=\"dim\">存档文件与终端版通用：可以导出备份，或导入终端版的存档接着玩。</p>"
-    + "<p><button class=\"link\" data-ui=\"export\">导出存档文件</button><button class=\"link\" data-ui=\"import\">导入存档文件</button>"
-    + "<button class=\"link danger\" data-ui=\"restart\">重新开始</button></p>";
+    + "<div class=\"menu-links\"><button class=\"link\" data-ui=\"export\">导出存档文件</button><button class=\"link\" data-ui=\"import\">导入存档文件</button>"
+    + "<button class=\"link danger\" data-ui=\"restart\">重新开始</button></div>";
   return { title: "存/读档", body, options: [] };
 }
 
 export const typeSummary = (g) => Object.entries(g.world.skill_types).map(([t, label]) => `${label}${eff(g.world, g.player, t)}`).join("　");
+export const typeSummaryHtml = (g) => Object.entries(g.world.skill_types)
+  .map(([t, label]) => `<span class="nowrap">${esc(label)} <b>${eff(g.world, g.player, t)}</b></span>`).join("");

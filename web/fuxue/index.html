@@ -69,13 +69,17 @@
       <img src="img/icon-64.png?wu" alt="" class="topbar-icon">
       <span class="topbar-title">千山覆雪</span>
       <span id="topbar-room" class="topbar-room"></span>
-      <button id="toggle-side" class="btn small">角色</button>
+      <div class="topbar-btns">
+        <button id="toggle-cmd" class="btn small" type="button">命令</button>
+        <button id="toggle-side" class="btn small" type="button">角色</button>
+      </div>
     </header>
     <main id="main">
       <section id="left">
         <div id="room" class="panel">
           <div id="banner"><div id="room-title"></div></div>
           <div id="room-body"></div>
+          <button id="room-more" type="button" hidden>↓ 更多互动内容</button>
         </div>
         <div id="log" class="panel" aria-live="polite"></div>
       </section>
@@ -98,7 +102,7 @@
       <div id="hud"></div>
       <div id="actions"></div>
       <form id="cmd-form" autocomplete="off">
-        <input id="cmd" placeholder="输入命令，如：北、看 人物（输入「帮助」查看全部）" enterkeyhint="send">
+        <input id="cmd" placeholder="输入命令，如：北、看 人物、帮助" enterkeyhint="send">
         <button class="btn" type="submit">执行</button>
       </form>
     </footer>
