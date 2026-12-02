@@ -18,8 +18,8 @@ weapon = "bandit_blade"
 can_fight = true
 aggressive = false
 once = true
-exp = 110
-pot = 70
+exp = 220
+pot = 140
 money = 28
 loot = [{ item = "jinchuang", chance = 1.0 }]
 last_words = "你、你这孤烟庄的小崽子……狂刀竟还在你手里……"
@@ -50,8 +50,8 @@ can_fight = true
 aggressive = true
 once = true
 greet = "孤烟庄的余孽！留下那口刀，免你多受一番皮肉之苦！"
-exp = 160
-pot = 100
+exp = 320
+pot = 200
 money = 36
 loot = [{ item = "jinchuang", chance = 1.0 }]
 last_words = "好重的狂刀……竟拦不住你……"
@@ -62,10 +62,14 @@ last_words = "好重的狂刀……竟拦不住你……"
 name = "阿卜杜拉"
 title = "沙洲胡商掌柜"
 desc = "裹着暗红花毡帽的中年胡商，算盘打得噼啪响，柜台上摆满大漠行旅离不开的药粉、干粮与皮甲。"
-talk = ["小友又来采买啦？大漠风硬，皮甲和金疮药可省不得。", "最近黑石谷那帮马匪越发猖狂，商队都不敢单走了。"]
+talk = [
+  "小友又来采买啦？大漠风硬，皮甲和金疮药可省不得。",
+  "黑石谷南面营地的老镖头周顺被黑风煞截了货，听说谁能替他除掉黑风煞，他愿把压箱底的刀谱拿出来重谢呢。",
+  "听说镇北鸣沙谷石林深处有座废寺，北壁上残存着前朝飞天踏沙壁画，不少轻功好手都爱去临摹。",
+]
 sells = ["dry_ration", "jinchuang", "huiqi_dan", "liehuo_wine", "desert_cloak", "camel_vest", "iron_gloves"]
 [ch1_merchant.ask."黑石谷"]
-text = "黑风煞那伙马匪霸着东边山谷快半年了，连铁老怪采矿的旧洞都给占了去。听说前日还劫了一支从关中来的大商队呢。"
+text = "黑风煞那伙马匪霸着东边山谷快半年了，连铁老怪采矿的旧洞都给占了去。听说前日还劫了一支从关中来的大商队，老镖头周顺此刻还困在谷道南面的临时营地里呢。"
 
 [ch1_innkeeper]
 name = "沙洲店小二"
@@ -91,44 +95,45 @@ replies = [
 [npc_tie_ch1]
 name = "铁老怪"
 title = "断臂刀匠"
-desc = "五十余岁的精瘦汉子，右袖空荡荡地扎在腰间，仅凭一只布满老茧与烫疤的左手便能把大锤抡得虎虎生风。两年前他收留了重伤逃至沙洲的你，嘴上总是骂骂咧咧，暗地里却将压箱底的锻骨功夫倾囊相授。"
+desc = "五十余岁的精瘦汉子，右袖空荡荡地扎在腰间，仅凭一只布满老茧与烫疤的左手便能把大锤抡得虎虎生风。他收留了重伤逃至沙洲的你，嘴上总是骂骂咧咧，暗地里却将压箱底的锻骨功夫倾囊相授。"
 away = ["var:foes_slain>=3"]
+skills = { basic_blade = 60, basic_unarmed = 60, basic_force = 60, basic_dodge = 60, basic_parry = 60, shaxing_blade = 55, damo_tuna = 55, tuoling_step = 55, tiebei_fist = 55, xuantie_force = 65, hengsha_blade = 65 }
 talk = [
   { need = ["!ch1_forged_2"], text = "（拿铁钳敲了敲炉沿）崩了三道口的破刀也敢往西域巴蜀闯？等你把黑石谷那块玄沙铁母弄回来，老夫再替你重锻！" },
-  { text = "（眯眼打量你手里的刀）锋芒初成，可路还长着呢。记住你爹生前那句话——刀越狂，握刀的手越要稳。" },
+  { need = ["ch1_forged_2"], text = "（眯眼打量你手里的刀）锋芒初成，可路还长着呢。记住你爹生前那句话——刀越狂，握刀的手越要稳。" },
 ]
 teaches = ["basic_blade", "basic_unarmed", "basic_force", "basic_dodge", "basic_parry", "shaxing_blade", "damo_tuna", "tuoling_step", "tiebei_fist", "xuantie_force", "hengsha_blade"]
 teach_needs = { xuantie_force = ["skill:basic_force>=20"], hengsha_blade = ["skill:basic_blade>=25"] }
 teach_refuse = { xuantie_force = "（瞪你一眼）基本内功连 20 级都不到，练我的《玄铁锻骨经》非把经脉撑裂不可！", hengsha_blade = "（敲了敲铁砧）基本刀法先练到 25 级再说，架子都没稳就想学《横沙快刀》？" }
 [npc_tie_ch1.ask."狂刀重铸"]
-text = "你手头有什么好铁料？拿出来给老夫瞧瞧。"
+text = "手头若采到了黑石谷矿洞的玄沙铁母，或是四海奇铁青砥，拿出来给老夫瞧瞧。"
 replies = [
-  { label = "献上玄沙铁母，请前辈一铸狂刀（择「霸烈」刀路：重锋破甲）", need = ["has:kuangdao_1", "has:iron_ore_hexi", "!ch1_forged_2"], takes = ["kuangdao_1", "iron_ore_hexi"], text = "（把玄沙铁母扔进红炉，单手拉风箱锻打整整一夜）好！够霸道！老夫替你加厚刀脊、开霸烈重锋，以后劈山裂石只管往前斩！", sets = ["ch1_forged_2", "kd_path_fierce"], gives = ["kuangdao_2_fierce"], changes = { favor_tie = 2, renown = 3 }, note = "狂刀完成一铸「淬火狂刀 · 霸烈」！记得在背包中重新装备。" },
-  { label = "献上玄沙铁母，请前辈一铸狂刀（择「迅疾」刀路：快刃连狂）", need = ["has:kuangdao_1", "has:iron_ore_hexi", "!ch1_forged_2"], takes = ["kuangdao_1", "iron_ore_hexi"], text = "（炉火映红老脸，一锤一锤收窄刃身开出血槽）灵巧狠快！这口刀轻了三分、快了五分，狂意一起便如疾风骤雨，叫对手喘不过气！", sets = ["ch1_forged_2", "kd_path_swift"], gives = ["kuangdao_2_swift"], changes = { favor_tie = 2, renown = 3 }, note = "狂刀完成一铸「淬火狂刀 · 迅疾」！记得在背包中重新装备。" },
-  { label = "献上玄沙铁母，请前辈一铸狂刀（择「沉稳」刀路：厚脊反震）", need = ["has:kuangdao_1", "has:iron_ore_hexi", "!ch1_forged_2"], takes = ["kuangdao_1", "iron_ore_hexi"], text = "（缓缓点头，淬入冷水滋滋腾起白雾）稳字当头，最合你爹当年的脾气。护手厚实、重心归柄，硬接强敌重招反而能震出对方破绽！", sets = ["ch1_forged_2", "kd_path_steady"], gives = ["kuangdao_2_steady"], changes = { favor_tie = 2, renown = 3 }, note = "狂刀完成一铸「淬火狂刀 · 沉稳」！记得在背包中重新装备。" },
-  { label = "以西域陨铁重淬三阶狂刀（霸烈）", need = ["has:kuangdao_2_fierce", "has:meteor_iron", "!kd_forged_3"], takes = ["kuangdao_2_fierce", "meteor_iron"], text = "（接过滚烫陨铁眼中放光）西域天外陨铁！融进你这口霸烈狂刀里，从此刃口带血芒，神鬼难挡！", sets = ["kd_forged_3"], gives = ["kuangdao_3_fierce"], changes = { favor_tie = 1 }, note = "狂刀进阶为三阶「饮血狂刀 · 霸烈」，记得重新装备！" },
-  { label = "以西域陨铁重淬三阶狂刀（迅疾）", need = ["has:kuangdao_2_swift", "has:meteor_iron", "!kd_forged_3"], takes = ["kuangdao_2_swift", "meteor_iron"], text = "（接过陨铁大笑）好料！老夫把陨铁精炼成锋，这口迅疾狂刀出鞘便如流星划沙！", sets = ["kd_forged_3"], gives = ["kuangdao_3_swift"], changes = { favor_tie = 1 }, note = "狂刀进阶为三阶「饮血狂刀 · 迅疾」，记得重新装备！" },
-  { label = "以西域陨铁重淬三阶狂刀（沉稳）", need = ["has:kuangdao_2_steady", "has:meteor_iron", "!kd_forged_3"], takes = ["kuangdao_2_steady", "meteor_iron"], text = "（掂了掂陨铁）分量极沉，正好融进刀脊，任他千钧巨力也压不弯这口刀！", sets = ["kd_forged_3"], gives = ["kuangdao_3_steady"], changes = { favor_tie = 1 }, note = "狂刀进阶为三阶「饮血狂刀 · 沉稳」，记得重新装备！" },
-  { label = "以巴蜀玄钢重淬三阶狂刀（霸烈）", need = ["has:kuangdao_2_fierce", "has:bashu_steel", "!kd_forged_3"], takes = ["kuangdao_2_fierce", "bashu_steel"], text = "巴蜀百炼玄钢，柔韧又刚猛，合该替你的狂刀再添一重杀势！", sets = ["kd_forged_3"], gives = ["kuangdao_3_fierce"], changes = { favor_tie = 1 }, note = "狂刀进阶为三阶「饮血狂刀 · 霸烈」，记得重新装备！" },
-  { label = "以巴蜀玄钢重淬三阶狂刀（迅疾）", need = ["has:kuangdao_2_swift", "has:bashu_steel", "!kd_forged_3"], takes = ["kuangdao_2_swift", "bashu_steel"], text = "好一块百炼玄钢，锻作狭刃最是凌厉无匹！", sets = ["kd_forged_3"], gives = ["kuangdao_3_swift"], changes = { favor_tie = 1 }, note = "狂刀进阶为三阶「饮血狂刀 · 迅疾」，记得重新装备！" },
-  { label = "以巴蜀玄钢重淬三阶狂刀（沉稳）", need = ["has:kuangdao_2_steady", "has:bashu_steel", "!kd_forged_3"], takes = ["kuangdao_2_steady", "bashu_steel"], text = "玄钢护脊、刚柔并济，这口沉稳狂刀如今已成气候！", sets = ["kd_forged_3"], gives = ["kuangdao_3_steady"], changes = { favor_tie = 1 }, note = "狂刀进阶为三阶「饮血狂刀 · 沉稳」，记得重新装备！" },
-  { label = "以东海青砥重淬三阶狂刀（霸烈）", need = ["has:kuangdao_2_fierce", "has:eastsea_whetstone", "!kd_forged_3"], takes = ["kuangdao_2_fierce", "eastsea_whetstone"], text = "东海千年青砥开锋，刀刃寒芒逼人，霸烈之气更胜从前！", sets = ["kd_forged_3"], gives = ["kuangdao_3_fierce"], changes = { favor_tie = 1 }, note = "狂刀进阶为三阶「饮血狂刀 · 霸烈」，记得重新装备！" },
-  { label = "以东海青砥重淬三阶狂刀（迅疾）", need = ["has:kuangdao_2_swift", "has:eastsea_whetstone", "!kd_forged_3"], takes = ["kuangdao_2_swift", "eastsea_whetstone"], text = "以青砥细磨刃口，风过无声，锋利得连飘雪都能一剖为二！", sets = ["kd_forged_3"], gives = ["kuangdao_3_swift"], changes = { favor_tie = 1 }, note = "狂刀进阶为三阶「饮血狂刀 · 迅疾」，记得重新装备！" },
-  { label = "以东海青砥重淬三阶狂刀（沉稳）", need = ["has:kuangdao_2_steady", "has:eastsea_whetstone", "!kd_forged_3"], takes = ["kuangdao_2_steady", "eastsea_whetstone"], text = "青砥养锋、沉而不钝，这口刀已足堪横行四海！", sets = ["kd_forged_3"], gives = ["kuangdao_3_steady"], changes = { favor_tie = 1 }, note = "狂刀进阶为三阶「饮血狂刀 · 沉稳」，记得重新装备！" },
-  { label = "以西域陨铁开锋四阶狂刀（霸烈）", need = ["has:kuangdao_3_fierce", "has:meteor_iron", "!kd_forged_4"], takes = ["kuangdao_3_fierce", "meteor_iron"], text = "再融天外陨铁，你的狂刀已隐隐生出断潮裂岩之势！", sets = ["kd_forged_4"], gives = ["kuangdao_4_fierce"], changes = { favor_tie = 1 }, note = "狂刀进阶为四阶「断潮狂刀 · 霸烈」，记得重新装备！" },
-  { label = "以西域陨铁开锋四阶狂刀（迅疾）", need = ["has:kuangdao_3_swift", "has:meteor_iron", "!kd_forged_4"], takes = ["kuangdao_3_swift", "meteor_iron"], text = "再融天外陨铁，刃光如电，四海之内罕有能接你快刀者！", sets = ["kd_forged_4"], gives = ["kuangdao_4_swift"], changes = { favor_tie = 1 }, note = "狂刀进阶为四阶「断潮狂刀 · 迅疾」，记得重新装备！" },
-  { label = "以西域陨铁开锋四阶狂刀（沉稳）", need = ["has:kuangdao_3_steady", "has:meteor_iron", "!kd_forged_4"], takes = ["kuangdao_3_steady", "meteor_iron"], text = "再融天外陨铁，沉重如山岳镇海，真乃绝佳重刃！", sets = ["kd_forged_4"], gives = ["kuangdao_4_steady"], changes = { favor_tie = 1 }, note = "狂刀进阶为四阶「断潮狂刀 · 沉稳」，记得重新装备！" },
-  { label = "以巴蜀玄钢开锋四阶狂刀（霸烈）", need = ["has:kuangdao_3_fierce", "has:bashu_steel", "!kd_forged_4"], takes = ["kuangdao_3_fierce", "bashu_steel"], text = "再添巴蜀玄钢，霸烈刀身刚而不折，威力更上一层！", sets = ["kd_forged_4"], gives = ["kuangdao_4_fierce"], changes = { favor_tie = 1 }, note = "狂刀进阶为四阶「断潮狂刀 · 霸烈」，记得重新装备！" },
-  { label = "以巴蜀玄钢开锋四阶狂刀（迅疾）", need = ["has:kuangdao_3_swift", "has:bashu_steel", "!kd_forged_4"], takes = ["kuangdao_3_swift", "bashu_steel"], text = "再添巴蜀玄钢，刀势愈发迅疾流畅，一气呵成！", sets = ["kd_forged_4"], gives = ["kuangdao_4_swift"], changes = { favor_tie = 1 }, note = "狂刀进阶为四阶「断潮狂刀 · 迅疾」，记得重新装备！" },
-  { label = "以巴蜀玄钢开锋四阶狂刀（沉稳）", need = ["has:kuangdao_3_steady", "has:bashu_steel", "!kd_forged_4"], takes = ["kuangdao_3_steady", "bashu_steel"], text = "再添巴蜀玄钢，刀脊沉稳如铁壁，破绽难寻！", sets = ["kd_forged_4"], gives = ["kuangdao_4_steady"], changes = { favor_tie = 1 }, note = "狂刀进阶为四阶「断潮狂刀 · 沉稳」，记得重新装备！" },
-  { label = "以东海青砥开锋四阶狂刀（霸烈）", need = ["has:kuangdao_3_fierce", "has:eastsea_whetstone", "!kd_forged_4"], takes = ["kuangdao_3_fierce", "eastsea_whetstone"], text = "青砥重磨，寒锋饮潮，这口霸烈狂刀已近神兵之境！", sets = ["kd_forged_4"], gives = ["kuangdao_4_fierce"], changes = { favor_tie = 1 }, note = "狂刀进阶为四阶「断潮狂刀 · 霸烈」，记得重新装备！" },
-  { label = "以东海青砥开锋四阶狂刀（迅疾）", need = ["has:kuangdao_3_swift", "has:eastsea_whetstone", "!kd_forged_4"], takes = ["kuangdao_3_swift", "eastsea_whetstone"], text = "青砥开锋，寒光掠影，迅疾狂刀至此大成！", sets = ["kd_forged_4"], gives = ["kuangdao_4_swift"], changes = { favor_tie = 1 }, note = "狂刀进阶为四阶「断潮狂刀 · 迅疾」，记得重新装备！" },
-  { label = "以东海青砥开锋四阶狂刀（沉稳）", need = ["has:kuangdao_3_steady", "has:eastsea_whetstone", "!kd_forged_4"], takes = ["kuangdao_3_steady", "eastsea_whetstone"], text = "青砥细淬，稳如断潮玄礁，任强敌狂攻亦岿然不动！", sets = ["kd_forged_4"], gives = ["kuangdao_4_steady"], changes = { favor_tie = 1 }, note = "狂刀进阶为四阶「断潮狂刀 · 沉稳」，记得重新装备！" },
+  { label = "献上玄沙铁母，请前辈一铸狂刀，走重锋破甲的霸烈刀路", need = ["has:kuangdao_1", "has:iron_ore_hexi", "!ch1_forged_2"], takes = ["kuangdao_1", "iron_ore_hexi"], text = "（把玄沙铁母扔进红炉，单手拉风箱锻打整整一夜）好！够霸道！老夫替你加厚刀脊、开霸烈重锋，以后劈山裂石只管往前斩！", sets = ["ch1_forged_2", "kd_path_fierce"], gives = ["kuangdao_2_fierce"], changes = { favor_tie = 2, renown = 3 }, note = "狂刀完成一铸「淬火狂刀 · 霸烈」！记得在背包中重新装备。" },
+  { label = "献上玄沙铁母，请前辈一铸狂刀，走快刃连狂的迅疾刀路", need = ["has:kuangdao_1", "has:iron_ore_hexi", "!ch1_forged_2"], takes = ["kuangdao_1", "iron_ore_hexi"], text = "（借着红炉火光，一锤一锤收窄刃身开出血槽）灵巧狠快！这口刀轻了三分、快了五分，狂意一起便如疾风骤雨，叫对手喘不过气！", sets = ["ch1_forged_2", "kd_path_swift"], gives = ["kuangdao_2_swift"], changes = { favor_tie = 2, renown = 3 }, note = "狂刀完成一铸「淬火狂刀 · 迅疾」！记得在背包中重新装备。" },
+  { label = "献上玄沙铁母，请前辈一铸狂刀，走厚脊反震的沉稳刀路", need = ["has:kuangdao_1", "has:iron_ore_hexi", "!ch1_forged_2"], takes = ["kuangdao_1", "iron_ore_hexi"], text = "（缓缓点头，淬入冷水滋滋腾起白雾）稳字当头，最合你爹当年的脾气。护手厚实、重心归柄，硬接强敌重招反而能震出对方破绽！", sets = ["ch1_forged_2", "kd_path_steady"], gives = ["kuangdao_2_steady"], changes = { favor_tie = 2, renown = 3 }, note = "狂刀完成一铸「淬火狂刀 · 沉稳」！记得在背包中重新装备。" },
+  { label = "请前辈以西域陨铁重淬三阶狂刀", need = ["has:kuangdao_2_fierce", "has:meteor_iron", "!kd_forged_3"], takes = ["kuangdao_2_fierce", "meteor_iron"], text = "（接过滚烫陨铁眼中放光）西域天外陨铁！融进你这口霸烈狂刀里，从此刃口带血芒，神鬼难挡！", sets = ["kd_forged_3"], gives = ["kuangdao_3_fierce"], changes = { favor_tie = 1 }, note = "狂刀进阶为三阶「饮血狂刀 · 霸烈」，记得重新装备！" },
+  { label = "请前辈以西域陨铁重淬三阶狂刀", need = ["has:kuangdao_2_swift", "has:meteor_iron", "!kd_forged_3"], takes = ["kuangdao_2_swift", "meteor_iron"], text = "（接过陨铁大笑）好料！老夫把陨铁精炼成锋，这口迅疾狂刀出鞘便如流星划沙！", sets = ["kd_forged_3"], gives = ["kuangdao_3_swift"], changes = { favor_tie = 1 }, note = "狂刀进阶为三阶「饮血狂刀 · 迅疾」，记得重新装备！" },
+  { label = "请前辈以西域陨铁重淬三阶狂刀", need = ["has:kuangdao_2_steady", "has:meteor_iron", "!kd_forged_3"], takes = ["kuangdao_2_steady", "meteor_iron"], text = "（掂了掂陨铁）分量极沉，正好融进刀脊，任他千钧巨力也压不弯这口刀！", sets = ["kd_forged_3"], gives = ["kuangdao_3_steady"], changes = { favor_tie = 1 }, note = "狂刀进阶为三阶「饮血狂刀 · 沉稳」，记得重新装备！" },
+  { label = "请前辈以巴蜀玄钢重淬三阶狂刀", need = ["has:kuangdao_2_fierce", "has:bashu_steel", "!kd_forged_3"], takes = ["kuangdao_2_fierce", "bashu_steel"], text = "巴蜀百炼玄钢，柔韧又刚猛，合该替你的狂刀再添一重杀势！", sets = ["kd_forged_3"], gives = ["kuangdao_3_fierce"], changes = { favor_tie = 1 }, note = "狂刀进阶为三阶「饮血狂刀 · 霸烈」，记得重新装备！" },
+  { label = "请前辈以巴蜀玄钢重淬三阶狂刀", need = ["has:kuangdao_2_swift", "has:bashu_steel", "!kd_forged_3"], takes = ["kuangdao_2_swift", "bashu_steel"], text = "好一块百炼玄钢，锻作狭刃最是凌厉无匹！", sets = ["kd_forged_3"], gives = ["kuangdao_3_swift"], changes = { favor_tie = 1 }, note = "狂刀进阶为三阶「饮血狂刀 · 迅疾」，记得重新装备！" },
+  { label = "请前辈以巴蜀玄钢重淬三阶狂刀", need = ["has:kuangdao_2_steady", "has:bashu_steel", "!kd_forged_3"], takes = ["kuangdao_2_steady", "bashu_steel"], text = "玄钢护脊、刚柔并济，这口沉稳狂刀如今已成气候！", sets = ["kd_forged_3"], gives = ["kuangdao_3_steady"], changes = { favor_tie = 1 }, note = "狂刀进阶为三阶「饮血狂刀 · 沉稳」，记得重新装备！" },
+  { label = "请前辈以东海青砥重淬三阶狂刀", need = ["has:kuangdao_2_fierce", "has:eastsea_whetstone", "!kd_forged_3"], takes = ["kuangdao_2_fierce", "eastsea_whetstone"], text = "东海千年青砥开锋，刀刃寒芒逼人，霸烈之气更胜从前！", sets = ["kd_forged_3"], gives = ["kuangdao_3_fierce"], changes = { favor_tie = 1 }, note = "狂刀进阶为三阶「饮血狂刀 · 霸烈」，记得重新装备！" },
+  { label = "请前辈以东海青砥重淬三阶狂刀", need = ["has:kuangdao_2_swift", "has:eastsea_whetstone", "!kd_forged_3"], takes = ["kuangdao_2_swift", "eastsea_whetstone"], text = "以青砥细磨刃口，风过无声，锋利得连飘雪都能一剖为二！", sets = ["kd_forged_3"], gives = ["kuangdao_3_swift"], changes = { favor_tie = 1 }, note = "狂刀进阶为三阶「饮血狂刀 · 迅疾」，记得重新装备！" },
+  { label = "请前辈以东海青砥重淬三阶狂刀", need = ["has:kuangdao_2_steady", "has:eastsea_whetstone", "!kd_forged_3"], takes = ["kuangdao_2_steady", "eastsea_whetstone"], text = "青砥养锋、沉而不钝，这口刀已足堪横行四海！", sets = ["kd_forged_3"], gives = ["kuangdao_3_steady"], changes = { favor_tie = 1 }, note = "狂刀进阶为三阶「饮血狂刀 · 沉稳」，记得重新装备！" },
+  { label = "请前辈以西域陨铁开锋四阶狂刀", need = ["has:kuangdao_3_fierce", "has:meteor_iron", "!kd_forged_4"], takes = ["kuangdao_3_fierce", "meteor_iron"], text = "再融天外陨铁，你的狂刀已隐隐生出断潮裂岩之势！", sets = ["kd_forged_4"], gives = ["kuangdao_4_fierce"], changes = { favor_tie = 1 }, note = "狂刀进阶为四阶「断潮狂刀 · 霸烈」，记得重新装备！" },
+  { label = "请前辈以西域陨铁开锋四阶狂刀", need = ["has:kuangdao_3_swift", "has:meteor_iron", "!kd_forged_4"], takes = ["kuangdao_3_swift", "meteor_iron"], text = "再融天外陨铁，刃光如电，四海之内罕有能接你快刀者！", sets = ["kd_forged_4"], gives = ["kuangdao_4_swift"], changes = { favor_tie = 1 }, note = "狂刀进阶为四阶「断潮狂刀 · 迅疾」，记得重新装备！" },
+  { label = "请前辈以西域陨铁开锋四阶狂刀", need = ["has:kuangdao_3_steady", "has:meteor_iron", "!kd_forged_4"], takes = ["kuangdao_3_steady", "meteor_iron"], text = "再融天外陨铁，沉重如山岳镇海，真乃绝佳重刃！", sets = ["kd_forged_4"], gives = ["kuangdao_4_steady"], changes = { favor_tie = 1 }, note = "狂刀进阶为四阶「断潮狂刀 · 沉稳」，记得重新装备！" },
+  { label = "请前辈以巴蜀玄钢开锋四阶狂刀", need = ["has:kuangdao_3_fierce", "has:bashu_steel", "!kd_forged_4"], takes = ["kuangdao_3_fierce", "bashu_steel"], text = "再添巴蜀玄钢，霸烈刀身刚而不折，威力更上一层！", sets = ["kd_forged_4"], gives = ["kuangdao_4_fierce"], changes = { favor_tie = 1 }, note = "狂刀进阶为四阶「断潮狂刀 · 霸烈」，记得重新装备！" },
+  { label = "请前辈以巴蜀玄钢开锋四阶狂刀", need = ["has:kuangdao_3_swift", "has:bashu_steel", "!kd_forged_4"], takes = ["kuangdao_3_swift", "bashu_steel"], text = "再添巴蜀玄钢，刀势愈发迅疾流畅，一气呵成！", sets = ["kd_forged_4"], gives = ["kuangdao_4_swift"], changes = { favor_tie = 1 }, note = "狂刀进阶为四阶「断潮狂刀 · 迅疾」，记得重新装备！" },
+  { label = "请前辈以巴蜀玄钢开锋四阶狂刀", need = ["has:kuangdao_3_steady", "has:bashu_steel", "!kd_forged_4"], takes = ["kuangdao_3_steady", "bashu_steel"], text = "再添巴蜀玄钢，刀脊沉稳如铁壁，破绽难寻！", sets = ["kd_forged_4"], gives = ["kuangdao_4_steady"], changes = { favor_tie = 1 }, note = "狂刀进阶为四阶「断潮狂刀 · 沉稳」，记得重新装备！" },
+  { label = "请前辈以东海青砥开锋四阶狂刀", need = ["has:kuangdao_3_fierce", "has:eastsea_whetstone", "!kd_forged_4"], takes = ["kuangdao_3_fierce", "eastsea_whetstone"], text = "青砥重磨，寒锋饮潮，这口霸烈狂刀已近神兵之境！", sets = ["kd_forged_4"], gives = ["kuangdao_4_fierce"], changes = { favor_tie = 1 }, note = "狂刀进阶为四阶「断潮狂刀 · 霸烈」，记得重新装备！" },
+  { label = "请前辈以东海青砥开锋四阶狂刀", need = ["has:kuangdao_3_swift", "has:eastsea_whetstone", "!kd_forged_4"], takes = ["kuangdao_3_swift", "eastsea_whetstone"], text = "青砥开锋，寒光掠影，迅疾狂刀至此大成！", sets = ["kd_forged_4"], gives = ["kuangdao_4_swift"], changes = { favor_tie = 1 }, note = "狂刀进阶为四阶「断潮狂刀 · 迅疾」，记得重新装备！" },
+  { label = "请前辈以东海青砥开锋四阶狂刀", need = ["has:kuangdao_3_steady", "has:eastsea_whetstone", "!kd_forged_4"], takes = ["kuangdao_3_steady", "eastsea_whetstone"], text = "青砥细淬，稳如断潮玄礁，任强敌狂攻亦岿然不动！", sets = ["kd_forged_4"], gives = ["kuangdao_4_steady"], changes = { favor_tie = 1 }, note = "狂刀进阶为四阶「断潮狂刀 · 沉稳」，记得重新装备！" },
   { label = "暂且无事，回头再寻奇材", text = "（摆摆手）黑石谷废弃矿洞里有块玄沙铁母，先去弄来一铸；日后在西域、巴蜀、东海寻得奇铁青砥，随时带回来找我重淬。" },
 ]
 [npc_tie_ch1.ask."动身四海"]
-need = ["ch1_forged_2", "ch1_checked_intel"]
-text = "（凝视你片刻，沉沉吐出一口长气）两年寒暑，你从提不动刀的孤雏长成了能独当一面的刀客。西域赤狼帮、巴蜀听松刀门、东海断潮岛，三路仇家都在外头。先去哪一路都由你自己拿主意，只是记住——江湖风声传得快，你灭了一家，另外两家便会警觉。去吧，老夫等你好消息！"
+need = ["ch1_forged_2", "ch1_checked_intel", "!ch1_done"]
+text = "（凝视你片刻，沉沉吐出一口长气）两载寒暑磨砺，你终于从当年提不动刀的孤雏长成了能独当一面的刀客。西域赤狼帮、巴蜀听松刀门、东海断潮岛，三路仇家都在外头。先去哪一路都由你自己拿主意，只是记住——江湖风声传得快，你灭了一家，另外两家便会警觉。去吧，老夫等你好消息！"
 sets = ["ch1_done"]
 gives = ["book_hengsha"]
 note = "河西官道分岔口已为你敞开：西北西域、西南巴蜀、东南江南东海，三路复仇先后由你自决！"
@@ -139,7 +144,7 @@ title = "丝路镖师"
 desc = "风霜满面的老镖头，右臂裹着渗血绷带，正苦守着被黑风煞截停的驼车。"
 talk = [
   { need = ["kill:boss_heifeng"], text = "多亏少侠仗义出手，这趟货总算保住了！日后走遍四海，丝路镖行都记着您的恩情。" },
-  { text = "黑风煞那伙恶贼拦在聚义石坪，不除掉他们，商队一步也挪不开啊。" },
+  { need = ["!kill:boss_heifeng"], text = "黑风煞那伙恶贼拦在聚义石坪，不除掉他们，商队一步也挪不开啊。若有好汉肯替商队除此大患，老朽愿以家传刀谱重谢！" },
 ]
 [npc_caravan_head.ask."护商"]
 need = ["kill:boss_heifeng", "!ch1_saved_caravan"]
@@ -164,8 +169,8 @@ can_fight = true
 aggressive = false
 flee_at = 0.2
 respawn = 12
-exp = 95
-pot = 65
+exp = 130
+pot = 90
 defeat = "$N收刀抱拳退开两步，笑道：「少侠刀势愈发沉猛，这一场是我输了！」"
 
 [mob_shazhou_boxer]
@@ -181,8 +186,8 @@ can_fight = true
 aggressive = false
 flee_at = 0.2
 respawn = 12
-exp = 135
-pot = 90
+exp = 180
+pot = 120
 defeat = "$N甩了甩发麻的手臂，哈哈笑道：「痛快！少侠好劲道！」"
 
 [mob_sand_wolf]
@@ -200,8 +205,8 @@ on_hit = [{ effect = "bleed", stacks = 1, chance = 0.3 }]
 can_fight = true
 aggressive = false
 respawn = 14
-exp = 110
-pot = 70
+exp = 150
+pot = 100
 loot = [{ item = "dry_ration", chance = 0.35 }]
 
 [mob_sand_bandit]
@@ -217,8 +222,8 @@ weapon = "bandit_blade"
 can_fight = true
 aggressive = false
 respawn = 16
-exp = 145
-pot = 95
+exp = 200
+pot = 130
 money = 28
 loot = [{ item = "purse_ch1", chance = 0.25 }, { item = "jinchuang", chance = 0.22 }]
 
@@ -240,8 +245,8 @@ once = false
 chance = 0.28
 arrive = "流沙一阵剧烈翻涌，一头赤红如炭的巨型沙王蝎破沙钻出！"
 respawn = 20
-exp = 260
-pot = 180
+exp = 360
+pot = 240
 loot = [{ item = "str_pill", chance = 0.08 }, { item = "jinchuang", chance = 0.5 }]
 
 [mob_rare_wanderer]
@@ -261,8 +266,8 @@ chance = 0.26
 arrive = "石柱后转出一名风尘仆仆的游刀客，目光落在你腰间长刀上微微一亮。"
 flee_at = 0.2
 respawn = 22
-exp = 280
-pot = 190
+exp = 380
+pot = 260
 money = 45
 loot = [{ item = "blackstone_mail", chance = 0.08 }, { item = "purse_ch1", chance = 0.45 }]
 defeat = "$N大笑收刀，赞道：「好一口狂刀！今日领教了，后会有期！」"
@@ -281,8 +286,8 @@ can_fight = true
 aggressive = false
 need = ["!kill:boss_heifeng"]
 respawn = 24
-exp = 150
-pot = 95
+exp = 210
+pot = 140
 money = 30
 loot = [{ item = "purse_ch1", chance = 0.3 }]
 
@@ -299,8 +304,8 @@ weapon = "bandit_blade"
 can_fight = true
 aggressive = false
 once = true
-exp = 320
-pot = 210
+exp = 680
+pot = 450
 money = 65
 loot = [{ item = "purse_ch1", chance = 1.0 }, { item = "jinchuang", chance = 1.0 }]
 
@@ -319,8 +324,8 @@ can_fight = true
 aggressive = true
 once = true
 greet = "哪儿来的毛头小贼，也敢单枪匹马闯老子的黑石谷？！"
-exp = 580
-pot = 380
+exp = 1250
+pot = 850
 money = 120
 loot = [{ item = "blackstone_mail", chance = 1.0 }, { item = "purse_ch1", chance = 1.0 }]
 last_words = "好、好猛的狂刀……你究竟是什么人……"
@@ -335,7 +340,7 @@ title = "炙沙城大胡商"
 desc = "留着卷曲短须的西域富商，摊上摆满皮甲、西域丹药与极罕见的虎骨奇丸。"
 talk = [
   { need = ["kill:boss_helian"], text = "赤狼帮倒了，西域商路可算见着青天啦！少侠以后来炙沙，买卖一律公道！" },
-  { text = "炙沙城外风沙恶、赤狼帮更恶，少侠多备几颗沙泉清络丸准没错。" },
+  { need = ["!kill:boss_helian"], text = "炙沙城外风沙恶、赤狼帮更恶，少侠多备几颗沙泉清络丸准没错。" },
 ]
 sells = ["dry_ration", "jinchuang", "huiqi_dan", "shashui_pill", "liehuo_wine", "xiyu_robe", "str_pill"]
 stock = { str_pill = 2 }
@@ -344,13 +349,16 @@ stock = { str_pill = 2 }
 name = "巴图老医"
 title = "沙泉医庐药师"
 desc = "穿粗麻长袍的西域老医者，双目清澈，常年免费替被赤狼帮打伤的牧民看诊。"
+skills = { shashui_force = 75 }
 talk = [
-  { need = ["kill:boss_helian"], text = "赫连铮伏诛，荒漠里少了一头恶狼，老朽心里痛快！" },
-  { text = "赤狼帮用迷砂草炼毒烟，寻常人吸一口便头昏目眩。" },
+  { need = ["ch2_abandoned_herders"], text = "（低头碾药，神色黯然）沙暴隘口那十余名无辜牧民终究没能救下来……医者虽难责侠客，心里终归不是滋味。" },
+  { need = ["kill:boss_helian", "!ch2_abandoned_herders"], text = "赫连铮伏诛，荒漠里少了一头恶狼，老朽心里痛快！" },
+  { need = ["!kill:boss_helian", "!ch2_abandoned_herders"], text = "赤狼帮用迷砂草炼毒烟，寻常人吸一口便头昏目眩。" },
 ]
 teaches = ["shashui_force"]
 teach_need = ["ch2_got_shashui"]
 [npc_xiyu_healer.ask."回气诀"]
+need = ["!ch2_got_shashui", "!ch2_abandoned_herders"]
 text = "少侠若是急公好义之辈，去沙暴隘口替牧民解了围，老朽愿将家传的《沙泉回气诀》相授。"
 replies = [
   { label = "牧民已脱险，特来向前辈请教内功", need = ["ch2_saved_herders", "!ch2_got_shashui"], text = "（欣慰抚须）好！救人一命胜造七级浮屠。你且静坐片刻，老朽将《沙泉回气诀》行气脉络尽数传你。", sets = ["ch2_got_shashui"], grants = { shashui_force = 40 }, changes = { xiaxin = 2 }, note = "你习得了西域二流内功《沙泉回气诀》！" },
@@ -361,31 +369,33 @@ replies = [
 name = "萨迪克"
 title = "胡旋酒肆腿师"
 desc = "身形矫健的西域老拳脚师父，喝到兴头上便在酒肆毯上旋身踢腿，疾如风暴。"
+skills = { basic_unarmed = 75, basic_dodge = 75, xiyu_leg = 75 }
 talk = ["大漠里光会劈刀不够，近身缠斗时一记旋风扫沙往往能救命！"]
 teaches = ["xiyu_leg", "basic_unarmed", "basic_dodge"]
-price = 18
+price = 3
 
 [npc_xiyu_gossip]
 name = "行商茶客"
 title = "丝路消息灵通客"
 desc = "走遍东西两道的皮货客商，最爱在酒肆里拿江湖大事下酒。"
 talk = [
-  { need = ["var:foes_slain>=2"], text = "听说了吗？中原巴蜀和东海接连出大事，有人背着一口大漠狂刀一路横扫过来，赤狼寨如今草木皆兵！" },
-  { need = ["var:foes_slain>=1"], text = "风声传得飞快，说是「狂刀」重出江湖，已经在别处斩了当年孤烟庄的一路仇家！赫连铮这几日脾气暴躁得很。" },
-  { text = "赫连铮那厮七年前不知从哪儿抢了半卷奇谱，如今在炙沙城横行霸道，连阿史那部族都被他吞并了。" },
+  { need = ["kill:boss_helian"], text = "赤狼帮彻底完了！赫连铮折在「大漠狂刀」手下的消息一夜传遍炙沙城，酒肆里今夜全在为你叫好！" },
+  { need = ["!kill:boss_helian", "var:foes_slain>=2"], text = "听说了吗？中原巴蜀和东海接连出大事，有人背着一口大漠狂刀一路横扫过来，赤狼寨如今草木皆兵！" },
+  { need = ["!kill:boss_helian", "var:foes_slain==1"], text = "风声传得飞快，说是「狂刀」重出江湖，已经在别处斩了当年孤烟庄的一路仇家！赫连铮这几日脾气暴躁得很。" },
+  { need = ["!kill:boss_helian", "var:foes_slain==0"], text = "赫连铮那厮当年不知从哪儿抢了半卷奇谱，如今在炙沙城横行霸道，连阿史那部族都被他吞并了。" },
 ]
 
 [npc_zhaoyue_ch2]
-name = "阿史那 · 照月"
+name = "阿史那·照月"
 title = "西域女刀客"
 desc = "约莫二十出头，眉目深邃如大漠寒星，暗青骑装利落干练，腰悬银鞘弯刀。她虽顶着赫连铮义女之名，眉宇间却藏着一丝难掩的冷峻与疏离。"
 away = ["kill:boss_helian"]
 talk = [
   { need = ["ch2_zhaoyue_allied"], text = "赤狼寨毒烟最阴毒，记得先去寨侧囚栏毁掉毒罐；若是沙暴隘口遇上被押的阿史那族人，恳请阁下伸一把手。" },
-  { text = "这口宽背长刀……大漠里用这种重刃的人，七年前我曾远远见过一次。" },
+  { need = ["!ch2_zhaoyue_allied"], text = "这口宽背长刀……大漠里用这种重刃的人，当年我曾远远见过一次。" },
 ]
 [npc_zhaoyue_ch2.ask."孤烟庄"]
-text = "（目光一凝，指节按上弯刀）你果然是孤烟庄的人。当年赫连铮血洗孤烟庄抢走《沙卷》，不久后又灭了我的阿史那部族，将我强收作义女。我隐忍七年，只为查清他所有罪证、救出尚在囚禁的族人。"
+text = "（目光一凝，指节按上弯刀）你果然是孤烟庄的人。当年赫连铮血洗孤烟庄抢走《沙卷》，不久后又灭了我的阿史那部族，将我强收作义女。我隐忍数年，只为查清他所有罪证、救出尚在囚禁的族人。"
 replies = [
   { label = "同是血仇在身，你我联手掀翻赤狼寨", need = ["!ch2_zhaoyue_allied"], text = "（神色微松，解下腰间一只细绣香囊抛过来）好！这只避瘴香囊可破赤狼寨毒烟。只是有一事拜托阁下——北面沙暴隘口正押着我十余名族中老弱，若遇上了，万望救他们一命！", sets = ["ch2_zhaoyue_allied"], gives = ["wolf_herb_pouch"], changes = { favor_zhaoyue = 2, xiaxin = 1 } },
   { label = "你既是他义女，凭什么叫我信你", need = ["!ch2_zhaoyue_allied"], text = "（冷笑一声，将香囊掷在石上）信不信由你。避瘴香囊留在此处，赤狼寨里的毒烟你若想硬扛，只管试试。", sets = ["ch2_zhaoyue_allied"], gives = ["wolf_herb_pouch"] },
@@ -393,17 +403,31 @@ replies = [
 ]
 
 [npc_zhaoyue_post]
-name = "阿史那 · 照月"
+name = "阿史那·照月"
 title = "西域女刀客"
 desc = "赫连铮既死，她立在狼头大帐门帘边，风雪般的目光落在你身上，神色复杂难明。"
 need = ["kill:boss_helian"]
 away = ["ch2_zhaoyue_farewell"]
-talk = [{ text = "赫连铮死了，可大漠上的风沙还没停。" }]
-[npc_zhaoyue_post.ask."后会有期"]
-text = "大仇得报，我也要送族人回故地安顿了。"
+talk = [
+  { need = ["ch2_abandoned_herders"], text = "（冷冷扫过满地血迹，手按弯刀）赫连铮是死了，可沙暴隘口那些牧民的命，又算在谁头上？" },
+  { need = ["!ch2_abandoned_herders"], text = "（长舒一口气，目光柔和了几分）赫连铮既死，大漠上的阴霾总算散去了一半。" },
+]
+[[npc_zhaoyue_post.ask."后会有期"]]
+need = ["ch2_saved_herders"]
+text = "大仇得报，我也要送获救的族人回故地安顿了。"
 replies = [
-  { label = "一路珍重，若日后查出幕后真凶，你我大漠再会", need = ["ch2_saved_herders"], text = "（难得展颜一笑，取下银镶狼牙符递给你）沙暴隘口那一刀，我阿史那照月记一辈子。拿着这枚狼牙符，他日你重返玉门关，只要你手中狂刀仍守侠义，我必率部来助！", sets = ["ch2_zhaoyue_farewell"], gives = ["zhaoyue_token"], changes = { favor_zhaoyue = 2 } },
-  { label = "仇已报完，你我各走各路", need = ["ch2_abandoned_herders"], text = "（眼神骤冷，缓缓按住弯刀）沙暴隘口十余条无辜性命，你眼都不眨便弃如草芥。赫连铮是恶狼，可你手里这口刀，如今也染上了同样的煞气。好自为之——若他日你入魔道，我亲手拦你！", sets = ["ch2_zhaoyue_farewell"], changes = { favor_zhaoyue = -2 } },
+  { label = "一路珍重，若日后查出幕后真凶，你我大漠再会", text = "（难得展颜一笑，取下银镶狼牙符递给你）沙暴隘口那一刀，我阿史那照月记一辈子。拿着这枚狼牙符，他日你重返玉门关，只要你手中狂刀仍守侠义，我必率部来助！", sets = ["ch2_zhaoyue_farewell"], gives = ["zhaoyue_token"], changes = { favor_zhaoyue = 2 } },
+]
+[[npc_zhaoyue_post.ask."后会有期"]]
+need = ["ch2_abandoned_herders"]
+text = "（眼神骤冷，缓缓按住弯刀）沙暴隘口十余条无辜性命，你眼都不眨便弃如草芥。赫连铮既死，你我之间也只剩这最后一句话。"
+replies = [
+  { label = "仇已报完，你我各走各路", text = "（声音冷若寒冰）赫连铮是恶狼，可你手里这口刀，如今也染上了同样的煞气。好自为之——若他日你入魔道，我亲手拦你！", sets = ["ch2_zhaoyue_farewell"], changes = { favor_zhaoyue = -2 } },
+]
+[[npc_zhaoyue_post.ask."后会有期"]]
+text = "赫连铮既死，往后大漠路远，各自珍重吧。"
+replies = [
+  { label = "后会有期", text = "（微一颔首）沙海苍茫，他日再会。", sets = ["ch2_zhaoyue_farewell"] },
 ]
 
 [npc_herder_elder]
@@ -432,8 +456,8 @@ can_fight = true
 aggressive = false
 flee_at = 0.2
 respawn = 12
-exp = 340
-pot = 230
+exp = 500
+pot = 340
 defeat = "$N收刀抹汗，赞道：「阁下好凌厉的刀势，佩服！」"
 
 [mob_xiyu_fighter]
@@ -449,8 +473,8 @@ can_fight = true
 aggressive = false
 flee_at = 0.2
 respawn = 12
-exp = 400
-pot = 270
+exp = 580
+pot = 390
 defeat = "$N抱拳退步大笑：「痛快！少侠这一身筋骨真够硬的！」"
 
 [mob_wolf_scout]
@@ -466,8 +490,8 @@ weapon = "wolf_scimitar"
 can_fight = true
 aggressive = false
 respawn = 16
-exp = 420
-pot = 280
+exp = 620
+pot = 410
 money = 85
 loot = [{ item = "purse_mid", chance = 0.28 }, { item = "shashui_pill", chance = 0.16 }]
 
@@ -484,8 +508,8 @@ weapon = "wolf_scimitar"
 can_fight = true
 aggressive = false
 respawn = 16
-exp = 460
-pot = 300
+exp = 680
+pot = 450
 money = 92
 loot = [{ item = "purse_mid", chance = 0.30 }, { item = "xiyu_robe", chance = 0.06 }]
 
@@ -506,8 +530,8 @@ chance = 0.28
 arrive = "黄沙深处缓步走来一名白袍刀客，目光定在你腰间长刀上：「大漠久不见好刀，阁下可敢接我几招？」"
 flee_at = 0.2
 respawn = 24
-exp = 680
-pot = 440
+exp = 1000
+pot = 660
 money = 130
 loot = [{ item = "str_pill", chance = 0.08 }, { item = "keen_pill", chance = 0.06 }, { item = "purse_mid", chance = 0.5 }]
 defeat = "$N收刀长叹：「果然名不虚传！这沙海之中，阁下当得起一个狂字！」"
@@ -526,8 +550,8 @@ can_fight = true
 aggressive = false
 need = ["!kill:boss_helian"]
 respawn = 22
-exp = 480
-pot = 320
+exp = 700
+pot = 460
 money = 95
 
 [mob_wolf_overseer]
@@ -544,8 +568,8 @@ can_fight = true
 aggressive = false
 once = true
 need = ["!ch2_abandoned_herders"]
-exp = 580
-pot = 380
+exp = 1800
+pot = 1200
 money = 110
 loot = [{ item = "shashui_pill", chance = 1.0 }]
 
@@ -565,10 +589,10 @@ aggressive = false
 once = true
 talk = [
   { need = ["var:foes_slain>=1"], text = "帮主早得了风声！听说背着狂刀的疯子刚掀翻了别路仇家，今日叫你有来无回！" },
-  { text = "站住！赤狼寨岂是闲杂人等能闯的！" },
+  { need = ["var:foes_slain==0"], text = "站住！赤狼寨岂是闲杂人等能闯的！" },
 ]
-exp = 760
-pot = 500
+exp = 2200
+pot = 1450
 money = 140
 loot = [{ item = "purse_mid", chance = 1.0 }]
 
@@ -587,14 +611,14 @@ can_fight = true
 aggressive = false
 need = ["!kill:boss_helian"]
 respawn = 26
-exp = 780
-pot = 510
+exp = 1100
+pot = 720
 money = 150
 
 [boss_helian]
 name = "赫连铮"
 title = "赤狼帮帮主"
-desc = "身高八尺的西域枭雄，浓眉如刀，大氅敞开露出精悍胸膛。七年前孤烟庄血夜正是他率众斩破后院、抢走《沙卷》。"
+desc = "身高八尺的西域枭雄，浓眉如刀，大氅敞开露出精悍胸膛。当年孤烟庄血夜正是他率众斩破后院、抢走《沙卷》。"
 attrs = { str = 31, con = 30, dex = 27, int = 19 }
 hp = 1280
 neili = 760
@@ -609,11 +633,14 @@ weak = [
   { need = ["ch2_broke_poison"], text = "$N早先毁去了寨侧毒烟暗管，$n连拍交椅扶手却不见毒雾涌出，气机顿时一乱！", apply = [{ effect = "wolf_poison_broken", stacks = 1, chance = 1.0 }] },
 ]
 talk = [
-  { need = ["var:foes_slain>=1"], text = "（冷笑抚刀）好啊，顾沉舟与陆沧溟那两个蠢货果然靠不住！老子早料到沈断沙的遗孤会找上门来！" },
-  { text = "（虎目一眯，盯住你手中长刀）沈断沙那口「狂刀」……七年不见，竟然又回到西域了！" },
+  { need = ["var:foes_slain>=2"], text = "（冷笑抚刀）好啊，顾沉舟与陆沧溟那两个蠢货果然靠不住！老子早料到沈断沙的遗孤会找上门来！" },
+  { need = ["var:foes_slain==1", "kill:boss_guchenzhou"], text = "（冷笑抚刀）听说巴蜀那伪君子顾沉舟已经折在你刀下了！沈断沙的遗孤，倒真长出了几分獠牙！" },
+  { need = ["var:foes_slain==1", "kill:boss_lucangming"], text = "（冷笑抚刀）听说东海那个刀痴陆沧溟已经折在你刀下了！沈断沙的遗孤，倒真长出了几分獠牙！" },
+  { need = ["var:foes_slain==1", "!kill:boss_guchenzhou", "!kill:boss_lucangming"], text = "（冷笑抚刀）听说外头已有当年孤烟庄的仇家折在你刀下了！老子早料到沈断沙的遗孤会找上门来！" },
+  { need = ["var:foes_slain==0"], text = "（虎目一眯，盯住你手中长刀）沈断沙那口「狂刀」……数年不见，竟然又回到西域了！" },
 ]
-exp = 1650
-pot = 1050
+exp = 4600
+pot = 3000
 money = 320
 loot = [{ item = "purse_mid", chance = 1.0 }]
 last_words = "好……好一招狂刀……沈断沙生了个好后人……只是你当真以为……只有我们三家……"
@@ -631,8 +658,8 @@ title = "茶棚闲人"
 desc = "摇着蒲扇的川中老者，对巴蜀武林近十年掌故如数家珍。"
 talk = [
   { need = ["kill:boss_guchenzhou"], text = "谁能想到堂堂听松门主顾沉舟竟是个窃谱背义的伪君子！那日大殿一战，真是大快人心！" },
-  { need = ["var:foes_slain>=1"], text = "近来江湖风声紧得很，说是大漠狂刀重现世间，已斩了当年孤烟庄的仇家。听说顾掌门这几日急召了不少正道客卿上山助威呢。" },
-  { text = "顾掌门六年前闭关而出，凭一套《松涛七叠刀》力压群雄，只是老朽总觉得，那刀路刚烈得倒像是塞外大漠的功夫。" },
+  { need = ["!kill:boss_guchenzhou", "var:foes_slain>=1"], text = "近来江湖风声紧得很，说是大漠狂刀重现世间，已斩了当年孤烟庄的仇家。听说顾掌门这几日急召了不少正道客卿上山助威呢。" },
+  { need = ["!kill:boss_guchenzhou", "var:foes_slain==0"], text = "顾掌门当年闭关而出，凭一套《松涛七叠刀》力压群雄，只是老朽总觉得，那刀路刚烈得倒像是塞外大漠的功夫。" },
 ]
 
 [npc_qingyang_nun]
@@ -643,6 +670,7 @@ talk = [{ text = "刀势刚烈易伤心脉，若能配上一门平和养元的�
 sells = ["dry_ration", "jinchuang", "huiqi_dan", "shashui_pill", "bashu_coat", "con_pill"]
 stock = { con_pill = 2 }
 [npc_qingyang_nun.ask."养元之道"]
+need = ["!ch3_got_qingyang"]
 text = "我看阁下刀意刚猛，煞气却重。若肯替药庐肃清一线天峡道盘踞的秦岭悍匪，贫道愿将观中珍藏的《青羊养元功》与《青羊绵掌》借阅一番。"
 replies = [
   { label = "已击退一线天悍匪，特来请教养元真诀", need = ["kill:mob_qinling_bandit", "!ch3_got_qingyang"], text = "（含笑稽首）多谢阁下替往来采药人除害。这两卷道藏便赠予阁下，望阁下刚柔并济、勿失本心。", sets = ["ch3_got_qingyang"], gives = ["book_qingyang_force", "book_qingyang_palm"], changes = { xiaxin = 2, renown = 2 } },
@@ -653,29 +681,29 @@ replies = [
 name = "老周铁匠"
 title = "青羊水力锻坊掌柜"
 desc = "铁老怪昔年旧友，须发微霜，见着你手里的狂刀便一眼认出故人手艺。"
-talk = [{ text = "铁老怪那老顽固的手艺，我闭着眼都认得！你若寻得四海奇材，我也可替你代为重淬狂刀。" }]
+talk = [{ text = "铁老怪那老顽固的手艺，我闭着眼都认得！你若寻得四海奇材，我也可替你代为重淬三四阶狂刀。" }]
 [npc_bashu_smith.ask."代淬狂刀"]
 text = "把刀与奇材亮出来吧，老汉水力铁锤绝不比那老怪差半分！"
 replies = [
-  { label = "以西域陨铁重淬三阶狂刀（霸烈）", need = ["has:kuangdao_2_fierce", "has:meteor_iron", "!kd_forged_3"], takes = ["kuangdao_2_fierce", "meteor_iron"], text = "好一块天外陨铁！水锤百锻，这口霸烈狂刀已蜕变三阶！", sets = ["kd_forged_3"], gives = ["kuangdao_3_fierce"], note = "狂刀进阶为三阶「饮血狂刀 · 霸烈」，记得重新装备！" },
-  { label = "以西域陨铁重淬三阶狂刀（迅疾）", need = ["has:kuangdao_2_swift", "has:meteor_iron", "!kd_forged_3"], takes = ["kuangdao_2_swift", "meteor_iron"], text = "天外陨铁锻作快刃，出鞘如电！", sets = ["kd_forged_3"], gives = ["kuangdao_3_swift"], note = "狂刀进阶为三阶「饮血狂刀 · 迅疾」，记得重新装备！" },
-  { label = "以西域陨铁重淬三阶狂刀（沉稳）", need = ["has:kuangdao_2_steady", "has:meteor_iron", "!kd_forged_3"], takes = ["kuangdao_2_steady", "meteor_iron"], text = "陨铁入脊，稳重如山！", sets = ["kd_forged_3"], gives = ["kuangdao_3_steady"], note = "狂刀进阶为三阶「饮血狂刀 · 沉稳」，记得重新装备！" },
-  { label = "以巴蜀玄钢重淬三阶狂刀（霸烈）", need = ["has:kuangdao_2_fierce", "has:bashu_steel", "!kd_forged_3"], takes = ["kuangdao_2_fierce", "bashu_steel"], text = "巴蜀玄钢正合水锤重淬，霸烈之气顿时暴涨！", sets = ["kd_forged_3"], gives = ["kuangdao_3_fierce"], note = "狂刀进阶为三阶「饮血狂刀 · 霸烈」，记得重新装备！" },
-  { label = "以巴蜀玄钢重淬三阶狂刀（迅疾）", need = ["has:kuangdao_2_swift", "has:bashu_steel", "!kd_forged_3"], takes = ["kuangdao_2_swift", "bashu_steel"], text = "百炼玄钢收刃开槽，轻捷无双！", sets = ["kd_forged_3"], gives = ["kuangdao_3_swift"], note = "狂刀进阶为三阶「饮血狂刀 · 迅疾」，记得重新装备！" },
-  { label = "以巴蜀玄钢重淬三阶狂刀（沉稳）", need = ["has:kuangdao_2_steady", "has:bashu_steel", "!kd_forged_3"], takes = ["kuangdao_2_steady", "bashu_steel"], text = "玄钢护脊，攻守兼备！", sets = ["kd_forged_3"], gives = ["kuangdao_3_steady"], note = "狂刀进阶为三阶「饮血狂刀 · 沉稳」，记得重新装备！" },
-  { label = "以东海青砥重淬三阶狂刀（霸烈）", need = ["has:kuangdao_2_fierce", "has:eastsea_whetstone", "!kd_forged_3"], takes = ["kuangdao_2_fierce", "eastsea_whetstone"], text = "青砥开锋，刀气逼人！", sets = ["kd_forged_3"], gives = ["kuangdao_3_fierce"], note = "狂刀进阶为三阶「饮血狂刀 · 霸烈」，记得重新装备！" },
-  { label = "以东海青砥重淬三阶狂刀（迅疾）", need = ["has:kuangdao_2_swift", "has:eastsea_whetstone", "!kd_forged_3"], takes = ["kuangdao_2_swift", "eastsea_whetstone"], text = "海砥细磨，寒芒惊雪！", sets = ["kd_forged_3"], gives = ["kuangdao_3_swift"], note = "狂刀进阶为三阶「饮血狂刀 · 迅疾」，记得重新装备！" },
-  { label = "以东海青砥重淬三阶狂刀（沉稳）", need = ["has:kuangdao_2_steady", "has:eastsea_whetstone", "!kd_forged_3"], takes = ["kuangdao_2_steady", "eastsea_whetstone"], text = "青砥养锋，沉稳凝练！", sets = ["kd_forged_3"], gives = ["kuangdao_3_steady"], note = "狂刀进阶为三阶「饮血狂刀 · 沉稳」，记得重新装备！" },
-  { label = "以西域陨铁开锋四阶狂刀（霸烈）", need = ["has:kuangdao_3_fierce", "has:meteor_iron", "!kd_forged_4"], takes = ["kuangdao_3_fierce", "meteor_iron"], text = "再融陨铁，四阶断潮狂刀出炉，锋芒惊世！", sets = ["kd_forged_4"], gives = ["kuangdao_4_fierce"], note = "狂刀进阶为四阶「断潮狂刀 · 霸烈」，记得重新装备！" },
-  { label = "以西域陨铁开锋四阶狂刀（迅疾）", need = ["has:kuangdao_3_swift", "has:meteor_iron", "!kd_forged_4"], takes = ["kuangdao_3_swift", "meteor_iron"], text = "陨铁催锋，四阶迅疾狂刀出炉！", sets = ["kd_forged_4"], gives = ["kuangdao_4_swift"], note = "狂刀进阶为四阶「断潮狂刀 · 迅疾」，记得重新装备！" },
-  { label = "以西域陨铁开锋四阶狂刀（沉稳）", need = ["has:kuangdao_3_steady", "has:meteor_iron", "!kd_forged_4"], takes = ["kuangdao_3_steady", "meteor_iron"], text = "陨铁镇脊，四阶沉稳狂刀出炉！", sets = ["kd_forged_4"], gives = ["kuangdao_4_steady"], note = "狂刀进阶为四阶「断潮狂刀 · 沉稳」，记得重新装备！" },
-  { label = "以巴蜀玄钢开锋四阶狂刀（霸烈）", need = ["has:kuangdao_3_fierce", "has:bashu_steel", "!kd_forged_4"], takes = ["kuangdao_3_fierce", "bashu_steel"], text = "巴蜀玄钢再淬，霸烈断潮已成！", sets = ["kd_forged_4"], gives = ["kuangdao_4_fierce"], note = "狂刀进阶为四阶「断潮狂刀 · 霸烈」，记得重新装备！" },
-  { label = "以巴蜀玄钢开锋四阶狂刀（迅疾）", need = ["has:kuangdao_3_swift", "has:bashu_steel", "!kd_forged_4"], takes = ["kuangdao_3_swift", "bashu_steel"], text = "玄钢细炼，疾若流风！", sets = ["kd_forged_4"], gives = ["kuangdao_4_swift"], note = "狂刀进阶为四阶「断潮狂刀 · 迅疾」，记得重新装备！" },
-  { label = "以巴蜀玄钢开锋四阶狂刀（沉稳）", need = ["has:kuangdao_3_steady", "has:bashu_steel", "!kd_forged_4"], takes = ["kuangdao_3_steady", "bashu_steel"], text = "玄钢厚脊，沉锋如岳！", sets = ["kd_forged_4"], gives = ["kuangdao_4_steady"], note = "狂刀进阶为四阶「断潮狂刀 · 沉稳」，记得重新装备！" },
-  { label = "以东海青砥开锋四阶狂刀（霸烈）", need = ["has:kuangdao_3_fierce", "has:eastsea_whetstone", "!kd_forged_4"], takes = ["kuangdao_3_fierce", "eastsea_whetstone"], text = "东海青砥开锋，霸烈神兵已现雏形！", sets = ["kd_forged_4"], gives = ["kuangdao_4_fierce"], note = "狂刀进阶为四阶「断潮狂刀 · 霸烈」，记得重新装备！" },
-  { label = "以东海青砥开锋四阶狂刀（迅疾）", need = ["has:kuangdao_3_swift", "has:eastsea_whetstone", "!kd_forged_4"], takes = ["kuangdao_3_swift", "eastsea_whetstone"], text = "青砥开锋，迅疾刀意登峰造极！", sets = ["kd_forged_4"], gives = ["kuangdao_4_swift"], note = "狂刀进阶为四阶「断潮狂刀 · 迅疾」，记得重新装备！" },
-  { label = "以东海青砥开锋四阶狂刀（沉稳）", need = ["has:kuangdao_3_steady", "has:eastsea_whetstone", "!kd_forged_4"], takes = ["kuangdao_3_steady", "eastsea_whetstone"], text = "青砥养锋，稳若玄礁断潮！", sets = ["kd_forged_4"], gives = ["kuangdao_4_steady"], note = "狂刀进阶为四阶「断潮狂刀 · 沉稳」，记得重新装备！" },
-  { label = "日后再来劳烦前辈", text = "随时欢迎，见了铁老怪替我问声好！" },
+  { label = "请前辈以西域陨铁重淬三阶狂刀", need = ["has:kuangdao_2_fierce", "has:meteor_iron", "!kd_forged_3"], takes = ["kuangdao_2_fierce", "meteor_iron"], text = "好一块天外陨铁！水锤百锻，这口霸烈狂刀已蜕变三阶！", sets = ["kd_forged_3"], gives = ["kuangdao_3_fierce"], note = "狂刀进阶为三阶「饮血狂刀 · 霸烈」，记得重新装备！" },
+  { label = "请前辈以西域陨铁重淬三阶狂刀", need = ["has:kuangdao_2_swift", "has:meteor_iron", "!kd_forged_3"], takes = ["kuangdao_2_swift", "meteor_iron"], text = "天外陨铁锻作快刃，出鞘如电！", sets = ["kd_forged_3"], gives = ["kuangdao_3_swift"], note = "狂刀进阶为三阶「饮血狂刀 · 迅疾」，记得重新装备！" },
+  { label = "请前辈以西域陨铁重淬三阶狂刀", need = ["has:kuangdao_2_steady", "has:meteor_iron", "!kd_forged_3"], takes = ["kuangdao_2_steady", "meteor_iron"], text = "陨铁入脊，稳重如山！", sets = ["kd_forged_3"], gives = ["kuangdao_3_steady"], note = "狂刀进阶为三阶「饮血狂刀 · 沉稳」，记得重新装备！" },
+  { label = "请前辈以巴蜀玄钢重淬三阶狂刀", need = ["has:kuangdao_2_fierce", "has:bashu_steel", "!kd_forged_3"], takes = ["kuangdao_2_fierce", "bashu_steel"], text = "巴蜀玄钢正合水锤重淬，霸烈之气顿时暴涨！", sets = ["kd_forged_3"], gives = ["kuangdao_3_fierce"], note = "狂刀进阶为三阶「饮血狂刀 · 霸烈」，记得重新装备！" },
+  { label = "请前辈以巴蜀玄钢重淬三阶狂刀", need = ["has:kuangdao_2_swift", "has:bashu_steel", "!kd_forged_3"], takes = ["kuangdao_2_swift", "bashu_steel"], text = "百炼玄钢收刃开槽，轻捷无双！", sets = ["kd_forged_3"], gives = ["kuangdao_3_swift"], note = "狂刀进阶为三阶「饮血狂刀 · 迅疾」，记得重新装备！" },
+  { label = "请前辈以巴蜀玄钢重淬三阶狂刀", need = ["has:kuangdao_2_steady", "has:bashu_steel", "!kd_forged_3"], takes = ["kuangdao_2_steady", "bashu_steel"], text = "玄钢护脊，攻守兼备！", sets = ["kd_forged_3"], gives = ["kuangdao_3_steady"], note = "狂刀进阶为三阶「饮血狂刀 · 沉稳」，记得重新装备！" },
+  { label = "请前辈以东海青砥重淬三阶狂刀", need = ["has:kuangdao_2_fierce", "has:eastsea_whetstone", "!kd_forged_3"], takes = ["kuangdao_2_fierce", "eastsea_whetstone"], text = "青砥开锋，刀气逼人！", sets = ["kd_forged_3"], gives = ["kuangdao_3_fierce"], note = "狂刀进阶为三阶「饮血狂刀 · 霸烈」，记得重新装备！" },
+  { label = "请前辈以东海青砥重淬三阶狂刀", need = ["has:kuangdao_2_swift", "has:eastsea_whetstone", "!kd_forged_3"], takes = ["kuangdao_2_swift", "eastsea_whetstone"], text = "海砥细磨，寒芒惊雪！", sets = ["kd_forged_3"], gives = ["kuangdao_3_swift"], note = "狂刀进阶为三阶「饮血狂刀 · 迅疾」，记得重新装备！" },
+  { label = "请前辈以东海青砥重淬三阶狂刀", need = ["has:kuangdao_2_steady", "has:eastsea_whetstone", "!kd_forged_3"], takes = ["kuangdao_2_steady", "eastsea_whetstone"], text = "青砥养锋，沉稳凝练！", sets = ["kd_forged_3"], gives = ["kuangdao_3_steady"], note = "狂刀进阶为三阶「饮血狂刀 · 沉稳」，记得重新装备！" },
+  { label = "请前辈以西域陨铁开锋四阶狂刀", need = ["has:kuangdao_3_fierce", "has:meteor_iron", "!kd_forged_4"], takes = ["kuangdao_3_fierce", "meteor_iron"], text = "再融陨铁，四阶断潮狂刀出炉，锋芒惊世！", sets = ["kd_forged_4"], gives = ["kuangdao_4_fierce"], note = "狂刀进阶为四阶「断潮狂刀 · 霸烈」，记得重新装备！" },
+  { label = "请前辈以西域陨铁开锋四阶狂刀", need = ["has:kuangdao_3_swift", "has:meteor_iron", "!kd_forged_4"], takes = ["kuangdao_3_swift", "meteor_iron"], text = "陨铁催锋，四阶迅疾狂刀出炉！", sets = ["kd_forged_4"], gives = ["kuangdao_4_swift"], note = "狂刀进阶为四阶「断潮狂刀 · 迅疾」，记得重新装备！" },
+  { label = "请前辈以西域陨铁开锋四阶狂刀", need = ["has:kuangdao_3_steady", "has:meteor_iron", "!kd_forged_4"], takes = ["kuangdao_3_steady", "meteor_iron"], text = "陨铁镇脊，四阶沉稳狂刀出炉！", sets = ["kd_forged_4"], gives = ["kuangdao_4_steady"], note = "狂刀进阶为四阶「断潮狂刀 · 沉稳」，记得重新装备！" },
+  { label = "请前辈以巴蜀玄钢开锋四阶狂刀", need = ["has:kuangdao_3_fierce", "has:bashu_steel", "!kd_forged_4"], takes = ["kuangdao_3_fierce", "bashu_steel"], text = "巴蜀玄钢再淬，霸烈断潮已成！", sets = ["kd_forged_4"], gives = ["kuangdao_4_fierce"], note = "狂刀进阶为四阶「断潮狂刀 · 霸烈」，记得重新装备！" },
+  { label = "请前辈以巴蜀玄钢开锋四阶狂刀", need = ["has:kuangdao_3_swift", "has:bashu_steel", "!kd_forged_4"], takes = ["kuangdao_3_swift", "bashu_steel"], text = "玄钢细炼，疾若流风！", sets = ["kd_forged_4"], gives = ["kuangdao_4_swift"], note = "狂刀进阶为四阶「断潮狂刀 · 迅疾」，记得重新装备！" },
+  { label = "请前辈以巴蜀玄钢开锋四阶狂刀", need = ["has:kuangdao_3_steady", "has:bashu_steel", "!kd_forged_4"], takes = ["kuangdao_3_steady", "bashu_steel"], text = "玄钢厚脊，沉锋如岳！", sets = ["kd_forged_4"], gives = ["kuangdao_4_steady"], note = "狂刀进阶为四阶「断潮狂刀 · 沉稳」，记得重新装备！" },
+  { label = "请前辈以东海青砥开锋四阶狂刀", need = ["has:kuangdao_3_fierce", "has:eastsea_whetstone", "!kd_forged_4"], takes = ["kuangdao_3_fierce", "eastsea_whetstone"], text = "东海青砥开锋，霸烈神兵已现雏形！", sets = ["kd_forged_4"], gives = ["kuangdao_4_fierce"], note = "狂刀进阶为四阶「断潮狂刀 · 霸烈」，记得重新装备！" },
+  { label = "请前辈以东海青砥开锋四阶狂刀", need = ["has:kuangdao_3_swift", "has:eastsea_whetstone", "!kd_forged_4"], takes = ["kuangdao_3_swift", "eastsea_whetstone"], text = "青砥开锋，迅疾刀意登峰造极！", sets = ["kd_forged_4"], gives = ["kuangdao_4_swift"], note = "狂刀进阶为四阶「断潮狂刀 · 迅疾」，记得重新装备！" },
+  { label = "请前辈以东海青砥开锋四阶狂刀", need = ["has:kuangdao_3_steady", "has:eastsea_whetstone", "!kd_forged_4"], takes = ["kuangdao_3_steady", "eastsea_whetstone"], text = "青砥养锋，稳若玄礁断潮！", sets = ["kd_forged_4"], gives = ["kuangdao_4_steady"], note = "狂刀进阶为四阶「断潮狂刀 · 沉稳」，记得重新装备！" },
+  { label = "日后再来劳烦前辈", text = "老汉这水力锻坊只替人代淬三阶、四阶狂刀；若是寻得龙脊星铁要终铸五阶神兵，须得去长安找铁老怪亲自动手！" },
 ]
 
 [npc_qingyan_ch3]
@@ -683,7 +711,10 @@ name = "顾清晏"
 title = "青衣女刀客"
 desc = "眉目清秀端方、气质如劲松承雪的年轻女子，青衫下摆染了些山尘，手中长刀虽不沉重，架势却极其端正。"
 away = ["ch3_qingyan_met"]
-talk = [{ text = "多亏阁下援手，这伙秦岭山贼竟连过路采药人都敢截杀。" }]
+talk = [
+  { need = ["kill:mob_plank_robber"], text = "多亏阁下援手，这伙秦岭山贼竟连过路采药人都敢截杀。" },
+  { need = ["!kill:mob_plank_robber"], text = "（背靠岩壁横刀喘息）这伙秦岭截道贼人多势众，阁下若肯出手解围，清晏必有重谢！" },
+]
 [npc_qingyan_ch3.ask."援手"]
 need = ["kill:mob_plank_robber"]
 text = "（敛衽抱拳，神色真诚）在下顾清晏，听松刀门弟子。见阁下刀势古朴刚猛，绝非俗流，方才出手相助之情铭记于心。若阁下也要北上观礼，不妨去松风亭一叙，山门那边我可替阁下通传。"
@@ -698,7 +729,7 @@ need = ["ch3_qingyan_met"]
 away = ["kill:boss_guchenzhou"]
 talk = [{ text = "家父这些年凭《松涛七叠刀》振兴门户，可我总觉得……爹每次练到第七叠时，眼底都会闪过一丝说不出的忌惮。" }]
 [npc_qingyan_pavilion.ask."松涛刀法"]
-text = "（低声叹道）实不相瞒，七年前家父曾远赴大漠拜访一位结义故交，回来后便闭关创出了《松涛七叠刀》，自此绝口不再提那位故交。东边断崖碑林原是家父当年闭关之处，我至今都不明白，他为何严令任何人靠近那里。"
+text = "（低声一叹）实不相瞒，数年前家父曾远赴大漠拜访一位结义故交，回来后便闭关创出了《松涛七叠刀》，自此绝口不再提那位故交。东边断崖碑林原是家父当年闭关之处，我至今都不明白，他为何严令任何人靠近那里。"
 sets = ["ch3_qingyan_hint"]
 changes = { favor_qingyan = 1 }
 
@@ -707,13 +738,13 @@ name = "顾清晏"
 title = "素衣执刀人"
 desc = "顾沉舟伏诛后，她素衣染尘、双目通红地横刀挡在十余名年轻弟子身前，握刀的手微微发抖却寸步不退。"
 need = ["kill:boss_guchenzhou"]
-away = ["ch3_spared_disciples", "ch3_massacred_sect"]
-talk = [{ text = "大殿上的旧稿我亲眼看见了……家父背信弃义、窃谱杀友，死有余辜。可我身后这些师弟大多是这几年才入山的孤苦少年，对七年前的事一无所知！" }]
+away = ["ch3_bamboo_decided"]
+talk = [{ text = "大殿上的旧稿我亲眼看见了……家父背信弃义、窃谱杀友，死有余辜。可我身后这些师弟大多是这几年才入山的孤苦少年，对当年孤烟庄的事一无所知！" }]
 [npc_qingyan_aftermath.ask."决断"]
 text = "（深吸一口气，声音哽咽却极坚定）阁下的杀父之仇已报，家传刀谱亦已归还。若你仍要拿这些无辜弟子泄愤，便先踏过我顾清晏的尸身！"
 replies = [
-  { label = "收刀入鞘：冤有头债有主，我不杀无辜之人", text = "（浑身一震，久久凝视你，终于含泪深深一揖，从怀中取出两封密函递上）……多谢阁下还我听松门一线清明。这是家父私藏的与「枯禅先生」往来密信，另有我以听松门名义亲笔写下的见证书——他日若在大漠与幕后黑手清算，我顾清晏定赴玉门关为你作证！", sets = ["ch3_spared_disciples"], gives = ["gu_secret_letter", "qingyan_letter"], changes = { xiaxin = 6, favor_qingyan = 4, renown = 4 } },
-  { label = "既为仇家满门，今日一个也别想留", text = "（闭目落泪，复又睁眼露出刻骨悲愤，被你凌厉刀气震飞长刀却死死盯住你）你和当年血洗孤烟庄的恶贼……又有何分别？！这封密信你拿去吧，可今日这笔血债，他日玉门关前我必亲手讨还！", sets = ["ch3_massacred_sect"], gives = ["gu_secret_letter"], changes = { kuangsha = 8, favor_qingyan = -5 }, note = "听松门后山血色冲天，你虽得密信，心中戾气却已几近失控。" },
+  { label = "冤有头债有主，我只诛首恶，不杀无辜之人", need = ["!ch3_bamboo_decided"], text = "（浑身一震，见你收刀入鞘，终于含泪深深一揖，从怀中取出两封密函递上）……多谢阁下还我听松门一线清明。这是家父私藏的与「枯禅先生」往来密信，另有我以听松门名义亲笔写下的见证书——他日若在大漠与幕后黑手清算，我顾清晏定赴玉门关为你作证！", sets = ["ch3_spared_disciples", "ch3_bamboo_decided"], gives = ["gu_secret_letter", "qingyan_letter"], changes = { xiaxin = 6, favor_qingyan = 4, renown = 4 } },
+  { label = "既为仇家满门，今日一个也别想留", need = ["!ch3_bamboo_decided"], text = "（闭目落泪，复又睁眼露出刻骨悲愤，被你凌厉刀气震飞长刀，袖囊也随之跌落竹阶）你和当年血洗孤烟庄的恶贼……又有何分别？！今日这笔血债，他日玉门关前我必亲手讨还！", sets = ["ch3_massacred_sect", "ch3_bamboo_decided"], gives = ["gu_secret_letter"], changes = { kuangsha = 8, favor_qingyan = -5 }, note = "听松门后山血色冲天。你冷冷踏过残竹，自她震落的袖囊中拾起《顾燕密信》，心中戾气已几近失控。" },
 ]
 
 [mob_bashu_disciple]
@@ -730,8 +761,8 @@ can_fight = true
 aggressive = false
 flee_at = 0.2
 respawn = 12
-exp = 360
-pot = 240
+exp = 520
+pot = 350
 defeat = "$N拱手笑道：「阁下塞外刀法果然厚重刚猛，甘拜下风！」"
 
 [mob_bashu_guard]
@@ -748,8 +779,8 @@ can_fight = true
 aggressive = false
 flee_at = 0.2
 respawn = 12
-exp = 420
-pot = 280
+exp = 600
+pot = 400
 defeat = "$N收掌长笑：「好险！再打下去我这双老掌就要接不住啦！」"
 
 [mob_plank_robber]
@@ -765,8 +796,8 @@ weapon = "bandit_blade"
 can_fight = true
 aggressive = false
 once = true
-exp = 450
-pot = 300
+exp = 1600
+pot = 1050
 money = 85
 loot = [{ item = "purse_mid", chance = 1.0 }]
 
@@ -783,8 +814,8 @@ weapon = "bandit_blade"
 can_fight = true
 aggressive = false
 respawn = 16
-exp = 450
-pot = 295
+exp = 660
+pot = 440
 money = 90
 loot = [{ item = "purse_mid", chance = 0.28 }, { item = "bashu_coat", chance = 0.06 }]
 
@@ -802,8 +833,8 @@ moves = [
 can_fight = true
 aggressive = false
 respawn = 16
-exp = 490
-pot = 320
+exp = 720
+pot = 480
 loot = [{ item = "dry_ration", chance = 0.3 }]
 
 [mob_rare_shu_blade]
@@ -823,8 +854,8 @@ chance = 0.28
 arrive = "山雾翻涌，一名斗笠刀客踏石而落，冷笑道：「久闻塞外有狂刀，今日借峡风一试！」"
 flee_at = 0.2
 respawn = 24
-exp = 700
-pot = 460
+exp = 1050
+pot = 700
 money = 135
 loot = [{ item = "con_pill", chance = 0.08 }, { item = "silk_gloves", chance = 0.07 }, { item = "purse_mid", chance = 0.5 }]
 defeat = "$N压低斗笠退入山雾：「好刀！听松门那点假把式，岂配与你相提并论。」"
@@ -844,8 +875,8 @@ aggressive = false
 need = ["!kill:boss_guchenzhou"]
 flee_at = 0.2
 respawn = 24
-exp = 480
-pot = 310
+exp = 700
+pot = 460
 defeat = "$N连退数步跌坐阶上，骇然道：「你、你究竟是何方神圣！」"
 
 [mob_song_guard]
@@ -863,8 +894,8 @@ can_fight = true
 aggressive = false
 need = ["!kill:boss_guchenzhou"]
 respawn = 24
-exp = 720
-pot = 470
+exp = 1000
+pot = 660
 money = 135
 
 [mob_song_guest]
@@ -883,18 +914,18 @@ aggressive = false
 once = true
 need = ["var:foes_slain>=1", "!kill:boss_guchenzhou"]
 flee_at = 0.25
-exp = 860
-pot = 560
+exp = 2400
+pot = 1600
 defeat = "$N被震退数步，看清地上散落的抄谱旧稿，脸色大变收刀退开：「顾沉舟……你竟骗我等助纣为虐！」"
 
 [boss_guchenzhou]
 name = "顾沉舟"
 title = "听松刀门掌门"
 desc = "五十岁上下，面容儒雅清癯，广袖长袍宛若一代正道名宿。唯有那双微微眯起的细长眸子，在你亮出狂刀的一刹那透出彻骨寒意。"
-attrs = { str = 30, con = 30, dex = 28, int = 22 }
-hp = 1320
-neili = 820
-skills = { basic_blade = 80, songtao_blade = 78, basic_dodge = 72, yanyu_step = 66, basic_parry = 76, basic_force = 76, qingyang_force = 74 }
+attrs = { str = 31, con = 31, dex = 29, int = 22 }
+hp = 1480
+neili = 920
+skills = { basic_blade = 82, songtao_blade = 80, basic_dodge = 74, yanyu_step = 68, basic_parry = 78, basic_force = 78, qingyang_force = 76 }
 enabled = { blade = "songtao_blade", parry = "songtao_blade", dodge = "yanyu_step", force = "qingyang_force" }
 weapon = "song_blade"
 armor = "bashu_coat"
@@ -906,13 +937,13 @@ weak = [
 ]
 talk = [
   { need = ["var:foes_slain>=1"], text = "（冷然扫视群豪）诸位同道请看！此人手提凶刃，前日才在别处掀起血雨腥风，今日竟又闯我听松大殿！" },
-  { text = "（负手轻叹，故作痛心）阁下背上这口刀，我认得。当年沈兄误入歧途、藏匿祸世邪谱，我等联手止戈实乃为武林大局着想啊。" },
+  { need = ["var:foes_slain==0"], text = "（负手轻叹，故作痛心）阁下背上这口刀，我认得。当年沈兄误入歧途、藏匿祸世邪谱，我等联手止戈实乃为武林大局着想啊。" },
 ]
-exp = 1750
-pot = 1120
+exp = 4800
+pot = 3100
 money = 340
 loot = [{ item = "purse_mid", chance = 1.0 }]
-last_words = "这、这才是真正的《裂沙七叠刀》……我改了七年……终究……终究学不来沈断沙那一股子狂气……"
+last_words = "这、这股子狂意……我改了数年……终究……终究学不来沈断沙那一股子狂气……"
 [boss_guchenzhou.ask."算血账"]
 text = "（声音陡然沉厉，满口仁义道德）阁下年纪轻轻，切莫被私仇蒙蔽双眼！沈断沙当年若不交出刀谱，便会惹得西域魔道祸乱中原。你今日若执意在听松大殿动刀，便是与整个川陕正道为敌——你担得起这份江湖公愤么？！"
 replies = [
@@ -926,14 +957,14 @@ replies = [
 [npc_peibuji_ch4]
 name = "裴不羁"
 title = "浪子刀客"
-desc = "仍是那身略显松散的青衫与磨亮铜酒葫芦，倚在烟雨酒楼窗边，目光却比两年前在沙洲时沉稳了几分。"
+desc = "仍是那身略显松散的青衫与磨亮铜酒葫芦，倚在烟雨酒楼窗边，目光却比当年在沙洲时沉稳了几分。"
 away = ["kill:boss_lucangming"]
 talk = [
   { need = ["var:foes_slain>=1"], text = "（抿一口桂花酿低笑）好家伙，才几年不见，你背着狂刀已掀翻了别路仇家！东海那头老疯子听说你快来了，高兴得连砸了三坛酒。" },
-  { text = "（挑眉笑看你）从大漠沙洲一路走到姑苏烟雨，你手里这口狂刀，杀气重了不少啊。" },
+  { need = ["var:foes_slain==0"], text = "（挑眉笑看你）从大漠沙洲一路走到姑苏烟雨，你手里这口狂刀，杀气重了不少啊。" },
 ]
 [npc_peibuji_ch4.ask."陆沧溟"]
-text = "（收起几分嬉笑，神色认真下来）实不相瞒，东海断潮岛那位老疯子陆沧溟，正是我师父。七年前他不知受谁挑唆，非要远赴大漠试沈大侠的刀，趁乱夺了《潮卷》。他这些年关在黑礁岛日夜观潮，寒疾蚀骨却半点不躲，只说「当年欠了狂刀一战，他日狂刀上门，命与刀谱一并奉还」。"
+text = "（收起几分嬉笑，神色认真下来）实不相瞒，东海断潮岛那位老疯子陆沧溟，正是我师父。当年他不知受谁挑唆，非要远赴大漠试沈大侠的刀，趁乱夺了《潮卷》。他这些年关在黑礁岛日夜观潮，寒疾蚀骨却半点不躲，只说「当年欠了狂刀一战，他日狂刀上门，命与刀谱一并奉还」。"
 replies = [
   { label = "那我便渡海登岛，堂堂正正赴他这听潮之约", text = "（重重拍了拍你的肩，眼底闪过一丝敬重）好！这才是我认识的狂刀！去东海渔村找老船夫提我名字，他便肯载你出海。只是记住——岛上寒泉石洞里有克他寒疾的毒露，我管不住你怎么做，但愿你莫负手中这口刀。", sets = ["ch4_pei_talked"], changes = { favor_peibuji = 2 } },
   { label = "血债血偿，无论谁是我对手，我只管取他性命", text = "（垂眼摩挲酒葫芦，半晌叹了口气）……是啊，血海深仇，我原也没资格劝你手软。去渔村提我名字雇船出海吧。", sets = ["ch4_pei_talked"] },
@@ -945,13 +976,22 @@ title = "浪子刀客"
 desc = "听潮坪海风猎猎，他提着空酒葫芦站在陆沧溟长刀插地之处，沉默许久。"
 need = ["kill:boss_lucangming"]
 away = ["ch4_pei_farewell"]
-talk = [{ text = "师父一辈子痴迷刀道，今日死在真正的狂刀之下，未必不算求仁得仁。" }]
-[npc_peibuji_post.ask."别过"]
+talk = [
+  { need = ["ch4_poisoned_lu"], text = "（死死盯着插在石缝里的断浪刀，脸色铁青）师父敞开听潮坪等你赴约，可你竟然暗中往寒泉下毒……" },
+  { need = ["!ch4_poisoned_lu"], text = "师父一辈子痴迷刀道，今日堂堂正正死在真正的狂刀之下，未必不算求仁得仁。" },
+]
+[[npc_peibuji_post.ask."别过"]]
+need = ["ch4_poisoned_lu"]
+text = "（脸色铁青，一脚踢碎脚边酒坛）别假惺惺道别了！你竟真往暗泉里下了阴寒毒露！师父敞开听潮坪堂堂正正等你赴约，你却用这等下三滥手段背刺！"
+replies = [
+  { label = "仇人已死，告辞", text = "（冷冷按住刀柄，昔日笑意荡然无存）从此你我恩断义绝，下回再见，便是刀锋相向！", sets = ["ch4_pei_farewell"], changes = { favor_peibuji = -3 } },
+]
+[[npc_peibuji_post.ask."别过"]]
+need = ["!ch4_poisoned_lu"]
 text = "东海这一局了结了，我也要替师父收殓尸骨。"
 replies = [
-  { label = "令师是条硬汉，这一战我敬他三分", need = ["ch4_honorable_duel"], text = "（仰头大笑却眼角微红，解下腰间铜酒牌抛给你）痛快！你没用那阴寒毒露算计我师父，堂堂正正以刀胜他，这份胸襟我裴不羁服气！拿着这枚旧酒符，日后长安若查出七年前写信挑唆我师父的真凶，算我一个！", sets = ["ch4_pei_farewell"], gives = ["bujie_gourd"], changes = { favor_peibuji = 3, xiaxin = 2 } },
-  { label = "仇人已死，告辞", need = ["ch4_poisoned_lu"], text = "（脸色铁青，一脚踢碎脚边酒坛）你竟真往暗泉里下了阴寒毒露！师父敞开听潮坪堂堂正正等你赴约，你却用这等下三滥手段背刺！从此恩断义绝，下回再见，便是刀锋相向！", sets = ["ch4_pei_farewell"], changes = { favor_peibuji = -3 } },
-  { label = "就此别过，江湖再会", need = ["!ch4_honorable_duel", "!ch4_poisoned_lu"], text = "（抱拳叹道）你我缘分一场，今日虽各为其主，你终究没有使阴招。收下这枚酒牌，日后长安若起风波，或许还能再喝上一碗。", sets = ["ch4_pei_farewell", "ch4_honorable_duel"], gives = ["bujie_gourd"], changes = { favor_peibuji = 2 } },
+  { label = "令师是条硬汉，这一战我敬他三分", need = ["ch4_honorable_duel"], text = "（仰头大笑却眼角微红，解下腰间铜酒牌抛给你）痛快！你没用那阴寒毒露算计我师父，堂堂正正以刀胜他，这份胸襟我裴不羁服气！拿着这枚旧酒符，日后长安若查出当年写信挑唆我师父的真凶，算我一个！", sets = ["ch4_pei_farewell"], gives = ["bujie_gourd"], changes = { favor_peibuji = 3, xiaxin = 2 } },
+  { label = "就此别过，江湖再会", text = "（抱拳长叹）你我缘分一场，今日虽各为其主，你终究没有使阴招。收下这枚酒牌，日后长安若起风波，或许还能再喝上一碗。", sets = ["ch4_pei_farewell", "ch4_honorable_duel"], gives = ["bujie_gourd"], changes = { favor_peibuji = 2 } },
 ]
 
 [npc_gusu_merchant]
@@ -968,6 +1008,7 @@ title = "湖心垂钓隐士"
 desc = "头戴竹笠的老者，细雨落在他蓑衣上竟似顺风滑开，丝毫不濡衣角。"
 talk = [{ text = "大漠狂风是势，江南细雨也是势。刚极易折，若能借江南烟雨补足身法，你那口重刀便再无迟滞。" }]
 [npc_rain_hermit.ask."烟雨步法"]
+need = ["!ch4_got_yanyu"]
 text = "老夫在此垂钓十载，难得见一柄这么有意思的狂刀。你若能先在东海礁石滩替渔民赶走骚扰岸边的海盗，老夫便把《烟雨回风步》诗笺赠你。"
 replies = [
   { label = "已清剿礁石滩海盗，特来向前辈讨教", need = ["kill:mob_pirate", "!ch4_got_yanyu"], text = "（抚掌轻笑，袖中飘出一张素白诗笺）妙极！拿去细参，他日万刃丛中亦能片羽不沾身。", sets = ["ch4_got_yanyu"], gives = ["book_yanyu_step"], changes = { xiaxin = 2, renown = 2 } },
@@ -980,9 +1021,10 @@ title = "东海老船夫"
 desc = "皮肤晒得黝黑的老渔民，熟悉东海每一处暗礁与潮汐。"
 talk = [
   { need = ["ch4_boat_ready"], text = "快船已系在东头泊船码头，潮水正顺，少侠随时可登船出海。" },
-  { text = "黑礁断潮岛海雾重得很，外乡人乱闯准要触礁沉船。" },
+  { need = ["!ch4_boat_ready"], text = "黑礁断潮岛海雾重得很，外乡人乱闯准要触礁沉船。" },
 ]
 [npc_boatman.ask."出海"]
+need = ["!ch4_boat_ready"]
 text = "要去断潮岛？非得熟人引荐或胆大包天之辈才敢去那鬼地方。"
 replies = [
   { label = "是烟雨酒楼裴不羁托我来雇船渡海的", need = ["ch4_pei_talked", "!ch4_boat_ready"], text = "（咧嘴一笑）原来是裴公子的朋友！行，我这就把快帆船撑到东边码头，替你引过前段暗礁！", sets = ["ch4_boat_ready"] },
@@ -1003,8 +1045,8 @@ can_fight = true
 aggressive = false
 flee_at = 0.2
 respawn = 12
-exp = 380
-pot = 250
+exp = 540
+pot = 360
 defeat = "$N飘然退开拱手赞道：「塞外狂刀刚柔兼备，在下输得心服口服！」"
 
 [mob_water_guard]
@@ -1021,8 +1063,8 @@ can_fight = true
 aggressive = false
 flee_at = 0.2
 respawn = 12
-exp = 430
-pot = 285
+exp = 620
+pot = 410
 defeat = "$N甩着发酸的右臂大笑：「好家伙，这一刀差点把老子震进河里！」"
 
 [mob_rare_drunk_blade]
@@ -1042,8 +1084,8 @@ chance = 0.28
 arrive = "柳荫下晃出一个提壶蓝衫人，醉眼朦胧笑道：「雨打狂刀，好景致！来来来，过上两招！」"
 flee_at = 0.2
 respawn = 24
-exp = 720
-pot = 470
+exp = 1080
+pot = 710
 money = 140
 loot = [{ item = "dex_pill", chance = 0.08 }, { item = "jiangnan_robe", chance = 0.06 }, { item = "purse_mid", chance = 0.5 }]
 defeat = "$N哈哈大笑仰头灌酒：「痛快痛快！好刀法，今日酒没白喝！」"
@@ -1061,8 +1103,8 @@ weapon = "tide_blade"
 can_fight = true
 aggressive = false
 respawn = 16
-exp = 460
-pot = 300
+exp = 680
+pot = 450
 money = 95
 loot = [{ item = "purse_mid", chance = 0.28 }, { item = "shashui_pill", chance = 0.16 }]
 
@@ -1078,8 +1120,8 @@ enabled = { unarmed = "xiyu_leg", parry = "xiyu_leg" }
 can_fight = true
 aggressive = false
 respawn = 16
-exp = 490
-pot = 320
+exp = 720
+pot = 480
 money = 100
 loot = [{ item = "purse_mid", chance = 0.30 }]
 
@@ -1097,8 +1139,8 @@ can_fight = true
 aggressive = false
 need = ["!kill:boss_lucangming"]
 respawn = 24
-exp = 680
-pot = 440
+exp = 1200
+pot = 800
 money = 130
 
 [mob_tide_guard]
@@ -1116,21 +1158,21 @@ can_fight = true
 aggressive = false
 need = ["!kill:boss_lucangming"]
 respawn = 24
-exp = 790
-pot = 520
+exp = 1400
+pot = 920
 money = 150
 
 [boss_lucangming]
 name = "陆沧溟"
 title = "断潮岛主 · 东海刀痴"
-desc = "五十余岁，散发披肩，眉宇间透着一股近乎癫狂的锋芒。七年观潮练刀令他双鬓早白，手中黑礁断浪刀却似与脚下怒涛融为一体。"
-attrs = { str = 31, con = 29, dex = 30, int = 21 }
-hp = 1360
-neili = 860
-skills = { basic_blade = 80, tingchao_blade = 78, basic_dodge = 76, yanyu_step = 72, basic_parry = 76, basic_force = 76, canghai_force = 76 }
+desc = "五十余岁，散发披肩，眉宇间透着一股近乎癫狂的锋芒。数年观潮练刀令他双鬓早白，手中黑礁断浪刀却似与脚下怒涛融为一体。"
+attrs = { str = 30, con = 29, dex = 29, int = 21 }
+hp = 1320
+neili = 820
+skills = { basic_blade = 78, tingchao_blade = 76, basic_dodge = 70, yanyu_step = 62, basic_parry = 74, basic_force = 72, canghai_force = 66 }
 enabled = { blade = "tingchao_blade", parry = "tingchao_blade", dodge = "yanyu_step", force = "canghai_force" }
 weapon = "tide_blade"
-armor = "jiangnan_robe"
+armor = "xiyu_robe"
 can_fight = true
 aggressive = false
 once = true
@@ -1138,11 +1180,14 @@ weak = [
   { need = ["ch4_poisoned_lu"], text = "$n催动潮汐真气之际，暗泉里的阴寒毒露骤然发作！他闷哼一声喷出血沫，冷冷盯住$N：「好阴毒的手段……也罢，接刀！」", apply = [{ effect = "lu_chill_flare", stacks = 1, chance = 1.0 }] },
 ]
 talk = [
-  { need = ["var:foes_slain>=1"], text = "（迎海狂笑）好！好得很！听说别处那两个蠢货已经折在你刀下了！今日东海怒涛为证，让我看看七年后的狂刀究竟有多狂！" },
-  { text = "（听涛回眸，目露炽热战意）七年前大漠雪夜那一战，我趁乱夺了《潮卷》，却始终欠沈断沙一场光明正大的对决。今天，就拿你这口狂刀来还！" },
+  { need = ["var:foes_slain>=2"], text = "（迎海狂笑）好！好得很！听说西域与巴蜀那两个蠢货已经折在你刀下了！今日东海怒涛为证，让我看看重出江湖的狂刀究竟有多狂！" },
+  { need = ["var:foes_slain==1", "kill:boss_helian"], text = "（迎海狂笑）好！好得很！听说西域赫连铮那蠢货已经折在你刀下了！今日东海怒涛为证，让我看看你这口狂刀究竟有多狂！" },
+  { need = ["var:foes_slain==1", "kill:boss_guchenzhou"], text = "（迎海狂笑）好！好得很！听说巴蜀顾沉舟那伪君子已经折在你刀下了！今日东海怒涛为证，让我看看你这口狂刀究竟有多狂！" },
+  { need = ["var:foes_slain==1", "!kill:boss_helian", "!kill:boss_guchenzhou"], text = "（迎海狂笑）好！好得很！听说外头已有仇家折在你刀下了！今日东海怒涛为证，让我看看你这口狂刀究竟有多狂！" },
+  { need = ["var:foes_slain==0"], text = "（听涛回眸，目露炽热战意）当年大漠雪夜那一战，我趁乱夺了《潮卷》，却始终欠沈断沙一场光明正大的对决。今天，就拿你这口狂刀来还！" },
 ]
-exp = 1800
-pot = 1150
+exp = 5200
+pot = 3400
 money = 360
 loot = [{ item = "purse_mid", chance = 1.0 }]
 last_words = "哈哈哈哈……好狂的刀……沈断沙后继有人……去长安查那封枯枝印的信吧……别让那藏头露尾的老狐狸……笑到最后……"
@@ -1159,8 +1204,9 @@ name = "白马酒肆掌柜"
 title = "长安百晓生"
 desc = "精明干练的关中掌柜，擦着酒杯，压低声音与江湖熟客互通消息。"
 talk = [
-  { need = ["kill:boss_mochen"], text = "暗桩已破，少侠如今已是名动长安的「大漠狂刀」！只是西市东边火势凶险，万事小心。" },
-  { text = "三卷残谱齐聚，少侠身上那股子大漠煞气连长安西市的酒客都能闻见啦。要查那枚枯枝暗印，得去南面暗渠鬼市的残卷当铺。" },
+  { need = ["ch5_fire_decided"], text = "少侠在长安办妥了大事，如今天下都在盯着玉门关外那一场宿命之战，万事珍重！" },
+  { need = ["kill:boss_mochen", "!ch5_fire_decided"], text = "暗桩已破，少侠如今已是名动长安的「大漠狂刀」！只是西市东边火势凶险，万事小心。" },
+  { need = ["!kill:boss_mochen"], text = "三卷残谱齐聚，少侠身上那股子大漠煞气连长安西市的酒客都能闻见啦。要查那枚枯枝暗印，得去南面暗渠鬼市的残卷当铺。" },
 ]
 
 [npc_changan_healer]
@@ -1174,25 +1220,28 @@ stock = { int_pill = 2, keen_pill = 2 }
 [npc_tie_ch5]
 name = "铁老怪"
 title = "断臂神匠"
-desc = "特意从河西赶来长安的老铁匠，满脸烟灰却难掩眼中振奋。七年前他替沈断沙铸过狂刀，如今要亲手见证这口刀终成绝世神兵！"
+desc = "特意从河西赶来长安的老铁匠，满脸烟灰却难掩眼中振奋。当年他替沈断沙铸过狂刀，如今要亲手见证这口刀终成绝世神兵！"
 away = ["event:ev_enter_yumen"]
+skills = { basic_blade = 95, basic_unarmed = 95, basic_force = 95, basic_dodge = 95, basic_parry = 95 }
+teaches = ["basic_blade", "basic_unarmed", "basic_force", "basic_dodge", "basic_parry"]
 talk = [
   { need = ["kd_forged_5"], text = "（抚摸炉沿长笑）哈哈哈哈！老夫这辈子断了一臂，能亲手铸出这口「大漠狂刀」，死也瞑目啦！我先回玉门古关风雪驿等你！" },
-  { text = "（拍拍火炉）三路奇材你已寻到，再去南面长安鬼市残卷当铺把「龙脊星铁」弄来，老夫这就替你终铸五阶「大漠狂刀」！" },
+  { need = ["!kd_forged_5"], text = "（拍拍火炉）三路奇材你已寻到，再去南面长安鬼市残卷当铺把「龙脊星铁」弄来，老夫这就替你终铸五阶「大漠狂刀」！" },
 ]
 [npc_tie_ch5.ask."终铸大漠狂刀"]
+need = ["!kd_forged_5"]
 text = "把你手中的狂刀与「龙脊星铁」交给我，今夜炉火不熄，咱们把这口刀铸成真正的大漠神兵！"
 replies = [
-  { label = "以龙脊星铁终铸「大漠狂刀 · 裂空」（霸烈四阶晋升）", need = ["has:kuangdao_4_fierce", "has:star_iron", "!kd_forged_5"], takes = ["kuangdao_4_fierce", "star_iron"], text = "（单手抡锤七七四十九下，龙脊星铁化作银赤流光彻底融入刀身，一声清越龙吟响彻长安夜空）成了！五阶神兵「大漠狂刀 · 裂空」！从此狂风过处，不留残沙！", sets = ["kd_forged_5"], gives = ["kuangdao_5_fierce"], changes = { favor_tie = 3, renown = 5 }, note = "狂刀完成终铸「大漠狂刀 · 裂空」！记得在背包中重新装备。" },
-  { label = "以龙脊星铁终铸「大漠狂刀 · 追风」（迅疾四阶晋升）", need = ["has:kuangdao_4_swift", "has:star_iron", "!kd_forged_5"], takes = ["kuangdao_4_swift", "star_iron"], text = "（星铁收锋，长刃清鸣如大漠孤风掠过长空）成了！五阶神兵「大漠狂刀 · 追风」！天下快刀，再无出其右者！", sets = ["kd_forged_5"], gives = ["kuangdao_5_swift"], changes = { favor_tie = 3, renown = 5 }, note = "狂刀完成终铸「大漠狂刀 · 追风」！记得在背包中重新装备。" },
-  { label = "以龙脊星铁终铸「大漠狂刀 · 镇岳」（沉稳四阶晋升）", need = ["has:kuangdao_4_steady", "has:star_iron", "!kd_forged_5"], takes = ["kuangdao_4_steady", "star_iron"], text = "（炉火映照刀脊，厚重端方宛若昆仑山岳）成了！五阶神兵「大漠狂刀 · 镇岳」！稳若泰山，狂而不乱！", sets = ["kd_forged_5"], gives = ["kuangdao_5_steady"], changes = { favor_tie = 3, renown = 5 }, note = "狂刀完成终铸「大漠狂刀 · 镇岳」！记得在背包中重新装备。" },
-  { label = "若尚未三四阶重淬，直接以龙脊星铁越阶终铸（霸烈）", need = ["has:kuangdao_3_fierce", "has:star_iron", "!kd_forged_5"], takes = ["kuangdao_3_fierce", "star_iron"], text = "（连锻三夜，硬生生以星铁补足火候）好险！总算借龙脊星铁为你直铸成五阶「大漠狂刀 · 裂空」！", sets = ["kd_forged_5"], gives = ["kuangdao_5_fierce"], changes = { favor_tie = 2, renown = 5 }, note = "狂刀完成终铸「大漠狂刀 · 裂空」！记得在背包中重新装备。" },
-  { label = "若尚未三四阶重淬，直接以龙脊星铁越阶终铸（迅疾）", need = ["has:kuangdao_3_swift", "has:star_iron", "!kd_forged_5"], takes = ["kuangdao_3_swift", "star_iron"], text = "（星铁补锋，剑气刀芒直透屋瓦）成了！五阶「大漠狂刀 · 追风」终成！", sets = ["kd_forged_5"], gives = ["kuangdao_5_swift"], changes = { favor_tie = 2, renown = 5 }, note = "狂刀完成终铸「大漠狂刀 · 追风」！记得在背包中重新装备。" },
-  { label = "若尚未三四阶重淬，直接以龙脊星铁越阶终铸（沉稳）", need = ["has:kuangdao_3_steady", "has:star_iron", "!kd_forged_5"], takes = ["kuangdao_3_steady", "star_iron"], text = "（沉锤百锻，终于成器）成了！五阶「大漠狂刀 · 镇岳」终成！", sets = ["kd_forged_5"], gives = ["kuangdao_5_steady"], changes = { favor_tie = 2, renown = 5 }, note = "狂刀完成终铸「大漠狂刀 · 镇岳」！记得在背包中重新装备。" },
-  { label = "若仍为二阶淬火狂刀，借龙脊星铁直铸（霸烈）", need = ["has:kuangdao_2_fierce", "has:star_iron", "!kd_forged_5"], takes = ["kuangdao_2_fierce", "star_iron"], text = "（耗尽毕生功力催炉）总算借龙脊星铁为你一步终铸「大漠狂刀 · 裂空」！", sets = ["kd_forged_5"], gives = ["kuangdao_5_fierce"], changes = { favor_tie = 2, renown = 5 }, note = "狂刀完成终铸「大漠狂刀 · 裂空」！记得在背包中重新装备。" },
-  { label = "若仍为二阶淬火狂刀，借龙脊星铁直铸（迅疾）", need = ["has:kuangdao_2_swift", "has:star_iron", "!kd_forged_5"], takes = ["kuangdao_2_swift", "star_iron"], text = "（通宵淬火，刃光惊人）总算借龙脊星铁为你一步终铸「大漠狂刀 · 追风」！", sets = ["kd_forged_5"], gives = ["kuangdao_5_swift"], changes = { favor_tie = 2, renown = 5 }, note = "狂刀完成终铸「大漠狂刀 · 追风」！记得在背包中重新装备。" },
-  { label = "若仍为二阶淬火狂刀，借龙脊星铁直铸（沉稳）", need = ["has:kuangdao_2_steady", "has:star_iron", "!kd_forged_5"], takes = ["kuangdao_2_steady", "star_iron"], text = "（千锤百炼终成神兵）总算借龙脊星铁为你一步终铸「大漠狂刀 · 镇岳」！", sets = ["kd_forged_5"], gives = ["kuangdao_5_steady"], changes = { favor_tie = 2, renown = 5 }, note = "狂刀完成终铸「大漠狂刀 · 镇岳」！记得在背包中重新装备。" },
-  { label = "我先去鬼市寻龙脊星铁", text = "快去吧，鬼市残卷当铺里那老朝奉手里压着一块，无论买还是取，务必要弄到手。" },
+  { label = "请前辈以龙脊星铁终铸「大漠狂刀 · 裂空」", need = ["has:kuangdao_4_fierce", "has:star_iron", "!kd_forged_5"], takes = ["kuangdao_4_fierce", "star_iron"], text = "（单手抡锤七七四十九下，将龙脊星铁化作银赤流光彻底融进刀身）成了！五阶神兵「大漠狂刀 · 裂空」！从此狂风过处，不留残沙！", sets = ["kd_forged_5"], gives = ["kuangdao_5_fierce"], changes = { favor_tie = 3, renown = 5 }, note = "狂刀完成终铸「大漠狂刀 · 裂空」！记得在背包中重新装备。" },
+  { label = "请前辈以龙脊星铁终铸「大漠狂刀 · 追风」", need = ["has:kuangdao_4_swift", "has:star_iron", "!kd_forged_5"], takes = ["kuangdao_4_swift", "star_iron"], text = "（以星铁收锋，震得长刃清鸣如大漠孤风掠过长空）成了！五阶神兵「大漠狂刀 · 追风」！天下快刀，再无出其右者！", sets = ["kd_forged_5"], gives = ["kuangdao_5_swift"], changes = { favor_tie = 3, renown = 5 }, note = "狂刀完成终铸「大漠狂刀 · 追风」！记得在背包中重新装备。" },
+  { label = "请前辈以龙脊星铁终铸「大漠狂刀 · 镇岳」", need = ["has:kuangdao_4_steady", "has:star_iron", "!kd_forged_5"], takes = ["kuangdao_4_steady", "star_iron"], text = "（借炉火映照刀脊，敲出昆仑山岳般的厚重形制）成了！五阶神兵「大漠狂刀 · 镇岳」！稳若泰山，狂而不乱！", sets = ["kd_forged_5"], gives = ["kuangdao_5_steady"], changes = { favor_tie = 3, renown = 5 }, note = "狂刀完成终铸「大漠狂刀 · 镇岳」！记得在背包中重新装备。" },
+  { label = "请前辈以龙脊星铁越阶终铸「大漠狂刀 · 裂空」", need = ["has:kuangdao_3_fierce", "has:star_iron", "!kd_forged_5"], takes = ["kuangdao_3_fierce", "star_iron"], text = "（连锻三夜，硬生生以星铁补足火候）好险！总算借龙脊星铁为你直铸成五阶「大漠狂刀 · 裂空」！", sets = ["kd_forged_5"], gives = ["kuangdao_5_fierce"], changes = { favor_tie = 2, renown = 5 }, note = "狂刀完成终铸「大漠狂刀 · 裂空」！记得在背包中重新装备。" },
+  { label = "请前辈以龙脊星铁越阶终铸「大漠狂刀 · 追风」", need = ["has:kuangdao_3_swift", "has:star_iron", "!kd_forged_5"], takes = ["kuangdao_3_swift", "star_iron"], text = "（以星铁补锋，激得刀芒直透屋瓦）成了！五阶「大漠狂刀 · 追风」终成！", sets = ["kd_forged_5"], gives = ["kuangdao_5_swift"], changes = { favor_tie = 2, renown = 5 }, note = "狂刀完成终铸「大漠狂刀 · 追风」！记得在背包中重新装备。" },
+  { label = "请前辈以龙脊星铁越阶终铸「大漠狂刀 · 镇岳」", need = ["has:kuangdao_3_steady", "has:star_iron", "!kd_forged_5"], takes = ["kuangdao_3_steady", "star_iron"], text = "（沉锤百锻，终于成器）成了！五阶「大漠狂刀 · 镇岳」终成！", sets = ["kd_forged_5"], gives = ["kuangdao_5_steady"], changes = { favor_tie = 2, renown = 5 }, note = "狂刀完成终铸「大漠狂刀 · 镇岳」！记得在背包中重新装备。" },
+  { label = "请前辈以龙脊星铁直铸「大漠狂刀 · 裂空」", need = ["has:kuangdao_2_fierce", "has:star_iron", "!kd_forged_5"], takes = ["kuangdao_2_fierce", "star_iron"], text = "（耗尽毕生功力催炉）总算借龙脊星铁为你一步终铸「大漠狂刀 · 裂空」！", sets = ["kd_forged_5"], gives = ["kuangdao_5_fierce"], changes = { favor_tie = 2, renown = 5 }, note = "狂刀完成终铸「大漠狂刀 · 裂空」！记得在背包中重新装备。" },
+  { label = "请前辈以龙脊星铁直铸「大漠狂刀 · 追风」", need = ["has:kuangdao_2_swift", "has:star_iron", "!kd_forged_5"], takes = ["kuangdao_2_swift", "star_iron"], text = "（通宵淬火，刃光惊人）总算借龙脊星铁为你一步终铸「大漠狂刀 · 追风」！", sets = ["kd_forged_5"], gives = ["kuangdao_5_swift"], changes = { favor_tie = 2, renown = 5 }, note = "狂刀完成终铸「大漠狂刀 · 追风」！记得在背包中重新装备。" },
+  { label = "请前辈以龙脊星铁直铸「大漠狂刀 · 镇岳」", need = ["has:kuangdao_2_steady", "has:star_iron", "!kd_forged_5"], takes = ["kuangdao_2_steady", "star_iron"], text = "（挥锤千锻，终将星铁彻底融进厚脊之中）总算借龙脊星铁为你一步终铸「大漠狂刀 · 镇岳」！", sets = ["kd_forged_5"], gives = ["kuangdao_5_steady"], changes = { favor_tie = 2, renown = 5 }, note = "狂刀完成终铸「大漠狂刀 · 镇岳」！记得在背包中重新装备。" },
+  { label = "我先去鬼市寻龙脊星铁", text = "快去吧，鬼市残卷当铺里那老朝奉手里压着一块，务必要弄到手。" },
 ]
 
 [npc_ghost_broker]
@@ -1200,14 +1249,16 @@ name = "老朝奉"
 title = "鬼市残卷当铺掌柜"
 desc = "戴着半截黑纱帽的瘦干老头，指尖枯瘦如鹰爪，一双细眼在油灯后滴溜溜乱转。"
 talk = [
-  { need = ["ch5_broker_clue"], text = "东边暗室的门已开了，里头那位黑羽卫统领可不是善茬，阁下自己掂量着办吧。" },
-  { text = "进得残卷当铺，只认银子与刀子，不认官印。" },
+  { need = ["kill:boss_mochen"], text = "连黑羽卫统领莫沉都折在阁下刀下了！阁下名号如今在鬼市可是响当当的，一路保重。" },
+  { need = ["ch5_broker_clue", "!kill:boss_mochen"], text = "东边暗室的门已开了，里头那位黑羽卫统领可不是善茬，阁下自己掂量着办吧。" },
+  { need = ["!ch5_broker_clue"], text = "进得残卷当铺，只认银子与刀子，不认官印。" },
 ]
 [npc_ghost_broker.ask."枯枝印记"]
-text = "（阴恻恻一笑，敲了敲算盘）这枚枯枝印记，长安城里没几个人敢提——那是玉门关外「枯禅先生」燕无咎的密印！七年前寄往西域、巴蜀、东海的三封血书，全是从我铺子后头那间密室发出去的。阁下既找上门来，这消息我免费送你，东面暗室里还藏着第四卷残谱呢。"
+text = "（阴恻恻一笑，敲了敲算盘）这枚枯枝印记，长安城里没几个人敢提——那是玉门关外「枯禅先生」燕无咎的密印！当年寄往西域、巴蜀、东海的三封血书，全是从我铺子后头那间密室发出去的。阁下既找上门来，这消息我免费送你，东面暗室里还藏着第四卷残谱呢。"
 sets = ["ch5_broker_clue"]
 [npc_ghost_broker.ask."龙脊星铁"]
-text = "（摩挲着架上那块冷银星铁）这块天外奇铁，老夫原本标价六百两。不过看阁下如今名动四海，有两种法子拿走：要么爽快付六百两银子，要么替我进西边地下斗场教训一顿嚣张的鬼市死士，老夫直接白送，外加一卷压箱底的绝世轻功《逐风万里行》！"
+need = ["!ch5_got_star_iron"]
+text = "（摩挲着架上那块冷银星铁）这块天外奇铁，老夫原本可不轻易出手。不过看阁下如今名动四海，只要肯替我进西边地下斗场教训一顿嚣张的鬼市死士，老夫直接白送，外加一卷压箱底的绝世轻功《逐风万里行》！"
 replies = [
   { label = "我已震服西边地下斗场的鬼市死士，星铁与轻功归我了", need = ["kill:mob_ghost_killer", "!ch5_got_star_iron"], text = "（连连点头，双手捧出星铁与一卷青色秘录）阁下好身手！龙脊星铁与《逐风万里行》一并奉上，请笑纳！", sets = ["ch5_got_star_iron"], gives = ["star_iron", "book_zhufeng_step"], changes = { renown = 3 } },
   { label = "少废话，先去西边斗场打服那群死士再说", need = ["!ch5_got_star_iron"], text = "（嘿嘿一笑）阁下爽快，老夫在此静候佳音。" },
@@ -1228,8 +1279,8 @@ can_fight = true
 aggressive = false
 flee_at = 0.2
 respawn = 12
-exp = 860
-pot = 580
+exp = 1300
+pot = 860
 defeat = "$N收刀抱拳朗笑：「不愧是名动四海的大漠狂刀，军中无人是你对手！」"
 
 [mob_changan_hero]
@@ -1246,8 +1297,8 @@ can_fight = true
 aggressive = false
 flee_at = 0.2
 respawn = 12
-exp = 900
-pot = 600
+exp = 1350
+pot = 900
 defeat = "$N抚掌赞叹：「痛快！阁下刀意已至化境边缘！」"
 
 [mob_rare_imperial_blade]
@@ -1268,8 +1319,8 @@ chance = 0.28
 arrive = "校场斜阳里步入一名锦衣快刀，按刀微颔：「闻大漠狂刀至长安，特来请教高招！」"
 flee_at = 0.2
 respawn = 24
-exp = 1350
-pot = 880
+exp = 2000
+pot = 1300
 money = 240
 loot = [{ item = "int_pill", chance = 0.08 }, { item = "changan_armor", chance = 0.07 }, { item = "purse_late", chance = 0.55 }]
 defeat = "$N收刃抱拳：「名不虚传！这天下用刀者，阁下必占一席！」"
@@ -1287,8 +1338,8 @@ weapon = "tide_blade"
 can_fight = true
 aggressive = false
 respawn = 16
-exp = 1050
-pot = 700
+exp = 2200
+pot = 1450
 money = 190
 loot = [{ item = "purse_late", chance = 0.30 }, { item = "jiuzhuan_dan", chance = 0.14 }]
 
@@ -1305,8 +1356,8 @@ weapon = "silk_gloves"
 can_fight = true
 aggressive = false
 respawn = 16
-exp = 1120
-pot = 740
+exp = 1800
+pot = 1200
 money = 210
 loot = [{ item = "purse_late", chance = 0.32 }]
 
@@ -1325,8 +1376,8 @@ can_fight = true
 aggressive = false
 once = true
 talk = [{ text = "（冷冷抬眸，拔出黑刃）枯禅先生早料到你会查到长安来。第四卷《风卷》就在案上，只是你带不带得走，得问过我手里这口刀！" }]
-exp = 2500
-pot = 1650
+exp = 6500
+pot = 4300
 money = 450
 loot = [{ item = "purse_late", chance = 1.0 }]
 last_words = "去玉门关吧……先生已在天风峡龙脊殿……备好大雪等你了……"
@@ -1349,8 +1400,8 @@ can_fight = true
 aggressive = false
 once = true
 need = ["!ch5_ignored_market"]
-exp = 1650
-pot = 1100
+exp = 4200
+pot = 2800
 money = 280
 loot = [{ item = "jiuzhuan_dan", chance = 1.0 }]
 
@@ -1362,18 +1413,27 @@ loot = [{ item = "jiuzhuan_dan", chance = 1.0 }]
 name = "铁老怪"
 title = "断臂神匠"
 desc = "迎着玉门风雪守在古驿里的老铁匠，目光沉沉地打量着离家七载归来的你。"
+away = ["ch7_yan_dead"]
+skills = { basic_blade = 115, basic_unarmed = 115, basic_force = 115, basic_dodge = 115, basic_parry = 115 }
+teaches = ["basic_blade", "basic_unarmed", "basic_force", "basic_dodge", "basic_parry"]
 talk = [
   { need = ["var:kuangsha>=16"], text = "（重重叹了口气，眼神痛惜）孩子，你手里这口刀确实天下无敌了，可你眉宇间的煞气比当年赫连铮还要重……沈老弟若泉下有知，怎忍见你活成一把只认血的屠刀？" },
-  { need = ["ch6_merged_manual"], text = "（热泪盈眶，连拍桌子）好！《天风狂澜》与《孤烟照心诀》终在你手里合璧！去天风峡斩了燕无咎那老贼，替你爹娘正名！" },
-  { text = "先往西去孤烟庄遗址给爹娘磕个头吧，你爹生前在后院残壁上留下的东西，兴许能帮你悟透那四卷残谱。" },
+  { need = ["ch6_merged_manual", "var:kuangsha<16"], text = "（热泪盈眶，连拍桌子）好！《天风狂澜》与《孤烟照心诀》终在你手里合璧！去天风峡斩了燕无咎那老贼，替你爹娘正名！" },
+  { need = ["!ch6_merged_manual", "var:kuangsha<16"], text = "先往西去孤烟庄遗址给爹娘磕个头吧，你爹生前在后院残壁上留下的东西，兴许能帮你悟透那四卷残谱。" },
 ]
-[npc_tie_ch6.ask."兜底终铸"]
+[npc_tie_ch6.ask."终铸大漠狂刀"]
 need = ["!kd_forged_5", "has:star_iron"]
 text = "怎么在长安没顾上找我终铸？正好这驿站后头借了军炉，把狂刀与龙脊星铁拿来！"
 replies = [
-  { label = "补铸五阶「大漠狂刀 · 裂空」（霸烈）", need = ["has:kuangdao_4_fierce", "has:star_iron"], takes = ["kuangdao_4_fierce", "star_iron"], text = "成了！五阶「大漠狂刀 · 裂空」出炉！", sets = ["kd_forged_5"], gives = ["kuangdao_5_fierce"], note = "记得重新装备「大漠狂刀 · 裂空」！" },
-  { label = "补铸五阶「大漠狂刀 · 追风」（迅疾）", need = ["has:kuangdao_4_swift", "has:star_iron"], takes = ["kuangdao_4_swift", "star_iron"], text = "成了！五阶「大漠狂刀 · 追风」出炉！", sets = ["kd_forged_5"], gives = ["kuangdao_5_swift"], note = "记得重新装备「大漠狂刀 · 追风」！" },
-  { label = "补铸五阶「大漠狂刀 · 镇岳」（沉稳）", need = ["has:kuangdao_4_steady", "has:star_iron"], takes = ["kuangdao_4_steady", "star_iron"], text = "成了！五阶「大漠狂刀 · 镇岳」出炉！", sets = ["kd_forged_5"], gives = ["kuangdao_5_steady"], note = "记得重新装备「大漠狂刀 · 镇岳」！" },
+  { label = "请前辈以龙脊星铁终铸「大漠狂刀 · 裂空」", need = ["has:kuangdao_4_fierce", "has:star_iron"], takes = ["kuangdao_4_fierce", "star_iron"], text = "成了！五阶神兵「大漠狂刀 · 裂空」出炉！", sets = ["kd_forged_5"], gives = ["kuangdao_5_fierce"], note = "记得重新装备「大漠狂刀 · 裂空」！" },
+  { label = "请前辈以龙脊星铁终铸「大漠狂刀 · 追风」", need = ["has:kuangdao_4_swift", "has:star_iron"], takes = ["kuangdao_4_swift", "star_iron"], text = "成了！五阶神兵「大漠狂刀 · 追风」出炉！", sets = ["kd_forged_5"], gives = ["kuangdao_5_swift"], note = "记得重新装备「大漠狂刀 · 追风」！" },
+  { label = "请前辈以龙脊星铁终铸「大漠狂刀 · 镇岳」", need = ["has:kuangdao_4_steady", "has:star_iron"], takes = ["kuangdao_4_steady", "star_iron"], text = "成了！五阶神兵「大漠狂刀 · 镇岳」出炉！", sets = ["kd_forged_5"], gives = ["kuangdao_5_steady"], note = "记得重新装备「大漠狂刀 · 镇岳」！" },
+  { label = "请前辈以龙脊星铁越阶终铸「大漠狂刀 · 裂空」", need = ["has:kuangdao_3_fierce", "has:star_iron"], takes = ["kuangdao_3_fierce", "star_iron"], text = "（借军炉连淬三遍）成了！五阶「大漠狂刀 · 裂空」出炉！", sets = ["kd_forged_5"], gives = ["kuangdao_5_fierce"], note = "记得重新装备「大漠狂刀 · 裂空」！" },
+  { label = "请前辈以龙脊星铁越阶终铸「大漠狂刀 · 追风」", need = ["has:kuangdao_3_swift", "has:star_iron"], takes = ["kuangdao_3_swift", "star_iron"], text = "（借军炉连淬三遍）成了！五阶「大漠狂刀 · 追风」出炉！", sets = ["kd_forged_5"], gives = ["kuangdao_5_swift"], note = "记得重新装备「大漠狂刀 · 追风」！" },
+  { label = "请前辈以龙脊星铁越阶终铸「大漠狂刀 · 镇岳」", need = ["has:kuangdao_3_steady", "has:star_iron"], takes = ["kuangdao_3_steady", "star_iron"], text = "（借军炉连淬三遍）成了！五阶「大漠狂刀 · 镇岳」出炉！", sets = ["kd_forged_5"], gives = ["kuangdao_5_steady"], note = "记得重新装备「大漠狂刀 · 镇岳」！" },
+  { label = "请前辈以龙脊星铁直铸「大漠狂刀 · 裂空」", need = ["has:kuangdao_2_fierce", "has:star_iron"], takes = ["kuangdao_2_fierce", "star_iron"], text = "（倾尽余力猛催军炉）成了！五阶「大漠狂刀 · 裂空」出炉！", sets = ["kd_forged_5"], gives = ["kuangdao_5_fierce"], note = "记得重新装备「大漠狂刀 · 裂空」！" },
+  { label = "请前辈以龙脊星铁直铸「大漠狂刀 · 追风」", need = ["has:kuangdao_2_swift", "has:star_iron"], takes = ["kuangdao_2_swift", "star_iron"], text = "（倾尽余力猛催军炉）成了！五阶「大漠狂刀 · 追风」出炉！", sets = ["kd_forged_5"], gives = ["kuangdao_5_swift"], note = "记得重新装备「大漠狂刀 · 追风」！" },
+  { label = "请前辈以龙脊星铁直铸「大漠狂刀 · 镇岳」", need = ["has:kuangdao_2_steady", "has:star_iron"], takes = ["kuangdao_2_steady", "star_iron"], text = "（倾尽余力猛催军炉）成了！五阶「大漠狂刀 · 镇岳」出炉！", sets = ["kd_forged_5"], gives = ["kuangdao_5_steady"], note = "记得重新装备「大漠狂刀 · 镇岳」！" },
 ]
 
 [npc_yumen_merchant]
@@ -1398,8 +1458,8 @@ can_fight = true
 aggressive = false
 flee_at = 0.2
 respawn = 12
-exp = 1300
-pot = 860
+exp = 2000
+pot = 1350
 defeat = "$N哈哈收刀：「痛快！有少侠这般好刀法，天风峡那帮贼子定讨不了好！」"
 
 [mob_desert_master]
@@ -1417,8 +1477,8 @@ can_fight = true
 aggressive = false
 flee_at = 0.2
 respawn = 12
-exp = 1650
-pot = 1080
+exp = 2600
+pot = 1750
 defeat = "$N捋须长叹：「后生可畏，老夫已无物可教，大漠之巅当属阁下！」"
 
 [mob_rare_snow_blade]
@@ -1439,8 +1499,8 @@ chance = 0.28
 arrive = "大雪骤急，一道白篷身影踏雪入场，长刀轻颤：「临阵之前，借你狂刀磨我平生最后一口锋！」"
 flee_at = 0.2
 respawn = 24
-exp = 2100
-pot = 1400
+exp = 3200
+pot = 2100
 money = 320
 loot = [{ item = "str_pill", chance = 0.08 }, { item = "con_pill", chance = 0.08 }, { item = "purse_late", chance = 0.6 }]
 defeat = "$N收刀入鞘没入风雪：「好一个天风狂澜！此去必胜！」"
@@ -1448,43 +1508,70 @@ defeat = "$N收刀入鞘没入风雪：「好一个天风狂澜！此去必胜�
 # --- 第六章核心华彩：天风峡口 · 相助阵营 vs 阻拦阵营（按前五章行为与好感动态分营！）---
 
 [npc_ally_zhaoyue]
-name = "阿史那 · 照月"
+name = "阿史那·照月"
 title = "相助阵营 · 西域义士首领"
-desc = "暗青骑装覆满寒雪，银鞘弯刀已然出鞘，她稳稳立在你身侧，目光冷冽地扫向对面的阻拦者与峡谷深处。"
+desc = "暗青骑装覆满寒雪，银鞘弯刀已然出鞘，她稳稳立在你身侧，目光沉静如星。"
 need = ["camp_zhaoyue_ally"]
+away = ["ch7_yan_dead"]
 talk = [
-  { need = ["var:ch6_blockers>=1"], text = "（冷声逼视对面拦路之人）沙暴隘口那一战我亲眼所见，阁下为救我部十余名老弱甘冒奇险！今日谁敢污蔑阁下入魔拦路，先过我阿史那照月这关！" },
-  { text = "（向你颔首微笑）狼牙符既出，西域义士绝不食言！外围暗哨交给我们牵制，你只管提着狂刀去斩燕无咎！" },
+  { need = ["var:ch6_blockers==0"], text = "（向你颔首微笑）狼牙符既出，西域义士绝不食言！外围暗哨交给我们牵制，你只管提着狂刀去斩燕无咎！" },
+  { need = ["ch6_zhaoyue_done", "ch6_qingyan_done", "ch6_peibuji_done", "var:ch6_blockers>=1"], text = "（收刀入鞘，长舒一口气）峡口风雪已定，昔日故人的心结也算暂且了断。前去龙脊正殿斩了燕无咎吧，大漠等着你归来！" },
+  { need = ["camp_qingyan_block", "!ch6_qingyan_done"], text = "（冷眼望向对面的顾清晏）顾姑娘，我知道你念着听松门旧怨，可今日真正搅乱大漠的罪魁是燕无咎！若你执意在此拦路，先问过我手中弯刀！" },
+  { need = ["camp_peibuji_block", "!ch6_peibuji_done"], text = "（横刀逼视对面的裴不羁）裴兄，你在东海与长安如何看他我不管，但在西域沙暴隘口，此人拼死救过我阿史那部族老弱！今日你想拦路，先过我这一关！" },
 ]
-[npc_ally_zhaoyue.ask."阵营对峙"]
-text = "（低声道）不论对面站着谁，我都信你手里这口刀守着大漠的公道。若有人执迷不悟要拦你，你留半分余地以刀明志便是，不必心慈误了大事。"
+[[npc_ally_zhaoyue.ask."阵营对峙"]]
+need = ["var:ch6_blockers==0"]
+text = "（微微一笑）今日四海故人竟全站在你身侧，可见七年行侠问心无愧。峡外风雪交给我们，你放心北上！"
+[[npc_ally_zhaoyue.ask."阵营对峙"]]
+need = ["ch6_zhaoyue_done", "ch6_qingyan_done", "ch6_peibuji_done"]
+text = "（轻叹一声）峡口之争已过，是非功过且留待斩了燕无咎之后再论。去吧！"
+[[npc_ally_zhaoyue.ask."阵营对峙"]]
+text = "（压低声音）不论对面站着谁，我都信你手里这口刀守着大漠的公道。若有人执迷不悟要拦你，你留半分余地以刀明志便是，不必心慈误了大事。"
 
 [npc_ally_qingyan]
 name = "顾清晏"
 title = "相助阵营 · 听松门新主"
-desc = "青衣外披素白雪氅，神色端方而决绝，腰间长刀微鸣，站在你这一侧与质疑者据理力争。"
+desc = "青衣外披素白雪氅，神色端方而决绝，腰间长刀微鸣，稳稳立在你身侧。"
 need = ["camp_qingyan_ally"]
+away = ["ch7_yan_dead"]
 talk = [
-  { need = ["var:ch6_blockers>=1"], text = "（高声斥向阻拦方）松风大殿之上，阁下只诛窃谱首恶，放过听松门满山无辜弟子！如此恩怨分明之辈，岂会是你们口中的嗜血魔头？！" },
-  { text = "（递来一缕沉静目光）我已带着家父当年与燕无咎往来的密信赶来玉门关。此去龙脊正殿，燕无咎定会拿虚言乱你心神，切莫中他诡计！" },
+  { need = ["var:ch6_blockers==0"], text = "（递来一缕沉静目光）我已带着家父当年与燕无咎往来的密信赶来玉门关。此去龙脊正殿，燕无咎定会拿虚言乱你心神，切莫中他诡计！" },
+  { need = ["ch6_zhaoyue_done", "ch6_qingyan_done", "ch6_peibuji_done", "var:ch6_blockers>=1"], text = "（神色微缓，轻抚刀柄）峡口纷争总算止息。燕无咎就在龙脊正殿，切记携好《顾燕密信》，莫中他乱神诡计！" },
+  { need = ["camp_zhaoyue_block", "!ch6_zhaoyue_done"], text = "（高声向阿史那·照月争辩）照月姑娘，松风大殿之上此人只诛窃谱首恶，放过听松门满山无辜弟子！如此恩怨分明之辈，岂会是你口中的嗜血魔头？！" },
+  { need = ["camp_peibuji_block", "!ch6_peibuji_done"], text = "（清声斥向裴不羁）裴少侠，你只见他东海长安的偏激，却未见他在巴蜀后山收刀饶命的克制！莫让私怨放跑了真正的元凶燕无咎！" },
 ]
-[npc_ally_qingyan.ask."阵营对峙"]
-text = "（轻叹道）江湖恩怨难全，昔日故人各执所见才会有今日对峙。只要你刀意堂堂正正，总能叫他们看清真相。"
+[[npc_ally_qingyan.ask."阵营对峙"]]
+need = ["var:ch6_blockers==0"]
+text = "（敛衽含笑）照月姑娘与裴少侠皆愿与你同赴天风峡，可见公道自在人心。此去龙脊正殿，我们替你守住后路！"
+[[npc_ally_qingyan.ask."阵营对峙"]]
+need = ["ch6_zhaoyue_done", "ch6_qingyan_done", "ch6_peibuji_done"]
+text = "（神色沉静）眼下峡口已通，快些北上吧，莫让燕无咎占了先机。"
+[[npc_ally_qingyan.ask."阵营对峙"]]
+text = "（轻轻一叹）江湖恩怨难全，昔日故人各执所见才会有今日对峙。只要你刀意堂堂正正，总能叫他们看清真相。"
 
 [npc_ally_peibuji]
 name = "裴不羁"
 title = "相助阵营 · 浪子刀客"
 desc = "雪花落在他肩头，手里依旧拎着那只铜酒葫芦，长刀斜指雪地，放声大笑挡在你身旁。"
 need = ["camp_peibuji_ally"]
+away = ["ch7_yan_dead"]
 talk = [
-  { need = ["var:ch6_blockers>=1"], text = "（拔刀笑指对面拦路之人）东海听潮坪光明正大胜我师父，长安火街挺身护住一城百姓！七年前沙洲酒肆我就说过，这口狂刀不是魔刀——你们要拦，先问我裴不羁答不答应！" },
-  { text = "（把酒葫芦抛过来哈哈大笑）七年前咱们在沙洲拼酒，如今真走到玉门关外了！走吧，老朋友，替天风峡吹散这场腌臜大雪！" },
+  { need = ["var:ch6_blockers==0"], text = "（把酒葫芦抛过来哈哈大笑）五年前咱们在沙洲驼铃茶肆拼酒，如今真并肩走到玉门关外了！走吧，老朋友，替天风峡吹散这场腌臜大雪！" },
+  { need = ["ch6_zhaoyue_done", "ch6_qingyan_done", "ch6_peibuji_done", "var:ch6_blockers>=1"], text = "（拎起酒葫芦灌了一口）行啦，峡口这关总算闯过去了！外头风雪交给我，你快去龙脊殿把燕无咎那老狐狸劈了！" },
+  { need = ["camp_zhaoyue_block", "!ch6_zhaoyue_done"], text = "（拔刀笑指阿史那·照月）照月姑娘，东海听潮坪光明正大胜我师父，长安火街挺身护住一城百姓！五年前沙洲驼铃茶肆我就说过这口狂刀不是魔刀——你要拦，先问我裴不羁答不答应！" },
+  { need = ["camp_qingyan_block", "!ch6_qingyan_done"], text = "（拎刀挡在顾清晏身前）顾姑娘，我知道听松门出了惨祸，可长安火街里这人曾冒死救下满街百姓！要拦这口狂刀，先过我裴不羁这关！" },
 ]
-[npc_ally_peibuji.ask."阵营对峙"]
-text = "（眨眼笑道）别怕伤了和气，这帮死脑筋非得吃两记堂堂正正的狂刀才肯清醒！外头的暗卫伏兵，我和照月、清晏帮你挡着！"
+[[npc_ally_peibuji.ask."阵营对峙"]]
+need = ["var:ch6_blockers==0"]
+text = "（朗声大笑）今日全是自己人，哪儿来的对峙！外头的暗卫伏兵交给我们挡着，你只管提刀去劈了燕无咎！"
+[[npc_ally_peibuji.ask."阵营对峙"]]
+need = ["ch6_zhaoyue_done", "ch6_qingyan_done", "ch6_peibuji_done"]
+text = "（拍拍你的肩）拦路的都退下了，外头的事交给我们，你放手去龙脊正殿了结血仇吧！"
+[[npc_ally_peibuji.ask."阵营对峙"]]
+text = "（眨眼一笑）别怕伤了和气，这帮死脑筋非得吃两记堂堂正正的狂刀才肯清醒！外头的暗卫伏兵交给我们挡着，你只管出手！"
 
 [npc_block_zhaoyue]
-name = "阿史那 · 照月"
+name = "阿史那·照月"
 title = "阻拦阵营 · 执刀拦关者"
 desc = "她孤身横刀立于峡口风雪之中，眼神冰冷而痛惜，弯刀直指你胸口，寸步不让。"
 need = ["camp_zhaoyue_block"]
@@ -1501,12 +1588,14 @@ aggressive = false
 once = true
 flee_at = 0.25
 talk = [
-  { need = ["var:ch6_allies>=1"], text = "（冷眼扫过站在你身旁的相助者）你们替此人说话？可你们没看见沙暴隘口我部族老弱是如何被弃如草芥的！今日纵然与你们反目，我也要拦下这口魔刀！" },
-  { text = "（弯刀嗡鸣）赫连铮死了，可你手里这口刀染上的血腥比他还重！若放你带四卷刀谱进峡，大漠只会再添一个魔头！" },
+  { need = ["ch2_abandoned_herders", "var:ch6_allies>=1"], text = "（冷眼扫过站在你身旁的相助者）你们替此人说话？可你们没看见沙暴隘口我部族老弱是如何被弃如草芥的！今日纵然与你们反目，我也要拦下这口魔刀！" },
+  { need = ["ch2_abandoned_herders", "var:ch6_allies==0"], text = "（弯刀嗡鸣，目光如冰）沙暴隘口十余条无辜性命，你眼都不眨便弃如草芥！如今你手里这口刀染上的血腥比赫连铮还重，我绝不放你进峡！" },
+  { need = ["!ch2_abandoned_herders", "var:ch6_allies>=1"], text = "（冷眼扫过你身旁的相助者）我记着你在西域的情分，可你这一路杀伐过重、煞气滔天，早已失了当年护民的本心！今日纵然得罪诸位，我也要替大漠拦住这口失控的狂刀！" },
+  { need = ["!ch2_abandoned_herders", "var:ch6_allies==0"], text = "（弯刀嗡鸣）赫连铮死了，可你一路走来煞气越积越重，比当年赤狼帮还要骇人！若放你带四卷刀谱进峡，大漠只会再添一个魔头！" },
 ]
-exp = 1850
-pot = 1200
-defeat = "$N弯刀被狂刀沉劲震偏半尺，连退三步单膝点雪，震撼抬眸望向你：「这刀意竟刚正不邪……难道……我当真看错你了？去吧，天风峡口我不拦了！」"
+exp = 3200
+pot = 2100
+defeat = "$N弯刀被狂刀沉劲震偏半尺，连退三步单膝点雪，大口喘息着再难起刀挡路。"
 [npc_block_zhaoyue.ask."拦路"]
 text = "（眼神决绝）话已至此，退回关内封刀罢手，或是从我弯刀上踏过去——你选吧！"
 replies = [
@@ -1532,12 +1621,14 @@ aggressive = false
 once = true
 flee_at = 0.25
 talk = [
-  { need = ["var:ch6_allies>=1"], text = "（声音发颤却掷地有声，直视对面相助者）诸位莫要被蒙蔽！松风后山无辜同门的血尚未干透，今日我不是替父报仇，我是替冤死同门拦下这把疯刀！" },
-  { text = "（泪光在风雪中凝冰）家父罪有应得，可满山无辜弟子何罪之有？！今日你不交代清楚，休想踏进天风峡一步！" },
+  { need = ["ch3_massacred_sect", "var:ch6_allies>=1"], text = "（声音发颤却掷地有声，直视对面相助者）诸位莫要被蒙蔽！松风后山无辜同门的血尚未干透，今日我不是替父报仇，我是替冤死同门拦下这把疯刀！" },
+  { need = ["ch3_massacred_sect", "var:ch6_allies==0"], text = "（泪光在风雪中凝冰）家父罪有应得，可满山无辜弟子何罪之有？！今日你不交代清楚，休想踏进天风峡一步！" },
+  { need = ["!ch3_massacred_sect", "var:ch6_allies>=1"], text = "（紧握长刀，望向你身旁相助者）诸位莫怪清晏执拗——此人一路行径乖戾、煞气缠身，早已偏离侠道！今日我不能坐视狂刀化作祸乱天下的魔刃！" },
+  { need = ["!ch3_massacred_sect", "var:ch6_allies==0"], text = "（目光沉痛，长刀微颤）昔日听松后山你尚存几分克制，可如今你满身煞气直冲云霄，已与入魔无异！今日我不得不挡在你面前！" },
 ]
-exp = 1880
-pot = 1220
-defeat = "$N长刀险些脱手，踉跄退开两步，怔怔望着收住锋芒的狂刀，垂泪长叹：「你方才明明可以伤我性命却收了手……也罢，前路是成侠还是入魔，全看你自己了。」"
+exp = 3200
+pot = 2100
+defeat = "$N长刀险些脱手，踉跄退开两步靠在崖壁之上，无力再封住峡口。"
 [npc_block_qingyan.ask."拦路"]
 text = "（横刀当胸，寸步不退）今日我顾清晏拼却一死，也要替天下正道挡住你这嗜血狂刀！"
 replies = [
@@ -1563,14 +1654,17 @@ aggressive = false
 once = true
 flee_at = 0.25
 talk = [
-  { need = ["var:ch6_allies>=1"], text = "（冷笑望向对面替你出头的故人）护着此人？你们可知道东海听潮坪与长安火街发生了什么？我曾把这人当生死之交，可如今我绝不能放一头只知复仇的恶鬼进峡！" },
-  { text = "（眼神痛惜而冰冷）七年前在沙洲酒肆，我以为遇上了平生知己。如今才明白，仇恨早就把你烧成空壳了。" },
+  { need = ["ch4_poisoned_lu", "ch5_ignored_market", "var:ch6_allies>=1"], text = "（冷笑望向对面替你出头的故人）护着此人？你们可知道东海听潮坪的阴寒毒露，还有长安火街任由百姓葬身火海的冷血？！我绝不能放一头只知复仇的恶鬼进峡！" },
+  { need = ["ch4_poisoned_lu", "!ch5_ignored_market", "var:ch6_allies>=1"], text = "（冷笑望向对面替你出头的故人）护着此人？你们可知道他在东海听潮坪竟往暗泉下毒背刺我师父？！今日纵然与诸位动手，我也得替武林拦下这把阴毒狂刀！" },
+  { need = ["!ch4_poisoned_lu", "ch5_ignored_market", "var:ch6_allies>=1"], text = "（冷笑望向对面替你出头的故人）护着此人？你们可知道长安西市火街漫天大火时，此人冷眼旁观、连百姓死活都不顾？！今日我绝不放这把冷血魔刀进峡！" },
+  { need = ["!ch4_poisoned_lu", "!ch5_ignored_market", "var:ch6_allies>=1"], text = "（神色痛惜地望向你身旁的故人）诸位且看他眼底的血煞！这一路杀得太狠，仇恨早把这人烧成魔障了——今日我必须拦他一拦！" },
+  { need = ["var:ch6_allies==0"], text = "（眼神痛惜而冰冷）五年前在沙洲驼铃茶肆，我以为遇上了平生知己。如今才明白，仇恨早就把你烧成空壳了。" },
 ]
-exp = 1920
-pot = 1250
-defeat = "$N被狂刀震得虎口裂血，收刀苦笑摇头：「刀意竟然比我强出这么多……也罢，路是你自己选的，进峡去见燕无咎吧。」"
+exp = 3400
+pot = 2200
+defeat = "$N被狂刀沉劲震得连退数步、虎口渗血，长刀拄地再难拦住去路。"
 [npc_block_peibuji.ask."拦路"]
-text = "（横刀冷喝）今日我不替师父报仇，也不替长安百姓说教——我只替七年前那个还没入魔的你，拦下眼前这把疯刀！"
+text = "（横刀冷喝）今日我不替旁人说教——我只替五年前沙洲茶肆里那个还没入魔的你，拦下眼前这把疯刀！"
 replies = [
   { label = "老朋友，接我一刀！若我当真入魔，你尽管斩我", text = "（眼神剧震，长啸出刀）好！那我就拿平生所学，验一验你手里这口狂刀！", fight = true, sets = ["ch6_spared_peibuji"], changes = { xiaxin = 2 } },
   { label = "道不同不相为谋，滚开，否则连你一起砍！", text = "（闭目吐出一口白气，再睁眼已是森寒）……真可惜啊，来战吧！", fight = true, changes = { kuangsha = 5 } },
@@ -1591,9 +1685,9 @@ can_fight = true
 aggressive = true
 once = true
 need = ["var:ch6_allies<2"]
-greet = "孤身一人也敢闯天风雪原？枯禅先生命我等在此取你首级！"
-exp = 2100
-pot = 1380
+greet = "区区残余之势也敢闯天风雪原？枯禅先生命我等在此取你首级！"
+exp = 4200
+pot = 2800
 money = 340
 loot = [{ item = "jiuzhuan_dan", chance = 1.0 }]
 
@@ -1616,10 +1710,10 @@ can_fight = true
 aggressive = false
 once = true
 weak = [
-  { need = ["ch6_got_orders"], text = "$N依暗哨换防令抢占石阶死角，一刀逼得$n阵脚大乱！", apply = [{ effect = "flaw", stacks = 2, chance = 1.0 }] },
+  { need = ["ch6_got_orders"], text = "$N依暗哨换防令抢占石阶死角，一刀逼得$n阵脚大乱！", apply = [{ effect = "orders_broken", stacks = 1, chance = 1.0 }] },
 ]
-exp = 2400
-pot = 1600
+exp = 9000
+pot = 5800
 money = 380
 loot = [{ item = "jiuzhuan_dan", chance = 1.0 }, { item = "purse_late", chance = 1.0 }]
 
@@ -1628,8 +1722,8 @@ name = "燕无咎"
 title = "枯禅先生 · 幕后真凶"
 desc = "六十许人，身披素灰枯禅长袍，清瘦面容看似古井无波，眼底却翻涌着深不见底的偏执与森寒。当年正是他被逐出师门后设局放出刀谱风声，借三路群雄之手血洗孤烟庄，只等七年后完整的狂刀与四卷残谱自投罗网。"
 attrs = { str = 40, con = 40, dex = 38, int = 28 }
-hp = 3400
-neili = 2100
+hp = 5200
+neili = 3000
 skills = { basic_blade = 118, wuxiang_blade = 116, basic_dodge = 112, zhufeng_step = 108, basic_parry = 114, basic_force = 116, wuxiang_force = 114 }
 enabled = { blade = "wuxiang_blade", parry = "wuxiang_blade", dodge = "zhufeng_step", force = "wuxiang_force" }
 weapon = "wuxiang_saber"
@@ -1638,19 +1732,20 @@ can_fight = true
 aggressive = false
 once = true
 weak = [
-  { need = ["has:xin_key"], text = "$N胸中《问心总纲》心火澄明，殿内乱神枯香竟丝毫动摇不得！$n以心魔反噬的毒计落空，气机猛地一滞！", apply = [{ effect = "yan_heart_broken", stacks = 1, chance = 1.0 }] },
-  { need = ["has:qingyan_letter"], text = "$N当殿亮出《顾燕密信》与清晏见证书，喝破$n七年前借刀杀人之卑劣行径，$n冷峻假面微裂、心神露出一丝破绽！", apply = [{ effect = "flaw", stacks = 2, chance = 1.0 }] },
+  { need = ["has:xin_key"], text = "$N胸中《问心总纲》早有防备，殿内乱神枯香竟丝毫动摇不得！$n以心魔反噬的毒计落空，气机猛地一滞！", apply = [{ effect = "yan_heart_broken", stacks = 1, chance = 1.0 }] },
+  { need = ["has:qingyan_letter"], text = "$N当殿亮出《顾燕密信》与清晏见证书，喝破$n七年前借刀杀人之卑劣行径，$n冷峻假面微裂、气势顿减！", apply = [{ effect = "yan_letter_exposed", stacks = 1, chance = 1.0 }] },
 ]
 talk = [{ text = "（雪落肩头，淡然微笑）七年大雪，你果然带着完整的四卷残谱与这口「狂刀」走到了龙脊正殿。沈断沙那个蠢材，守着绝世神功却只知隐居，岂知狂刀之狂，本就该以天下鲜血来铸就？" }]
-exp = 5000
-pot = 3500
+exp = 12000
+pot = 8000
 money = 800
 loot = [{ item = "purse_late", chance = 1.0 }]
-last_words = "不……不可能……你的狂意明明炽烈如火，为何心神竟丝毫不乱……沈断沙……难道当年错的……真的是我么……"
+last_words = "不……不可能……我三十年布局、七年大雪……竟真折在你这口狂刀之下……沈断沙……难道当年错的……真的是我么……"
 [boss_yanwujiu.ask."终局清算"]
 text = "（拔出漆黑无相黑刃，殿内狂风呼啸倒卷）你一路杀过西域、巴蜀、东海、长安，手里沾满仇敌鲜血，早已成了我梦寐以求的「活刀谱」！今夜你我只活一人——要么你带着这身狂煞跪服在我枯禅座下，要么拿你手里的大漠狂刀，斩破我这三十年布局！"
 replies = [
-  { label = "我父孤烟直上、宁折不弯，你岂配妄谈狂刀！接招吧燕无咎！", text = "（放声大笑，黑刃卷起冲天阴风）好！好一个大漠狂刀！来吧，让这场七年大雪今日彻底见红！", fight = true },
+  { label = "我父孤烟直上、宁折不弯，你岂配妄谈狂刀！接招吧燕无咎！", need = ["var:kuangsha<16"], text = "（放声大笑，黑刃卷起冲天阴风）好！好一个大漠狂刀！来吧，让这场七年大雪今日彻底见红！", fight = true },
+  { label = "少拿我爹与刀道说教，今夜只拿你项上人头祭我魔刀！", need = ["var:kuangsha>=16"], text = "（狂笑声震彻石殿，黑刃骤然卷起冲天煞风）哈哈哈哈！好一头亲手养出来的修罗恶鬼！来吧，看看究竟是谁吞了谁！", fight = true },
 ]
 
 # --- 尾声人物（严格按结局知情与在场，无穿帮）---
@@ -1663,11 +1758,11 @@ talk = [
   { need = ["ending_hero"], text = "（老泪纵横，举碗大笑）好孩子！七年风雨，你不仅替沈老弟雪了血仇，更没丢掉他手里那份侠气！来，满饮此碗，从此大漠记着你的名字！" },
   { need = ["ending_demon"], text = "（呆呆盯着空碗，许久未抬头）……燕无咎死了，你天下无敌了。老夫老了，打不动铁啦，明早就回河西关铺子，往后……你我就不必再见了。" },
   { need = ["ending_broken"], text = "（轻轻抚摸桌上半截断刃，长叹一声）狂刀虽断，刀魂未灭！只要老夫还有一口气，定花十年再为你重续神锋。今天什么都别想，先喝这碗热酒！" },
-  { text = "（递过一碗烈酒微微一笑）大仇既报，你想去哪里便去哪里吧。只是无论走到天涯海角，沙洲铁铺的炉火永远为你留着一盏。" },
+  { need = ["ending_wanderer"], text = "（递过一碗烈酒微微一笑）大仇既报，你想去哪里便去哪里吧。只是无论走到天涯海角，沙洲铁铺的炉火永远为你留着一盏。" },
 ]
 
 [npc_epilogue_zhaoyue]
-name = "阿史那 · 照月"
+name = "阿史那·照月"
 title = "西域女刀客"
 desc = "卸下战甲、换上一袭青衫的西域女子，眉目舒展如雪后初晴。"
 need = ["camp_zhaoyue_ally"]
@@ -1675,7 +1770,7 @@ away = ["ending_demon"]
 talk = [
   { need = ["ending_hero"], text = "（笑着举起陶碗）玉门商路已通，阿史那部族也重回故地。大漠孤烟落日，往后可愿与我并马多看几回？" },
   { need = ["ending_broken"], text = "（眼圈微红，郑重敬酒）断刃换太平，这笔恩情整个西域都记着。往后不论你去哪儿，我都会护着你。" },
-  { text = "（轻叹一笑）知你要独行天涯，不留你了。只是风沙起时，别忘了大漠里还有人等你回头喝碗热茶。" },
+  { need = ["ending_wanderer"], text = "（轻叹一笑）知你要独行天涯，不留你了。只是风沙起时，别忘了大漠里还有人等你回头喝碗热茶。" },
 ]
 
 [npc_epilogue_qingyan]
@@ -1687,7 +1782,7 @@ away = ["ending_demon"]
 talk = [
   { need = ["ending_hero"], text = "（敛衽含笑举杯）听松门已正本清源，将《裂沙七叠刀》原名刻石立碑、昭告天下。今日能与一代大侠同饮，乃清晏平生之幸。" },
   { need = ["ending_broken"], text = "（神色肃然敬酒）阁下以身殉义、宁折不弯，听松门上下永铭此恩。若愿南下巴蜀静养，青羊竹林随时恭候。" },
-  { text = "（微微笑道）天涯路远，山水有逢。愿阁下往后拔刀，再无血泪，只有清风。" },
+  { need = ["ending_wanderer"], text = "（微微一笑）天涯路远，山水有逢。愿阁下往后拔刀，再无血泪，只有清风。" },
 ]
 
 [npc_epilogue_peibuji]
@@ -1697,7 +1792,53 @@ desc = "腰间重新挂着一只崭新铜酒葫芦，歪坐在长凳上满脸笑
 need = ["camp_peibuji_ally"]
 away = ["ending_demon"]
 talk = [
-  { need = ["ending_hero"], text = "（拍桌大笑，把酒坛推到你面前）我就说嘛！七年前沙洲驼铃茶肆里那个眼里冒火的小家伙，早晚要成一代大侠！干了这一坛，咱们不醉不归！" },
+  { need = ["ending_hero"], text = "（拍桌大笑，把酒坛推到你面前）我就说嘛！五年前沙洲驼铃茶肆里那个眼里冒火的小家伙，早晚要成一代大侠！干了这一坛，咱们不醉不归！" },
   { need = ["ending_broken"], text = "（重重拍你肩膀，眼眶微热）刀断了人还在，就是天大的好消息！往后江湖上谁敢欺你无刀，先过我裴不羁这关！" },
-  { text = "（举葫芦相碰）既要孤刃入苍茫，那就带一坛好酒上路！他日东海潮起、大漠雪落，咱们总有再醉一场的时候！" },
+  { need = ["ending_wanderer"], text = "（举葫芦相碰）既要孤刃入苍茫，那就带一坛好酒上路！他日东海潮起、大漠雪落，咱们总有再醉一场的时候！" },
+]
+
+# --- 尾声释怀故人（第六章阻拦阵营但玩家选择「留手明志」且未坠魔刀结局时现身！）---
+
+[npc_epilogue_zhaoyue_spared]
+name = "阿史那·照月"
+title = "释怀故人 · 西域女刀客"
+desc = "她独自坐在窗边，卸下银鞘弯刀放在桌上，眉宇间那股天风峡口的寒霜已化去大半。"
+need = ["camp_zhaoyue_block", "ch6_spared_zhaoyue"]
+away = ["ending_demon"]
+talk = [
+  { need = ["ending_broken"], text = "（垂眸望向你手边断刃，轻推过一碗热酒）天风峡口你留了手，龙脊正殿又以断刃换回大漠安宁……过往心结，我阿史那照月放下了。喝完这碗酒，各安天命吧。" },
+  { need = ["!ending_broken"], text = "（举起粗陶碗轻轻一碰）天风峡口那一战你留了三分余地，今日又亲手斩了燕无咎。前尘虽有裂痕，你到底没活成魔头……这碗酒，敬大漠重宁。" },
+]
+
+[npc_epilogue_qingyan_spared]
+name = "顾清晏"
+title = "释怀故人 · 听松门主"
+desc = "素衣青衫静坐案旁，神色虽仍带着几分沧桑，眼底却已没有了天风峡口那般决绝敌意。"
+need = ["camp_qingyan_block", "ch6_spared_qingyan"]
+away = ["ending_demon"]
+talk = [
+  { need = ["ending_broken"], text = "（轻叹着奉上一盏清茶）天风峡口你收住了锋芒，终战又折刃除恶……听松门旧怨难言尽消，但阁下这份风骨，清晏记下了。愿你往后平安顺遂。" },
+  { need = ["!ending_broken"], text = "（敛衽微揖）峡口一战你未下狠手，如今大恶既诛，七年旧案终算落幕。过往恩怨虽难如初，但愿山水有逢，你我各自无愧于心。" },
+]
+
+[npc_epilogue_peibuji_spared]
+name = "裴不羁"
+title = "释怀故人 · 浪子刀客"
+desc = "腰间换了只朴素竹筒，靠在门柱旁望着门外残阳，听见脚步声才微微侧过头来。"
+need = ["camp_peibuji_block", "ch6_spared_peibuji"]
+away = ["ending_demon"]
+talk = [
+  { need = ["ending_broken"], text = "（盯着那截断刃沉默许久，忽然拎壶替你满上一碗）……峡口留手，正殿断刃。好吧，算你这疯子到底还剩几分当年沙洲茶肆的骨气。喝了这碗，恩怨两清，以后江湖各自珍重！" },
+  { need = ["!ending_broken"], text = "（抬手抛来一坛烈酒，笑得有几分唏嘘）峡口那几刀你收了劲，燕无咎也死在你手里了。虽说回不到五年前沙洲拼酒那会儿了，可看你没坠入魔道，我这心里总算痛快些。干了吧！" },
+]
+
+# --- 魔刀结局专属尾声人物（兑现「看看世人如今如何望你」）---
+
+[npc_epilogue_keeper]
+name = "酒肆掌柜"
+title = "惊惶边城老掌柜"
+desc = "脸色煞白的关城酒肆掌柜，见你提刀推门而入，手里的抹布啪嗒掉在地上，满堂酒客早已一哄而散，只剩他缩在柜台后瑟瑟发抖。"
+need = ["ending_demon"]
+talk = [
+  { text = "（双腿发软，颤声哀求）大、大侠饶命……不，魔尊饶命！小店酒肉全不要银子，您只管拿去，只求别、别在这儿拔刀……关内老小实在经不起吓了……" },
 ]

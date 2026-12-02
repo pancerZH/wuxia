@@ -100,14 +100,16 @@ class KuangdaoWorldTests(unittest.TestCase):
         m.hp = m.max_hp = 5000
         out = "\n".join(msg.text for msg in g.do("绝招"))
         self.assertIn("尽数引动「狂意」×4", out)
-        self.assertNotIn("kuangyi", g.player.effects)
+        self.assertLess(g.player.effects.get("kuangyi", [0])[0], 4)
 
     def test_prologue_to_ch1_and_five_tier_reforging(self):
         g = kd_game(
-            skills={"basic_blade": 35, "shaxing_blade": 30, "basic_force": 30, "damo_tuna": 25,
-                    "basic_dodge": 30, "basic_parry": 30},
+            skills={"basic_blade": 42, "shaxing_blade": 42, "basic_force": 40, "damo_tuna": 40,
+                    "basic_dodge": 38, "basic_parry": 38},
             enabled={"blade": "shaxing_blade", "parry": "shaxing_blade", "force": "damo_tuna"},
-            hp=700, max_hp=700, neili=400, max_neili=400,
+            inventory={"dry_ration": 2, "jinchuang": 1, "camel_vest": 1},
+            armor="camel_vest",
+            hp=900, max_hp=900, neili=450, max_neili=450,
         )
         # Prologue: get blade + clue -> talk masanshu -> beat pursuer -> hearth
         g.do("北")
@@ -302,7 +304,7 @@ class KuangdaoWorldTests(unittest.TestCase):
             flags=["ch2_saved_herders", "ch3_spared_disciples", "ch4_honorable_duel", "ch5_saved_market",
                    "camp_zhaoyue_ally", "camp_qingyan_ally", "camp_peibuji_ally",
                    "ch6_zhaoyue_done", "ch6_qingyan_done", "ch6_peibuji_done"],
-            vars_={"ch6_allies": 3, "xiaxin": 22, "kuangsha": 0},
+            vars_={"ch6_allies": 3, "ch6_blockers": 0, "xiaxin": 22, "kuangsha": 0},
         )
         g1.player.room = "ch7_dragon_hall"
         g1.do("问 燕无咎 终局清算")
@@ -315,12 +317,18 @@ class KuangdaoWorldTests(unittest.TestCase):
         g1.do("南")
         self.assertEqual({m.npc.id for m in g1.mobs_here()},
                          {"npc_epilogue_tie", "npc_epilogue_zhaoyue", "npc_epilogue_qingyan", "npc_epilogue_peibuji"})
+        # Epilogue talks must NEVER leak wanderer lines under ending_hero
+        for name in ("铁老怪", "阿史那·照月", "顾清晏", "裴不羁"):
+            for _ in range(15):
+                out = "\n".join(m.text for m in g1.do(f"聊 {name}"))
+                for bad in ("独行天涯", "山水有逢", "孤刃入苍茫", "留着一盏"):
+                    self.assertNotIn(bad, out)
 
-        # 2. Demon Ending (血刃坠无间) — allies must NOT celebrate in epilogue!
+        # 2. Demon Ending (血刃坠无间) — allies must NOT celebrate; frightened keeper appears!
         g2 = self._setup_ch6_entry(
             flags=["camp_zhaoyue_block", "camp_qingyan_block", "camp_peibuji_block",
                    "ch6_zhaoyue_done", "ch6_qingyan_done", "ch6_peibuji_done"],
-            vars_={"ch6_allies": 0, "xiaxin": 0, "kuangsha": 26},
+            vars_={"ch6_allies": 0, "ch6_blockers": 3, "xiaxin": 0, "kuangsha": 26},
         )
         g2.player.room = "ch7_dragon_hall"
         g2.set_flag("kill:boss_yanwujiu")
@@ -329,14 +337,17 @@ class KuangdaoWorldTests(unittest.TestCase):
         self.assertIn("ending_demon", g2.player.flags)
         g2.do("南")
         g2.do("南")
-        self.assertEqual({m.npc.id for m in g2.mobs_here()}, {"npc_epilogue_tie"})
-        out = "\n".join(m.text for m in g2.do("聊 铁老怪"))
-        self.assertIn("不必再见", out)
+        self.assertEqual({m.npc.id for m in g2.mobs_here()}, {"npc_epilogue_tie", "npc_epilogue_keeper"})
+        for _ in range(15):
+            out = "\n".join(m.text for m in g2.do("聊 铁老怪"))
+            self.assertIn("不必再见", out)
+        keeper_out = "\n".join(m.text for m in g2.do("聊 酒肆掌柜"))
+        self.assertIn("魔尊饶命", keeper_out)
 
-        # 3. Broken Blade Ending (断刃折风沙) — without xin_key, kuangsha < 16
+        # 3. Broken Blade Ending (断刃折风沙) — without xin_key, kuangsha < 16 -> swaps blade for kuangdao_broken
         g3 = self._setup_ch6_entry(
             flags=["camp_zhaoyue_ally", "ch6_zhaoyue_done", "ch6_qingyan_done", "ch6_peibuji_done"],
-            vars_={"ch6_allies": 1, "xiaxin": 10, "kuangsha": 6},
+            vars_={"ch6_allies": 1, "ch6_blockers": 2, "xiaxin": 10, "kuangsha": 6},
         )
         g3.remove_item("xin_key")
         g3.player.room = "ch7_dragon_hall"
@@ -344,17 +355,276 @@ class KuangdaoWorldTests(unittest.TestCase):
         g3.do("东")
         g3.do("调查 大漠归心石 定局")
         self.assertIn("ending_broken", g3.player.flags)
+        self.assertIn("kuangdao_broken", g3.player.inventory)
+        self.assertNotIn("kuangdao_5_fierce", g3.player.inventory)
 
-        # 4. Wanderer Ending (孤刃入苍茫) — has xin_key, balanced xiaxin/kuangsha
+        # 4. Wanderer Ending (孤刃入苍茫) — 2 allies + 1 blocker with high xiaxin lands on wanderer (not hero!)
         g4 = self._setup_ch6_entry(
-            flags=["camp_zhaoyue_ally", "ch6_zhaoyue_done", "ch6_qingyan_done", "ch6_peibuji_done"],
-            vars_={"ch6_allies": 1, "xiaxin": 10, "kuangsha": 8},
+            flags=["camp_zhaoyue_ally", "camp_qingyan_ally", "camp_peibuji_block",
+                   "ch6_zhaoyue_done", "ch6_qingyan_done", "ch6_peibuji_done"],
+            vars_={"ch6_allies": 2, "ch6_blockers": 1, "xiaxin": 24, "kuangsha": 6},
         )
         g4.player.room = "ch7_dragon_hall"
         g4.set_flag("kill:boss_yanwujiu")
         g4.do("东")
         g4.do("调查 大漠归心石 定局")
         self.assertIn("ending_wanderer", g4.player.flags)
+
+    def test_teachers_have_skills_and_learn_reaches_ultimate_tier(self):
+        w = KUANGDAO
+        # Every taught skill must have positive level on its teacher NPC
+        for nid, npc in w.npcs.items():
+            for sid in npc.teaches:
+                self.assertGreater(npc.skills.get(sid, 0), 0, f"{nid} missing skill level for {sid}")
+        self.assertLessEqual(w.npcs["npc_xiyu_master"].price, 5)
+
+        # Ch1 teacher learns basic_blade
+        g = kd_game(room="ch1_smithy", exp=5000, pot=500, money=200)
+        g.player.jing = g.player.max_jing
+        g.do("学 基本刀法 1")
+        self.assertGreater(g.player.skills.get("basic_blade", 0), 0)
+
+        # Xiyu master teaches xiyu_leg at reasonable price (3 silver)
+        g.player.room = "ch2_tavern"
+        g.player.exp = 30000
+        skills.refresh(w, g.player)
+        g.player.jing = g.player.max_jing
+        money_before = g.player.money
+        g.do("学 胡旋断沙腿 1")
+        self.assertGreater(g.player.skills.get("xiyu_leg", 0), 0)
+        self.assertEqual(money_before - g.player.money, 3)
+
+        # Ch5 and Ch6 Tie Laoguai teach basic skills up to 95 / 115 so ultimate books (need >=80) are readable!
+        g.player.room = "ch5_forge_yard"
+        g.player.exp = 100000
+        g.player.pot = 5000
+        skills.refresh(w, g.player)
+        g.player.skills["basic_blade"] = 79
+        for _ in range(5):
+            g.player.jing = g.player.max_jing
+            g.do("学 基本刀法 50")
+            if g.player.skills["basic_blade"] >= 80:
+                break
+        self.assertGreaterEqual(g.player.skills["basic_blade"], 80)
+
+        g.player.room = "ch6_post"
+        g.player.skills["basic_force"] = 95
+        for _ in range(5):
+            g.player.jing = g.player.max_jing
+            g.do("学 基本内功 50")
+            if g.player.skills["basic_force"] > 95:
+                break
+        self.assertGreater(g.player.skills["basic_force"], 95)
+
+    def test_all_four_moral_choices_non_repeatable(self):
+        # 1. ch2_sand_pass: abandoning herders removes prop and sets ch2_pass_decided
+        g1 = kd_game(room="ch2_sand_pass")
+        g1.do("调查 被押牧民的绳索 决断")
+        g1.do("答 2")
+        self.assertIn("ch2_abandoned_herders", g1.player.flags)
+        self.assertIn("ch2_pass_decided", g1.player.flags)
+        self.assertEqual(g1.props_here(), [])
+
+        # 2. ch3_back_bamboo: massacring sect removes npc_qingyan_aftermath and sets ch3_bamboo_decided
+        g2 = kd_game(room="ch3_back_bamboo", flags=["kill:boss_guchenzhou"])
+        g2.do("问 顾清晏 决断")
+        g2.do("答 2")
+        self.assertIn("ch3_massacred_sect", g2.player.flags)
+        self.assertIn("ch3_bamboo_decided", g2.player.flags)
+        self.assertEqual(g2.mobs_here(), [])
+
+        # 3. ch4_cold_cave: poisoning spring removes prop, sets ch4_spring_decided, does NOT leave cold_toxin in bag
+        g3 = kd_game(room="ch4_cold_cave")
+        g3.do("调查 幽蓝寒泉眼 决断")
+        g3.do("答 2")
+        self.assertIn("ch4_poisoned_lu", g3.player.flags)
+        self.assertIn("ch4_spring_decided", g3.player.flags)
+        self.assertNotIn("cold_toxin", g3.player.inventory)
+        self.assertEqual(g3.props_here(), [])
+
+        # 4. ch5_burning_street: ignoring market removes prop and sets ch5_fire_decided
+        g4 = kd_game(room="ch5_burning_street")
+        g4.do("调查 火街逃难百姓 决断")
+        g4.do("答 2")
+        self.assertIn("ch5_ignored_market", g4.player.flags)
+        self.assertIn("ch5_fire_decided", g4.player.flags)
+        self.assertEqual(g4.props_here(), [])
+
+        # Honorable Lu Cangming win without ever visiting cold cave auto-sets ch4_honorable_duel & ch4_spring_decided
+        g5 = kd_game(
+            room="ch4_tide_platform",
+            skills={"basic_blade": 110, "tianfeng_blade": 110, "basic_force": 110, "guyan_force": 110,
+                    "basic_dodge": 110, "zhufeng_step": 110, "basic_parry": 110},
+            enabled={"blade": "tianfeng_blade", "parry": "tianfeng_blade", "force": "guyan_force", "dodge": "zhufeng_step"},
+            inventory={"kuangdao_5_fierce": 1, "tianfeng_cloak": 1},
+            weapon="kuangdao_5_fierce", armor="tianfeng_cloak",
+            hp=4200, max_hp=4200, neili=3000, max_neili=3000,
+        )
+        fight_to_win(g5, "陆沧溟")
+        self.assertIn("ch4_honorable_duel", g5.player.flags)
+        self.assertIn("ch4_spring_decided", g5.player.flags)
+        g5.player.room = "ch4_cold_cave"
+        self.assertEqual(g5.props_here(), [])
+
+    def test_structural_fixes_locks_quests_names_and_ch6_forging(self):
+        # q_ch1_hexi does not start before p0_done
+        g = kd_game(room="p0_courtyard")
+        self.assertNotIn("q_ch1_hexi", g.quest_progress())
+        g.set_flag("p0_done")
+        self.assertIn("q_ch1_hexi", g.quest_progress())
+
+        # ch3_sect_gate east backdoor is locked until kill:boss_guchenzhou
+        g.player.room = "ch3_sect_gate"
+        g.do("东")
+        self.assertEqual(g.player.room, "ch3_sect_gate")
+        g.set_flag("kill:boss_guchenzhou")
+        g.do("东")
+        self.assertEqual(g.player.room, "ch3_cliff_path")
+        g.do("西")
+        self.assertEqual(g.player.room, "ch3_sect_gate")
+
+        # No spaces in any NPC name; CLI ask works with full name 阿史那·照月
+        for nid, npc in KUANGDAO.npcs.items():
+            self.assertNotIn(" ", npc.name, nid)
+        g.player.room = "ch2_beacon"
+        out = "\n".join(m.text for m in g.do("问 阿史那·照月 孤烟庄"))
+        self.assertIn("阿史那部族", out)
+
+        # npc_tie_ch6 topic renamed and upgrades from tier 2 Kuangdao cleanly
+        g6 = kd_game(room="ch6_post", inventory={"kuangdao_2_swift": 1, "star_iron": 1})
+        g6.do("问 铁老怪 终铸大漠狂刀")
+        g6.do("答 1")
+        self.assertIn("kuangdao_5_swift", g6.player.inventory)
+        self.assertNotIn("kuangdao_2_swift", g6.player.inventory)
+
+        # q_ch3_bashu waits for ch3_bamboo_decided (not just ch3_done)
+        gq = kd_game(room="ch3_main_hall", flags=["ch1_done", "ch3_qingyan_met", "ch3_found_ledger", "ch3_done"])
+        self.assertLess(gq.quest_progress()["q_ch3_bashu"], 3)
+        gq.set_flag("ch3_bamboo_decided")
+        self.assertEqual(gq.quest_progress()["q_ch3_bashu"], 3)
+
+    def test_ch6_spared_vs_ruthless_and_post_clash_dialogue(self):
+        # 1. Spared Qingyan -> spared event text, post-clash ally talk, reconciliation in epilogue tavern!
+        g = self._setup_ch6_entry(
+            flags=["ch2_saved_herders", "ch3_massacred_sect", "ch4_honorable_duel", "ch5_saved_market"],
+            vars_={"favor_zhaoyue": 5, "favor_qingyan": -2, "favor_peibuji": 7, "xiaxin": 16, "kuangsha": 8},
+        )
+        g.do("北")  # ch6_gorge_approach
+        g.do("北")  # ch6_gorge_gate
+        # Before resolving Qingyan, Zhaoyue calls out Qingyan specifically
+        for _ in range(8):
+            out = "\n".join(m.text for m in g.do("聊 阿史那·照月"))
+            self.assertIn("顾姑娘", out)
+        # Spare Qingyan (reply 1)
+        g.do("问 顾清晏 拦路")
+        g.do("答 1")
+        self.assertIn("ch6_spared_qingyan", g.player.flags)
+        g.do("杀 顾清晏")
+        logs = []
+        for _ in range(80):
+            if not g.fighting:
+                break
+            logs.extend(m.text for m in g.tick())
+        self.assertIn("明明可以伤我性命却收了手", "\n".join(logs))
+        # After resolving, allies no longer yell at empty air
+        for _ in range(10):
+            out = "\n".join(m.text for m in g.do("聊 阿史那·照月"))
+            self.assertIn("峡口风雪已定", out)
+        # Complete ending_wanderer and check epilogue tavern has spared Qingyan!
+        g.set_flag("kill:boss_yanwujiu")
+        g.set_flag("ch7_yan_dead")
+        g.player.room = "ch7_ending_cliff"
+        g.do("调查 大漠归心石 定局")
+        self.assertIn("ending_wanderer", g.player.flags)
+        # No epilogue clones back in Ch 6
+        g.player.room = "ch6_post"
+        self.assertNotIn("npc_tie_ch6", {m.npc.id for m in g.mobs_here()})
+        g.player.room = "ch6_gorge_gate"
+        self.assertEqual(g.mobs_here(), [])
+        # Spared Qingyan reconciles in tavern!
+        g.player.room = "ch7_yumen_tavern"
+        ids = {m.npc.id for m in g.mobs_here()}
+        self.assertIn("npc_epilogue_qingyan_spared", ids)
+        self.assertNotIn("npc_epilogue_qingyan", ids)
+
+        # 2. Ruthless Qingyan -> ruthless event text and NO spared reconciliation in tavern
+        g2 = self._setup_ch6_entry(
+            flags=["ch2_saved_herders", "ch3_massacred_sect", "ch4_honorable_duel", "ch5_saved_market"],
+            vars_={"favor_zhaoyue": 5, "favor_qingyan": -2, "favor_peibuji": 7, "xiaxin": 16, "kuangsha": 8},
+        )
+        g2.do("北")
+        g2.do("北")
+        g2.do("问 顾清晏 拦路")
+        g2.do("答 2")
+        self.assertNotIn("ch6_spared_qingyan", g2.player.flags)
+        g2.do("杀 顾清晏")
+        logs2 = []
+        for _ in range(80):
+            if not g2.fighting:
+                break
+            logs2.extend(m.text for m in g2.tick())
+        self.assertIn("含恨目送", "\n".join(logs2))
+        g2.set_flag("ending_wanderer")
+        g2.player.room = "ch7_yumen_tavern"
+        self.assertNotIn("npc_epilogue_qingyan_spared", {m.npc.id for m in g2.mobs_here()})
+
+        # 3. Peibuji blocker with ch4_poisoned_lu + ch5_saved_market must NOT accuse player of ignoring market
+        g3 = self._setup_ch6_entry(
+            flags=["ch2_saved_herders", "ch3_spared_disciples", "ch4_poisoned_lu", "ch5_saved_market"],
+            vars_={"favor_zhaoyue": 5, "favor_qingyan": 6, "favor_peibuji": -2, "xiaxin": 18, "kuangsha": 6},
+        )
+        g3.do("北")
+        g3.do("北")
+        for _ in range(10):
+            out = "\n".join(m.text for m in g3.do("聊 裴不羁"))
+            self.assertIn("暗泉下毒", out)
+            self.assertNotIn("长安火街", out)
+
+    def test_foes_slain_1_vs_2_and_dark_path_and_prose_invariants(self):
+        # foes_slain == 1 vs >= 2 on boss_helian & boss_lucangming
+        g1 = kd_game(room="ch2_wolf_hall", flags=["kill:boss_lucangming"], vars={"foes_slain": 1})
+        for _ in range(10):
+            out = "\n".join(m.text for m in g1.do("聊 赫连铮"))
+            self.assertIn("陆沧溟", out)
+            self.assertNotIn("两个蠢货", out)
+
+        g2 = kd_game(room="ch4_tide_platform", flags=["kill:boss_helian"], vars={"foes_slain": 1})
+        for _ in range(10):
+            out = "\n".join(m.text for m in g2.do("聊 陆沧溟"))
+            self.assertIn("赫连铮", out)
+            self.assertNotIn("两个蠢货", out)
+
+        g2.player.vars["foes_slain"] = 2
+        out2 = "\n".join(m.text for m in g2.do("聊 陆沧溟"))
+        self.assertIn("两个蠢货", out2)
+
+        # Dark path xin_stele merge variant & demon boss_yanwujiu reply
+        gd = kd_game(
+            room="ch6_blade_wall",
+            flags=["ch6_paid_respects"],
+            vars={"kuangsha": 20},
+            inventory={"scroll_sand": 1, "scroll_peak": 1, "scroll_tide": 1, "scroll_wind": 1},
+        )
+        out_stele = "\n".join(m.text for m in gd.do("调查 孤烟残壁 参悟合谱"))
+        self.assertIn("冷笑拂去", out_stele)
+        self.assertIn("book_tianfeng_blade", gd.player.inventory)
+
+        gd.player.room = "ch7_dragon_hall"
+        out_yan = "\n".join(m.text for m in gd.do("问 燕无咎 终局清算"))
+        self.assertIn("祭我魔刀", out_yan)
+
+        # Global invariants: conditional talk fallbacks, dodge periods, persistent boss weak effects
+        w = KUANGDAO
+        for nid, npc in w.npcs.items():
+            if any(t.need for t in npc.talk):
+                for t in npc.talk:
+                    self.assertTrue(t.need, f"{nid} has unguarded fallback talk: {t.text}")
+        for sid, s in w.skills.items():
+            if s.dodge_text:
+                self.assertTrue(s.dodge_text.endswith("。"), f"{sid} dodge_text missing period")
+        self.assertEqual(w.npcs["boss_yanwujiu"].hp, 5200)
+        self.assertEqual(w.effects["orders_broken"].rounds, 999)
+        self.assertEqual(w.effects["yan_letter_exposed"].rounds, 999)
 
 
 if __name__ == "__main__":

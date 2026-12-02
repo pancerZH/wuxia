@@ -62,7 +62,7 @@ tick_text = "$N身上的刀口鲜血长流"
 name = "破绽"
 max = 5
 rounds = 3
-traits = { guard = -0.05 }
+traits = { guard = -0.05, evade = -0.02 }
 
 [effects.sand_blind]
 name = "飞沙迷目"
@@ -116,6 +116,16 @@ name = "心魔反噬"
 rounds = 999
 traits = { power = -0.12, guard = -0.10, evade = -0.06 }
 
+[effects.orders_broken]
+name = "阵脚大乱"
+rounds = 999
+traits = { guard = -0.10, evade = -0.06 }
+
+[effects.yan_letter_exposed]
+name = "伪面既破"
+rounds = 999
+traits = { guard = -0.10, power = -0.06 }
+
 # ============================================================
 # 剧情事件与战后必得结算（含第六章双阵营顺序判定）
 # ============================================================
@@ -123,9 +133,9 @@ traits = { power = -0.12, guard = -0.10, evade = -0.06 }
 [events.ev_ch1_arrive]
 room = "ch1_shazhou_gate"
 on = "enter"
-title = "岁月流转"
-text = "转眼已在河西蛰伏两载。你白天在沙洲铁老怪铺里抡锤打铁，夜里独自对风磨刀，当年那个孤苦无依的身影如今肩背挺拔，眼中多了几分沉静与锐气。"
-pot = 120
+title = "流落河西"
+text = "自孤烟血夜一路风餐露宿逃抵河西沙洲，你在马三叔托付的铁老怪打铁铺里暂且落脚。白日帮着拉风箱抡铁锤，夜里暗自抚刀舔伤，眼下当务之急是站稳脚跟、重铸崩口狂刀，再图四海雪恨。"
+pot = 180
 
 # --- 西域、巴蜀、东海、长安四大主线头目战后必得结算 ---
 
@@ -134,7 +144,7 @@ room = "ch2_wolf_hall"
 on = "won"
 need = ["kill:boss_helian"]
 title = "西域雪恨"
-text = "赤狼帮主赫连铮倒在大帐雪狼皮上！你劈开狼首铁箱，夺回《天风狂澜谱 · 沙卷》与一块炽烈沉重的西域陨铁。阿史那·照月缓步踏入大帐门帘，凝望着满地血雪。"
+text = "赤狼帮主赫连铮倒在大帐雪狼皮上！你劈开狼首铁箱，夺回《天风狂澜谱 · 沙卷》与一块炽烈沉重的西域陨铁。北面狼寨石库已再无阻拦，阿史那·照月缓步踏入大帐门帘，凝望着满地血迹。"
 gives = ["scroll_sand", "meteor_iron"]
 changes = { foes_slain = 1, renown = 8 }
 sets = ["ch2_done"]
@@ -144,7 +154,7 @@ room = "ch3_main_hall"
 on = "won"
 need = ["kill:boss_guchenzhou"]
 title = "重夺父艺"
-text = "伪善掌门顾沉舟伏诛于松风大殿！满堂宾客鸦雀无声，再无人敢阻你一步。你自掌门暗格亲手取回父亲毕生心血《裂沙七叠刀》原谱、《天风狂澜谱 · 岳卷》与一块巴蜀玄钢。殿外后山竹居隐隐传来惊惶哭喊声。"
+text = "伪善掌门顾沉舟伏诛于松风大殿！满堂宾客鸦雀无声，再无人敢阻你一步。你自掌门暗格亲手取回父亲毕生心血《裂沙七叠刀》原谱、《天风狂澜谱 · 岳卷》与一块巴蜀玄钢。东面藏刀阁已然敞开，北面后山竹居隐隐传来惊惶哭喊声。"
 gives = ["book_liesha_blade", "scroll_peak", "bashu_steel"]
 changes = { foes_slain = 1, renown = 8 }
 sets = ["ch3_done"]
@@ -154,17 +164,25 @@ room = "ch4_tide_platform"
 on = "won"
 need = ["kill:boss_lucangming"]
 title = "东海听潮"
-text = "东海刀痴陆沧溟长笑倒于听潮坪，手中快刀深深插进黑礁石缝。你取回《天风狂澜谱 · 潮卷》与一块千年海浪磨成的东海青砥，海风猎猎间，裴不羁拎着空酒葫芦缓步走上了崖坪。"
+text = "东海刀痴陆沧溟长笑倒于听潮坪，手中快刀深深插进黑礁石缝。你取回《天风狂澜谱 · 潮卷》与一块千年海浪磨成的东海青砥，坪北观潮石壁与东面海崖隐洞均已敞开。海风猎猎间，裴不羁拎着空酒葫芦缓步走上了崖坪。"
 gives = ["scroll_tide", "eastsea_whetstone"]
 changes = { foes_slain = 1, renown = 8 }
 sets = ["ch4_done"]
+
+[events.ev_lucangming_honorable]
+room = "ch4_tide_platform"
+on = "won"
+need = ["kill:boss_lucangming", "!ch4_poisoned_lu", "!ch4_honorable_duel"]
+title = ""
+text = "你未曾借寒泉毒露算计仇敌，而是凭手中狂刀堂堂正正胜过东海刀痴，海风猎猎间，心中刀意愈发磊落。"
+sets = ["ch4_honorable_duel", "ch4_spring_decided"]
 
 [events.ev_mochen_won]
 room = "ch5_secret_room"
 on = "won"
 need = ["kill:boss_mochen"]
 title = "四卷归齐"
-text = "黑羽卫统领莫沉伏诛！你自石案上夺回第四卷《天风狂澜谱 · 风卷》与盖着枯枝暗印的《无名血书》——至此四卷残谱尽归你手，而七年血案的幕后真凶，正是盘踞玉门关外天风峡的「枯禅先生」燕无咎！此时坊外忽然传来急促锣声与滚滚浓烟。"
+text = "黑羽卫统领莫沉伏诛！你自石案上夺回第四卷《天风狂澜谱 · 风卷》与盖着枯枝暗印的《无名血书》——至此四卷残谱尽归你手，而孤烟庄血案的幕后真凶，正是盘踞玉门关外天风峡的「枯禅先生」燕无咎！此时坊外忽然传来急促锣声与滚滚浓烟。"
 gives = ["scroll_wind", "blood_letter"]
 changes = { renown = 8 }
 sets = ["ch5_mochen_done"]
@@ -172,16 +190,25 @@ sets = ["ch5_mochen_done"]
 [events.ev_pavilion_reflect]
 room = "ch5_old_pavilion"
 on = "enter"
-title = "七载感怀"
+need = ["var:kuangsha<16"]
+title = "六载感怀"
 text = "你在终南残亭石柱前驻足片刻，回望六年四海风尘，从沙洲残刃到长安名动天下，胸中刀意愈发澄明。"
-pot = 350
+pot = 500
+
+[events.ev_pavilion_reflect_dark]
+room = "ch5_old_pavilion"
+on = "enter"
+need = ["var:kuangsha>=16"]
+title = "血途回望"
+text = "你在终南残亭石柱前驻足片刻，指腹拂过柱上刻字，回望一路累累血债，眼中唯余直扑玉门关清算燕无咎的森寒杀意。"
+pot = 500
 
 [events.ev_enter_yumen]
 room = "ch6_yumen_gate"
 on = "enter"
 title = "七年归漠"
 text = "第七年深秋，大漠朔风迎面扑来。离家整整七载，当你背负狂刀重踏玉门古关，四海风云已尽汇聚于关外天风峡。"
-pot = 300
+pot = 500
 
 # --- 第六章核心机制：在峡口风雪路按顺序将三位核心故人互斥划入「相助」或「阻拦」阵营 ---
 
@@ -235,7 +262,7 @@ room = "ch6_gorge_approach"
 on = "enter"
 need = ["!camp_peibuji_ally"]
 title = ""
-text = "一只摔裂的铜酒葫芦滚落在你脚前，裴不羁神色冷峻如铁，横刀截在峡口正中，昔日嬉笑荡然无存。"
+text = "前方峡口雪幕里传来一声清脆碎响——裴不羁甩手摔碎了腰间铜酒葫芦，神色冷峻如铁，横刀立在峡口正中，昔日嬉笑荡然无存。"
 sets = ["camp_peibuji_block"]
 changes = { ch6_blockers = 1 }
 
@@ -266,39 +293,63 @@ title = "众叛亲离"
 text = "呼啸朔风中，照月、顾清晏、裴不羁三人一字排开横刀挡死峡口，竟无一人愿站在你身旁！七年复仇，你一路不择手段、煞气冲天，昔日四海故人今日齐声喝止：「今日纵然拼却性命，也绝不放这口魔刀踏进天风峡半步！」"
 sets = ["ch6_clash_seen"]
 
-# --- 击败各阻拦故人后解除对应封锁 ---
+# --- 击败各阻拦故人后解除对应封锁（按「留手明志」与「狠手碾压」分流结算）---
 
-[events.ev_block_zhaoyue_won]
+[events.ev_block_zhaoyue_won_spared]
 room = "ch6_gorge_gate"
 on = "won"
-need = ["kill:npc_block_zhaoyue", "!ch6_zhaoyue_done"]
+need = ["kill:npc_block_zhaoyue", "ch6_spared_zhaoyue", "!ch6_zhaoyue_done"]
 title = ""
-text = "阿史那·照月收刀让开了半侧峡路，风雪中默默注视着你的背影。"
+text = "阿史那·照月凝望着你最后关头收住锋芒的狂刀，神色微震，缓缓收刀让开了半侧峡路：「这刀意竟未全坠魔障……去吧，天风峡口我不拦了！」"
 sets = ["ch6_zhaoyue_done"]
 
-[events.ev_block_qingyan_won]
+[events.ev_block_zhaoyue_won_ruthless]
 room = "ch6_gorge_gate"
 on = "won"
-need = ["kill:npc_block_qingyan", "!ch6_qingyan_done"]
+need = ["kill:npc_block_zhaoyue", "!ch6_spared_zhaoyue", "!ch6_zhaoyue_done"]
 title = ""
-text = "顾清晏按着微微发颤的刀柄退至崖壁旁，不再阻拦你北上。"
+text = "阿史那·照月被你凌厉无情的狂刀震飞弯刀、带伤跌落雪地，她按着渗血肩头冷冷注视着你的背影，再也无力阻拦你踏入天风峡。"
+sets = ["ch6_zhaoyue_done"]
+
+[events.ev_block_qingyan_won_spared]
+room = "ch6_gorge_gate"
+on = "won"
+need = ["kill:npc_block_qingyan", "ch6_spared_qingyan", "!ch6_qingyan_done"]
+title = ""
+text = "顾清晏怔怔望着收住杀意的狂刀，眼眶微红，垂泪长叹着退至崖壁旁：「你方才明明可以伤我性命却收了手……也罢，前路是成侠还是入魔，全看你自己了。」"
 sets = ["ch6_qingyan_done"]
 
-[events.ev_block_peibuji_won]
+[events.ev_block_qingyan_won_ruthless]
 room = "ch6_gorge_gate"
 on = "won"
-need = ["kill:npc_block_peibuji", "!ch6_peibuji_done"]
+need = ["kill:npc_block_qingyan", "!ch6_spared_qingyan", "!ch6_qingyan_done"]
 title = ""
-text = "裴不羁叹息着还刀入鞘，侧身让出了通往天风雪原的石道。"
+text = "顾清晏手中长刀被你的血煞刀气硬生生震脱，带伤踉跄撞在崖壁之上，眼中最后一丝光彩彻底熄灭，含恨目送你踏雪北上。"
+sets = ["ch6_qingyan_done"]
+
+[events.ev_block_peibuji_won_spared]
+room = "ch6_gorge_gate"
+on = "won"
+need = ["kill:npc_block_peibuji", "ch6_spared_peibuji", "!ch6_peibuji_done"]
+title = ""
+text = "裴不羁收刀长叹，望着你未曾趁势下死手的背影，苦笑摇头侧身让出石道：「你心里到底还留着几分当年沙洲的光景……去见燕无咎吧，老朋友。」"
 sets = ["ch6_peibuji_done"]
 
-# --- 若至少两位故人相助，自动替你截杀峡口雪原外围伏兵 ---
+[events.ev_block_peibuji_won_ruthless]
+room = "ch6_gorge_gate"
+on = "won"
+need = ["kill:npc_block_peibuji", "!ch6_spared_peibuji", "!ch6_peibuji_done"]
+title = ""
+text = "裴不羁被狂刀震得虎口崩裂、鲜血染红身前积雪，他拄刀单膝跪地，神色森寒地看着你头也不回地闯向天风雪原。"
+sets = ["ch6_peibuji_done"]
+
+# --- 若至少两位故人相助，自动替你清开峡口雪原外围伏兵 ---
 
 [events.ev_allies_clear_ambush]
 room = "ch6_snow_field"
 on = "enter"
 need = ["var:ch6_allies>=2"]
-title = "故人截杀"
+title = "故人清道"
 text = "雪原前方本埋伏着燕无咎的精锐血卫，却见相助阵营的故人早已抢先一步冲入雪坑，刀光纵横间替你彻底清开了血路！你可以养足气力直扑龙脊废城。"
 sets = ["ch6_ambush_cleared_by_allies"]
 
@@ -320,8 +371,8 @@ sets = ["ch7_yan_dead"]
 [[quests]]
 id = "q_prologue"
 title = "序章 · 孤烟血夜"
-exp = 280
-pot = 180
+exp = 550
+pot = 380
 money = 40
 end = "你握着崩口的「狂刀」逃出了大雪血夜，踏上前往河西沙洲的漫长复仇之路。"
 steps = [
@@ -334,8 +385,9 @@ steps = [
 [[quests]]
 id = "q_ch1_hexi"
 title = "第一章 · 残刃磨锋"
-exp = 900
-pot = 600
+start = ["p0_done"]
+exp = 1800
+pot = 1200
 money = 180
 end = "河西两年蛰伏已毕，狂刀完成一铸，三路仇家去向亦已查明。四海驿路尽在你脚下展开！"
 steps = [
@@ -349,36 +401,36 @@ steps = [
 id = "q_ch2_xiyu"
 title = "西域追凶 · 炙沙燃血"
 start = ["ch1_done"]
-exp = 1800
-pot = 1200
+exp = 5200
+pot = 3400
 money = 320
 end = "赤狼帮主赫连铮伏诛，《天风狂澜谱 · 沙卷》与西域陨铁已归你手，大漠风声随之震动。"
 steps = [
   { text = "自河西官道分岔口向西北前往西域炙沙城，并深入楼兰古烽燧查探赤狼帮动向", done = ["ch2_zhaoyue_allied"] },
   { text = "经枯胡杨林抵达沙暴隘口，在风沙变局中作出你的决断", done = ["ch2_pass_decided"] },
-  { text = "攻入赤狼寨狼头大帐，与赫连铮清算七年前孤烟庄血账并夺回《沙卷》", done = ["ch2_done"] },
+  { text = "攻入赤狼寨狼头大帐，与赫连铮清算当年孤烟庄血账并夺回《沙卷》", done = ["ch2_done"] },
 ]
 
 [[quests]]
 id = "q_ch3_bashu"
 title = "巴蜀追凶 · 松风掀桌"
 start = ["ch1_done"]
-exp = 1850
-pot = 1250
+exp = 5400
+pot = 3500
 money = 340
 end = "听松门主顾沉舟画皮撕碎、当场伏诛，父亲引以为傲的家传一流刀法《裂沙七叠刀》与《岳卷》终于重归沈氏！"
 steps = [
   { text = "自河西官道分岔口向西南前往巴蜀青羊古镇，沿秦岭栈道探查听松刀门虚实", done = ["ch3_qingyan_met"] },
   { text = "赴松风亭并查探东侧断崖碑林，寻找听松刀法背后的隐秘铁证", done = ["ch3_found_ledger"] },
-  { text = "登松风大殿当众揭穿顾沉舟、夺回《裂沙七叠刀》与《岳卷》，并在后山竹居了结余波", done = ["ch3_done"] },
+  { text = "登松风大殿当众揭穿顾沉舟、夺回《裂沙七叠刀》与《岳卷》，并在后山竹居了结余波", done = ["ch3_bamboo_decided"] },
 ]
 
 [[quests]]
 id = "q_ch4_eastsea"
 title = "东海追凶 · 沧海听潮"
 start = ["ch1_done"]
-exp = 1900
-pot = 1280
+exp = 6000
+pot = 3800
 money = 360
 end = "东海刀痴陆沧溟败于听潮坪，《天风狂澜谱 · 潮卷》与东海青砥到手，枯枝暗印的源头直指长安。"
 steps = [
@@ -391,8 +443,8 @@ steps = [
 id = "q_ch5_changan"
 title = "第五章 · 残卷见真"
 start = ["var:foes_slain>=3"]
-exp = 2600
-pot = 1800
+exp = 7800
+pot = 5200
 money = 500
 end = "第四残卷《风卷》到手、狂刀终铸大成，七年血案的幕后黑手已现形于玉门关外！"
 steps = [
@@ -406,22 +458,22 @@ steps = [
 id = "q_ch6_yumen"
 title = "第六章 · 重返沙海"
 start = ["event:ev_enter_yumen"]
-exp = 3200
-pot = 2200
+exp = 15000
+pot = 9500
 money = 600
-end = "你于故土残碑悟透刀道真意，又闯过天风峡口四海故人的爱恨对峙，龙脊废城就在眼前。"
+end = "无论是否悟透残壁合谱，你终究闯过天风峡口四海故人的爱恨对峙，龙脊废城就在眼前。"
 steps = [
   { text = "西行重返孤烟庄遗址，在父母合葬冢前祭奠七年之别", done = ["ch6_paid_respects"] },
   { text = "集齐风沙潮岳四卷残谱，于孤烟残壁参悟合谱（亦可径直赴峡一搏）", done = ["ch6_merged_manual"] },
-  { text = "北上天风峡口，直面四海故人相助与阻拦双阵营冲突，打开通往天风峡之路", done = ["ch6_zhaoyue_done", "ch6_qingyan_done", "ch6_peibuji_done"] },
+  { text = "北上天风峡口，直面四海故人相助与阻拦双阵营冲突，打开通往天风峡之路", done = ["ch6_clash_seen", "ch6_zhaoyue_done", "ch6_qingyan_done", "ch6_peibuji_done"] },
 ]
 
 [[quests]]
 id = "q_ch7_finale"
 title = "终章 · 天风狂澜"
-start = ["ch6_clash_seen"]
-exp = 5000
-pot = 3500
+start = ["ch6_clash_seen", "ch6_zhaoyue_done", "ch6_qingyan_done", "ch6_peibuji_done"]
+exp = 12000
+pot = 8000
 money = 1000
 end = "七年狂刀，终于报仇雪恨、尘埃落定！"
 steps = [
@@ -434,8 +486,8 @@ steps = [
 id = "q_side_forging"
 title = "支线 · 一刀伴终生"
 start = ["ch1_forged_2"]
-exp = 1500
-pot = 1000
+exp = 4200
+pot = 2800
 money = 200
 end = "昔日崩口残刀历经五阶重铸，终成名震天下的神兵「大漠狂刀」！"
 steps = [

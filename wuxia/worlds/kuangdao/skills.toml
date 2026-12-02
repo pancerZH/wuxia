@@ -96,7 +96,7 @@ moves = [
   { name = "孤驿横刀", text = "$N跨步拧腰，一招「孤驿横刀」，$w带着劲风劈向$n的$l", power = 38 },
   { name = "断风裂石", text = "$N双手举刃过顶，一招「断风裂石」，$w力劈$n的$l", power = 42 },
 ]
-perform = { name = "风鸣落铃", text = "$N长吸一口浊气，尽引胸中狂意灌入刀身，一式「风鸣落铃」轰然劈向$n！", cost = 58, cooldown = 4, hits = 1, mult = 1.65, scale_effect = "kuangyi", scale_mult = 0.22, consume_effect = true, apply = [{ effect = "bleed", stacks = 1, chance = 0.8 }] }
+perform = { name = "风鸣落铃", text = "$N长吸一口浊气，尽引胸中狂意灌入刀身，一式「风鸣落铃」连劈两刀轰然斩向$n！", cost = 58, cooldown = 4, hits = 2, mult = 1.05, scale_effect = "kuangyi", scale_mult = 0.16, consume_effect = true, apply = [{ effect = "bleed", stacks = 1, chance = 0.8 }] }
 stages = [
   { level = 35, name = "沉锋", desc = "刀身稳沉，硬接来招反添三分杀势。", traits = { guard = 0.05 } },
   { level = 65, name = "断风", desc = "落刀刚猛绝伦，专破轻巧招架。", traits = { power = 0.09, crit = 0.05 } },
@@ -152,7 +152,6 @@ types = ["blade", "parry"]
 desc = "百年前无名刀圣遗留的绝世刀谱，集风、沙、潮、岳四残卷与《问心总纲》大成。狂非滥杀，乃面对天下不公时虽千万人吾往矣的孤勇与担当。"
 parry_text = "$N单手横刃，狂风骤起，以「天风狂澜」的浩荡刀意硬生生震退来招"
 on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.85, on_self = true }, { effect = "flaw", stacks = 1, chance = 0.35 }]
-on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.75, on_self = true }]
 moves = [
   { name = "长风出玉门", text = "$N沉气展刃，一招「长风出玉门」，$w如万里长风直斩$n的$l", power = 58 },
   { name = "狂沙埋故垒", text = "$N身随刀走，一招「狂沙埋故垒」，漫天刀影裹着沙鸣劈向$n的$l", power = 62 },
@@ -326,7 +325,7 @@ name = "驼铃步"
 grade = 1
 types = ["dodge"]
 desc = "丝路旅人与大漠刀客习用的三流步法，踏沙不陷，稳捷省力。"
-dodge_text = "$N脚尖轻点沙面，借「驼铃步」斜滑半丈，让开了这一击"
+dodge_text = "$N脚尖轻点沙面，借「驼铃步」斜滑半丈，让开了这一击。"
 stages = [
   { level = 28, name = "踏沙", desc = "沙地疾行亦不失平衡，闪避略增。", traits = { evade = 0.05 } },
 ]
@@ -336,7 +335,7 @@ name = "踏沙无痕"
 grade = 2
 types = ["dodge"]
 desc = "河西鸣沙废寺壁画所悟的二流身法，纵跃如风过沙丘，落脚轻灵无迹。"
-dodge_text = "$N足不点尘，以「踏沙无痕」轻飘飘掠出数尺，避开锋芒"
+dodge_text = "$N足不点尘，以「踏沙无痕」轻飘飘掠出数尺，避开锋芒。"
 stages = [
   { level = 35, name = "掠丘", desc = "起落迅疾，身形难捉。", traits = { evade = 0.07 } },
   { level = 65, name = "无痕", desc = "进退倏忽，反手抢攻更为精准。", traits = { evade = 0.06, hit = 0.05 } },
@@ -347,7 +346,7 @@ name = "赤狼掠影步"
 grade = 3
 types = ["dodge"]
 desc = "西域大漠流传的一流悍捷步法，疾奔如孤狼穿林，抢攻突袭极快。"
-dodge_text = "$N身形陡然折转，一式「赤狼掠影步」如残影扑闪，令来招落空"
+dodge_text = "$N身形陡然折转，一式「赤狼掠影步」如残影扑闪，令来招落空。"
 stages = [
   { level = 25, name = "奔野", desc = "突进如风，先手更准。", traits = { hit = 0.06, evade = 0.05 } },
   { level = 50, name = "掠影", desc = "步法诡谲急折，敌难以预判。", traits = { evade = 0.07 } },
@@ -360,7 +359,7 @@ name = "烟雨回风步"
 grade = 3
 types = ["dodge"]
 desc = "江南姑苏遗世高人所创的一流轻功，步履轻柔如柳絮穿雨，最擅闪转腾挪。"
-dodge_text = "$N衣袂轻扬，一式「烟雨回风步」如燕穿柳雨，飘然避过要害"
+dodge_text = "$N衣袂轻扬，一式「烟雨回风步」如燕穿柳雨，飘然避过要害。"
 perform = { name = "烟雨迷踪", text = "$N足下步法忽虚忽实，身形化作数道轻烟在场中游走不定！", cost = 45, cooldown = 5, apply = [{ effect = "nimble", stacks = 3, chance = 1.0, on_self = true }] }
 stages = [
   { level = 25, name = "穿柳", desc = "身形轻盈，闪避灵动。", traits = { evade = 0.07 } },
@@ -374,7 +373,7 @@ name = "逐风万里行"
 grade = 4
 types = ["dodge"]
 desc = "合长安残谱与天风峡旧碑所悟的绝世轻功，御风而行、瞬息数丈，乃大漠侠客纵横四海的极致身法。"
-dodge_text = "$N长袖卷风，一式「逐风万里行」凭空拔起丈许，来招连衣角都未沾到"
+dodge_text = "$N长袖卷风，一式「逐风万里行」凭空拔起丈许，来招连衣角都未沾到。"
 perform = { name = "长风万里", text = "$N借风势腾身疾转，身法快若惊鸿，同时刀意随之激荡！", cost = 55, cooldown = 5, apply = [{ effect = "nimble", stacks = 3, chance = 1.0, on_self = true }, { effect = "kuangyi", stacks = 1, chance = 1.0, on_self = true }] }
 stages = [
   { level = 25, name = "御风", desc = "提纵轻快，闪避与命中齐升。", traits = { evade = 0.08, hit = 0.05 } },
@@ -519,6 +518,6 @@ stages = [
   { level = 25, name = "枯寂", desc = "气机隐晦。", traits = { guard = 0.06 } },
   { level = 50, name = "聚煞", desc = "内力阴厚。", traits = { neili_bonus = 10 } },
   { level = 75, name = "劫心", desc = "攻防皆厉。", traits = { power = 0.08 } },
-  { level = 100, name = "不坏", desc = "罡气难破。", traits = { absorb = 0.12, hp_bonus = 10 } },
+  { level = 100, name = "不坏", desc = "罡气难破，垂危之际犹能逆转煞气再战。", traits = { absorb = 0.12, hp_bonus = 10, revive = 0.25 } },
   { level = 120, name = "枯禅", desc = "霸绝一世。", traits = { power = 0.12, guard = 0.08 } },
 ]

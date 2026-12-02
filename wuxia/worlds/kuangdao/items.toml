@@ -26,7 +26,7 @@ kind = "weapon"
 desc = "铁老怪融玄沙铁母重锻的狂刀，刀背加厚三分、锋刃霸烈，挥动间似有大漠狂风呼啸。"
 skill_type = "blade"
 damage = 30
-traits = { crit = 0.06, power = 0.04 }
+traits = { crit = 0.06, power = 0.08, hit = 0.04 }
 on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.65, on_self = true }, { effect = "bleed", stacks = 1, chance = 0.30 }]
 on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.70, on_self = true }]
 unique = true
@@ -61,7 +61,7 @@ kind = "weapon"
 desc = "再经四海奇材重淬的狂刀，刃面流沙纹泛着暗赤微光，劈斩间重若山崩。"
 skill_type = "blade"
 damage = 42
-traits = { crit = 0.08, power = 0.07 }
+traits = { crit = 0.08, power = 0.12, hit = 0.06 }
 on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.75, on_self = true }, { effect = "bleed", stacks = 1, chance = 0.40 }]
 on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.75, on_self = true }]
 unique = true
@@ -72,7 +72,7 @@ kind = "weapon"
 desc = "再经四海奇材重淬的狂刀，寒芒如练、破空无声，挥洒间狂意奔涌不绝。"
 skill_type = "blade"
 damage = 39
-traits = { hit = 0.10, evade = 0.06, crit = 0.04 }
+traits = { hit = 0.10, evade = 0.05, crit = 0.04 }
 on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.95, on_self = true }]
 on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.70, on_self = true }]
 unique = true
@@ -84,7 +84,7 @@ desc = "再经四海奇材重淬的狂刀，宽脊如岳，任对手攻势如潮
 skill_type = "blade"
 damage = 40
 traits = { guard = 0.09, hit = 0.06 }
-on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.75, on_self = true }]
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.75, on_self = true }, { effect = "steadfast", stacks = 1, chance = 0.22, on_self = true }]
 on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.85, on_self = true }, { effect = "flaw", stacks = 1, chance = 0.45 }]
 unique = true
 
@@ -93,10 +93,10 @@ unique = true
 [kuangdao_4_fierce]
 name = "断潮狂刀 · 霸烈"
 kind = "weapon"
-desc = "历经西域沙火、巴蜀冷钢与东海青砥开锋的狂刀，寒气与烈意并蓄，一刀可裂磐石。"
+desc = "历经四海奇材重淬开锋的狂刀，寒气与烈意并蓄，一刀可裂磐石。"
 skill_type = "blade"
 damage = 54
-traits = { crit = 0.10, power = 0.10 }
+traits = { crit = 0.10, power = 0.16, hit = 0.08 }
 on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.85, on_self = true }, { effect = "bleed", stacks = 1, chance = 0.48 }]
 on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.80, on_self = true }]
 unique = true
@@ -107,8 +107,8 @@ kind = "weapon"
 desc = "历经四海奇材开锋的狂刀，轻快如惊鸿掠浪，人未至而刀意已先临。"
 skill_type = "blade"
 damage = 51
-traits = { hit = 0.12, evade = 0.08, crit = 0.07 }
-on_hit = [{ effect = "kuangyi", stacks = 1, chance = 1.0, on_self = true }, { effect = "nimble", stacks = 1, chance = 0.30, on_self = true }]
+traits = { hit = 0.12, evade = 0.06, crit = 0.07 }
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 1.0, on_self = true }, { effect = "nimble", stacks = 1, chance = 0.22, on_self = true }]
 on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.75, on_self = true }]
 unique = true
 
@@ -119,7 +119,7 @@ desc = "历经四海奇材开锋的狂刀，厚重凝练如断潮玄礁，借敌
 skill_type = "blade"
 damage = 52
 traits = { guard = 0.11, hit = 0.08, power = 0.05 }
-on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.80, on_self = true }]
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.80, on_self = true }, { effect = "steadfast", stacks = 1, chance = 0.30, on_self = true }]
 on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.90, on_self = true }, { effect = "flaw", stacks = 1, chance = 0.55 }]
 unique = true
 
@@ -131,7 +131,7 @@ kind = "weapon"
 desc = "铁老怪毕生心血融龙脊星铁终铸的绝世神刀。刃身流沙暗纹宛若活物，刀脊铭刻「狂风过处，不留残沙」，一刀出而风雷动。"
 skill_type = "blade"
 damage = 70
-traits = { crit = 0.13, power = 0.14, hit = 0.06 }
+traits = { crit = 0.13, power = 0.20, hit = 0.10 }
 on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.95, on_self = true }, { effect = "bleed", stacks = 1, chance = 0.55 }]
 on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.90, on_self = true }]
 unique = true
@@ -142,8 +142,8 @@ kind = "weapon"
 desc = "铁老怪毕生心血融龙脊星铁终铸的绝世神刀。狭刃长锋、疾若大漠孤风，挥洒间狂意生生不息。"
 skill_type = "blade"
 damage = 66
-traits = { hit = 0.15, evade = 0.10, crit = 0.10, power = 0.08 }
-on_hit = [{ effect = "kuangyi", stacks = 1, chance = 1.0, on_self = true }, { effect = "nimble", stacks = 1, chance = 0.45, on_self = true }]
+traits = { hit = 0.15, evade = 0.07, crit = 0.10, power = 0.08 }
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 1.0, on_self = true }, { effect = "nimble", stacks = 1, chance = 0.30, on_self = true }]
 on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.85, on_self = true }]
 unique = true
 
@@ -156,6 +156,12 @@ damage = 68
 traits = { guard = 0.14, hit = 0.10, power = 0.09, crit = 0.06 }
 on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.90, on_self = true }, { effect = "steadfast", stacks = 1, chance = 0.35, on_self = true }]
 on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 1.0, on_self = true }, { effect = "flaw", stacks = 1, chance = 0.65 }]
+unique = true
+
+[kuangdao_broken]
+name = "半截断刃 · 狂刀残锋"
+kind = "misc"
+desc = "龙脊正殿终战中硬撼乱神心魔而自中崩断的半截狂刀。刃身流沙暗纹犹存，断口冷冽如雪，承载着孤烟庄沈氏七年宁折不弯的铁血孤勇。"
 unique = true
 
 # ============================================================
@@ -337,8 +343,7 @@ value = 220
 [liehuo_wine]
 name = "大漠烈烧刀"
 kind = "drug"
-desc = "烈如炭火的西域烧刀子，饮一口浑身滚烫，瞬间激起两层「狂意」！"
-hp = 60
+desc = "烈如炭火的西域烧刀子，交手时饮一口浑身滚烫，瞬间激起两层「狂意」！"
 apply = [{ effect = "kuangyi", stacks = 2, chance = 1.0, on_self = true }]
 value = 55
 
