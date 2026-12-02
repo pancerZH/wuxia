@@ -512,6 +512,10 @@ export class Game {
     const extra = itemTraitsBrief(it.traits);
     if (it.kind === "weapon") lines.push(`兵器 · ${get(w.skill_types, it.skill_type, "")} · 伤害 +${it.damage}` + (extra ? ` · ${extra}` : ""));
     else if (it.kind === "armor") lines.push(`护具 · 防御 +${it.defense}` + (extra ? ` · ${extra}` : ""));
+    if ((it.kind === "weapon" || it.kind === "armor") && ((it.on_hit || []).length || (it.on_hurt || []).length)) {
+      const gearFx = [gearApplyBrief(w, it.on_hit || [], "命中时"), gearApplyBrief(w, it.on_hurt || [], "受击时")].filter(Boolean).join("；");
+      lines.push(`特效 · ${gearFx}`);
+    }
     else if (it.kind === "drug") {
       const effects = [it.hp ? `气血 +${it.hp}` : "", it.neili ? `内力 +${it.neili}` : "",
         ...it.cures.map((e) => `可除${w.effects[e].name}`),
@@ -857,6 +861,8 @@ const TRAIT_FMT = {
   revive: (v) => `每场战斗一次，气血将尽时回复 ${pct(v)} 气血`,
 };
 const itemTraitsBrief = (traits) => Object.entries(traits || {}).map(([k, v]) => TRAIT_FMT[k](v)).join("、");
+const gearApplyBrief = (w, applies, when) => applies.map((ap) =>
+  `${when}${ap.chance < 1 ? ` ${Math.round(ap.chance * 100)}% 几率` : ""}令${ap.on_self ? "自身" : "对手"}「${w.effects[ap.effect].name}」+${ap.stacks} 层`).join("；");
 const drugApplyBrief = (w, ap) => {
   const ef = w.effects[ap.effect];
   const t = itemTraitsBrief(ef.traits);

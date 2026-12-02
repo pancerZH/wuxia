@@ -1,0 +1,524 @@
+# ============================================================
+# 《大漠狂刀》武学配置（共 27 门：5 基本功 + 22 门散传/家传/绝世与敌派武学）
+# 境界规矩：三流 1 境 / 二流 2 境 / 一流 4 境（25/50/75/100） / 绝世 5 境（25/50/75/100/120）
+# ============================================================
+
+# ---------- 入门：五门基本功 ----------
+
+[basic_blade]
+name = "基本刀法"
+basic = true
+types = ["blade"]
+desc = "劈、砍、抹、扫、缠头裹脑，一切刀学的根基。"
+moves = [
+  { name = "当头劈", text = "$N双手握柄，$w当头劈向$n的$l", power = 16 },
+  { name = "横扫千军", text = "$N沉腰一转，$w拦腰扫向$n的$l", power = 15 },
+  { name = "反手撩", text = "$N反转刀背，$w自下斜撩$n的$l", power = 14 },
+]
+
+[basic_unarmed]
+name = "基本拳脚"
+basic = true
+types = ["unarmed"]
+desc = "拳掌摔打的入门根基，徒手近身亦不失章法。"
+moves = [
+  { name = "直冲拳", text = "$N沉肩坠肘，一记直拳捣向$n的$l", power = 13 },
+  { name = "劈掌", text = "$N竖掌如刃，斜劈$n的$l", power = 14 },
+  { name = "扫堂腿", text = "$N矮身切进，一记扫腿攻向$n的$l", power = 15 },
+]
+
+[basic_force]
+name = "基本内功"
+basic = true
+types = ["force"]
+desc = "吐纳行气的基础心法，练成方能打坐聚蓄内力。"
+
+[basic_dodge]
+name = "基本轻功"
+basic = true
+types = ["dodge"]
+desc = "提纵腾挪、闪转避锋的基本步法。"
+
+[basic_parry]
+name = "基本招架"
+basic = true
+types = ["parry"]
+desc = "封架格挡、卸去来招劲力的基本工夫。"
+
+# ============================================================
+# 核心刀法脉络（家传残势 → 河西/西域二流 → 家传一流 & 东海一流 → 绝世《天风狂澜》）
+# ============================================================
+
+[shaxing_blade]
+name = "沙行刀"
+grade = 1
+types = ["blade", "parry"]
+desc = "大漠刀客起步习练的粗犷刀势，也是孤烟庄平日教导晚辈扎马的入门刀法，劈砍刚直，越打越烈。"
+parry_text = "$N横刀斜格，以「沙行刀」的沉劲硬生生架开了来招"
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.45, on_self = true }]
+moves = [
+  { name = "平沙落刃", text = "$N大步踏前，一招「平沙落刃」，$w平平斩向$n的$l", power = 24 },
+  { name = "卷沙回锋", text = "$N手腕猛翻，一招「卷沙回锋」，$w裹着风声斜劈$n的$l", power = 27 },
+  { name = "断砾沉刀", text = "$N沉肩压腕，一招「断砾沉刀」，$w重重磕向$n的$l", power = 29 },
+]
+perform = { name = "卷沙斩", text = "$N低喝一声，借着胸中郁勃刀气，一式「卷沙斩」携风雷之势劈向$n！", cost = 30, cooldown = 4, hits = 1, mult = 1.45, scale_effect = "kuangyi", scale_mult = 0.14 }
+stages = [
+  { level = 28, name = "沙起", desc = "出刀沉猛，借风沙之势更易引动胸中狂意。", traits = { power = 0.05 }, on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.25, on_self = true }] },
+]
+
+[hengsha_blade]
+name = "横沙快刀"
+grade = 2
+types = ["blade", "parry"]
+desc = "河西走廊走镖刀客流传的二流快刀，铁老怪将其删繁就简，讲究一刀快过一刀、逼敌无暇喘息。"
+parry_text = "$N反腕贴刃，「横沙快刀」顺势一拨，将攻势滑了开去"
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.55, on_self = true }]
+moves = [
+  { name = "风扫沙脊", text = "$N脚步疾掠，一招「风扫沙脊」，$w化作一片白光掠向$n的$l", power = 34 },
+  { name = "连环断缰", text = "$N双臂交错，一招「连环断缰」，$w疾斜削向$n的$l", power = 37 },
+  { name = "横江截沙", text = "$N欺身急进，一招「横江截沙」，$w抢攻$n的$l", power = 40 },
+]
+perform = { name = "斜风断沙", text = "$N刀光陡急，一式「斜风断沙」连斩两刀，刃风割面如沙暴骤至！", cost = 52, cooldown = 4, hits = 2, mult = 1.15, scale_effect = "kuangyi", scale_mult = 0.10, apply = [{ effect = "flaw", stacks = 1, chance = 0.75 }] }
+stages = [
+  { level = 35, name = "疾风", desc = "出刀如风掠沙丘，命中与连贯俱增。", traits = { hit = 0.06 } },
+  { level = 65, name = "横绝", desc = "刀势一气呵成，越战越快。", traits = { power = 0.08, crit = 0.05 } },
+]
+
+[tuoling_blade]
+name = "驼铃断风刀"
+grade = 2
+types = ["blade", "parry"]
+desc = "西域丝路老镖头压箱底的二流重刀，出刀前沉静如驼队夜行，落刀时暴烈如断风裂石。"
+parry_text = "$N稳扎马步，刀背横封，以「驼铃断风刀」的厚重卸劲震偏了来招"
+on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.5, on_self = true }]
+moves = [
+  { name = "夜听驼铃", text = "$N刀势缓沉忽急，一招「夜听驼铃」，$w斜斩$n的$l", power = 35 },
+  { name = "孤驿横刀", text = "$N跨步拧腰，一招「孤驿横刀」，$w带着劲风劈向$n的$l", power = 38 },
+  { name = "断风裂石", text = "$N双手举刃过顶，一招「断风裂石」，$w力劈$n的$l", power = 42 },
+]
+perform = { name = "风鸣落铃", text = "$N长吸一口浊气，尽引胸中狂意灌入刀身，一式「风鸣落铃」轰然劈向$n！", cost = 58, cooldown = 4, hits = 1, mult = 1.65, scale_effect = "kuangyi", scale_mult = 0.22, consume_effect = true, apply = [{ effect = "bleed", stacks = 1, chance = 0.8 }] }
+stages = [
+  { level = 35, name = "沉锋", desc = "刀身稳沉，硬接来招反添三分杀势。", traits = { guard = 0.05 } },
+  { level = 65, name = "断风", desc = "落刀刚猛绝伦，专破轻巧招架。", traits = { power = 0.09, crit = 0.05 } },
+]
+
+[liesha_blade]
+name = "裂沙七叠刀"
+grade = 3
+types = ["blade", "parry"]
+desc = "「孤烟刀」沈断沙纵横大漠的成名一流刀法，讲究劲力层层相叠，一刀未老、后劲已生，七叠既成可裂磐石。当年血夜被顾沉舟窃走改名，终归原主。"
+parry_text = "$N刀刃微颤，借「裂沙七叠刀」的叠浪劲震得来招虎口发麻"
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.65, on_self = true }, { effect = "bleed", stacks = 1, chance = 0.30 }]
+on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.45, on_self = true }]
+moves = [
+  { name = "一叠起尘", text = "$N沉腕抖刀，一招「一叠起尘」，$w携暗劲削向$n的$l", power = 46 },
+  { name = "三叠惊沙", text = "$N刀势连环递进，一招「三叠惊沙」，$w呼啸劈向$n的$l", power = 50 },
+  { name = "五叠裂岩", text = "$N腰马合一，一招「五叠裂岩」，$w挟沉重刀压斩向$n的$l", power = 54 },
+  { name = "七叠孤烟", text = "$N眼中精芒暴涨，一招「七叠孤烟」，$w如孤烟直贯长空劈落$n的$l", power = 58 },
+]
+perform = { name = "七叠裂沙", text = "$N手腕连振，狂意与七重暗劲尽数倾泻，一式「七叠裂沙」连劈三刀直取$n！", cost = 78, cooldown = 4, hits = 3, mult = 1.05, scale_effect = "kuangyi", scale_mult = 0.14, consume_effect = true, apply = [{ effect = "bleed", stacks = 2, chance = 0.9 }, { effect = "flaw", stacks = 1, chance = 0.8 }] }
+stages = [
+  { level = 25, name = "起沙", desc = "初得叠劲门径，挥刀更加沉实。", traits = { power = 0.06 } },
+  { level = 50, name = "叠浪", desc = "刀劲前后相续，招招容易撕开伤口。", traits = { crit = 0.07 }, on_hit = [{ effect = "bleed", stacks = 1, chance = 0.25 }] },
+  { level = 75, name = "裂岩", desc = "狂意愈盛、破防愈狠，硬撼重兵亦不落下风。", traits = { power = 0.09, hit = 0.06 } },
+  { level = 100, name = "孤烟", desc = "尽得沈断沙生平真传，刀势如大漠孤烟刚直不折。", traits = { power = 0.12, guard = 0.06, crit = 0.06 } },
+]
+
+[tingchao_blade]
+name = "听潮十三刀"
+grade = 3
+types = ["blade", "parry"]
+desc = "东海刀痴陆沧溟观黑礁怒潮所悟的一流刀法，刀势连绵如潮汐起伏、寒气透骨，与大漠重刀刚柔相济。"
+parry_text = "$N圆转刀身，以「听潮十三刀」的回潮劲将力道引向一侧"
+on_hit = [{ effect = "tide_chill", stacks = 1, chance = 0.45 }]
+moves = [
+  { name = "初潮拍岸", text = "$N踏波似地抢步上前，一招「初潮拍岸」，$w斜卷$n的$l", power = 45 },
+  { name = "暗涌回锋", text = "$N刃光微收忽吐，一招「暗涌回锋」，$w自刁钻处掠向$n的$l", power = 49 },
+  { name = "碎礁惊涛", text = "$N旋身疾斩，一招「碎礁惊涛」，数道寒芒劈向$n的$l", power = 53 },
+  { name = "沧海横流", text = "$N长啸展刃，一招「沧海横流」，$w如怒潮倾泻斩向$n的$l", power = 57 },
+]
+perform = { name = "怒潮十三叠", text = "$N刀光化作漫天寒涛，一式「怒潮十三叠」疾斩三刀，海风刺骨般卷向$n！", cost = 76, cooldown = 4, hits = 3, mult = 1.12, apply = [{ effect = "tide_chill", stacks = 2, chance = 0.95 }, { effect = "nimble", stacks = 1, chance = 1.0, on_self = true }] }
+stages = [
+  { level = 25, name = "初潮", desc = "刀势绵密灵动，命中更稳。", traits = { hit = 0.06 } },
+  { level = 50, name = "暗涌", desc = "每刀暗含回潮寒意，令敌步履迟滞。", traits = { evade = 0.05 }, on_hit = [{ effect = "tide_chill", stacks = 1, chance = 0.25 }] },
+  { level = 75, name = "碎礁", desc = "连绵之中突现雷霆重击。", traits = { power = 0.09, crit = 0.06 } },
+  { level = 100, name = "沧海", desc = "潮生潮落浑然一体，攻守收放自如。", traits = { power = 0.11, evade = 0.07, hit = 0.06 } },
+]
+
+[tianfeng_blade]
+name = "天风狂澜"
+grade = 4
+types = ["blade", "parry"]
+desc = "百年前无名刀圣遗留的绝世刀谱，集风、沙、潮、岳四残卷与《问心总纲》大成。狂非滥杀，乃面对天下不公时虽千万人吾往矣的孤勇与担当。"
+parry_text = "$N单手横刃，狂风骤起，以「天风狂澜」的浩荡刀意硬生生震退来招"
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.85, on_self = true }, { effect = "flaw", stacks = 1, chance = 0.35 }]
+on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.75, on_self = true }]
+moves = [
+  { name = "长风出玉门", text = "$N沉气展刃，一招「长风出玉门」，$w如万里长风直斩$n的$l", power = 58 },
+  { name = "狂沙埋故垒", text = "$N身随刀走，一招「狂沙埋故垒」，漫天刀影裹着沙鸣劈向$n的$l", power = 62 },
+  { name = "沧海断孤舟", text = "$N刃锋一折再吐，一招「沧海断孤舟」，$w挟奔雷怒涛横截$n的$l", power = 66 },
+  { name = "昆仑压云低", text = "$N双手举刀合身下压，一招「昆仑压云低」，山岳般的刀威罩向$n的$l", power = 70 },
+  { name = "天风狂澜", text = "$N心火通明、人刀合一，一招「天风狂澜」，$w化作一道惊天长虹斩向$n的$l", power = 75 },
+]
+perform = { name = "天风狂澜斩", text = "$N长啸震野，周身狂意化作冲霄刀罡，一式「天风狂澜斩」倾海倒山般劈向$n！", cost = 105, cooldown = 4, hits = 2, mult = 1.45, stun = 1, scale_effect = "kuangyi", scale_mult = 0.28, consume_effect = true, apply = [{ effect = "bleed", stacks = 2, chance = 0.9 }, { effect = "flaw", stacks = 2, chance = 0.9 }] }
+stages = [
+  { level = 25, name = "起风", desc = "风卷初生，出刀迅捷难测。", traits = { hit = 0.08, power = 0.06 } },
+  { level = 50, name = "卷沙", desc = "沙随风动，狂意如火愈燃愈炽。", traits = { power = 0.08, crit = 0.07 }, on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.35, on_self = true }] },
+  { level = 75, name = "断潮", desc = "刚猛之中暗藏绵密破招之劲。", traits = { power = 0.10, evade = 0.06 }, on_hit = [{ effect = "bleed", stacks = 1, chance = 0.30 }] },
+  { level = 100, name = "镇岳", desc = "不动如山，硬撼强敌反借其势。", traits = { guard = 0.09, crit = 0.07 }, on_hurt = [{ effect = "flaw", stacks = 1, chance = 0.45 }] },
+  { level = 120, name = "问心", desc = "四卷归一、心火不熄，一刀出而天下惊。", traits = { power = 0.16, hit = 0.08, crit = 0.08, guard = 0.06 } },
+]
+
+# ============================================================
+# 四海散传拳脚（可选副手）
+# ============================================================
+
+[tiebei_fist]
+name = "铁背拳"
+grade = 1
+types = ["unarmed", "parry"]
+desc = "河西打铁匠与镖师合创的三流硬拳，招式朴实刚猛，专练抗打筋骨。"
+parry_text = "$N沉肘横臂，以「铁背拳」的硬功磕开了来招"
+moves = [
+  { name = "铁山靠", text = "$N踏步贴身，一招「铁山靠」撞向$n的$l", power = 23 },
+  { name = "砸锤拳", text = "$N抡臂下砸，一招「砸锤拳」砸向$n的$l", power = 26 },
+  { name = "双崩肘", text = "$N双肘前顶，一招「双崩肘」直击$n的$l", power = 28 },
+]
+perform = { name = "铁背撞山", text = "$N暴喝一声，硬顶风声贴身撞出，一式「铁背撞山」震向$n！", cost = 32, cooldown = 4, hits = 1, mult = 1.55, stun = 1 }
+stages = [
+  { level = 28, name = "硬骨", desc = "筋骨耐打，所受外伤减轻。", traits = { guard = 0.06 } },
+]
+
+[xiyu_leg]
+name = "胡旋断沙腿"
+grade = 2
+types = ["unarmed", "parry"]
+desc = "西域酒肆异人所传的二流腿法，借胡旋急转之势连环扫踢，飞沙走石。"
+parry_text = "$N抬膝斜格，借「胡旋断沙腿」的巧劲荡开了攻势"
+on_hit = [{ effect = "sand_blind", stacks = 1, chance = 0.35 }]
+moves = [
+  { name = "旋风扫沙", text = "$N凌空旋身，一招「旋风扫沙」横扫$n的$l", power = 34 },
+  { name = "倒踢紫金", text = "$N撑地倒翻，一招「倒踢紫金」直蹬$n的$l", power = 37 },
+  { name = "连环追月", text = "$N双腿交替疾踢，一招「连环追月」攻向$n的$l", power = 40 },
+]
+perform = { name = "胡旋卷尘", text = "$N足尖点地急旋三圈，一式「胡旋卷尘」漫天腿影携飞沙扫向$n！", cost = 54, cooldown = 4, hits = 3, mult = 1.05, apply = [{ effect = "sand_blind", stacks = 2, chance = 0.85 }] }
+stages = [
+  { level = 35, name = "急旋", desc = "身形灵滑，闪避大增。", traits = { evade = 0.06 } },
+  { level = 65, name = "断沙", desc = "腿风刚烈，踢中易破敌护体。", traits = { power = 0.08, hit = 0.05 } },
+]
+
+[qingyang_palm]
+name = "青羊绵掌"
+grade = 3
+types = ["unarmed", "parry"]
+desc = "巴蜀青羊道观流传的一流掌法，掌势绵软似云，劲力却暗藏透骨震伤，善解刚猛兵刃。"
+parry_text = "$N双掌画圆，以「青羊绵掌」的柔劲将来招力道化于无形"
+on_hit = [{ effect = "flaw", stacks = 1, chance = 0.45 }]
+moves = [
+  { name = "云起青羊", text = "$N掌影轻飘，一招「云起青羊」印向$n的$l", power = 44 },
+  { name = "绵里藏针", text = "$N柔掌忽吐暗劲，一招「绵里藏针」拍向$n的$l", power = 48 },
+  { name = "叠云推山", text = "$N双掌前推，一招「叠云推山」绵绵不绝压向$n的$l", power = 52 },
+  { name = "蜀雾惊雷", text = "$N掌心真气骤爆，一招「蜀雾惊雷」震向$n的$l", power = 56 },
+]
+perform = { name = "绵云震岳", text = "$N双掌合抱复又齐推，一式「绵云震岳」暗劲透骨，直震$n心脉！", cost = 75, cooldown = 4, hits = 2, mult = 1.25, stun = 1, apply = [{ effect = "flaw", stacks = 2, chance = 0.9 }] }
+stages = [
+  { level = 25, name = "含柔", desc = "掌劲柔韧，卸力护体。", traits = { guard = 0.06 } },
+  { level = 50, name = "藏锋", desc = "绵掌中透出刚劲，命中大增。", traits = { hit = 0.06, power = 0.06 } },
+  { level = 75, name = "震脉", desc = "暗劲透骨，极易打乱对手章法。", traits = { crit = 0.07, power = 0.08 } },
+  { level = 100, name = "青羊化云", desc = "刚柔并济，以掌御兵亦从容自若。", traits = { power = 0.11, guard = 0.08, evade = 0.06 } },
+]
+
+# ============================================================
+# 四海内功（三流 → 二流 → 一流 → 绝世《孤烟照心诀》）
+# ============================================================
+
+[damo_tuna]
+name = "大漠吐纳术"
+grade = 1
+types = ["force"]
+desc = "孤烟庄家传的入门养气法门，借大漠干烈风沙磨砺肺腑，气息悠长。"
+growth = { hp = 9, neili = 13 }
+traits = { neili_regen = 2 }
+stages = [
+  { level = 28, name = "定息", desc = "行气平稳，久走荒漠不易乏力。", traits = { hp_bonus = 5, neili_regen = 2 } },
+]
+
+[xuantie_force]
+name = "玄铁锻骨经"
+grade = 2
+types = ["force"]
+desc = "铁老怪以打铁吐纳之法融汇内功所创的二流硬气功，气血浑厚，愈是受击愈催战意。"
+growth = { hp = 15, neili = 18 }
+traits = { guard = 0.05, neili_regen = 3 }
+on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.55, on_self = true }]
+perform = { name = "燃炉养血", text = "$N双掌按腹，丹田如铁炉鼓风，滚烫真气顿时流遍四肢百骸！", cost = 45, cooldown = 5, heal_pct = 20, apply = [{ effect = "steadfast", stacks = 2, chance = 1.0, on_self = true }, { effect = "kuangyi", stacks = 1, chance = 1.0, on_self = true }] }
+stages = [
+  { level = 35, name = "淬骨", desc = "筋骨如经百炼，抗击更稳。", traits = { hp_bonus = 8, guard = 0.04 } },
+  { level = 65, name = "炉火", desc = "气血奔涌如红炉烈火，出招更沉。", traits = { power = 0.07, neili_regen = 3 } },
+]
+
+[shashui_force]
+name = "沙泉回气诀"
+grade = 2
+types = ["force"]
+desc = "西域绿洲医者流传的二流清润内功，如荒漠甘泉润泽经脉，擅于解毒疗伤。"
+growth = { hp = 12, neili = 22 }
+traits = { neili_regen = 4 }
+perform = { name = "甘泉润脉", text = "$N闭目运功，一股清凉真气自百会贯下，伤痛毒意顿去大半！", cost = 48, cooldown = 5, heal_pct = 24, cleanse = true }
+stages = [
+  { level = 35, name = "清泉", desc = "内力生生不息，绵长清冽。", traits = { neili_bonus = 8, neili_regen = 3 } },
+  { level = 65, name = "润脉", desc = "真气护脉，遇险更为镇定。", traits = { absorb = 0.12, guard = 0.04 } },
+]
+
+[qingyang_force]
+name = "青羊养元功"
+grade = 3
+types = ["force"]
+desc = "巴蜀青羊道观的一流养气真诀，中正平和、根基深厚，危急关头可固守一线生机。"
+growth = { hp = 18, neili = 24 }
+traits = { hp_bonus = 6, neili_regen = 5 }
+perform = { name = "回春固元", text = "$N凝神抱元，青羊真气如春风化雨游走经脉，气血立复、诸邪退散！", cost = 65, cooldown = 5, heal_pct = 28, cleanse = true }
+stages = [
+  { level = 25, name = "抱元", desc = "丹田稳固，气血绵厚。", traits = { hp_bonus = 8 } },
+  { level = 50, name = "守一", desc = "行气如水，遇强敌不易乱息。", traits = { guard = 0.06, neili_regen = 4 } },
+  { level = 75, name = "生息", desc = "真气自护心脉，力道更纯。", traits = { absorb = 0.14, power = 0.06 } },
+  { level = 100, name = "春回", desc = "生机不绝，绝境之中亦能稳住一线元气。", traits = { revive = 0.40, hp_bonus = 10 } },
+]
+
+[canghai_force]
+name = "沧海潮生诀"
+grade = 3
+types = ["force"]
+desc = "东海隐士遗留的一流内功，行气如潮汐涨落，内力浩瀚无匹，护体真气极厚。"
+growth = { hp = 16, neili = 30 }
+traits = { neili_bonus = 8, absorb = 0.12, neili_regen = 5 }
+perform = { name = "潮生归元", text = "$N长吸海天之气，丹田如怒潮奔涌，耗损内力瞬时回充，护体罡气大盛！", cost = 20, cooldown = 5, neili_pct = 35, apply = [{ effect = "steadfast", stacks = 2, chance = 1.0, on_self = true }] }
+stages = [
+  { level = 25, name = "起澜", desc = "内海宽广，蓄气更深。", traits = { neili_bonus = 10 } },
+  { level = 50, name = "涌潮", desc = "护体真气醇厚，能化强敌重击。", traits = { absorb = 0.14, neili_regen = 4 } },
+  { level = 75, name = "惊涛", desc = "内劲催发招式，威力暴涨。", traits = { power = 0.09, crit = 0.05 } },
+  { level = 100, name = "归墟", desc = "百川归海，真气周流不息。", traits = { neili_bonus = 12, absorb = 0.12, power = 0.08 } },
+]
+
+[guyan_force]
+name = "孤烟照心诀"
+grade = 4
+types = ["force"]
+desc = "由《天风狂澜谱 · 问心总纲》与沈断沙孤烟旧意融会而成的绝世内功。以心火炼狂煞，令狂刀愈烈而神台愈明。"
+growth = { hp = 23, neili = 32 }
+traits = { hp_bonus = 10, neili_bonus = 10, neili_regen = 7, guard = 0.06 }
+on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.65, on_self = true }]
+perform = { name = "照心守一", text = "$N丹田心火澄明如孤烟直上，伤势顿愈、杂念尽消，周身刀势随之暴涨！", cost = 75, cooldown = 5, heal_pct = 32, neili_pct = 20, cleanse = true, apply = [{ effect = "kuangyi", stacks = 2, chance = 1.0, on_self = true }, { effect = "steadfast", stacks = 1, chance = 1.0, on_self = true }] }
+stages = [
+  { level = 25, name = "明火", desc = "心火初燃，气血与内力同增。", traits = { hp_bonus = 8, neili_bonus = 8 } },
+  { level = 50, name = "炼煞", desc = "化敌锋锐为己狂意，招式威猛。", traits = { power = 0.09, absorb = 0.12 } },
+  { level = 75, name = "直烟", desc = "神台湛然，百毒难侵、重击难撼。", traits = { guard = 0.08, neili_regen = 6 } },
+  { level = 100, name = "不灭", desc = "心火长存，绝境之中可逆转生死。", traits = { revive = 0.45, crit = 0.07 } },
+  { level = 120, name = "照心", desc = "狂而有度，侠气贯虹，功参造化。", traits = { power = 0.14, guard = 0.08, hp_bonus = 10, neili_bonus = 10 } },
+]
+
+# ============================================================
+# 四海轻功（三流 → 二流 → 一流 → 绝世）
+# ============================================================
+
+[tuoling_step]
+name = "驼铃步"
+grade = 1
+types = ["dodge"]
+desc = "丝路旅人与大漠刀客习用的三流步法，踏沙不陷，稳捷省力。"
+dodge_text = "$N脚尖轻点沙面，借「驼铃步」斜滑半丈，让开了这一击"
+stages = [
+  { level = 28, name = "踏沙", desc = "沙地疾行亦不失平衡，闪避略增。", traits = { evade = 0.05 } },
+]
+
+[fusha_step]
+name = "踏沙无痕"
+grade = 2
+types = ["dodge"]
+desc = "河西鸣沙废寺壁画所悟的二流身法，纵跃如风过沙丘，落脚轻灵无迹。"
+dodge_text = "$N足不点尘，以「踏沙无痕」轻飘飘掠出数尺，避开锋芒"
+stages = [
+  { level = 35, name = "掠丘", desc = "起落迅疾，身形难捉。", traits = { evade = 0.07 } },
+  { level = 65, name = "无痕", desc = "进退倏忽，反手抢攻更为精准。", traits = { evade = 0.06, hit = 0.05 } },
+]
+
+[chilang_step]
+name = "赤狼掠影步"
+grade = 3
+types = ["dodge"]
+desc = "西域大漠流传的一流悍捷步法，疾奔如孤狼穿林，抢攻突袭极快。"
+dodge_text = "$N身形陡然折转，一式「赤狼掠影步」如残影扑闪，令来招落空"
+stages = [
+  { level = 25, name = "奔野", desc = "突进如风，先手更准。", traits = { hit = 0.06, evade = 0.05 } },
+  { level = 50, name = "掠影", desc = "步法诡谲急折，敌难以预判。", traits = { evade = 0.07 } },
+  { level = 75, name = "逐月", desc = "身随刀疾，借奔势催动杀伤。", traits = { power = 0.07, crit = 0.05 } },
+  { level = 100, name = "孤狼", desc = "人影交错难分虚实，攻守皆占先机。", traits = { evade = 0.09, hit = 0.07 } },
+]
+
+[yanyu_step]
+name = "烟雨回风步"
+grade = 3
+types = ["dodge"]
+desc = "江南姑苏遗世高人所创的一流轻功，步履轻柔如柳絮穿雨，最擅闪转腾挪。"
+dodge_text = "$N衣袂轻扬，一式「烟雨回风步」如燕穿柳雨，飘然避过要害"
+perform = { name = "烟雨迷踪", text = "$N足下步法忽虚忽实，身形化作数道轻烟在场中游走不定！", cost = 45, cooldown = 5, apply = [{ effect = "nimble", stacks = 3, chance = 1.0, on_self = true }] }
+stages = [
+  { level = 25, name = "穿柳", desc = "身形轻盈，闪避灵动。", traits = { evade = 0.07 } },
+  { level = 50, name = "回风", desc = "借敌劲风反身卸力。", traits = { evade = 0.07, guard = 0.04 } },
+  { level = 75, name = "迷烟", desc = "步影迷离，令对手频频挥空。", traits = { evade = 0.08, hit = 0.05 } },
+  { level = 100, name = "不沾衣", desc = "万刃丛中过，片羽不沾身。", traits = { evade = 0.11, guard = 0.06 } },
+]
+
+[zhufeng_step]
+name = "逐风万里行"
+grade = 4
+types = ["dodge"]
+desc = "合长安残谱与天风峡旧碑所悟的绝世轻功，御风而行、瞬息数丈，乃大漠侠客纵横四海的极致身法。"
+dodge_text = "$N长袖卷风，一式「逐风万里行」凭空拔起丈许，来招连衣角都未沾到"
+perform = { name = "长风万里", text = "$N借风势腾身疾转，身法快若惊鸿，同时刀意随之激荡！", cost = 55, cooldown = 5, apply = [{ effect = "nimble", stacks = 3, chance = 1.0, on_self = true }, { effect = "kuangyi", stacks = 1, chance = 1.0, on_self = true }] }
+stages = [
+  { level = 25, name = "御风", desc = "提纵轻快，闪避与命中齐升。", traits = { evade = 0.08, hit = 0.05 } },
+  { level = 50, name = "穿云", desc = "身法飘逸迅疾，动若脱兔。", traits = { evade = 0.08, crit = 0.05 } },
+  { level = 75, name = "绝尘", desc = "疾驰如风卷流沙，攻势难防。", traits = { evade = 0.08, power = 0.07 } },
+  { level = 100, name = "千里", desc = "步履所至风雷相随。", traits = { evade = 0.09, hit = 0.07, guard = 0.05 } },
+  { level = 120, name = "万里行", desc = "天地苍茫任我行，身法已入化境。", traits = { evade = 0.12, hit = 0.08, power = 0.08 } },
+]
+
+# ============================================================
+# NPC 敌方与故人专属武学（展现各方势力刀风差异）
+# ============================================================
+
+[chilang_blade]
+name = "赤狼弯刀"
+grade = 3
+types = ["blade", "parry"]
+desc = "西域赤狼帮帮主赫连铮的凶悍弯刀，借沙卷残云之势猛劈狠掠。"
+parry_text = "$N弯刀斜架，借「赤狼弯刀」的凶劲震开了来招"
+on_hit = [{ effect = "sand_blind", stacks = 1, chance = 0.35 }, { effect = "bleed", stacks = 1, chance = 0.25 }]
+moves = [
+  { name = "恶狼扑沙", text = "$N狞笑纵身，一招「恶狼扑沙」，$w呼啸劈向$n的$l", power = 48 },
+  { name = "血月弯弧", text = "$N弯刀划出残月寒光，一招「血月弯弧」削向$n的$l", power = 52 },
+  { name = "沙海断喉", text = "$N借步猛进，一招「沙海断喉」，$w疾抹$n的$l", power = 56 },
+]
+perform = { name = "赤狼噬沙", text = "$N狂笑一声，弯刀卷起漫天煞气，一式「赤狼噬沙」连劈两刀扑向$n！", cost = 70, cooldown = 4, hits = 2, mult = 1.25, apply = [{ effect = "sand_blind", stacks = 2, chance = 0.8 }, { effect = "bleed", stacks = 1, chance = 0.8 }] }
+stages = [
+  { level = 25, name = "凶狼", desc = "招式狠辣。", traits = { power = 0.06 } },
+  { level = 50, name = "噬血", desc = "愈伤愈凶。", traits = { crit = 0.06 } },
+  { level = 75, name = "沙霸", desc = "力压西域。", traits = { power = 0.08 } },
+  { level = 100, name = "赤狼王", desc = "霸绝沙海。", traits = { power = 0.10, hit = 0.06 } },
+]
+
+[songtao_blade]
+name = "松涛七叠刀"
+grade = 3
+types = ["blade", "parry"]
+desc = "顾沉舟将窃来的《裂沙七叠刀》改换招名、强揉进中原刀架的伪作，形似而失其孤勇真意，却依然威力惊人。"
+parry_text = "$N长刀一横，以「松涛七叠刀」的沉架卸去了来劲"
+on_hit = [{ effect = "flaw", stacks = 1, chance = 0.35 }]
+moves = [
+  { name = "松风初起", text = "$N神色冷峻，一招「松风初起」，$w斜劈$n的$l", power = 47 },
+  { name = "千松叠翠", text = "$N刀势层层推进，一招「千松叠翠」，$w压向$n的$l", power = 51 },
+  { name = "惊涛拍崖", text = "$N沉腕发劲，一招「惊涛拍崖」，$w重斩$n的$l", power = 55 },
+]
+perform = { name = "松涛七重浪", text = "$N面色微沉，强催窃来的叠劲，一式「松涛七重浪」连斩三刀压向$n！", cost = 72, cooldown = 4, hits = 3, mult = 1.08, apply = [{ effect = "flaw", stacks = 2, chance = 0.8 }] }
+stages = [
+  { level = 25, name = "听松", desc = "架势工整。", traits = { guard = 0.05 } },
+  { level = 50, name = "叠涛", desc = "暗劲相叠。", traits = { power = 0.07 } },
+  { level = 75, name = "镇山", desc = "攻守沉稳。", traits = { power = 0.08, guard = 0.05 } },
+  { level = 100, name = "松岳", desc = "虽非原味，亦臻一流。", traits = { power = 0.10, crit = 0.06 } },
+]
+
+[zhuyue_blade]
+name = "照月弯刀"
+grade = 3
+types = ["blade", "parry"]
+desc = "阿史那·照月家传的西域轻弯刀法，清冽迅疾如大漠明月。"
+parry_text = "$N弯刀轻挑，以「照月弯刀」的灵巧荡开了来招"
+moves = [
+  { name = "明月出沙", text = "$N清叱一声，一招「明月出沙」，$w清光一闪划向$n的$l", power = 46 },
+  { name = "寒辉映雪", text = "$N旋腕反削，一招「寒辉映雪」，$w疾掠$n的$l", power = 50 },
+  { name = "弧月断影", text = "$N身形疾掠，一招「弧月断影」，$w斜劈$n的$l", power = 54 },
+]
+perform = { name = "孤月照沙", text = "$N弯刀划出满月清辉，一式「孤月照沙」疾掠两刀直逼$n！", cost = 65, cooldown = 4, hits = 2, mult = 1.25, apply = [{ effect = "nimble", stacks = 1, chance = 1.0, on_self = true }] }
+stages = [
+  { level = 25, name = "清辉", desc = "刀光灵动。", traits = { hit = 0.06 } },
+  { level = 50, name = "霜月", desc = "步快刀疾。", traits = { evade = 0.06 } },
+  { level = 75, name = "断影", desc = "锐利难当。", traits = { crit = 0.07 } },
+  { level = 100, name = "照月", desc = "如月朗照。", traits = { power = 0.10, hit = 0.06 } },
+]
+
+[bujie_blade]
+name = "醉风刀"
+grade = 3
+types = ["blade", "parry"]
+desc = "裴不羁融东海快刀与市井酒意自创的一流刀法，看似踉跄不羁，实则刀刀直指破绽。"
+parry_text = "$N醉步一晃，刀背顺势一磕，竟把来招带偏了半尺"
+moves = [
+  { name = "提壶斟酒", text = "$N身子微斜，一招「提壶斟酒」，$w出其不意斜挑$n的$l", power = 46 },
+  { name = "长风破盏", text = "$N大笑进刀，一招「长风破盏」，$w疾劈$n的$l", power = 50 },
+  { name = "醉卧沙场", text = "$N反身滚斩，一招「醉卧沙场」，$w贴地撩向$n的$l", power = 54 },
+]
+perform = { name = "一醉斩春风", text = "$N甩手抹过刀脊，一式「一醉斩春风」连出两记刁钻快刀！", cost = 65, cooldown = 4, hits = 2, mult = 1.25, apply = [{ effect = "flaw", stacks = 2, chance = 0.8 }] }
+stages = [
+  { level = 25, name = "微醺", desc = "步履难测。", traits = { evade = 0.06 } },
+  { level = 50, name = "破盏", desc = "专寻破绽。", traits = { crit = 0.07 } },
+  { level = 75, name = "乘风", desc = "快意凌厉。", traits = { power = 0.08 } },
+  { level = 100, name = "不羁", desc = "随心所欲。", traits = { power = 0.10, evade = 0.06 } },
+]
+
+[qingyan_blade]
+name = "清松刀"
+grade = 3
+types = ["blade", "parry"]
+desc = "顾清晏抛去父亲伪作后自修的清正刀法，刀路端方凌厉，自有傲骨。"
+parry_text = "$N正锋一架，以「清松刀」稳稳封住来招"
+moves = [
+  { name = "劲松承雪", text = "$N正步前踏，一招「劲松承雪」，$w端然劈向$n的$l", power = 46 },
+  { name = "清风拂枝", text = "$N腕底生风，一招「清风拂枝」，$w疾抹$n的$l", power = 50 },
+  { name = "断崖孤柏", text = "$N凝眉沉刃，一招「断崖孤柏」，$w直贯$n的$l", power = 54 },
+]
+perform = { name = "松雪明心", text = "$N刀光清冽如雪，一式「松雪明心」连斩两刀逼退$n！", cost = 65, cooldown = 4, hits = 2, mult = 1.25, apply = [{ effect = "steadfast", stacks = 1, chance = 1.0, on_self = true }] }
+stages = [
+  { level = 25, name = "承雪", desc = "守势沉稳。", traits = { guard = 0.06 } },
+  { level = 50, name = "清音", desc = "招法明澈。", traits = { hit = 0.06 } },
+  { level = 75, name = "孤柏", desc = "宁折不弯。", traits = { power = 0.08 } },
+  { level = 100, name = "明心", desc = "自成一家。", traits = { power = 0.10, guard = 0.06 } },
+]
+
+[wuxiang_blade]
+name = "无相劫刀"
+grade = 4
+types = ["blade", "parry"]
+desc = "燕无咎强行篡练《天风狂澜谱 · 风卷》而成的阴烈魔刀，刀风如鬼哭长峡，专以煞气乱人心神。"
+parry_text = "$N冷哼一声，黑刃横格，以「无相劫刀」的阴烈煞气弹开了来招"
+on_hit = [{ effect = "bleed", stacks = 1, chance = 0.45 }, { effect = "flaw", stacks = 1, chance = 0.35 }]
+moves = [
+  { name = "枯风掠骨", text = "$N袍袖鼓荡，一招「枯风掠骨」，$w带着惨烈黑风削向$n的$l", power = 58 },
+  { name = "劫火焚沙", text = "$N身形鬼魅般欺近，一招「劫火焚沙」，$w狂斩$n的$l", power = 62 },
+  { name = "无相断魂", text = "$N刀势诡变难测，一招「无相断魂」，$w直劈$n的$l", power = 67 },
+  { name = "天峡沉渊", text = "$N双目森寒，一招「天峡沉渊」，漫天阴风刀影压向$n的$l", power = 72 },
+]
+perform = { name = "无相劫风斩", text = "$N冷笑震峡，周身黑风倒卷，一式「无相劫风斩」连劈三记阴烈杀刀！", cost = 95, cooldown = 4, hits = 3, mult = 1.18, apply = [{ effect = "bleed", stacks = 2, chance = 0.9 }, { effect = "flaw", stacks = 2, chance = 0.85 }] }
+stages = [
+  { level = 25, name = "枯风", desc = "煞气森森。", traits = { power = 0.07 } },
+  { level = 50, name = "乱心", desc = "攻势诡谲。", traits = { hit = 0.07, crit = 0.06 } },
+  { level = 75, name = "劫渊", desc = "威势逼人。", traits = { power = 0.09 } },
+  { level = 100, name = "无相", desc = "难觅踪迹。", traits = { evade = 0.07, power = 0.10 } },
+  { level = 120, name = "魔劫", desc = "走火入偏却威能骇人。", traits = { power = 0.14, crit = 0.08 } },
+]
+
+[wuxiang_force]
+name = "枯禅劫心功"
+grade = 4
+types = ["force"]
+desc = "燕无咎独修的绝世阴寒内功，以枯寂掩暴戾，内力深不可测。"
+growth = { hp = 24, neili = 30 }
+traits = { hp_bonus = 12, neili_bonus = 12, absorb = 0.18, neili_regen = 8 }
+perform = { name = "枯禅护煞", text = "$N双掌合十复又猛分，枯寂罡气裹身，伤势竟随之压下大半！", cost = 75, cooldown = 5, heal_pct = 24, apply = [{ effect = "steadfast", stacks = 2, chance = 1.0, on_self = true }] }
+stages = [
+  { level = 25, name = "枯寂", desc = "气机隐晦。", traits = { guard = 0.06 } },
+  { level = 50, name = "聚煞", desc = "内力阴厚。", traits = { neili_bonus = 10 } },
+  { level = 75, name = "劫心", desc = "攻防皆厉。", traits = { power = 0.08 } },
+  { level = 100, name = "不坏", desc = "罡气难破。", traits = { absorb = 0.12, hp_bonus = 10 } },
+  { level = 120, name = "枯禅", desc = "霸绝一世。", traits = { power = 0.12, guard = 0.08 } },
+]

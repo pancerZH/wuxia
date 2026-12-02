@@ -5,7 +5,7 @@ import { command } from "./commands.js";
 import { get, selfOnly } from "./model.js";
 import { div, maxBy, unique } from "./py.js";
 import {
-  FIGHT_SHARE, PERFORM_SHARE, activeSkill, attackType, attr, eff, fightGain, refresh,
+  FIGHT_SHARE, PERFORM_SHARE, activeSkill, attackType, attr, eff, enabledSkills, fightGain, refresh,
   stopMeditation, stopTraining, trait, unlocked,
 } from "./skills.js";
 
@@ -132,10 +132,21 @@ export function strike(g, a, d, mult = 1.0, skill = null, hitBonus = 0) {
   }
   d.hp -= dmg;
   const wound = WOUNDS.find(([f]) => dmg <= f * d.max_hp)[1];
-  const onHit = [...skill.on_hit, ...unlocked(a, skill).flatMap((st) => st.on_hit), ...(a.npc ? a.npc.on_hit : [])];
+  const weaponOnHit = a.weapon ? (w.items[a.weapon].on_hit || []) : [];
+  const onHit = [...skill.on_hit, ...unlocked(a, skill).flatMap((st) => st.on_hit), ...weaponOnHit, ...(a.npc ? a.npc.on_hit : [])];
   const woundText = fmt(g, wound, a, d);
   g.say(text + woundText + onHit.map((x) => addEffect(g, a, d, x)).join(""), "combat");
   revive(g, d);
+  if (d.hp > 0) {
+    const onHurt = [
+      ...enabledSkills(w, d).flatMap((s) => [...(s.on_hurt || []), ...unlocked(d, s).flatMap((st) => st.on_hurt || [])]),
+      ...[d.weapon, d.armor].filter(Boolean).flatMap((iid) => w.items[iid].on_hurt || []),
+    ];
+    if (onHurt.length) {
+      const notes = onHurt.map((x) => addEffect(g, d, a, x)).join("");
+      if (notes) g.say(notes, "combat");
+    }
+  }
 }
 
 const performs = (g, a) => unique(Object.values(a.enabled)).map((s) => g.world.skills[s]).filter((s) => s.perform);
@@ -167,8 +178,20 @@ function doPerform(g, a, d, skill) {
     performApplies(g, a, a, pf.apply);
     return;
   }
+  let mult = pf.mult;
+  const stacks = pf.scale_effect ? get(a.effects, pf.scale_effect, [0])[0] : 0;
+  if (stacks) {
+    mult = pf.mult + pf.scale_mult * stacks;
+    const efName = w.effects[pf.scale_effect].name;
+    if (pf.consume_effect) {
+      delete a.effects[pf.scale_effect];
+      g.say(`（${nameOf(g, a)}尽数引动「${efName}」×${stacks}，威势骤增！）`, "combat");
+    } else {
+      g.say(`（${nameOf(g, a)}借「${efName}」×${stacks}催动绝招，威势骤增！）`, "combat");
+    }
+  }
   for (let i = 0; i < pf.hits; i++) {
-    strike(g, a, d, pf.mult, skill, PERFORM_HIT_BONUS);
+    strike(g, a, d, mult, skill, PERFORM_HIT_BONUS);
     if (d.hp <= 0) return;
   }
   if (pf.stun) {

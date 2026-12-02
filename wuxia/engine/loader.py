@@ -99,15 +99,17 @@ def load_world(name_or_path: str = "yunxiu") -> World:
         stages = []
         for x in d.pop("stages", []):
             on_hit = _applies(x, "on_hit")
-            stages.append(Stage(**x, on_hit=on_hit))
+            on_hurt = _applies(x, "on_hurt")
+            stages.append(Stage(**x, on_hit=on_hit, on_hurt=on_hurt))
         stages.sort(key=lambda x: x.level)
         if (s := _build(Skill, sid, d, problems, moves=moves, perform=perform, stages=stages,
-                        on_hit=_applies(d, "on_hit"))):
+                        on_hit=_applies(d, "on_hit"), on_hurt=_applies(d, "on_hurt"))):
             skills[sid] = s
 
     items = {}
     for iid, d in _read(folder, "items.toml").items():
-        if (i := _build(Item, iid, d, problems, apply=_applies(d, "apply"))):
+        if (i := _build(Item, iid, d, problems, apply=_applies(d, "apply"),
+                        on_hit=_applies(d, "on_hit"), on_hurt=_applies(d, "on_hurt"))):
             items[iid] = i
 
     npcs = {}
@@ -369,15 +371,18 @@ def check_world(w: World) -> list[str]:
         if not 0 <= s.grade < len(w.grades):
             p.append(f"skill {s.id}: grade {s.grade} out of range")
         traits(f"skill {s.id}", [*s.traits, *(t for st in s.stages for t in st.traits)])
-        applies(f"skill {s.id}", [*s.on_hit, *(ap for st in s.stages for ap in st.on_hit),
+        applies(f"skill {s.id}", [*s.on_hit, *s.on_hurt,
+                                  *(ap for st in s.stages for ap in (*st.on_hit, *st.on_hurt)),
                                   *(s.perform.apply if s.perform else [])])
+        if s.perform and s.perform.scale_effect:
+            need(w.effects, s.perform.scale_effect, f"skill {s.id} perform", "effect")
     for n in w.npcs.values():
         applies(f"npc {n.id}", [*n.on_hit, *(ap for wk in n.weak for ap in wk.apply)])
     for e in w.effects.values():
         traits(f"effect {e.id}", e.traits)
     for i in w.items.values():
         traits(f"item {i.id}", i.traits)
-        applies(f"item {i.id}", i.apply)
+        applies(f"item {i.id}", [*i.apply, *i.on_hit, *i.on_hurt])
 
     need(w.rooms, w.start, "world", "start room")
     need(w.rooms, w.respawn, "world", "respawn room")

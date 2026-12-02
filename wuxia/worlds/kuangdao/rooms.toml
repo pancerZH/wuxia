@@ -1,0 +1,811 @@
+# ============================================================
+# 《大漠狂刀》房间配置 · 第一批：序章「孤烟血夜」+ 第一章「残刃磨锋」（22 房）
+# ============================================================
+
+# ---------- 序章 · 孤烟血夜（第 1 年 · 深冬）----------
+
+[p0_courtyard]
+name = "孤烟庄前院"
+area = "孤烟庄"
+desc = "鹅毛大雪压着大漠深处的孤烟庄，石阶上溅满暗红血迹，残火在寒风里噼啪作响。院中几具陌生黑衣尸身尚未凉透，正堂门扉大敞，浓烟夹着铁锈味直往外涌。西南庄门方向仍有兵刃相交的惨烈呼喝。"
+exits = { north = "p0_hall", east = "p0_backyard", south = "p0_gate" }
+locks = { south = { need = ["p0_got_blade"], text = "正堂火光冲天，父亲生前用的那口刀还在堂内，你绝不能空手离庄。" } }
+
+[p0_hall]
+name = "残火正堂"
+area = "孤烟庄"
+desc = "正堂梁柱已被砍断半截，供桌翻倒在地，昔日悬着「孤烟」二字的匾额斜斜插在灰烬里。书架被翻得一片狼藉，家传刀谱与密匣早已不知所踪，唯有炭火余烬边还留着几样父亲与母亲拼死护下的物件。"
+exits = { south = "p0_courtyard" }
+objects = [
+  { id = "father_blade_rack", name = "焦木刀架", desc = "半截烧焦的胡杨木刀架，一柄宽背长刀斜插其间，刃口已崩出三处缺口。", away = ["p0_got_blade"], actions = { "拔刀" = { text = "你双手握住尚带余温的刀柄，将父亲生前纵横大漠的「狂刀」缓缓拔出。刀身沉重如山，柄上缠布已被鲜血浸透，旁边散落着半册烧焦的家传残页与母亲遗留的羊脂白玉佩。", sets = ["p0_got_blade"], gives = ["kuangdao_1", "book_shaxing", "book_damo_tuna", "mother_pendant"], note = "记得在背包中装备「崩口狂刀」，并研读或激发《沙行刀》与《大漠吐纳术》。" } } },
+  { id = "ash_desk", name = "翻倒的书案", desc = "书案被刀气劈成两半，暗格大开，里面空空如也，只余半截沾灰的血纸。", need = ["p0_got_blade"], away = ["p0_checked_desk"], actions = { "查看" = { text = "你在断木缝隙里摸出一张皱巴巴的账页残角，上面仓促写着几个染血字迹——「赤狼」「松风」「东海」，背面还有半枚枯枝般的暗印。", sets = ["p0_checked_desk"], gives = ["blood_list"], note = "这或许便是今夜灭门诸凶的线索。" } } },
+]
+
+[p0_backyard]
+name = "后院血雪"
+area = "孤烟庄"
+desc = "后院积雪被杂乱脚印踏成泥浆，枯井边横着两面赤狼纹铜盾。一道披着狼皮的身影正弯腰翻检地上的包袱，似在搜寻漏网之物。"
+exits = { west = "p0_courtyard" }
+npcs = ["p0_raider"]
+
+[p0_gate]
+name = "庄门裂口"
+area = "孤烟庄"
+desc = "厚重的胡杨木庄门已被巨力轰塌半扇，门外狂风卷雪，隐约传来急促马蹄声。老仆马三叔背靠门柱喘息不止，左手紧捂渗血的肩窝，右手仍死死提着一柄缺口柴刀。"
+exits = { north = "p0_courtyard", south = "p0_sand_path" }
+npcs = ["npc_masanshu"]
+locks = { south = { need = ["p0_masanshu_spoke"], text = "马三叔正撑在门边望着你，似有要紧话交代。" } }
+
+[p0_sand_path]
+name = "风沙古道"
+area = "风沙古道"
+desc = "出了孤烟庄往南，漫天大雪与大漠寒风搅成一片白茫茫的死地。回头望去，庄中火光已被风雪吞没，只余一道淡淡黑烟直插阴云。"
+exits = { north = "p0_gate", south = "p0_dune" }
+locks = { north = { need = ["!p0_masanshu_spoke"], text = "庄中火势已起、强敌围合，此刻回去只是白白送命，唯有活下去才能雪恨。" } }
+
+[p0_dune]
+name = "断碑沙丘"
+area = "风沙古道"
+desc = "古道转角处立着半截风化界碑，积雪被狂风削成尖脊。几道急促的脚步声自沙坡后转出，竟已有追兵抄近道截在了前方。"
+exits = { north = "p0_sand_path", south = "p0_relay" }
+npcs = ["p0_pursuer"]
+locks = { south = { need = ["kill:p0_pursuer"], text = "追兵横刀拦在沙坡前，不杀出一条路根本过不去。" } }
+
+[p0_relay]
+name = "流沙破驿"
+area = "风沙古道"
+desc = "一间早已废弃的夯土驿站，半边屋顶坍塌，勉强能遮住刀割般的朔风。墙角堆着过路驼队留下的枯柴与冷水囊，风雪声在破窗外整夜呜咽。"
+exits = { north = "p0_dune", east = "ch1_shazhou_gate" }
+objects = [
+  { id = "relay_hearth", name = "残灶灰堆", desc = "灶膛里还留着半堆干枯梭梭柴，可以生火暖身、整理思绪。", actions = { "生火" = { text = "你借火石点起一簇微火，盯着膝上那口崩了三处缺口的「狂刀」。风雪之外是茫茫河西道，这一别，不知要走过多少山海才能手刃诸凶。你暗自记住血仇名录上的去处，待天色微明，提刀东行。", sets = ["p0_done"], note = "序章已毕，往东可入河西沙洲镇，开始你的七年江湖路。" } } },
+]
+locks = { east = { need = ["p0_done"], text = "你浑身冻得发僵，先在破驿残灶边生火歇一口气、定下前路再走不迟。" } }
+
+# ---------- 第一章 · 残刃磨锋（第 1～2 年 · 河西走廊）----------
+
+[ch1_shazhou_gate]
+name = "沙洲镇口"
+area = "沙洲镇"
+desc = "转眼已在河西蛰伏将近两载。沙洲镇土墙斑驳，镇口拴着几峰嚼草的骆驼，南来北往的胡商与镖车在风尘里穿行。进镇是繁华集市，镇外东南则是漫漫官道与群山。"
+exits = { west = "p0_relay", east = "ch1_market", south = "ch1_crossroad", north = "ch1_mingsha_mouth" }
+
+[ch1_market]
+name = "沙洲集市"
+area = "沙洲镇"
+desc = "沙洲最热闹的十字街口，卖胡饼、皮甲、烈酒与草药的摊子沿街排开，驼铃声与吆喝声混成一片。北面是驼铃茶肆，南边是客栈，东头远远便能听见沉重而有节奏的打铁声。"
+exits = { west = "ch1_shazhou_gate", north = "ch1_teahouse", south = "ch1_inn", east = "ch1_smithy" }
+npcs = ["ch1_merchant"]
+
+[ch1_inn]
+name = "沙洲客栈"
+area = "沙洲镇"
+desc = "一间两层土楼客栈，大堂摆着几张油亮的胡杨木桌，炉膛里的炭火烤得满屋暖融融的。行脚商旅常在此歇脚打尖，门外挂着一盏防风羊皮灯笼。"
+exits = { north = "ch1_market", east = "ch1_dojo" }
+npcs = ["ch1_innkeeper"]
+
+[ch1_teahouse]
+name = "驼铃茶肆"
+area = "沙洲镇"
+desc = "茶肆临街敞着半边木棚，铜壶里煮着砖茶与羊奶，满屋飘着淡淡焦香。靠窗一张破桌旁坐着个挎刀的年轻人，面前摆着两坛烈烧刀，正饶有兴致地打量街上行人。"
+exits = { south = "ch1_market" }
+npcs = ["npc_peibuji_ch1"]
+
+[ch1_smithy]
+name = "铁老怪打铁铺"
+area = "沙洲镇"
+desc = "铺子矮小熏黑，当中一座大铁炉烧得通红，火星溅在满地黑灰里滋滋作响。墙上挂满厚背砍柴刀、马掌与铁锄，唯有最里头案上摆着一套极为讲究的淬火长钳。你这两年白日便常在此帮着拉风箱、抡铁锤磨炼臂力。"
+exits = { west = "ch1_market", east = "ch1_blackstone_trail" }
+npcs = ["npc_tie_ch1"]
+
+[ch1_dojo]
+name = "沙洲老武馆"
+area = "沙洲镇"
+desc = "镇东一处宽敞黄土院子，木桩、石锁与兵器架摆得整整齐齐。几名走镖出身的教头与刀手在此日日操练，只要递个抱拳礼，随时欢迎过路武人上场切磋过招。"
+exits = { west = "ch1_inn" }
+npcs = ["mob_shazhou_sparrer", "mob_shazhou_boxer"]
+
+[ch1_crossroad]
+name = "河西官道分岔口"
+area = "沙洲镇"
+desc = "沙洲南郊一处四通八达的古道驿坪，青石路碑被风沙磨得微斜，四条大路自此分赴天下：西北过戈壁通往西域炙沙城，西南入秦岭直抵巴蜀青羊镇，东南下江南可往姑苏东海，正东官道则直指繁华长安。"
+exits = { north = "ch1_shazhou_gate", northwest = "ch2_zhisha_gate", southwest = "ch3_qingyang_gate", southeast = "ch4_gusu_bridge", east = "ch5_west_gate" }
+locks = { northwest = { need = ["ch1_done"], text = "你的「狂刀」尚未重铸，黑石谷风波与三路仇家确切下落也未查明，贸然远赴西域无异送死。" }, southwest = { need = ["ch1_done"], text = "你的「狂刀」尚未重铸，三路仇家确切下落也未查明，先在沙洲把根基打牢再入巴蜀。" }, southeast = { need = ["ch1_done"], text = "你的「狂刀」尚未重铸，三路仇家确切下落也未查明，先在河西站稳脚跟再下江南。" }, east = { need = ["var:foes_slain>=3"], text = "西域、巴蜀、东海三路血仇尚未了结，三卷残谱亦未齐聚，此刻前往长安尚早。" } }
+
+# ---------- 鸣沙谷（第一章常驻练级 + 奇遇区）----------
+
+[ch1_mingsha_mouth]
+name = "鸣沙谷口"
+area = "鸣沙谷"
+desc = "出沙洲北行十里便是鸣沙谷，风从谷口灌入，吹得满山流沙嗡嗡作响，远听竟似千军战鼓。谷中石林密布，常有野兽与流窜游匪出没，是练刀磨势的好去处。"
+exits = { south = "ch1_shazhou_gate", north = "ch1_stone_forest" }
+
+[ch1_stone_forest]
+name = "风蚀石林"
+area = "鸣沙谷"
+desc = "千万年狂风雕琢出无数奇形怪状的红砂岩柱，幽深曲折。沙地上留着兽爪与马蹄印，偶有江湖浪客借此地风声独自试刀。"
+exits = { south = "ch1_mingsha_mouth", north = "ch1_ruined_temple" }
+npcs = ["mob_sand_wolf", "mob_sand_bandit", "mob_rare_scorpion", "mob_rare_wanderer"]
+
+[ch1_ruined_temple]
+name = "鸣沙废寺"
+area = "鸣沙谷"
+desc = "一座半埋在流沙里的前朝古寺，佛像早已斑驳倾颓，唯有北壁上残存着一幅飞天踏沙壁画，在斜照阳光下衣袂飘举、栩栩如生。"
+exits = { south = "ch1_stone_forest" }
+objects = [
+  { id = "sand_mural", name = "飞天踏沙壁画", desc = "斑驳古壁上绘着数名身姿轻灵的行者踏过流沙，落足点隐隐暗合某种精妙步法。", actions = { "临摹" = [ { need = ["!ch1_got_fusha", "skill:basic_dodge>=20"], text = "你凝神细看壁上足迹起落之势，借风沙吹拂反复比划半日，竟从残画中悟出一套踏沙不陷的轻功步法，随手抄录成册！", sets = ["ch1_got_fusha"], gives = ["book_fusha_step"], changes = { renown = 2 } }, { need = ["!ch1_got_fusha"], text = "壁上步法轻灵飘逸，只是你的基本轻功尚不足 20 级，一时只觉眼花缭乱，难以领悟其精髓。" }, { text = "你再看那幅残壁，其中踏沙步韵早已烂熟于胸。" } ] } },
+]
+
+# ---------- 黑石谷（第一章主线：玄沙铁母 + 救商队 + 查三路仇家去向）----------
+
+[ch1_blackstone_trail]
+name = "黑石谷道"
+area = "黑石谷"
+desc = "出了沙洲东头便是碎石嶙峋的黑石谷，两侧黑岩峭立如壁。近来黑风煞一伙马匪盘踞谷中，截掠过往商旅，连镇上采铁的矿洞也被他们霸占了去。"
+exits = { west = "ch1_smithy", east = "ch1_bandit_watch", south = "ch1_caravan_camp" }
+
+[ch1_caravan_camp]
+name = "商队临时营地"
+area = "黑石谷"
+desc = "几辆被砍断车辕的驼车围成半圈，几名带伤的镖师正守着残存货物低声叹气。领头的老镖头须发半白，眉头紧锁地望着谷内方向。"
+exits = { north = "ch1_blackstone_trail" }
+npcs = ["npc_caravan_head"]
+
+[ch1_bandit_watch]
+name = "匪哨石卡"
+area = "黑石谷"
+desc = "两块巨岩之间横架着粗糙木栅，几名黑石谷马匪提着雁翎铁刀在哨卡前骂骂咧咧地巡逻。北面是废弃旧矿洞，东面则通往马匪老巢。"
+exits = { west = "ch1_blackstone_trail", north = "ch1_mine", east = "ch1_bandit_camp" }
+npcs = ["mob_heishi_guard"]
+
+[ch1_mine]
+name = "废弃铁矿洞"
+area = "黑石谷"
+desc = "阴凉幽暗的旧铁矿洞，岩壁上嵌着泛着幽黑金属光泽的条状矿脉，地上散落着生锈铁镐。一头体型粗壮的矿洞匪目正守在矿脉前。"
+exits = { south = "ch1_bandit_watch" }
+npcs = ["mob_mine_brute"]
+objects = [
+  { id = "hexi_ore_vein", name = "玄沙铁母矿脉", desc = "岩壁深处裸露出一块沉重漆黑的奇铁原矿，正是铁老怪念叨多年的铸刀极品。", away = ["ch1_mined_ore"], actions = { "开采" = [ { need = ["kill:mob_mine_brute"], text = "你挥刀劈开松动岩层，费力撬出一块沉甸甸的「玄沙铁母」，入手竟有十余斤重。", sets = ["ch1_mined_ore"], gives = ["iron_ore_hexi"] }, { text = "矿洞凶匪虎视眈眈守在矿脉前，不先打发了他根本无法动手开采。" } ] } },
+]
+
+[ch1_bandit_camp]
+name = "聚义石坪"
+area = "黑石谷"
+desc = "黑石谷尽头一片平坦石坪，支着几顶抢来的毡帐，正中火堆上烤着整羊。黑风煞一伙马匪平日便在此分赃歇脚，案桌上堆着不少劫来的信件与包裹。"
+exits = { west = "ch1_bandit_watch" }
+npcs = ["boss_heifeng"]
+objects = [
+  { id = "heifeng_chest", name = "劫赃铁匣", desc = "黑风煞案头一只砸开半边的铁匣，里头塞着几封未拆的商队信函。", need = ["kill:boss_heifeng"], away = ["ch1_checked_intel"], actions = { "翻检" = { text = "你在铁匣里翻出几封劫自丝路客商的书信与货单，正好对应血仇名录上那三个名字：西域赤狼帮帮主赫连铮坐镇炙沙城；巴蜀听松刀门掌门顾沉舟凭所谓「松涛七叠刀」声名鹊起；东海黑礁岛刀痴陆沧溟正广发听潮帖。", sets = ["ch1_checked_intel"], note = "三路仇家的去向已经明朗，回铁老怪处重铸「狂刀」后，便可自河西官道分岔口任选一路踏上复仇之路。" } } },
+]
+
+# ============================================================
+# 第二章 · 西域线「炙沙燃血」（第 3～5 年可自由选序 · 16 房）
+# ============================================================
+
+[ch2_zhisha_gate]
+name = "炙沙城门"
+area = "炙沙城"
+desc = "黄土夯筑的高大西域城墙在烈日下泛着焦红，城楼上悬着一面绣有赤狼头的暗红大旗。进城是热闹的胡商集市，城外北面则是茫茫楼兰古道，东南官道可返河西分岔口。"
+exits = { southeast = "ch1_crossroad", west = "ch2_bazaar", north = "ch2_desert_road" }
+
+[ch2_bazaar]
+name = "炙沙胡商集市"
+area = "炙沙城"
+desc = "西域丝路重镇的喧闹集市，彩布帐篷连绵成片，香料、皮甲、马奶酒与雪莲药草一应俱全。街角三三两两的赤狼帮帮众挎着弯刀巡行，商户们见了无不避让三分。"
+exits = { east = "ch2_zhisha_gate", north = "ch2_tavern", south = "ch2_inn", west = "ch2_clinic" }
+npcs = ["npc_xiyu_merchant"]
+
+[ch2_inn]
+name = "驼铃客栈"
+area = "炙沙城"
+desc = "厚泥墙围成的西域大院客栈，院中蓄着一池清冽坎儿井水，凉风吹散白日酷热。往来胡商与江湖客皆在此落脚歇息。"
+exits = { north = "ch2_bazaar", east = "ch2_arena" }
+
+[ch2_clinic]
+name = "沙泉医庐"
+area = "炙沙城"
+desc = "城西一处清幽小院，架上晒满天山雪莲与甘草，空气里弥漫着苦中带甜的药香。一位须眉皆白的老医者正静静碾药。"
+exits = { east = "ch2_bazaar" }
+npcs = ["npc_xiyu_healer"]
+
+[ch2_tavern]
+name = "胡旋酒肆"
+area = "炙沙城"
+desc = "木梁高悬铜灯，酒肆中央铺着厚毯，酒香混着烤羊肉焦香四溢。一名衣衫敞露的西域腿师正独坐角落饮酒，酒客们则低声议论着近来西域与中原的江湖风声。"
+exits = { south = "ch2_bazaar" }
+npcs = ["npc_xiyu_master", "npc_xiyu_gossip"]
+
+[ch2_arena]
+name = "沙场演武坪"
+area = "炙沙城"
+desc = "炙沙城南一片夯实沙坪，周围插着一圈木枪，西域刀客与护商壮汉常来此比武切磋，点到即止，不结私仇。"
+exits = { west = "ch2_inn" }
+npcs = ["mob_xiyu_duelist", "mob_xiyu_fighter"]
+
+[ch2_desert_road]
+name = "荒漠古驿道"
+area = "楼兰废埠"
+desc = "出炙沙城向北，枯黄戈壁一望无际，风卷砾石打在脸上生疼。偶见孤傲独行的沙海刀客在风尘中练刃，也有赤狼帮的斥候策马游弋。"
+exits = { south = "ch2_zhisha_gate", north = "ch2_beacon" }
+npcs = ["mob_wolf_scout", "mob_desert_raider", "mob_rare_xiyu_blade"]
+
+[ch2_beacon]
+name = "楼兰古烽燧"
+area = "楼兰废埠"
+desc = "一座倾颓半边的前朝土砌烽火台，残墙背风处生着一小堆篝火。一名身着暗青骑装、腰悬银鞘弯刀的女子正独自擦拭刀锋，目光警惕而清亮。"
+exits = { south = "ch2_desert_road", north = "ch2_poplar" }
+npcs = ["npc_zhaoyue_ch2"]
+
+[ch2_poplar]
+name = "枯胡杨林"
+area = "楼兰废埠"
+desc = "大片死而不倒的千年枯胡杨扭曲如鬼爪，风穿过枯枝发出尖啸。林间沙地上杂乱马蹄印直指北面赤狼寨，巡哨帮众隐没在树影之间。"
+exits = { south = "ch2_beacon", north = "ch2_sand_pass" }
+npcs = ["mob_wolf_patrol"]
+
+[ch2_sand_pass]
+name = "沙暴隘口"
+area = "楼兰废埠"
+desc = "两道赭红沙崖夹出一线咽喉隘口，漫天黄沙正卷地而来。隘口西侧避风洼地里，一队被绑住双手的阿史那部族老弱牧民正被赤狼帮监工逼向断崖，东面则是直通赤狼寨门的小道。"
+exits = { south = "ch2_poplar", west = "ch2_herder_camp", north = "ch2_camp_gate" }
+npcs = ["mob_wolf_overseer"]
+objects = [
+  { id = "herder_choice", name = "被押牧民的绳索", desc = "十几名手无寸铁的西域老弱被粗麻绳连成一串，在风沙里瑟瑟发抖。", away = ["ch2_saved_herders", "ch2_abandoned_herders"], actions = { "决断" = [ { need = ["kill:mob_wolf_overseer"], text = "你反手斩断粗麻绳，护着牧民退入西侧避风坳。一名老妇泣涕拜谢，指着西面山坳说族老必有重谢。", sets = ["ch2_saved_herders", "ch2_pass_decided"], changes = { xiaxin = 5, favor_zhaoyue = 3, renown = 3 } }, { text = "赤狼监工仍横刀挡在牧民身前。你要杀监工救人，还是趁风沙骤起直接绕道北上杀奔赤狼寨？", replies = [ { label = "先斩监工救下牧民再上赤狼寨", text = "你冷喝一声按刀步前，决定先清掉监工再解救这群无辜牧民。" }, { label = "管不了这许多，趁风沙直扑赤狼寨杀赫连铮", text = "你攥紧狂刀转身踏入北面沙幕，将身后风沙里的哭喊远远甩开。", sets = ["ch2_abandoned_herders", "ch2_pass_decided"], changes = { kuangsha = 6, favor_zhaoyue = -3 }, note = "你放弃了隘口牧民，胸中复仇戾气愈炽。" } ] } ] } },
+]
+locks = { west = { need = ["ch2_saved_herders"], text = "西侧避风坳尚被赤狼监工堵死，先救下牧民方能进入。" }, north = { need = ["ch2_saved_herders"], open_after = ["ch2_abandoned_herders"], text = "隘口沙暴正烈，赤狼监工正押着牧民在前方挡路，你须先在隘口作出决断。" } }
+
+[ch2_herder_camp]
+name = "牧民避风坳"
+area = "楼兰废埠"
+desc = "山崖背风处的一方小凹地，获救的阿史那部族牧民正互相包扎歇息。满头银发的族老靠在岩壁边，目光感激地望着你。"
+exits = { east = "ch2_sand_pass" }
+npcs = ["npc_herder_elder"]
+
+[ch2_camp_gate]
+name = "赤狼寨门"
+area = "赤狼寨"
+desc = "巨木与乱石垒成的悍匪大寨，寨门两侧挑着十余盏风灯，暗红狼旗在狂风中猎猎作响。赤狼守将提刀守在门楼之下。"
+exits = { south = "ch2_sand_pass", north = "ch2_drill" }
+npcs = ["mob_wolf_captain"]
+locks = { north = { need = ["kill:mob_wolf_captain"], text = "赤狼守将横刀拦在寨门前，不放倒他进不去。" } }
+
+[ch2_drill]
+name = "寨内演兵场"
+area = "赤狼寨"
+desc = "宽阔沙场四面立着箭靶与兵器架，空气中飘散着一股刺鼻的苦草焦烟味。西侧是一排低矮木栏，北面则是挂满狼皮的狼头大帐。"
+exits = { south = "ch2_camp_gate", west = "ch2_prison", north = "ch2_wolf_hall" }
+npcs = ["mob_wolf_elite"]
+
+[ch2_prison]
+name = "寨侧囚栏"
+area = "赤狼寨"
+desc = "简陋木栏内关着几名不肯归顺的商旅与旧部，墙角堆着几只漆黑瓦罐，正是赤狼帮用来在大帐四周制造沙暴毒烟的药料。"
+exits = { east = "ch2_drill" }
+objects = [
+  { id = "poison_pots", name = "毒烟瓦罐", desc = "几只装满西域迷砂草与硫磺粉的瓦罐，暗管直通狼头大帐。", away = ["ch2_broke_poison"], actions = { "捣毁" = [ { need = ["has:wolf_herb_pouch"], text = "你借照月给的避瘴香囊护住口鼻，一刀劈碎所有毒烟瓦罐并堵死暗管！狼头大帐里的毒烟机关彻底废了。", sets = ["ch2_broke_poison"], changes = { renown = 2 } }, { text = "你屏住呼吸挥刀砸碎瓦罐，虽被呛得咳了几声，好歹毁掉了通往大帐的毒烟机关！", sets = ["ch2_broke_poison"] } ] } },
+]
+
+[ch2_wolf_hall]
+name = "狼头大帐"
+area = "赤狼寨"
+desc = "巨大牛皮帐篷内铺着整张雪狼皮，铁盆炭火烧得噼啪作响。正中虎皮交椅上坐着一名身材魁梧、眉宇凶悍的西域大汉，手边横着一柄闪着寒芒的赤狼弯刀。"
+exits = { south = "ch2_drill", north = "ch2_vault" }
+npcs = ["boss_helian", "npc_zhaoyue_post"]
+objects = [
+  { id = "wolf_trophy_box", name = "狼首铁箱", desc = "交椅旁被劈开的铁箱，用来兜底拾取遗落的残卷与陨铁。", need = ["kill:boss_helian", "!item:scroll_sand"], actions = { "拾取" = { text = "你从铁箱暗层取出《天风狂澜谱 · 沙卷》与一块沉甸甸的西域陨铁。", gives = ["scroll_sand", "meteor_iron"] } } },
+]
+locks = { north = { need = ["kill:boss_helian"], text = "赫连铮尚在大帐坐镇，无人能越过他进入后库。" } }
+
+[ch2_vault]
+name = "狼寨石库"
+area = "赤狼寨"
+desc = "赤狼帮囤积劫掠财货的石窖，木箱堆叠如山。角落里一只铁匣里还锁着一封盖着枯枝暗印的旧信抄件，地上散落着银囊与西域丹药。"
+exits = { south = "ch2_wolf_hall" }
+items = ["purse_mid", "shashui_pill"]
+objects = [
+  { id = "wolf_vault_chest", name = "枯印密匣", desc = "一只不起眼的黑漆小匣，锁扣已被斩开。", away = ["ch2_vault_looted"], actions = { "翻看" = { text = "匣中只有几张残破信纸，隐约写着「孤烟一役各取所需，沙卷归赤狼，日后天风峡再会」，落款赫然也是一枚枯枝暗印！", sets = ["ch2_vault_looted"], changes = { renown = 1 } } } },
+]
+
+# ============================================================
+# 第三章 · 巴蜀线「松风掀桌」（第 3～5 年可自由选序 · 16 房）
+# ============================================================
+
+[ch3_qingyang_gate]
+name = "青羊镇门"
+area = "青羊古镇"
+desc = "跨过秦岭南坡，湿润青翠的竹海映入眼帘。青石牌坊上刻着「青羊古镇」四字，与大漠风沙截然不同。北望山岚深处便是近年声名鹊起的听松刀门，东北山道可返河西分岔口。"
+exits = { northeast = "ch1_crossroad", west = "ch3_teapavilion", north = "ch3_plank_road" }
+
+[ch3_teapavilion]
+name = "蜀道茶棚"
+area = "青羊古镇"
+desc = "竹竿撑起的茶棚掩在翠竹间，大铜壶冒着滚烫茶雾。过路江湖客坐满长凳，高谈阔论的多半是听松刀门掌门顾沉舟与他那门号称独步巴蜀的《松涛七叠刀》。"
+exits = { east = "ch3_qingyang_gate", south = "ch3_inn", west = "ch3_pharmacy", north = "ch3_smith_branch" }
+npcs = ["npc_bashu_gossip"]
+
+[ch3_inn]
+name = "竹林客栈"
+area = "青羊古镇"
+desc = "青瓦白墙的川西小客栈，后院翠竹摇曳，推窗便能听见山涧水声，最宜习武歇息。"
+exits = { north = "ch3_teapavilion", east = "ch3_bamboo_ring" }
+
+[ch3_pharmacy]
+name = "青羊药庐"
+area = "青羊古镇"
+desc = "清净雅致的道家药庐，庭中种满川贝、黄连与青松。一位神态从容的中年道姑正在石桌前分拣草药。"
+exits = { east = "ch3_teapavilion" }
+npcs = ["npc_qingyang_nun"]
+
+[ch3_smith_branch]
+name = "青羊铁铺"
+area = "青羊古镇"
+desc = "一间临溪而建的水力锻造铺，水车带动大风箱呼呼作响。掌柜是铁老怪早年在蜀中结交的旧友，手艺同样老辣，也可代为重淬狂刀。"
+exits = { south = "ch3_teapavilion" }
+npcs = ["npc_bashu_smith"]
+
+[ch3_bamboo_ring]
+name = "竹林切磋台"
+area = "青羊古镇"
+desc = "竹林深处辟出的一方青石方台，巴蜀游侠与护镖武师常来此以武会友，拳风刀影日日不绝。"
+exits = { west = "ch3_inn" }
+npcs = ["mob_bashu_disciple", "mob_bashu_guard"]
+
+[ch3_plank_road]
+name = "秦岭栈道"
+area = "秦岭松道"
+desc = "贴着绝壁架设的木石栈道，脚下云雾缭绕。前方山石拐角处，一名青衣佩刀的年轻女子正背靠岩壁，孤身抵挡几名凶恶山贼的围攻。"
+exits = { south = "ch3_qingyang_gate", north = "ch3_gorge" }
+npcs = ["mob_plank_robber", "npc_qingyan_ch3"]
+
+[ch3_gorge]
+name = "一线天峡道"
+area = "秦岭松道"
+desc = "两侧绝壁高耸入云，仰首只见一线天光。峡道幽深险峻，常有秦岭悍匪与巴山巨猿出没，偶尔还能撞见隐居蜀山的古怪刀客。"
+exits = { south = "ch3_plank_road", north = "ch3_pine_pavilion" }
+npcs = ["mob_qinling_bandit", "mob_mountain_ape", "mob_rare_shu_blade"]
+
+[ch3_pine_pavilion]
+name = "松风亭"
+area = "秦岭松道"
+desc = "半山腰一座六角古亭，松涛阵阵。此处东望可窥断崖碑林，北上石阶便直抵听松刀门山门。"
+exits = { south = "ch3_gorge", east = "ch3_stele_cliff", north = "ch3_sect_gate" }
+npcs = ["npc_qingyan_pavilion"]
+
+[ch3_stele_cliff]
+name = "断崖碑林"
+area = "秦岭松道"
+desc = "听松门历代前辈刻石试刀的偏僻断崖，荒草没膝。最深处一尊风化老碑后面，石缝里似乎塞着一只生锈铜匣。"
+exits = { west = "ch3_pine_pavilion" }
+objects = [
+  { id = "gu_draft_box", name = "石缝旧铜匣", desc = "藏在断崖碑后的旧铜匣，似是当年有人仓促藏匿于此。", away = ["ch3_found_ledger"], actions = { "撬开" = { text = "你撬开铜匣，里头竟是一摞泛黄手稿！上面密密麻麻写满《裂沙七叠刀》原招，旁边用朱笔一字字划去「孤烟」「裂沙」，硬改成「松涛」「听松」——正是顾沉舟窃改父亲家传刀法的铁证！", sets = ["ch3_found_ledger"], gives = ["song_ledger"], changes = { renown = 3 } } } },
+]
+
+[ch3_sect_gate]
+name = "听松门山门"
+area = "听松刀门"
+desc = "气派森严的朱红大门，门额高悬「听松刀门」金字匾额，两侧苍松掩映。门前弟子见你背负一柄宽背长刀，脸色微变，手已按上刀柄。"
+exits = { south = "ch3_pine_pavilion", north = "ch3_courtyard", east = "ch3_cliff_path" }
+npcs = ["mob_song_gatekeeper"]
+locks = { north = { need = ["kill:mob_song_gatekeeper"], open_after = ["ch3_qingyan_pass"], text = "听松门山门弟子横刀拦路，不打过去或取得通传进不了外院。" } }
+
+[ch3_courtyard]
+name = "外院演武场"
+area = "听松刀门"
+desc = "青石铺就的宽敞演武场，几十名弟子平日在此操演所谓「松涛七叠刀」。今日正值听松门设宴款待川陕武林同道，北面松风大殿里丝竹声隐隐传来。"
+exits = { south = "ch3_sect_gate", north = "ch3_main_hall" }
+npcs = ["mob_song_guard"]
+
+[ch3_main_hall]
+name = "松风大殿"
+area = "听松刀门"
+desc = "富丽堂皇的正殿内宾客满座，红烛高烧。主位上一名须发修整得一丝不苟、面容儒雅的中年掌门正举杯畅笑——正是当年与父亲义结金兰的听松门主顾沉舟。你踏入大殿的一瞬，满堂笑声骤然一滞。"
+exits = { south = "ch3_courtyard", east = "ch3_blade_tower", north = "ch3_back_bamboo" }
+npcs = ["boss_guchenzhou", "mob_song_guest"]
+objects = [
+  { id = "gu_altar_box", name = "大殿暗格", desc = "掌门主位后的紫檀暗格，用来兜底拾取家传刀谱与岳卷。", need = ["kill:boss_guchenzhou", "!item:book_liesha_blade"], actions = { "取回" = { text = "你自暗格中夺回父亲毕生心血《裂沙七叠刀》原谱、《天风狂澜谱 · 岳卷》与一块巴蜀玄钢。", gives = ["book_liesha_blade", "scroll_peak", "bashu_steel"] } } },
+]
+locks = { east = { need = ["kill:boss_guchenzhou"], text = "顾沉舟尚在殿中，岂容你随意踏入藏刀阁。" }, north = { need = ["kill:boss_guchenzhou"], text = "松风大殿的血账尚未算清，后山竹居去不得。" } }
+
+[ch3_blade_tower]
+name = "藏刀阁"
+area = "听松刀门"
+desc = "两层木阁内陈列着数十柄名刀，最里头红木架上还供着当年从孤烟庄劫来的一册焦边札记，案旁放着一副缠丝玄铁护手与银囊。"
+exits = { west = "ch3_main_hall" }
+items = ["silk_gloves", "purse_mid"]
+objects = [
+  { id = "tower_cache", name = "焦边木匣", desc = "藏刀阁深处蒙尘的胡杨木匣，分明是孤烟庄旧物。", away = ["ch3_tower_looted"], actions = { "开启" = { text = "匣中躺着父亲早年亲笔批注的半页刀势心得，你细细研读片刻，对基本刀法领悟大进。", sets = ["ch3_tower_looted"], grants = { basic_blade = 58 } } } },
+]
+
+[ch3_back_bamboo]
+name = "后山竹居"
+area = "听松刀门"
+desc = "松风大殿后方的幽静竹院，十余名年纪尚幼、满脸惊惶的听松门普通弟子缩在石阶后。顾清晏脸色惨白，横剑挡在众人身前，眼眶通红却死死咬住下唇。"
+exits = { south = "ch3_main_hall", east = "ch3_cliff_path" }
+npcs = ["npc_qingyan_aftermath"]
+
+[ch3_cliff_path]
+name = "听松后崖"
+area = "听松刀门"
+desc = "一条隐蔽的青石山径，顺崖而下可直接绕回听松山门外，省去不少脚程。"
+exits = { west = "ch3_back_bamboo", south = "ch3_sect_gate" }
+
+# ============================================================
+# 第四章 · 江南东海线「沧海听潮」（第 3～5 年可自由选序 · 16 房）
+# ============================================================
+
+[ch4_gusu_bridge]
+name = "姑苏石桥"
+area = "姑苏烟雨坊"
+desc = "细雨如丝，小桥流水绕着白墙黛瓦。大漠风沙远在数千里外，此处满耳皆是吴侬软语与摇橹水声。北面是酒旗飘扬的烟雨坊，东面直通东海渔港，西北官道可返河西分岔口。"
+exits = { northwest = "ch1_crossroad", north = "ch4_winehouse", east = "ch4_fishing_village" }
+
+[ch4_winehouse]
+name = "烟雨酒楼"
+area = "姑苏烟雨坊"
+desc = "临河而建的三层雕花酒楼，二楼临窗处放着两坛未启封的桂花陈酿。熟悉的浪子刀客裴不羁正倚栏听雨，见你背着狂刀上楼，眼中顿时一亮。"
+exits = { south = "ch4_gusu_bridge", west = "ch4_inn", east = "ch4_market", north = "ch4_rain_pavilion" }
+npcs = ["npc_peibuji_ch4"]
+
+[ch4_inn]
+name = "烟雨客栈"
+area = "姑苏烟雨坊"
+desc = "临水雅致客栈，屋内焚着淡淡檀香，听着窗外檐雨滴答，极易静心打坐调息。"
+exits = { east = "ch4_winehouse", south = "ch4_willow_ring" }
+
+[ch4_market]
+name = "绸缎药市"
+area = "姑苏烟雨坊"
+desc = "青石板街两旁商铺林立，江南绸缎、东海鲨皮甲与上等伤药丹丸琳琅满目。"
+exits = { west = "ch4_winehouse" }
+npcs = ["npc_gusu_merchant"]
+
+[ch4_willow_ring]
+name = "柳岸演武场"
+area = "姑苏烟雨坊"
+desc = "垂柳掩映的临水石坪，江南游侠与水帮教头常在此切磋身法与快刀，偶有嗜酒醉刀客现身邀战。"
+exits = { north = "ch4_inn" }
+npcs = ["mob_gusu_fighter", "mob_water_guard", "mob_rare_drunk_blade"]
+
+[ch4_rain_pavilion]
+name = "烟雨亭"
+area = "姑苏烟雨坊"
+desc = "湖心小洲上一座青瓦小亭，四面荷风细雨。一位蓑衣老叟静坐亭中垂钓，脚下青砖竟滴水不沾。"
+exits = { south = "ch4_winehouse" }
+npcs = ["npc_rain_hermit"]
+
+[ch4_fishing_village]
+name = "东海渔村"
+area = "东海渡口"
+desc = "咸湿海风扑面而来，晒网架排满沙滩。渔民们提起海雾深处的黑礁断潮岛，个个面露敬畏之色。"
+exits = { west = "ch4_gusu_bridge", south = "ch4_reef_beach", east = "ch4_dock" }
+npcs = ["npc_boatman"]
+
+[ch4_reef_beach]
+name = "礁石海滩"
+area = "东海渡口"
+desc = "怪石嶙峋的海岸滩涂，浪花拍碎在暗褐礁石上。流窜海盗与暗潮水鬼常趁夜在此劫掠渔船，正适合磨炼刀法。"
+exits = { north = "ch4_fishing_village" }
+npcs = ["mob_pirate", "mob_reef_thug"]
+
+[ch4_dock]
+name = "泊船码头"
+area = "东海渡口"
+desc = "长长的木栈桥伸入灰蓝海面，几艘吃水极深的快帆渔船系在桩上。远方海雾深处隐约可见一座漆黑孤岛轮廓。"
+exits = { west = "ch4_fishing_village", east = "ch4_sea_mist" }
+locks = { east = { need = ["ch4_boat_ready"], text = "海雾迷茫暗礁密布，须先向渔村老船夫问明航道、雇船出海。" } }
+
+[ch4_sea_mist]
+name = "海雾航道"
+area = "东海渡口"
+desc = "小船破开浓白海雾疾行，忽有两艘黑帆哨船自礁石后滑出，船头立着断潮岛的持刀哨卫。"
+exits = { west = "ch4_dock", east = "ch4_black_reef" }
+npcs = ["mob_tide_sentry"]
+
+[ch4_black_reef]
+name = "碎礁滩"
+area = "黑礁断潮岛"
+desc = "踏上黑礁岛，满地皆是如刀锋般锐利的乌黑海礁，巨浪轰然拍岸，溅起数丈白沫。崖道蜿蜒通往山顶听潮坪。"
+exits = { west = "ch4_sea_mist", north = "ch4_cliff_way" }
+
+[ch4_cliff_way]
+name = "暗潮崖道"
+area = "黑礁断潮岛"
+desc = "沿着黑礁绝壁开凿的狭窄石阶，海风狂烈几乎将人吹倒。东侧有一处幽暗潮湿的寒泉石洞，北面则是海涛声震耳欲聋的听潮坪。"
+exits = { south = "ch4_black_reef", east = "ch4_cold_cave", north = "ch4_tide_platform" }
+npcs = ["mob_tide_guard"]
+
+[ch4_cold_cave]
+name = "寒泉石洞"
+area = "黑礁断潮岛"
+desc = "一处藏在海崖背后的冰冷石洞，地下暗泉直通听潮坪饮水池。石乳尖端凝结着几滴幽蓝寒露——你曾听闻陆沧溟因强练潮卷落下寒疾，此物若投入水池，足可令他战力大损。"
+exits = { west = "ch4_cliff_way" }
+objects = [
+  { id = "cold_dew_spring", name = "幽蓝寒泉眼", desc = "泉水寒彻骨髓，暗流直通听潮坪；一念之间，可取阴寒露暗算仇敌，亦可转身堂堂赴约。", away = ["ch4_honorable_duel", "ch4_poisoned_lu"], actions = { "决断" = { text = "你盯着石乳上幽蓝的寒露，想起陆沧溟七年独守孤岛、狂笑等你赴约的模样，心头闪过两个念头。", replies = [ { label = "我辈用刀只凭手中狂刀，不屑下毒暗算", text = "你一刀震碎寒露石乳，转身大步迈出石洞。血仇要报，也要堂堂正正以刀斩之！", sets = ["ch4_honorable_duel"], changes = { xiaxin = 5, favor_peibuji = 4, renown = 3 } }, { label = "灭门之仇无所不用其极，采寒露投入暗泉", text = "你收起寒露顺着暗泉倾入，幽蓝水色转瞬没入石缝。只要能手刃仇人，手段阴毒又如何？", sets = ["ch4_poisoned_lu"], gives = ["cold_toxin"], changes = { kuangsha = 6, favor_peibuji = -4 }, note = "你暗中对陆沧溟下了阴寒毒露，开战时将牵动他的寒疾。" } ] } } },
+]
+
+[ch4_tide_platform]
+name = "听潮坪"
+area = "黑礁断潮岛"
+desc = "孤岛绝顶一片迎海平崖，惊涛拍击脚下绝壁发出震天雷鸣。一名须发乱舞、衣袍猎猎的中年刀客背海而立，手里提着一柄泛着海蓝寒光的窄长快刀——正是东海刀痴陆沧溟。"
+exits = { south = "ch4_cliff_way", north = "ch4_tide_wall", east = "ch4_hermit_cave" }
+npcs = ["boss_lucangming", "npc_peibuji_post"]
+objects = [
+  { id = "lu_stone_table", name = "听潮石案", desc = "崖畔刻满刀痕的青石案，用于兜底拾取潮卷与东海青砥。", need = ["kill:boss_lucangming", "!item:scroll_tide"], actions = { "拾取" = { text = "你自石案暗槽取出《天风狂澜谱 · 潮卷》与一块千年海浪磨出的东海青砥。", gives = ["scroll_tide", "eastsea_whetstone"] } } },
+]
+locks = { north = { need = ["kill:boss_lucangming"], text = "陆沧溟正横刀等你赴约，决战未分，岂可移步观壁。" }, east = { need = ["kill:boss_lucangming"], text = "未胜陆沧溟之前，隐洞崖门紧闭。" } }
+
+[ch4_tide_wall]
+name = "观潮石壁"
+area = "黑礁断潮岛"
+desc = "面海而立的百丈黑岩峭壁，陆沧溟七年来日夜以刀刻潮，整面峭壁密密麻麻尽是凌厉无匹的刀痕，潮汐起伏之韵隐然其间。"
+exits = { south = "ch4_tide_platform" }
+objects = [
+  { id = "tide_blade_cliff", name = "十三叠刀痕壁", desc = "峭壁上十三道最深刀痕纵横交错，隐含一套连绵寒烈的一流刀法。", away = ["ch4_learned_tingchao"], actions = { "参悟" = { text = "你迎着扑面海风驻足观壁半日，将陆沧溟七年心血一一拓记于心，整理成《听潮十三刀》拓卷。", sets = ["ch4_learned_tingchao"], gives = ["book_tingchao_blade"], changes = { renown = 2 } } } },
+]
+
+[ch4_hermit_cave]
+name = "海崖隐洞"
+area = "黑礁断潮岛"
+desc = "听潮坪东侧一处极为隐秘的避风石室，室内摆着一张石床、一具空酒坛与一只沉甸甸的银囊，石枕下压着一卷海图与一封盖着枯枝印记的泛黄信函。"
+exits = { west = "ch4_tide_platform" }
+items = ["purse_mid"]
+objects = [
+  { id = "canghai_scroll_box", name = "石枕暗格", desc = "石枕之下藏着一卷油布裹紧的海图与一封旧信。", away = ["ch4_cave_looted"], actions = { "取出" = { text = "油布里是一卷《沧海潮生诀》海图！旁边的旧信写道：「孤烟庄藏有天风奇谱，潮卷合该归阁下证道」，落款同样是一枚枯枝暗印。", sets = ["ch4_cave_looted"], gives = ["book_canghai_force"] } } },
+]
+
+# ============================================================
+# 第五章 · 长安线「残卷见真」（第 6 年 · 14 房）
+# ============================================================
+
+[ch5_west_gate]
+name = "长安西市坊门"
+area = "长安西市"
+desc = "第六年的秋风吹过巍峨的长安西市坊门，胡商驼队与朱轮华盖川流不息。历经五载四海血战，西域、巴蜀、东海三路仇家已尽伏诛，「大漠狂刀」之名早已传遍大江南北。西返官道可回河西，入坊则是繁华西市。"
+exits = { west = "ch1_crossroad", east = "ch5_baima_tavern", south = "ch5_canal_entry" }
+
+[ch5_baima_tavern]
+name = "白马酒肆"
+area = "长安西市"
+desc = "长安西市最负盛名的胡姬酒肆，雕栏画栋、丝竹盈耳。三卷残谱上的线索与那枚挥之不去的枯枝暗印，全都指向长安暗市。"
+exits = { west = "ch5_west_gate", north = "ch5_apothecary", south = "ch5_inn", east = "ch5_forge_yard" }
+npcs = ["npc_changan_informant"]
+
+[ch5_inn]
+name = "长安客栈"
+area = "长安西市"
+desc = "青砖黛瓦的京畿大客栈，院中栽着两棵百年老槐，闹中取静，最宜调息养气。"
+exits = { north = "ch5_baima_tavern", east = "ch5_drill_ground" }
+
+[ch5_apothecary]
+name = "胡姬药坊"
+area = "长安西市"
+desc = "雕花檀木柜台一字排开，陈列着长安名医精炼的玉门还阳丹、金吾明光内甲与各类罕见灵药。"
+exits = { south = "ch5_baima_tavern" }
+npcs = ["npc_changan_healer"]
+
+[ch5_forge_yard]
+name = "铸炉别院"
+area = "长安西市"
+desc = "西市东隅一处借来的宽敞锻造小院，炉火通明，热浪扑面。铁老怪听闻你已尽雪三路血仇，竟不远千里从河西赶来长安，准备亲手替你的「狂刀」完成毕生终铸！"
+exits = { west = "ch5_baima_tavern", east = "ch5_burning_street" }
+npcs = ["npc_tie_ch5"]
+locks = { east = { need = ["kill:boss_mochen"], text = "长安鬼市里的枯枝印真相尚未查明，此刻去坊外无异扑空。" } }
+
+[ch5_drill_ground]
+name = "西市校场"
+area = "长安西市"
+desc = "长安武人与退伍军汉聚集的演武大坪，兵器铿锵声震彻坊街，常有金吾卫教头与关中豪侠在场中切磋高阶武艺。"
+exits = { west = "ch5_inn" }
+npcs = ["mob_changan_officer", "mob_changan_hero", "mob_rare_imperial_blade"]
+
+[ch5_canal_entry]
+name = "暗渠入口"
+area = "长安鬼市"
+desc = "西市墙根下一处隐秘石拱暗渠，灯笼悬在湿滑石壁上发出昏黄微光。唯有夜半鬼市开张，才见得到长安见不得光的买卖。"
+exits = { north = "ch5_west_gate", south = "ch5_pawnshop" }
+
+[ch5_pawnshop]
+name = "残卷当铺"
+area = "长安鬼市"
+desc = "石窟凿成的幽暗当铺，铁栅栏后点着两盏豆大油灯。账房先生老朝奉正拨弄一串乌木算珠，架上赫然摆着一块泛着冷银星芒的奇铁——龙脊星铁。"
+exits = { north = "ch5_canal_entry", west = "ch5_pit", east = "ch5_secret_room" }
+npcs = ["npc_ghost_broker"]
+locks = { east = { need = ["ch5_broker_clue"], text = "鬼市深处暗门紧锁，先向残卷当铺的老朝奉探出枯枝印记的底细再说。" } }
+
+[ch5_pit]
+name = "鬼市地下斗场"
+area = "长安鬼市"
+desc = "石砌圆坑四周火把熊熊，鬼市死士与铁面拳奴在此日夜厮杀磨刃，正是终局前绝佳的高阶练兵场。"
+exits = { east = "ch5_pawnshop" }
+npcs = ["mob_ghost_killer", "mob_ghost_brute"]
+
+[ch5_secret_room]
+name = "暗桩密室"
+area = "长安鬼市"
+desc = "当铺后的隐秘石室，案上摊着七年前寄往西域、巴蜀、东海的血书底稿，墙上挂着一幅大漠天风峡地形图。一名身着玄黑羽氅的冷峻统领正立于案前，腰间长刀寒光森森。"
+exits = { west = "ch5_pawnshop" }
+npcs = ["boss_mochen"]
+objects = [
+  { id = "mochen_desk", name = "血书密案", desc = "玄石案上散落着第四残卷与血书原稿，用于兜底拾取。", need = ["kill:boss_mochen", "!item:scroll_wind"], actions = { "拾取" = { text = "你自石案上取走《天风狂澜谱 · 风卷》与那封盖着枯枝印记的《无名血书》。", gives = ["scroll_wind", "blood_letter"] } } },
+]
+
+[ch5_burning_street]
+name = "西市火街"
+area = "终南古道"
+desc = "刚出西市东口，便见浓烟蔽天、火光冲霄！燕无咎留在长安的暗桩见密室失守，竟放火封街屠杀无辜商民以图灭口。一名黑衣纵火首领正率众砍杀逃散百姓，东面则是直通城外的终南古道。"
+exits = { west = "ch5_forge_yard", east = "ch5_south_road" }
+npcs = ["mob_arson_leader"]
+objects = [
+  { id = "market_fire_choice", name = "火街逃难百姓", desc = "十余名被困在火海与黑衣暗卫之间的西市商民，哭喊声震耳欲聋。", away = ["ch5_saved_market", "ch5_ignored_market"], actions = { "决断" = [ { need = ["kill:mob_arson_leader"], text = "你一刀劈塌堵路火梁，亲手护着老弱商民冲出火街！劫后余生的百姓纷纷跪谢，一位西域大商将随身珍藏的「天风玄丝大氅」硬塞入你手中。", sets = ["ch5_saved_market"], gives = ["tianfeng_cloak"], changes = { xiaxin = 7, favor_peibuji = 3, renown = 6 } }, { text = "黑衣纵火首领仍横刀拦在百姓身前。你是斩尽纵火暗卫护住西市百姓，还是趁火势混乱直接抽身奔赴玉门关？", replies = [ { label = "我辈狂刀岂能见死不救！先斩纵火暗卫护下百姓", text = "你怒喝一声反手拔刀，一步踏入烈火挡在百姓身前！" }, { label = "燕无咎就在大漠等我，无暇管这群市井闲人", text = "你冷眼穿过浓烟与哭喊，头也不回地掠向东面古道。", sets = ["ch5_ignored_market"], changes = { kuangsha = 8, favor_peibuji = -4 }, note = "你任由西市火街生灵涂炭，胸中狂煞愈发森冷。" } ] } ] } },
+]
+locks = { east = { need = ["ch5_saved_market"], open_after = ["ch5_ignored_market"], text = "西市火街烈焰滔天、暗卫横行，你须先在此作出决断。" } }
+
+[ch5_south_road]
+name = "终南古道"
+area = "终南古道"
+desc = "长安城外苍茫古道，秋风扫过满地落叶。向北有座荒废古亭，向东过茶棚便正式西返玉门古关、重归七年前一切开始的大漠。"
+exits = { west = "ch5_burning_street", north = "ch5_old_pavilion", east = "ch5_tea_shed" }
+
+[ch5_old_pavilion]
+name = "终南残亭"
+area = "终南古道"
+desc = "孤立山岗的六角旧亭，石柱上刻着一行苍劲剑痕：「七载风尘归故土，莫教血刃忘初心」。"
+exits = { south = "ch5_south_road" }
+
+[ch5_tea_shed]
+name = "古道茶棚"
+area = "终南古道"
+desc = "离长安最后一处驿道茶棚，西去玉门关的驼队在此整顿水囊。茶旗在寒风中猎猎作响，前方已是第七年的大漠风雪。"
+exits = { west = "ch5_south_road", north = "ch6_yumen_gate" }
+
+# ============================================================
+# 第六章 · 重返沙海 & 四海故人双阵营冲突（第 7 年 · 秋，12 房）
+# ============================================================
+
+[ch6_yumen_gate]
+name = "玉门古关西门"
+area = "玉门古关"
+desc = "离家整整七年，当你再度踏入玉门古关，当年仓皇逃亡的孤雏早已脱胎换骨，眉宇沉毅如磐石，腰间狂刀寒芒内敛。秋风卷着初雪扑打斑驳关墙，北面是风雪古驿，西面荒漠深处则是孤烟庄遗址。"
+exits = { south = "ch5_tea_shed", north = "ch6_post", west = "ch6_ruins_gate" }
+
+[ch6_post]
+name = "风雪古驿"
+area = "玉门古关"
+desc = "玉门关外一间厚实的夯土古驿，炉火烧得旺旺的。铁老怪已在驿内等候多时，身旁摆着几坛烈酒与上等伤药，东面是关外练兵场，北面石道直通天风峡口。"
+exits = { south = "ch6_yumen_gate", east = "ch6_garrison", north = "ch6_gorge_approach" }
+npcs = ["npc_tie_ch6", "npc_yumen_merchant"]
+
+[ch6_garrison]
+name = "关外练兵场"
+area = "玉门古关"
+desc = "昔年边军操练刀阵的宽阔校场，镇关老卒与四方慕名而来的沙海宗师常在此切磋高阶武艺，偶有雪夜孤刀现身试锋。"
+exits = { west = "ch6_post", north = "ch6_watchtower" }
+npcs = ["mob_yumen_veteran", "mob_desert_master", "mob_rare_snow_blade"]
+
+[ch6_watchtower]
+name = "残碑烽台"
+area = "玉门古关"
+desc = "玉门关最高的一座夯土烽燧，登台远眺，千里大漠尽覆薄雪，西北方向的天风峡如一道漆黑巨口横卧地平线尽头。"
+exits = { south = "ch6_garrison" }
+
+[ch6_ruins_gate]
+name = "孤烟庄遗址"
+area = "孤烟旧冢"
+desc = "七年光阴，当年血火冲天的孤烟庄已化作半埋黄沙的断壁残垣。焦黑的门框仍在寒风里孤零零矗立，西面是父母合葬的新土旧冢，北面是刻满父亲生前刀痕的残壁。"
+exits = { east = "ch6_yumen_gate", west = "ch6_parents_tomb", north = "ch6_blade_wall" }
+
+[ch6_parents_tomb]
+name = "父母合葬冢"
+area = "孤烟旧冢"
+desc = "两座紧挨着的黄土墓冢，墓前立着铁老怪当年亲手凿的粗石碑：「孤烟刀沈断沙、贺兰霜之墓」。几株耐寒枯草在雪风里轻轻摇曳。"
+exits = { east = "ch6_ruins_gate" }
+objects = [
+  { id = "parents_grave", name = "父母墓碑", desc = "粗朴石碑上覆着一层新雪，七年漂泊，你终于带着家传刀法与狂刀回到了这里。", away = ["ch6_paid_respects"], actions = { "祭奠" = { text = "你单膝跪在雪地里，将自巴蜀夺回的《裂沙七叠刀》原谱与母亲遗留的暖玉佩轻轻摆在碑前，洒下一碗大漠烈烧刀。风声呜咽，恍惚间似听见父亲低沉嘱咐：「刀可狂，心不可乱。」墓碑底座暗纹微亮，指向北面残壁刀痕。", sets = ["ch6_paid_respects"], changes = { xiaxin = 2, renown = 3 } } } },
+]
+
+[ch6_blade_wall]
+name = "残壁刀痕"
+area = "孤烟旧冢"
+desc = "孤烟庄后院唯一未曾倒塌的青石照壁，上面纵横交错着数十道深达数寸的陈年刀痕，隐隐排成风、沙、潮、岳四象拱心之势。"
+exits = { south = "ch6_ruins_gate" }
+objects = [
+  { id = "xin_stele", name = "孤烟残壁", desc = "父亲生前每日面对枯壁练刀所留的刀痕，四卷残谱合一之机便藏于此。", away = ["ch6_merged_manual"], actions = { "参悟合谱" = [ { need = ["ch6_paid_respects", "has:scroll_sand", "has:scroll_peak", "has:scroll_tide", "has:scroll_wind"], text = "你将风、沙、潮、岳四卷残谱摊在雪地，对照壁上父亲留下的「问心」刀痕彻夜参悟！刹那间豁然贯通——原来「狂」并非嗜血滥杀，而是面对天下不公与强权压顶时，虽千万人吾往矣的孤勇与担当！四卷合一，你顿悟绝世刀谱《天风狂澜》与绝世内功《孤烟照心诀》，并拓下《问心总纲石拓》！", sets = ["ch6_merged_manual"], gives = ["book_tianfeng_blade", "book_guyan_force", "xin_key"], changes = { renown = 6 }, note = "你已悟透《天风狂澜》与《孤烟照心诀》！可在进入天风峡前先在玉门关研读精进。" }, { text = "残壁刀痕深奥莫测。须先往西祭奠父母合葬冢，并集齐风、沙、潮、岳四卷残谱，方能窥破其中总纲真意。" } ] } },
+]
+
+[ch6_gorge_approach]
+name = "峡口风雪路"
+area = "天风峡口"
+desc = "出古驿向北十里，两道如刀劈斧削的漆黑雪崖骤然收窄。漫天大雪里，前方天风峡口隐约立着数道极其熟悉的身影——七年四海漂泊结下的爱恨故人，竟齐聚于此！"
+exits = { south = "ch6_post", north = "ch6_gorge_gate" }
+
+[ch6_gorge_gate]
+name = "天风峡口"
+area = "天风峡口"
+desc = "大雪纷飞，狂风呼啸穿过漆黑峡谷。昔日走遍四海结识的故人尽数汇聚在这片雪地之上：有人横刀立于你身侧为你开路，也有人神色冰冷挡在峡口正中，刀锋直指你的胸口！相助与阻拦两大阵营剑拔弩张，风雪中弥漫着一触即发的沉重杀机。"
+exits = { south = "ch6_gorge_approach", north = "ch6_snow_field" }
+npcs = ["npc_ally_zhaoyue", "npc_ally_qingyan", "npc_ally_peibuji", "npc_block_zhaoyue", "npc_block_qingyan", "npc_block_peibuji"]
+locks = { north = { need = ["ch6_zhaoyue_done", "ch6_qingyan_done", "ch6_peibuji_done"], text = "天风峡口尚有故人横刀阻拦去路，不先了结眼前的冲突，谁也踏不进天风峡半步！" } }
+
+[ch6_snow_field]
+name = "峡口雪原"
+area = "天风峡口"
+desc = "越过天风峡口，眼前是一片银白开阔的冰封雪原，枯草被冻得如铁针般坚硬。燕无咎在此设下了第一道截杀暗阵。"
+exits = { south = "ch6_gorge_gate", north = "ch6_stone_arch" }
+npcs = ["mob_gorge_ambush"]
+locks = { north = { need = ["kill:mob_gorge_ambush"], open_after = ["ch6_ambush_cleared_by_allies"], text = "燕无咎的雪原伏兵正拦在前方，不杀穿这道伏击圈无法前进。" } }
+
+[ch6_stone_arch]
+name = "风蚀石门"
+area = "天风峡口"
+desc = "两块天然风蚀巨岩拱成一座高达十丈的石门，门上刻着模糊不清的前朝边关铭文。东侧有一处被遗弃的暗哨残营，北面正式踏入天风峡栈道。"
+exits = { south = "ch6_snow_field", east = "ch6_sentry_camp", north = "ch7_gorge_trail" }
+
+[ch6_sentry_camp]
+name = "暗哨残营"
+area = "天风峡口"
+desc = "燕无咎麾下斥候在石门旁扎下的雪营，火盆尚有余温，桌上摊着龙脊城换防令与一袋上等疗伤丹药。"
+exits = { west = "ch6_stone_arch" }
+items = ["jiuzhuan_dan", "purse_late"]
+objects = [
+  { id = "sentry_orders", name = "龙脊换防令", desc = "写明龙脊废城外郭守卫破绽与燕无咎心魔布阵的密令。", away = ["ch6_got_orders"], actions = { "细阅" = { text = "你记下外郭守卫换防死角，并得知燕无咎在龙脊正殿点了乱神幽香，企图引爆对手心中狂煞使其走火入魔。", sets = ["ch6_got_orders"], changes = { renown = 2 } } } },
+]
+
+# ============================================================
+# 终章 · 天风狂澜（第 7 年 · 冬，8 房）
+# ============================================================
+
+[ch7_gorge_trail]
+name = "天风峡栈道"
+area = "天风峡"
+desc = "大雪铺天盖地，恰如七年前孤烟庄那一夜。险峻栈道在呼啸峡风中吱呀作响，前方龙脊废城的漆黑轮廓在雪幕里若隐若现。"
+exits = { south = "ch6_stone_arch", north = "ch7_outer_city" }
+
+[ch7_outer_city]
+name = "龙脊废城外郭"
+area = "天风峡"
+desc = "昔年西域古国遗留的巨石废城，残垣断壁间点满幽蓝雪灯。燕无咎麾下最精锐的龙脊铁卫把守着通往内殿的石阶。"
+exits = { south = "ch7_gorge_trail", north = "ch7_side_hall" }
+npcs = ["mob_dragon_guard"]
+locks = { north = { need = ["kill:mob_dragon_guard"], text = "龙脊铁卫死守阶前，不击溃他们进不了枯禅偏殿。" } }
+
+[ch7_side_hall]
+name = "枯禅偏殿"
+area = "天风峡"
+desc = "龙脊正殿前一座幽静石殿，殿中点着一盏孤灯。此处尚可静坐打坐、服药整备，调整好气血内力与心境，再推开北面那扇沉重的黑铁殿门。"
+exits = { south = "ch7_outer_city", north = "ch7_dragon_hall" }
+
+[ch7_dragon_hall]
+name = "龙脊正殿"
+area = "龙脊废城"
+desc = "宏伟阴冷的巨石大殿，穹顶破开大洞，漫天飞雪直落殿心。香炉里飘出若有似无的阴冷枯香。高台石座之上，一名身着灰白枯禅长袍、双鬓如霜的瘦削老者负手而立，腰间悬着一柄漆黑无光的无相黑刃——正是七年前设局血洗孤烟庄的幕后真凶「枯禅先生」燕无咎！"
+exits = { south = "ch7_side_hall", north = "ch7_secret_altar", east = "ch7_ending_cliff" }
+npcs = ["boss_yanwujiu"]
+locks = { north = { need = ["kill:boss_yanwujiu"], text = "燕无咎正冷笑站在高台之上，未斩此贼，何谈身后秘龛！" }, east = { need = ["kill:boss_yanwujiu"], text = "七年血仇尚未了断，你岂能就此离殿？" } }
+
+[ch7_secret_altar]
+name = "殿后秘龛"
+area = "龙脊废城"
+desc = "正殿之后的狭小石龛，供着百年前无名刀圣遗留的一块乌木古匾，上面刻着八个铁画银钩的大字：「风狂沙怒，刀不向弱」。"
+exits = { south = "ch7_dragon_hall" }
+
+[ch7_ending_cliff]
+name = "孤烟高崖"
+area = "大漠尾声"
+desc = "走出龙脊正殿，风雪竟已悄然停歇。一轮血红残阳沉在万里大漠尽头，雪原映出金红微光。七年江湖血泪、四海爱恨情仇，尽数汇聚于此刻你手中的「狂刀」。崖畔立着一块天然风蚀巨石，静待你为这七年传奇写下终章。"
+exits = { west = "ch7_dragon_hall", south = "ch7_desert_road" }
+objects = [
+  { id = "cliff_destiny", name = "大漠归心石", desc = "立于孤烟高崖尽头的巨石，抚刀远望，七年因果皆在今日定局。", away = ["ending_done"], actions = { "定局" = [ { need = ["kill:boss_yanwujiu", "has:xin_key", "var:xiaxin>=16", "var:kuangsha<12", "var:ch6_allies>=2"], text = "【结局一 · 真结局：狂刀镇大漠】\n燕无咎伏诛，你亲手焚毁引发百年血劫的争端秘钥，只留「刀不向弱」的刀道真意传于后世。七年孤勇，血仇既雪，初心未改。玉门关外商路重开，四海故人齐来相贺，残阳如血下，世间从此传颂一代大侠「大漠狂刀」的传奇！", sets = ["ending_hero", "ending_done"], note = "七年长卷已成正果！可往南行至玉门旧酒肆，与一路同行的故人道别共饮。" }, { need = ["kill:boss_yanwujiu", "var:kuangsha>=16"], text = "【结局三 · 血刃坠无间】\n燕无咎倒在血泊之中，七年血仇终告清算。可你环顾四周，大殿空旷寂寥，往日结识的故人或已反目、或已断义。你缓缓坐上龙脊石座，抚摸着饮血无数的狂刀——天下再无人敢直视你的锋芒，可你也终于活成了当年最痛恨的沙海血煞。", sets = ["ending_demon", "ending_done"], note = "修罗魔刀已成，可往南走一遭玉门归途，看看世人如今如何望你。" }, { need = ["kill:boss_yanwujiu", "!has:xin_key", "var:kuangsha<16"], text = "【结局四 · 断刃折风沙】\n你未曾参透《问心总纲》，终战中强行硬撼燕无咎乱神心魔，以玉石俱焚之势生生劈死大敌！只听「咔嚓」一声清响，陪伴你七年的「狂刀」竟自中崩断。大仇得报，边关重宁，你握着半截断刃迎风而立，虽悲壮苍凉，却无愧于孤烟庄沈氏满门！", sets = ["ending_broken", "ending_done"], note = "断刃折沙，铁血悲壮。往南可去玉门旧酒肆见故人最后一面。" }, { need = ["kill:boss_yanwujiu"], text = "【结局二 · 孤刃入苍茫】\n七年血仇终于得报，你亲手将《天风狂澜谱》与父亲旧物深埋孤烟旧冢之下。江湖恩怨如大漠流沙，起落无尽，你既未坠入魔道，亦不愿再恋红尘名位。夕阳西沉，你背起狂刀独自牵马没入茫茫黄沙——从此江湖只闻狂刀传说，再无人知其归处。", sets = ["ending_wanderer", "ending_done"], note = "大仇既雪，浪迹天涯。往南可赴玉门旧酒肆，与故人饮尽最后一碗烈酒。" } ] } },
+]
+locks = { south = { need = ["ending_done"], text = "七年血仇刚了，先在崖畔「大漠归心石」前定下心中去留再下山不迟。" } }
+
+[ch7_desert_road]
+name = "玉门归途"
+area = "大漠尾声"
+desc = "离开天风峡的雪原古道，晚霞铺满天际，远处玉门关城楼灯火点点，关外那家老酒肆飘出阵阵烧刀子与烤羊肉的暖香。"
+exits = { north = "ch7_ending_cliff", south = "ch7_yumen_tavern" }
+
+[ch7_yumen_tavern]
+name = "关城旧酒肆"
+area = "大漠尾声"
+desc = "玉门关内一间暖融融的老酒肆，炭火噼啪作响，木桌上摆着几只粗陶大碗。风雪七年，一切尘埃落定，昔日同行之人正按各自的命运在此等你最后相逢。"
+exits = { north = "ch7_desert_road" }
+npcs = ["npc_epilogue_tie", "npc_epilogue_zhaoyue", "npc_epilogue_qingyan", "npc_epilogue_peibuji"]

@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING
 
 from .commands import command
 from .model import Actor, Apply, Mob, Skill
-from .skills import (FIGHT_SHARE, PERFORM_SHARE, active_skill, attack_type, attr, eff, fight_gain, refresh,
-                     stop_meditation, stop_training, trait, unlocked)
+from .skills import (FIGHT_SHARE, PERFORM_SHARE, active_skill, attack_type, attr, eff, enabled_skills, fight_gain,
+                     refresh, stop_meditation, stop_training, trait, unlocked)
 
 if TYPE_CHECKING:
     from .game import Game
@@ -128,10 +128,17 @@ def strike(g: Game, a: Actor, d: Actor, mult: float = 1.0, skill: Skill | None =
         text += fmt(g, "$N护体真气一震，化去了几分力道，", d, a)
     d.hp -= dmg
     wound = next(text for f, text in WOUNDS if dmg <= f * d.max_hp)
+    weapon_on_hit = w.items[a.weapon].on_hit if a.weapon else []
     on_hit = [*skill.on_hit, *(x for st in unlocked(a, skill) for x in st.on_hit),
-              *(a.npc.on_hit if isinstance(a, Mob) else [])]
+              *weapon_on_hit, *(a.npc.on_hit if isinstance(a, Mob) else [])]
     g.say(text + fmt(g, wound, a, d) + "".join(add_effect(g, a, d, x) for x in on_hit), "combat")
     _revive(g, d)
+    if d.hp > 0:
+        on_hurt = [*(x for s in enabled_skills(w, d)
+                     for x in (*s.on_hurt, *(y for st in unlocked(d, s) for y in st.on_hurt))),
+                   *(x for iid in (d.weapon, d.armor) if iid for x in w.items[iid].on_hurt)]
+        if on_hurt and (notes := "".join(add_effect(g, d, a, x) for x in on_hurt)):
+            g.say(notes, "combat")
 
 
 def _performs(g: Game, a: Actor) -> list[Skill]:
@@ -167,8 +174,17 @@ def do_perform(g: Game, a: Actor, d: Actor | None, skill: Skill) -> None:
             g.say(f"{_name(g, a)}的气色好了许多。（{'，'.join(x for x in gains if x)}）", "gain")
         _perform_applies(g, a, a, pf.apply)
         return
+    mult = pf.mult
+    if pf.scale_effect and (stacks := a.effects.get(pf.scale_effect, [0])[0]):
+        mult = pf.mult + pf.scale_mult * stacks
+        ef_name = w.effects[pf.scale_effect].name
+        if pf.consume_effect:
+            a.effects.pop(pf.scale_effect, None)
+            g.say(f"（{_name(g, a)}尽数引动「{ef_name}」×{stacks}，威势骤增！）", "combat")
+        else:
+            g.say(f"（{_name(g, a)}借「{ef_name}」×{stacks}催动绝招，威势骤增！）", "combat")
     for _ in range(pf.hits):
-        strike(g, a, d, pf.mult, skill, hit_bonus=PERFORM_HIT_BONUS)
+        strike(g, a, d, mult, skill, hit_bonus=PERFORM_HIT_BONUS)
         if d.hp <= 0:
             return
     if pf.stun:

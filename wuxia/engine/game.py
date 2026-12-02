@@ -479,6 +479,12 @@ class Game:
             lines.append(f"兵器 · {w.skill_types.get(it.skill_type, '')} · 伤害 +{it.damage}" + (f" · {extra}" if extra else ""))
         elif it.kind == "armor":
             lines.append(f"护具 · 防御 +{it.defense}" + (f" · {extra}" if extra else ""))
+        if it.kind in ("weapon", "armor") and (it.on_hit or it.on_hurt):
+            gear_fx = "；".join(x for x in [
+                _gear_apply_brief(w, it.on_hit, "命中时"),
+                _gear_apply_brief(w, it.on_hurt, "受击时"),
+            ] if x)
+            lines.append(f"特效 · {gear_fx}")
         elif it.kind == "drug":
             effects = [f"气血 +{it.hp}" if it.hp else "", f"内力 +{it.neili}" if it.neili else "",
                        *(f"可除{w.effects[e].name}" for e in it.cures),
@@ -799,6 +805,13 @@ def open_(g: Game, args: list[str]) -> None:
     g.remove_item(it.id, n)
     p.money += it.money * n
     g.say(f"你解开{it.name}{f' ×{n}' if n > 1 else ''}，倒出 {it.money * n} 两银子。", "gain")
+
+
+def _gear_apply_brief(w: World, applies, when: str) -> str:
+    return "；".join(
+        f"{when}{f' {ap.chance:.0%} 几率' if ap.chance < 1 else ''}令{'自身' if ap.on_self else '对手'}「{w.effects[ap.effect].name}」+{ap.stacks} 层"
+        for ap in applies
+    )
 
 
 def _drug_apply_brief(w: World, ap) -> str:

@@ -56,6 +56,10 @@ function performText(w, pf) {
     if (effects.length) parts.push("对自己使用：" + effects.join("、"));
   } else {
     parts.push(pf.hits > 1 ? `连击 ${pf.hits} 次` : `威力 ${pf.mult} 倍`);
+    if (pf.scale_effect && pf.scale_mult) {
+      const efName = w.effects[pf.scale_effect].name;
+      parts.push(pf.consume_effect ? `消耗「${efName}」每层威力 +${pf.scale_mult} 倍` : `每层「${efName}」威力 +${pf.scale_mult} 倍`);
+    }
     if (pf.stun) parts.push(`令对手晕眩 ${pf.stun} 回合`);
   }
   if (pf.apply.length) parts.push(applyText(w, pf.apply, "施展后"));
@@ -211,8 +215,8 @@ export function skillMenu(g, skillId) {
     lines.push(`每级气血上限 +${get(s.growth, "hp", 6)}、内力上限 +${get(s.growth, "neili", 10)}，`
       + `不激发时只算一半；激发后打坐回复内力是基本内功的 ${1 + s.grade} 倍`);
   }
-  if (Object.keys(s.traits).length || s.on_hit.length) {
-    lines.push("特效：" + [traitsText(s.traits), applyText(w, s.on_hit, "命中时")].filter(Boolean).join("；") + "。");
+  if (Object.keys(s.traits).length || s.on_hit.length || (s.on_hurt || []).length) {
+    lines.push("特效：" + [traitsText(s.traits), applyText(w, s.on_hit, "命中时"), applyText(w, s.on_hurt || [], "受击时")].filter(Boolean).join("；") + "。");
   }
   if (s.moves.length) lines.push("", "招式：" + s.moves.map((mv) => `「${esc(mv.name)}」`).join("、"));
   if (s.perform) lines.push(`绝招：「${esc(s.perform.name)}」 ${performText(w, s.perform)}`);
@@ -220,14 +224,14 @@ export function skillMenu(g, skillId) {
     lines.push("");
     for (const st of s.stages) {
       const got = lv >= st.level;
-      const extra = [traitsText(st.traits), applyText(w, st.on_hit, "命中时")].filter(Boolean).join("；");
+      const extra = [traitsText(st.traits), applyText(w, st.on_hit, "命中时"), applyText(w, st.on_hurt || [], "受击时")].filter(Boolean).join("；");
       const head = `${st.level} 级「${esc(st.name)}」${got ? "（已领悟）" : ""}`;
       const body = esc(st.desc) + (extra ? `（${extra}）` : "");
       lines.push(got ? `<b>${head}</b>　${body}` : `<span class="dim">${head}　${body}</span>`);
     }
   }
-  const applies = [...s.on_hit, ...s.stages.flatMap((st) => st.on_hit), ...(s.perform ? s.perform.apply : [])];
-  const effects = [...new Set(applies.map((x) => x.effect))];
+  const applies = [...s.on_hit, ...(s.on_hurt || []), ...s.stages.flatMap((st) => [...st.on_hit, ...(st.on_hurt || [])]), ...(s.perform ? s.perform.apply : [])];
+  const effects = [...new Set([...applies.map((x) => x.effect), ...(s.perform?.scale_effect ? [s.perform.scale_effect] : [])])];
   if (effects.length) lines.push("", ...effects.map((e) => `<span class="dim">${esc(effectText(w.effects[e]))}</span>`));
   const opts = [];
   if (!s.basic) {

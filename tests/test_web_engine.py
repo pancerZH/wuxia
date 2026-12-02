@@ -24,6 +24,7 @@ from .test_fuxue_ch2_ch3 import ch2_game as fx_ch2_game, ch3_game as fx_ch3_game
 from .test_fuxue_ch4_ch5 import ch4_game as fx_ch4_game, ch5_game as fx_ch5_game
 from .test_fuxue_ch6_finale import ch6_game as fx_ch6_game, finale_game as fx_finale_game
 from .test_fuxue_p0_ch1 import FUXUE, fuxue_game
+from .test_kuangdao import KUANGDAO, kd_game
 from .webdiff import Mulberry, Recorder, monkey_trace
 
 NODE = shutil.which("node")
@@ -36,7 +37,7 @@ class WebEngineTest(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.data = Path(cls.tmp.name)
-        for name in ("duanfu", "yunxiu", "fuxue"):
+        for name in ("duanfu", "yunxiu", "fuxue", "kuangdao"):
             export(name, cls.data / f"{name}.json")
 
     @classmethod
@@ -245,6 +246,69 @@ class WebEngineTest(unittest.TestCase):
         }
         traces = [monkey_trace(f"fuxue {name} seed {seed}", FUXUE, "fuxue", start().player, seed, 600)
                   for name, start in starts.items() for seed in (1, 2)]
+        self.replay(traces)
+
+    def test_kuangdao_mechanics_and_dual_camp_match_js(self):
+        # 1. Kuangyi on_hit/on_hurt + scale_effect/consume_effect perform + weapon inspect
+        p1 = kd_game(
+            room="ch1_dojo",
+            skills={"basic_blade": 50, "tuoling_blade": 50, "basic_force": 50, "xuantie_force": 50,
+                    "basic_dodge": 40, "basic_parry": 40},
+            enabled={"blade": "tuoling_blade", "parry": "tuoling_blade", "force": "xuantie_force"},
+            inventory={"kuangdao_2_steady": 1, "liehuo_wine": 1},
+            weapon="kuangdao_2_steady",
+            hp=1200, max_hp=1200, neili=800, max_neili=800,
+        ).player
+        rec1 = Recorder("kuangdao_combat", "kuangdao", p1, 23)
+        g1 = rec1.start(KUANGDAO)
+        for cmd in ["看 淬火狂刀", "服用 大漠烈烧刀", "杀 镖局刀手"]:
+            g1.do(cmd)
+        g1.tick()
+        g1.tick()
+        g1.do("绝招")
+        g1.tick()
+
+        # 2. Ch 6 mixed dual-camp conflict & resolution
+        p2 = kd_game(
+            room="ch6_post",
+            flags=["ch1_done", "ch2_done", "ch3_done", "ch4_done", "ch5_mochen_done",
+                   "event:ev_enter_yumen", "ch2_saved_herders", "ch3_massacred_sect",
+                   "ch4_honorable_duel", "ch5_saved_market"],
+            vars={"foes_slain": 3, "favor_zhaoyue": 5, "favor_qingyan": -2, "favor_peibuji": 7,
+                  "xiaxin": 14, "kuangsha": 8},
+            skills={"basic_blade": 120, "tianfeng_blade": 120, "basic_force": 120, "guyan_force": 120,
+                    "basic_dodge": 120, "zhufeng_step": 120, "basic_parry": 120},
+            enabled={"blade": "tianfeng_blade", "parry": "tianfeng_blade", "force": "guyan_force", "dodge": "zhufeng_step"},
+            inventory={"kuangdao_5_fierce": 1, "tianfeng_cloak": 1, "xin_key": 1},
+            weapon="kuangdao_5_fierce", armor="tianfeng_cloak",
+            hp=4200, max_hp=4200, neili=3200, max_neili=3200,
+        ).player
+        rec2 = Recorder("kuangdao_ch6_clash", "kuangdao", p2, 29)
+        g2 = rec2.start(KUANGDAO)
+        for cmd in ["北", "北", "问 顾清晏 拦路", "答 1"]:
+            g2.do(cmd)
+        for _ in range(6):
+            g2.tick()
+
+        # 3. Random exploration across kuangdao starting stages
+        starts = {
+            "p0": lambda: kd_game(),
+            "ch1": lambda: kd_game(room="ch1_market", flags=["p0_got_blade", "p0_done"],
+                                   inventory={"kuangdao_1": 1}, weapon="kuangdao_1",
+                                   skills={"basic_blade": 30, "shaxing_blade": 28, "basic_force": 28},
+                                   enabled={"blade": "shaxing_blade"}),
+            "mid-xiyu": lambda: kd_game(room="ch2_bazaar", flags=["ch1_done", "ch1_forged_2"],
+                                        inventory={"kuangdao_2_swift": 1}, weapon="kuangdao_2_swift",
+                                        skills={"basic_blade": 60, "hengsha_blade": 58, "basic_force": 55},
+                                        enabled={"blade": "hengsha_blade"}, hp=1200, max_hp=1200),
+            "ch5-changan": lambda: kd_game(room="ch5_baima_tavern", flags=["ch1_done", "ch2_done", "ch3_done", "ch4_done"],
+                                           vars={"foes_slain": 3}, inventory={"kuangdao_4_steady": 1}, weapon="kuangdao_4_steady",
+                                           skills={"basic_blade": 95, "liesha_blade": 92, "basic_force": 90},
+                                           enabled={"blade": "liesha_blade"}, hp=2400, max_hp=2400),
+        }
+        traces = [rec1.finish(), rec2.finish(),
+                  *[monkey_trace(f"kuangdao {name} seed {seed}", KUANGDAO, "kuangdao", start().player, seed, 500)
+                    for name, start in starts.items() for seed in (1, 2)]]
         self.replay(traces)
 
 

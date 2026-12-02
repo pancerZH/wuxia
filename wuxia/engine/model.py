@@ -80,13 +80,16 @@ class Perform:
     neili_pct: int = 0  # self perform: restore a share of max neili
     cleanse: bool = False  # self perform: shake off being stunned and every harmful state
     apply: list[Apply] = field(default_factory=list)  # states laid on after the perform
+    scale_effect: str = ""       # own effect id whose stacks boost `mult`
+    scale_mult: float = 0.0      # extra mult added per stack of `scale_effect`
+    consume_effect: bool = False  # consume `scale_effect` stacks when firing
 
     @property
     def self_only(self) -> bool:
         return bool(
             self.heal or self.heal_pct or self.neili_pct or self.cleanse
             or (self.apply and all(a.on_self for a in self.apply)
-                and self.hits == 1 and self.mult == 1.0 and not self.stun)
+                and self.hits == 1 and self.mult == 1.0 and not self.stun and not self.scale_effect)
         )
 
 
@@ -98,6 +101,7 @@ class Stage:
     desc: str
     traits: dict[str, float] = field(default_factory=dict)
     on_hit: list[Apply] = field(default_factory=list)
+    on_hurt: list[Apply] = field(default_factory=list)
 
 
 @dataclass
@@ -115,6 +119,7 @@ class Skill:
     traits: dict[str, float] = field(default_factory=dict)  # passive effects, see loader.TRAITS
     stages: list[Stage] = field(default_factory=list)
     on_hit: list[Apply] = field(default_factory=list)     # states laid on by a landed hit
+    on_hurt: list[Apply] = field(default_factory=list)    # states laid on when taking a landed hit
     growth: dict[str, int] = field(default_factory=dict)    # inner arts: hp / neili per level
 
 
@@ -212,6 +217,8 @@ class Item:
     attrs: dict[str, int] = field(default_factory=dict)  # drug: permanent attribute gains
     traits: dict[str, float] = field(default_factory=dict)  # weapon/armor: passive traits while equipped
     apply: list[Apply] = field(default_factory=list)        # drug: states applied to self when eaten
+    on_hit: list[Apply] = field(default_factory=list)       # weapon: states laid on when a hit lands
+    on_hurt: list[Apply] = field(default_factory=list)      # weapon/armor: states laid on when taking a hit
     money: int = 0     # silver inside, taken out with 打开 (a purse)
     unique: bool = False  # one per playthrough: drops only once, cannot be dropped or sold
 

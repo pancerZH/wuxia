@@ -31,7 +31,7 @@ export function partition(s, sep) {
 
 export const selfOnly = (pf) => Boolean(
   pf.heal || pf.heal_pct || pf.neili_pct || pf.cleanse
-  || (pf.apply?.length && pf.apply.every((a) => a.on_self) && pf.hits === 1 && pf.mult === 1 && !pf.stun)
+  || (pf.apply?.length && pf.apply.every((a) => a.on_self) && pf.hits === 1 && pf.mult === 1 && !pf.stun && !pf.scale_effect)
 );
 
 /** Prepare a world exported as JSON: the derived table of basic skills. */

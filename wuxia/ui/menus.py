@@ -79,6 +79,11 @@ def perform_text(w: World, pf: Perform) -> str:
             parts.append("对自己使用：" + "、".join(effects))
     else:
         parts.append(f"连击 {pf.hits} 次" if pf.hits > 1 else f"威力 {pf.mult:g} 倍")
+        if pf.scale_effect and pf.scale_mult:
+            ef_name = w.effects[pf.scale_effect].name
+            verb = "消耗" if pf.consume_effect else "每层"
+            parts.append(f"{verb}「{ef_name}」每层威力 +{pf.scale_mult:g} 倍" if pf.consume_effect
+                         else f"每层「{ef_name}」威力 +{pf.scale_mult:g} 倍")
         if pf.stun:
             parts.append(f"令对手晕眩 {pf.stun} 回合")
     if pf.apply:
@@ -240,8 +245,10 @@ def skill_menu(g: Game, skill_id: str) -> Menu | None:
     if "force" in s.types and not s.basic:
         lines.append(f"每级气血上限 +{s.growth.get('hp', 6)}、内力上限 +{s.growth.get('neili', 10)}，"
                      f"不激发时只算一半；激发后打坐回复内力是基本内功的 {1 + s.grade} 倍")
-    if s.traits or s.on_hit:
-        lines.append("特效：" + "；".join(x for x in [traits_text(s.traits), apply_text(w, s.on_hit, "命中时")] if x) + "。")
+    if s.traits or s.on_hit or s.on_hurt:
+        lines.append("特效：" + "；".join(x for x in [
+            traits_text(s.traits), apply_text(w, s.on_hit, "命中时"), apply_text(w, s.on_hurt, "受击时")
+        ] if x) + "。")
     if s.moves:
         lines += ["", "招式：" + "、".join(f"「{escape(mv.name)}」" for mv in s.moves)]
     if s.perform:
@@ -251,11 +258,15 @@ def skill_menu(g: Game, skill_id: str) -> Menu | None:
         for st in s.stages:
             got = lv >= st.level
             head = f"{st.level} 级「{escape(st.name)}」{'（已领悟）' if got else ''}"
-            extra = "；".join(x for x in [traits_text(st.traits), apply_text(w, st.on_hit, "命中时")] if x)
+            extra = "；".join(x for x in [
+                traits_text(st.traits), apply_text(w, st.on_hit, "命中时"), apply_text(w, st.on_hurt, "受击时")
+            ] if x)
             body = escape(st.desc) + (f"（{extra}）" if extra else "")
             lines.append(f"[b]{head}[/b]　{body}" if got else f"[dim]{head}　{body}[/]")
-    applies = [*s.on_hit, *(x for st in s.stages for x in st.on_hit), *(s.perform.apply if s.perform else [])]
-    if (effects := dict.fromkeys(x.effect for x in applies)):
+    applies = [*s.on_hit, *s.on_hurt, *(x for st in s.stages for x in (*st.on_hit, *st.on_hurt)),
+               *(s.perform.apply if s.perform else [])]
+    extra_effs = [s.perform.scale_effect] if s.perform and s.perform.scale_effect else []
+    if (effects := dict.fromkeys([*(x.effect for x in applies), *extra_effs])):
         lines += ["", *(f"[dim]{escape(effect_text(w.effects[e]))}[/]" for e in effects)]
     opts = []
     if not s.basic:

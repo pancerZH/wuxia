@@ -1,0 +1,674 @@
+# ============================================================
+# 《大漠狂刀》物品配置
+# 核心特色：一刀伴终生「狂刀」五阶重铸（三刀路）+ 绝世四残卷 + 分级药丹/护甲/隐藏掉落
+# ============================================================
+
+# ============================================================
+# 一、「狂刀」五阶成长线（序章一阶 → 河西一铸三刀路 → 饮血三阶 → 断潮四阶 → 终铸大漠狂刀五阶）
+# ============================================================
+
+[kuangdao_1]
+name = "崩口狂刀"
+kind = "weapon"
+desc = "父亲沈断沙生前佩刀「狂刀」。宽背沉锋，刃面隐有流沙暗纹，血夜一战崩出三处缺口，刀柄缠布犹带暗褐血渍。"
+skill_type = "blade"
+damage = 16
+traits = { hit = 0.04 }
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.55, on_self = true }]
+on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.65, on_self = true }]
+unique = true
+
+# --- 二阶：河西一铸（三选一刀路，伤害 27~30）---
+
+[kuangdao_2_fierce]
+name = "淬火狂刀 · 霸烈"
+kind = "weapon"
+desc = "铁老怪融玄沙铁母重锻的狂刀，刀背加厚三分、锋刃霸烈，挥动间似有大漠狂风呼啸。"
+skill_type = "blade"
+damage = 30
+traits = { crit = 0.06, power = 0.04 }
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.65, on_self = true }, { effect = "bleed", stacks = 1, chance = 0.30 }]
+on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.70, on_self = true }]
+unique = true
+
+[kuangdao_2_swift]
+name = "淬火狂刀 · 迅疾"
+kind = "weapon"
+desc = "铁老怪融玄沙铁母重锻的狂刀，刃身收窄开血槽，轻灵疾锐，出刀如电。"
+skill_type = "blade"
+damage = 27
+traits = { hit = 0.08, evade = 0.04 }
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.85, on_self = true }]
+on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.65, on_self = true }]
+unique = true
+
+[kuangdao_2_steady]
+name = "淬火狂刀 · 沉稳"
+kind = "weapon"
+desc = "铁老怪融玄沙铁母重锻的狂刀，护手厚实、重心归柄，攻守皆稳，硬撼强敌反震破绽。"
+skill_type = "blade"
+damage = 28
+traits = { guard = 0.06, hit = 0.04 }
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.65, on_self = true }]
+on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.80, on_self = true }, { effect = "flaw", stacks = 1, chance = 0.35 }]
+unique = true
+
+# --- 三阶：饮血重淬（灭第一路仇家后重铸，伤害 39~42）---
+
+[kuangdao_3_fierce]
+name = "饮血狂刀 · 霸烈"
+kind = "weapon"
+desc = "再经四海奇材重淬的狂刀，刃面流沙纹泛着暗赤微光，劈斩间重若山崩。"
+skill_type = "blade"
+damage = 42
+traits = { crit = 0.08, power = 0.07 }
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.75, on_self = true }, { effect = "bleed", stacks = 1, chance = 0.40 }]
+on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.75, on_self = true }]
+unique = true
+
+[kuangdao_3_swift]
+name = "饮血狂刀 · 迅疾"
+kind = "weapon"
+desc = "再经四海奇材重淬的狂刀，寒芒如练、破空无声，挥洒间狂意奔涌不绝。"
+skill_type = "blade"
+damage = 39
+traits = { hit = 0.10, evade = 0.06, crit = 0.04 }
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.95, on_self = true }]
+on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.70, on_self = true }]
+unique = true
+
+[kuangdao_3_steady]
+name = "饮血狂刀 · 沉稳"
+kind = "weapon"
+desc = "再经四海奇材重淬的狂刀，宽脊如岳，任对手攻势如潮，刀身纹丝不动。"
+skill_type = "blade"
+damage = 40
+traits = { guard = 0.09, hit = 0.06 }
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.75, on_self = true }]
+on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.85, on_self = true }, { effect = "flaw", stacks = 1, chance = 0.45 }]
+unique = true
+
+# --- 四阶：断潮开锋（灭第二路仇家后开锋，伤害 51~54）---
+
+[kuangdao_4_fierce]
+name = "断潮狂刀 · 霸烈"
+kind = "weapon"
+desc = "历经西域沙火、巴蜀冷钢与东海青砥开锋的狂刀，寒气与烈意并蓄，一刀可裂磐石。"
+skill_type = "blade"
+damage = 54
+traits = { crit = 0.10, power = 0.10 }
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.85, on_self = true }, { effect = "bleed", stacks = 1, chance = 0.48 }]
+on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.80, on_self = true }]
+unique = true
+
+[kuangdao_4_swift]
+name = "断潮狂刀 · 迅疾"
+kind = "weapon"
+desc = "历经四海奇材开锋的狂刀，轻快如惊鸿掠浪，人未至而刀意已先临。"
+skill_type = "blade"
+damage = 51
+traits = { hit = 0.12, evade = 0.08, crit = 0.07 }
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 1.0, on_self = true }, { effect = "nimble", stacks = 1, chance = 0.30, on_self = true }]
+on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.75, on_self = true }]
+unique = true
+
+[kuangdao_4_steady]
+name = "断潮狂刀 · 沉稳"
+kind = "weapon"
+desc = "历经四海奇材开锋的狂刀，厚重凝练如断潮玄礁，借敌之锋反噬其身。"
+skill_type = "blade"
+damage = 52
+traits = { guard = 0.11, hit = 0.08, power = 0.05 }
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.80, on_self = true }]
+on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.90, on_self = true }, { effect = "flaw", stacks = 1, chance = 0.55 }]
+unique = true
+
+# --- 五阶：长安终铸「大漠狂刀」（终极神兵，伤害 66~70）---
+
+[kuangdao_5_fierce]
+name = "大漠狂刀 · 裂空"
+kind = "weapon"
+desc = "铁老怪毕生心血融龙脊星铁终铸的绝世神刀。刃身流沙暗纹宛若活物，刀脊铭刻「狂风过处，不留残沙」，一刀出而风雷动。"
+skill_type = "blade"
+damage = 70
+traits = { crit = 0.13, power = 0.14, hit = 0.06 }
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.95, on_self = true }, { effect = "bleed", stacks = 1, chance = 0.55 }]
+on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.90, on_self = true }]
+unique = true
+
+[kuangdao_5_swift]
+name = "大漠狂刀 · 追风"
+kind = "weapon"
+desc = "铁老怪毕生心血融龙脊星铁终铸的绝世神刀。狭刃长锋、疾若大漠孤风，挥洒间狂意生生不息。"
+skill_type = "blade"
+damage = 66
+traits = { hit = 0.15, evade = 0.10, crit = 0.10, power = 0.08 }
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 1.0, on_self = true }, { effect = "nimble", stacks = 1, chance = 0.45, on_self = true }]
+on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 0.85, on_self = true }]
+unique = true
+
+[kuangdao_5_steady]
+name = "大漠狂刀 · 镇岳"
+kind = "weapon"
+desc = "铁老怪毕生心血融龙脊星铁终铸的绝世神刀。沉厚端方、气度苍茫，似昆仑横亘大漠，任千军万马亦难撼其锋。"
+skill_type = "blade"
+damage = 68
+traits = { guard = 0.14, hit = 0.10, power = 0.09, crit = 0.06 }
+on_hit = [{ effect = "kuangyi", stacks = 1, chance = 0.90, on_self = true }, { effect = "steadfast", stacks = 1, chance = 0.35, on_self = true }]
+on_hurt = [{ effect = "kuangyi", stacks = 1, chance = 1.0, on_self = true }, { effect = "flaw", stacks = 1, chance = 0.65 }]
+unique = true
+
+# ============================================================
+# 二、其他兵器（拳套副手 + NPC 佩刀 + 隐藏过渡装备）
+# ============================================================
+
+[iron_gloves]
+name = "熟铁护手"
+kind = "weapon"
+desc = "河西铁匠打的熟铁半指拳套，兼修拳脚时颇为趁手。"
+skill_type = "unarmed"
+damage = 14
+value = 48
+
+[silk_gloves]
+name = "缠丝玄铁护手"
+kind = "weapon"
+desc = "巴蜀精工缠丝织就的乌铁护手，贴合指节、卸力极巧。"
+skill_type = "unarmed"
+damage = 36
+traits = { hit = 0.06, guard = 0.04 }
+value = 320
+
+[bandit_blade]
+name = "雁翎铁刀"
+kind = "weapon"
+desc = "黑石谷马匪惯用的铁刀，刃口厚重粗砺。"
+skill_type = "blade"
+damage = 14
+value = 45
+
+[wolf_scimitar]
+name = "赤狼弯刀"
+kind = "weapon"
+desc = "西域赤狼帮精锐配刀，弧度狠辣，沾染沙尘血气。"
+skill_type = "blade"
+damage = 34
+traits = { crit = 0.04 }
+value = 260
+
+[song_blade]
+name = "听松青钢刀"
+kind = "weapon"
+desc = "听松刀门精炼的长刀，刀身刻着松针纹。"
+skill_type = "blade"
+damage = 36
+traits = { hit = 0.05 }
+value = 280
+
+[tide_blade]
+name = "黑礁断浪刀"
+kind = "weapon"
+desc = "东海断潮岛用海铁锻造的狭长快刀，泛着冷蓝微光。"
+skill_type = "blade"
+damage = 44
+traits = { hit = 0.06, evade = 0.03 }
+value = 420
+
+[wuxiang_saber]
+name = "无相黑刃"
+kind = "weapon"
+desc = "燕无咎佩刀，通体漆黑无光，挥动间如幽风呜咽。"
+skill_type = "blade"
+damage = 64
+traits = { power = 0.08, crit = 0.08 }
+unique = true
+
+# ============================================================
+# 三、护甲梯度（随七年历练逐步提升，含商店装与稀有隐藏掉落）
+# ============================================================
+
+[desert_cloak]
+name = "粗毡防风衣"
+kind = "armor"
+desc = "大漠旅人常穿的厚毡短袍，既能挡风沙，也能护住几分皮肉。"
+defense = 5
+value = 35
+
+[camel_vest]
+name = "驼革护心甲"
+kind = "armor"
+desc = "沙洲皮匠用老驼厚革加衬铁片缝制的护甲，扎实耐磨。"
+defense = 11
+traits = { guard = 0.03 }
+value = 120
+
+[blackstone_mail]
+name = "黑石细鳞甲"
+kind = "armor"
+desc = "黑石谷匪首珍藏的精铁细鳞软甲，罕见珍品，轻便而护心。"
+defense = 15
+traits = { guard = 0.05 }
+value = 240
+
+[xiyu_robe]
+name = "炙沙软甲"
+kind = "armor"
+desc = "西域胡商高价贩卖的夹丝皮甲，轻便透气，闪避不滞。"
+defense = 20
+traits = { evade = 0.04 }
+value = 360
+
+[bashu_coat]
+name = "青羊锦丝衫"
+kind = "armor"
+desc = "巴蜀蚕丝混细铜丝织就的劲装，柔韧耐砍。"
+defense = 22
+traits = { guard = 0.05 }
+value = 380
+
+[jiangnan_robe]
+name = "烟雨鲨皮甲"
+kind = "armor"
+desc = "东海渔民晒制的韧鲨皮软甲，水火难侵、灵便异常。"
+defense = 24
+traits = { evade = 0.05, guard = 0.04 }
+value = 420
+
+[changan_armor]
+name = "金吾明光内甲"
+kind = "armor"
+desc = "长安暗市流出的官造精铁内甲，薄如锦衣却极耐刀剑。"
+defense = 30
+traits = { guard = 0.07, hp_bonus = 5 }
+value = 720
+
+[tianfeng_cloak]
+name = "天风玄丝大氅"
+kind = "armor"
+desc = "集西域雪狼绒与江南天蚕丝织就的侠客披风，可御大漠极寒与暗箭。"
+defense = 36
+traits = { guard = 0.09, evade = 0.05, hp_bonus = 6 }
+unique = true
+
+# ============================================================
+# 四、补给药品、解毒药与永久属性丹（稀有掉落 / 商店限购）
+# ============================================================
+
+[dry_ration]
+name = "胡饼肉干"
+kind = "drug"
+desc = "大漠赶路必备的烤胡饼和风干羊肉，管饱提神。"
+hp = 45
+value = 6
+
+[jinchuang]
+name = "金疮药"
+kind = "drug"
+desc = "江湖常见的外伤止血药粉，专治刀剑流血。"
+hp = 110
+cures = ["bleed"]
+value = 24
+
+[huiqi_dan]
+name = "回气散"
+kind = "drug"
+desc = "西域商队常备的补气药散，服下可迅速恢复真气。"
+neili = 130
+value = 32
+
+[shashui_pill]
+name = "沙泉清络丸"
+kind = "drug"
+desc = "西域医庐秘制丹药，气血内力兼补，并可驱除沙迷与寒潮。"
+hp = 240
+neili = 180
+cures = ["bleed", "sand_blind", "tide_chill"]
+value = 85
+
+[jiuzhuan_dan]
+name = "玉门还阳丹"
+kind = "drug"
+desc = "长安大药坊与玉门老药师秘制的上等疗伤灵丹，生死关头可续元气。"
+hp = 520
+neili = 360
+cures = ["bleed", "flaw", "sand_blind", "tide_chill"]
+value = 220
+
+[liehuo_wine]
+name = "大漠烈烧刀"
+kind = "drug"
+desc = "烈如炭火的西域烧刀子，饮一口浑身滚烫，瞬间激起两层「狂意」！"
+hp = 60
+apply = [{ effect = "kuangyi", stacks = 2, chance = 1.0, on_self = true }]
+value = 55
+
+# --- 永久属性丹（商店限购 / 稀有掉落）---
+
+[str_pill]
+name = "赤髓虎骨丸"
+kind = "drug"
+desc = "西域荒漠罕见猛兽骨髓炼制的丹药，服后永久增进膂力。"
+attrs = { str = 1 }
+value = 460
+
+[con_pill]
+name = "昆仑雪莲丹"
+kind = "drug"
+desc = "采自天山冰崖的雪莲炼成，服后永久增进根骨。"
+attrs = { con = 1 }
+value = 460
+
+[dex_pill]
+name = "轻风踏云丸"
+kind = "drug"
+desc = "江南道家丹师炼制的轻身丹药，服后永久增进身法。"
+attrs = { dex = 1 }
+value = 460
+
+[int_pill]
+name = "明心定神丸"
+kind = "drug"
+desc = "长安鬼市偶见的静心奇丹，服后永久增进悟性。"
+attrs = { int = 1 }
+value = 460
+
+[keen_pill]
+name = "孤鹰明目散"
+kind = "drug"
+desc = "大漠老猎户传下的异药，服后目力大增，出刀命中永久提高。"
+traits = { hit = 0.03 }
+value = 520
+
+# ============================================================
+# 五、分级钱袋（随章节物价递增）
+# ============================================================
+
+[purse_ch1]
+name = "粗布钱袋"
+kind = "misc"
+desc = "鼓鼓囊囊的粗布钱袋，里面装着河西散碎银两。"
+money = 36
+
+[purse_mid]
+name = "皮扣银囊"
+kind = "misc"
+desc = "西域与江湖豪客惯用的皮扣银囊，沉甸甸的颇有分量。"
+money = 120
+
+[purse_late]
+name = "锦绣金囊"
+kind = "misc"
+desc = "长安暗市与高阶头目随身携带的绣囊，装着整锭官银。"
+money = 260
+
+# ============================================================
+# 六、秘籍书册（家传夺回 / 四海散传 / 绝世合璧）
+# ============================================================
+
+[book_shaxing]
+name = "《沙行刀》残页"
+kind = "book"
+desc = "孤烟庄旧藏的刀法启蒙册子，边角已被火烧焦，仍录着基础刀路。"
+skill = "shaxing_blade"
+cap = 55
+unique = true
+
+[book_damo_tuna]
+name = "《大漠吐纳术》手札"
+kind = "book"
+desc = "父亲手抄的入门行气诀，字迹铁画银钩。"
+skill = "damo_tuna"
+cap = 55
+unique = true
+
+[book_hengsha]
+name = "《横沙快刀》图谱"
+kind = "book"
+desc = "铁老怪亲手批注的河西快刀图谱，刀招简练狠辣。"
+skill = "hengsha_blade"
+cap = 80
+need = ["skill:basic_blade>=30"]
+need_text = "你的基本刀法尚不足 30 级，看这快刀图谱只觉眼花缭乱。"
+unique = true
+
+[book_tuoling_blade]
+name = "《驼铃断风刀》秘本"
+kind = "book"
+desc = "丝路老镖头托付的二流重刀秘本，纸页泛黄却刀意沉雄。"
+skill = "tuoling_blade"
+cap = 85
+need = ["skill:basic_blade>=35"]
+need_text = "你的基本刀法尚不足 35 级，一时难领会其中沉锋暗劲。"
+unique = true
+
+[book_fusha_step]
+name = "《踏沙无痕》摹本"
+kind = "book"
+desc = "从鸣沙废寺壁画拓印下来的二流轻功步法。"
+skill = "fusha_step"
+cap = 80
+unique = true
+
+[book_liesha_blade]
+name = "《裂沙七叠刀》原谱"
+kind = "book"
+desc = "父亲沈断沙毕生心血所著的家传一流刀谱！封皮被顾沉舟涂改过，内页犹存父亲亲笔朱批。"
+skill = "liesha_blade"
+cap = 110
+need = ["skill:basic_blade>=55"]
+need_text = "你的基本刀法尚不足 55 级，强练七叠暗劲恐伤手腕经脉。"
+unique = true
+
+[book_tingchao_blade]
+name = "《听潮十三刀》拓卷"
+kind = "book"
+desc = "自东海听潮崖壁拓下的刀法全卷，潮汐起伏之韵跃然纸上。"
+skill = "tingchao_blade"
+cap = 110
+need = ["skill:basic_blade>=55"]
+need_text = "你的基本刀法尚不足 55 级，难以驾驭这十三重怒潮连刀。"
+unique = true
+
+[book_chilang_step]
+name = "《赤狼掠影步》皮卷"
+kind = "book"
+desc = "西域羊皮上绘制的一流轻功秘卷，专攻疾驰突袭。"
+skill = "chilang_step"
+cap = 105
+need = ["skill:basic_dodge>=50"]
+need_text = "你的基本轻功尚不足 50 级，贸然习练易扭伤足踝。"
+unique = true
+
+[book_yanyu_step]
+name = "《烟雨回风步》诗笺"
+kind = "book"
+desc = "江南高人藏于诗画间的轻功真诀，身法如烟似雨。"
+skill = "yanyu_step"
+cap = 105
+need = ["skill:basic_dodge>=50"]
+need_text = "你的基本轻功尚不足 50 级，尚难体会其中回风卸力之妙。"
+unique = true
+
+[book_qingyang_force]
+name = "《青羊养元功》道卷"
+kind = "book"
+desc = "青羊药庐珍藏的一流养元心法，平和深厚。"
+skill = "qingyang_force"
+cap = 105
+need = ["skill:basic_force>=50"]
+need_text = "你的基本内功尚不足 50 级，经脉尚不足以承载此诀。"
+unique = true
+
+[book_canghai_force]
+name = "《沧海潮生诀》海图"
+kind = "book"
+desc = "东海隐士遗留的一流内功秘典，内力如潮生生不息。"
+skill = "canghai_force"
+cap = 105
+need = ["skill:basic_force>=50"]
+need_text = "你的基本内功尚不足 50 级，强催潮汐真气易致气逆。"
+unique = true
+
+[book_qingyang_palm]
+name = "《青羊绵掌》掌谱"
+kind = "book"
+desc = "巴蜀青羊一脉的一流绵掌图谱，以柔克刚。"
+skill = "qingyang_palm"
+cap = 105
+need = ["skill:basic_unarmed>=45"]
+need_text = "你的基本拳脚尚不足 45 级，难以发透绵掌暗劲。"
+unique = true
+
+[book_tianfeng_blade]
+name = "《天风狂澜谱》全卷"
+kind = "book"
+desc = "合风、沙、潮、岳四残卷与《问心总纲》而成的绝世刀谱！七年血泪与四海见闻尽化其中一刀。"
+skill = "tianfeng_blade"
+cap = 120
+need = ["skill:basic_blade>=80"]
+need_text = "你的基本刀法尚不足 80 级，尚不足以承载《天风狂澜》的浩荡刀意。"
+unique = true
+
+[book_guyan_force]
+name = "《孤烟照心诀》真本"
+kind = "book"
+desc = "孤烟庄残碑下悟出的绝世内功，以心火炼狂煞，直指侠道本心。"
+skill = "guyan_force"
+cap = 120
+need = ["skill:basic_force>=80"]
+need_text = "你的基本内功尚不足 80 级，难以驾驭这门绝世心法。"
+unique = true
+
+[book_zhufeng_step]
+name = "《逐风万里行》秘录"
+kind = "book"
+desc = "长安鬼市奇卷与大漠长风相合而成的绝世轻功。"
+skill = "zhufeng_step"
+cap = 120
+need = ["skill:basic_dodge>=80"]
+need_text = "你的基本轻功尚不足 80 级，尚无法踏风而行。"
+unique = true
+
+# ============================================================
+# 七、剧情信物、残卷与狂刀重铸奇材
+# ============================================================
+
+[mother_pendant]
+name = "贺兰暖玉佩"
+kind = "misc"
+desc = "母亲贺兰霜临终塞进你衣襟的羊脂白玉佩，温润如昔，背面刻着一朵小小的胡杨花。"
+unique = true
+
+[blood_list]
+name = "血仇名录"
+kind = "misc"
+desc = "泛黄的粗纸折子，记着孤烟血夜抢走家传刀法与绝世刀谱的几路仇家下落。"
+unique = true
+
+[iron_ore_hexi]
+name = "玄沙铁母"
+kind = "misc"
+desc = "黑石谷深矿采出的乌黑铁母，沉重异常，是修补重铸「狂刀」一铸的绝佳底料。"
+unique = true
+
+[meteor_iron]
+name = "西域陨铁"
+kind = "misc"
+desc = "赤狼寨宝库珍藏的天外陨铁，炽烈刚硬，可令狂刀再上一层锋芒。"
+unique = true
+
+[bashu_steel]
+name = "巴蜀玄钢"
+kind = "misc"
+desc = "听松刀门藏刀阁珍藏的百炼寒钢，韧性绝佳，可稳固刀脊。"
+unique = true
+
+[eastsea_whetstone]
+name = "东海青砥"
+kind = "misc"
+desc = "黑礁岛海浪冲刷千年的青色砥石，用以开锋可令刀刃寒光逼人。"
+unique = true
+
+[star_iron]
+name = "龙脊星铁"
+kind = "misc"
+desc = "长安鬼市重金难求的星陨奇铁，乃终铸「大漠狂刀」的最后一块拼图。"
+unique = true
+
+[scroll_sand]
+name = "《天风狂澜谱 · 沙卷》"
+kind = "misc"
+desc = "自西域赫连铮手中夺回的绝世刀谱残卷，记述大漠卷沙蓄势之法。"
+unique = true
+
+[scroll_peak]
+name = "《天风狂澜谱 · 岳卷》"
+kind = "misc"
+desc = "自巴蜀顾沉舟手中夺回的绝世刀谱残卷，记述镇岳破防之法。"
+unique = true
+
+[scroll_tide]
+name = "《天风狂澜谱 · 潮卷》"
+kind = "misc"
+desc = "自东海陆沧溟手中夺回的绝世刀谱残卷，记述断潮连势之法。"
+unique = true
+
+[scroll_wind]
+name = "《天风狂澜谱 · 风卷》"
+kind = "misc"
+desc = "长安暗桩密室追回的第四残卷，记述长风出关之法，至此四卷齐聚。"
+unique = true
+
+[blood_letter]
+name = "无名血书"
+kind = "misc"
+desc = "七年前寄给三路豪强的同一封密函，字迹苍劲阴冷，落款只印着一枚枯禅印记。"
+unique = true
+
+[wolf_herb_pouch]
+name = "西域避瘴香囊"
+kind = "misc"
+desc = "阿史那·照月按西域秘方配制的避瘴香囊，能破赤狼寨沙暴毒烟。"
+unique = true
+
+[song_ledger]
+name = "松风抄谱旧稿"
+kind = "misc"
+desc = "听松刀门断崖石匣中寻出的旧稿，清楚记录了顾沉舟逐字涂改《裂沙七叠刀》的铁证。"
+unique = true
+
+[gu_secret_letter]
+name = "顾燕密信"
+kind = "misc"
+desc = "顾沉舟私藏的往来密信，详述「枯禅先生」燕无咎七年前如何暗中挑唆灭门分卷。"
+unique = true
+
+[cold_toxin]
+name = "黑礁阴寒露"
+kind = "misc"
+desc = "东海寒泉石洞凝结的阴寒毒露，对身患寒疾的陆沧溟有剧烈克制之效——用与不用，全在一念之间。"
+unique = true
+
+[zhaoyue_token]
+name = "照月狼牙符"
+kind = "misc"
+desc = "阿史那·照月赠予的银镶狼牙信物，见符如见其人。"
+unique = true
+
+[qingyan_letter]
+name = "清晏见证书"
+kind = "misc"
+desc = "顾清晏以听松门新主名义亲书的联名见证，载明七年前孤烟庄冤情与燕无咎阴谋。"
+unique = true
+
+[bujie_gourd]
+name = "不羁旧酒符"
+kind = "misc"
+desc = "裴不羁挂在腰间多年的铜酒牌，笑言见此牌无论天涯海角皆来助阵。"
+unique = true
+
+[xin_key]
+name = "问心总纲石拓"
+kind = "misc"
+desc = "自孤烟庄遗址父母墓前残碑悟出的《问心总纲》真意，能破燕无咎乱神心魔局。"
+unique = true
