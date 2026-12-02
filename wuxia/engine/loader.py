@@ -207,6 +207,9 @@ def check_world(w: World) -> list[str]:
             p.append(f"{where}: chance must be in (0, 1]")
         for sid in list(n.skills) + n.teaches:
             need(w.skills, sid, where, "skill")
+        for sid in n.teaches:
+            if sid in w.skills and n.skills.get(sid, 0) <= 0:
+                p.append(f"{where}: teaches '{sid}' with level {n.skills.get(sid, 0)} (must be > 0)")
         for sid in dict.fromkeys([*n.teach_needs, *n.teach_refuse]):
             need(w.skills, sid, where, "skill")
             if sid in w.skills and sid not in n.teaches:

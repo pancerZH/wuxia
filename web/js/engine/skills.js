@@ -306,6 +306,8 @@ command(["learn", "学", "学习", "请教"], (g, args) => {
   if (reason) g.say(reason, "warn");
 }, { help: "向师父或教头学武功，例如「学 基本剑法 10」或「学 基本剑法 挂机」" });
 
+const bookTitle = (name) => (name.startsWith("《") ? name : `《${name}》`);
+
 command(["read", "study", "研读", "读"], (g, args) => {
   const p = g.player;
   const [times, name] = studyArgs(args);
@@ -315,17 +317,18 @@ command(["read", "study", "研读", "读"], (g, args) => {
     g.say("你身上没有这样的秘籍。", "warn");
     return;
   }
+  const title = bookTitle(book.name);
   if (book.need?.length && !g.check(book.need)) {
-    g.say(book.need_text || `你翻开《${book.name}》细看，只觉其中法门艰深晦涩，以眼下的火候还参悟不透。`, "warn");
+    g.say(book.need_text || `你翻开${title}细看，只觉其中法门艰深晦涩，以眼下的火候还参悟不透。`, "warn");
     return;
   }
   const skill = g.world.skills[book.skill];
   if (times === null) {
-    startTraining(g, "read", book.id, `研读《${book.name}》`);
+    startTraining(g, "read", book.id, `研读${title}`);
     return;
   }
   const before = get(p.skills, skill.id, 0);
-  const [done, reason] = study(g, skill, times, book.cap, `《${book.name}》上的东西你都已经领会了。`);
+  const [done, reason] = study(g, skill, times, book.cap, `${title}上的东西你都已经领会了。`);
   if (done) {
     g.say(`你翻开${book.name}研读了 ${done} 遍。` + levelText(p, skill), p.skills[skill.id] > before ? "gain" : "info");
   }
@@ -571,11 +574,12 @@ export function trainTick(g) {
       return;
     }
     const book = w.items[target];
+    const title = bookTitle(book.name);
     if (book.need?.length && !g.check(book.need)) {
-      stopTraining(g, book.need_text || `《${book.name}》太过艰深，眼下参悟不透。`);
+      stopTraining(g, book.need_text || `${title}太过艰深，眼下参悟不透。`);
       return;
     }
-    autoStudy(g, w.skills[book.skill], book.cap, `《${book.name}》上的东西你都已经领会了。`, 0, "研读");
+    autoStudy(g, w.skills[book.skill], book.cap, `${title}上的东西你都已经领会了。`, 0, "研读");
   } else if (mode === "practice") {
     const skill = w.skills[target];
     const types = typesOf(p, target);
@@ -644,7 +648,7 @@ export function trainingStatus(g) {
   const w = g.world, p = g.player;
   if (mode === "read") {
     const book = w.items[target];
-    return `正在挂机研读《${book.name}》（${get(p.skills, book.skill, 0)}/${book.cap} 级）……`;
+    return `正在挂机研读${bookTitle(book.name)}（${get(p.skills, book.skill, 0)}/${book.cap} 级）……`;
   }
   const skill = w.skills[target];
   const lv = get(p.skills, target, 0);

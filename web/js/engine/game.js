@@ -866,7 +866,8 @@ const gearApplyBrief = (w, applies, when) => applies.map((ap) =>
 const drugApplyBrief = (w, ap) => {
   const ef = w.effects[ap.effect];
   const t = itemTraitsBrief(ef.traits);
-  return t ? `${ef.name}（${t}，${ef.rounds}回合）` : ef.name;
+  const name = ap.stacks > 1 ? `${ef.name}×${ap.stacks}` : ef.name;
+  return t ? `${name}（${t}，${ef.rounds}回合）` : name;
 };
 
 export function itemBrief(w, it) {

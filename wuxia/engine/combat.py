@@ -65,6 +65,15 @@ def add_effect(g: Game, a: Actor, d: Actor, ap: Apply) -> str:
     return f"（{_name(g, target)}：{e.name}×{stacks}）"
 
 
+def _apply_effects(g: Game, a: Actor, d: Actor, applies: list[Apply]) -> str:
+    """Apply a batch of effects, keeping only the final stack note for each triggered (target, effect)."""
+    notes: dict[tuple[bool, str], str] = {}
+    for ap in applies:
+        if (note := add_effect(g, a, d, ap)):
+            notes[(ap.on_self, ap.effect)] = note
+    return "".join(notes.values())
+
+
 def clear_effects(a: Actor) -> None:
     """States and the once-per-fight revive last only as long as the fight."""
     a.effects, a.revived = {}, False
@@ -91,8 +100,8 @@ def _effects_round(g: Game, a: Actor) -> None:
 
 
 def strike(g: Game, a: Actor, d: Actor, mult: float = 1.0, skill: Skill | None = None,
-           hit_bonus: float = 0.0) -> None:
-    """One attack from a to d, reported as one combat line."""
+           hit_bonus: float = 0.0) -> bool:
+    """One attack from a to d, reported as one combat line. Returns True if the blow landed."""
     w, rng = g.world, g.rng
     t = attack_type(w, a)
     skill = skill or active_skill(w, a, t)
@@ -106,7 +115,7 @@ def strike(g: Game, a: Actor, d: Actor, mult: float = 1.0, skill: Skill | None =
     if rng.random() > min(0.95, max(0.05, hit)):
         dodge = active_skill(w, d, "dodge").dodge_text
         g.say(text + "，" + fmt(g, dodge if dodge and rng.random() < 0.7 else rng.choice(DODGES), d, a), "combat")
-        return
+        return False
     dmg = (rng.randint(move.power // 2, move.power) + attr(w, a, "str") // 4 + eff(w, a, t) // 3
            + eff(w, a, "force") // 4 + (w.items[a.weapon].damage if a.weapon else 0))
     pp = eff(w, d, "parry") * 2 + attr(w, d, "dex") // 2
@@ -131,14 +140,15 @@ def strike(g: Game, a: Actor, d: Actor, mult: float = 1.0, skill: Skill | None =
     weapon_on_hit = w.items[a.weapon].on_hit if a.weapon else []
     on_hit = [*skill.on_hit, *(x for st in unlocked(a, skill) for x in st.on_hit),
               *weapon_on_hit, *(a.npc.on_hit if isinstance(a, Mob) else [])]
-    g.say(text + fmt(g, wound, a, d) + "".join(add_effect(g, a, d, x) for x in on_hit), "combat")
+    g.say(text + fmt(g, wound, a, d) + _apply_effects(g, a, d, on_hit), "combat")
     _revive(g, d)
     if d.hp > 0:
         on_hurt = [*(x for s in enabled_skills(w, d)
                      for x in (*s.on_hurt, *(y for st in unlocked(d, s) for y in st.on_hurt))),
                    *(x for iid in (d.weapon, d.armor) if iid for x in w.items[iid].on_hurt)]
-        if on_hurt and (notes := "".join(add_effect(g, d, a, x) for x in on_hurt)):
+        if on_hurt and (notes := _apply_effects(g, d, a, on_hurt)):
             g.say(notes, "combat")
+    return True
 
 
 def _performs(g: Game, a: Actor) -> list[Skill]:
@@ -175,18 +185,24 @@ def do_perform(g: Game, a: Actor, d: Actor | None, skill: Skill) -> None:
         _perform_applies(g, a, a, pf.apply)
         return
     mult = pf.mult
-    if pf.scale_effect and (stacks := a.effects.get(pf.scale_effect, [0])[0]):
+    stacks = a.effects.get(pf.scale_effect, [0])[0] if pf.scale_effect else 0
+    if stacks:
         mult = pf.mult + pf.scale_mult * stacks
         ef_name = w.effects[pf.scale_effect].name
         if pf.consume_effect:
-            a.effects.pop(pf.scale_effect, None)
             g.say(f"（{_name(g, a)}尽数引动「{ef_name}」×{stacks}，威势骤增！）", "combat")
         else:
             g.say(f"（{_name(g, a)}借「{ef_name}」×{stacks}催动绝招，威势骤增！）", "combat")
+    landed = False
     for _ in range(pf.hits):
-        strike(g, a, d, mult, skill, hit_bonus=PERFORM_HIT_BONUS)
+        if strike(g, a, d, mult, skill, hit_bonus=PERFORM_HIT_BONUS):
+            landed = True
         if d.hp <= 0:
-            return
+            break
+    if stacks and pf.consume_effect and landed:
+        a.effects.pop(pf.scale_effect, None)
+    if d.hp <= 0:
+        return
     if pf.stun:
         d.stun = pf.stun
         g.say(f"{_name(g, d)}被打得晕头转向！", "combat")
@@ -194,7 +210,7 @@ def do_perform(g: Game, a: Actor, d: Actor | None, skill: Skill) -> None:
 
 
 def _perform_applies(g: Game, a: Actor, d: Actor, applies: list[Apply]) -> None:
-    if (notes := "".join(add_effect(g, a, d, x) for x in applies)):
+    if (notes := _apply_effects(g, a, d, applies)):
         g.say(notes, "combat")
 
 

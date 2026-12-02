@@ -58,6 +58,16 @@ export function addEffect(g, a, d, ap) {
   return `（${nameOf(g, target)}：${e.name}×${stacks}）`;
 }
 
+/** Apply a batch of effects, keeping only the final stack note for each triggered (target, effect). */
+function applyEffects(g, a, d, applies) {
+  const notes = new Map();
+  for (const ap of applies) {
+    const note = addEffect(g, a, d, ap);
+    if (note) notes.set(`${ap.on_self ? 1 : 0}:${ap.effect}`, note);
+  }
+  return [...notes.values()].join("");
+}
+
 /** States and the once-per-fight revive last only as long as the fight. */
 export function clearEffects(a) {
   a.effects = {};
@@ -89,7 +99,7 @@ function effectsRound(g, a) {
   a.effects = Object.fromEntries(Object.entries(a.effects).filter(([, [, r]]) => r > 1).map(([e, [n, r]]) => [e, [n, r - 1]]));
 }
 
-/** One attack from a to d, reported as one combat line. */
+/** One attack from a to d, reported as one combat line. Returns true if the blow landed. */
 export function strike(g, a, d, mult = 1.0, skill = null, hitBonus = 0) {
   const w = g.world, rng = g.rng;
   const t = attackType(w, a);
@@ -105,7 +115,7 @@ export function strike(g, a, d, mult = 1.0, skill = null, hitBonus = 0) {
   if (rng.random() > Math.min(0.95, Math.max(0.05, hit))) {
     const dodge = activeSkill(w, d, "dodge").dodge_text;
     g.say(text + "，" + fmt(g, dodge && rng.random() < 0.7 ? dodge : rng.choice(DODGES), d, a), "combat");
-    return;
+    return false;
   }
   let dmg = rng.randint(div(move.power, 2), move.power) + div(attr(w, a, "str"), 4) + div(eff(w, a, t), 3)
     + div(eff(w, a, "force"), 4) + (a.weapon ? w.items[a.weapon].damage : 0);
@@ -135,7 +145,7 @@ export function strike(g, a, d, mult = 1.0, skill = null, hitBonus = 0) {
   const weaponOnHit = a.weapon ? (w.items[a.weapon].on_hit || []) : [];
   const onHit = [...skill.on_hit, ...unlocked(a, skill).flatMap((st) => st.on_hit), ...weaponOnHit, ...(a.npc ? a.npc.on_hit : [])];
   const woundText = fmt(g, wound, a, d);
-  g.say(text + woundText + onHit.map((x) => addEffect(g, a, d, x)).join(""), "combat");
+  g.say(text + woundText + applyEffects(g, a, d, onHit), "combat");
   revive(g, d);
   if (d.hp > 0) {
     const onHurt = [
@@ -143,10 +153,11 @@ export function strike(g, a, d, mult = 1.0, skill = null, hitBonus = 0) {
       ...[d.weapon, d.armor].filter(Boolean).flatMap((iid) => w.items[iid].on_hurt || []),
     ];
     if (onHurt.length) {
-      const notes = onHurt.map((x) => addEffect(g, d, a, x)).join("");
+      const notes = applyEffects(g, d, a, onHurt);
       if (notes) g.say(notes, "combat");
     }
   }
+  return true;
 }
 
 const performs = (g, a) => unique(Object.values(a.enabled)).map((s) => g.world.skills[s]).filter((s) => s.perform);
@@ -184,16 +195,18 @@ function doPerform(g, a, d, skill) {
     mult = pf.mult + pf.scale_mult * stacks;
     const efName = w.effects[pf.scale_effect].name;
     if (pf.consume_effect) {
-      delete a.effects[pf.scale_effect];
       g.say(`（${nameOf(g, a)}尽数引动「${efName}」×${stacks}，威势骤增！）`, "combat");
     } else {
       g.say(`（${nameOf(g, a)}借「${efName}」×${stacks}催动绝招，威势骤增！）`, "combat");
     }
   }
+  let landed = false;
   for (let i = 0; i < pf.hits; i++) {
-    strike(g, a, d, mult, skill, PERFORM_HIT_BONUS);
-    if (d.hp <= 0) return;
+    if (strike(g, a, d, mult, skill, PERFORM_HIT_BONUS)) landed = true;
+    if (d.hp <= 0) break;
   }
+  if (stacks && pf.consume_effect && landed) delete a.effects[pf.scale_effect];
+  if (d.hp <= 0) return;
   if (pf.stun) {
     d.stun = pf.stun;
     g.say(`${nameOf(g, d)}被打得晕头转向！`, "combat");
@@ -202,7 +215,7 @@ function doPerform(g, a, d, skill) {
 }
 
 function performApplies(g, a, d, applies) {
-  const notes = applies.map((x) => addEffect(g, a, d, x)).join("");
+  const notes = applyEffects(g, a, d, applies);
   if (notes) g.say(notes, "combat");
 }
 

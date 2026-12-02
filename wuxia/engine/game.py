@@ -817,7 +817,8 @@ def _gear_apply_brief(w: World, applies, when: str) -> str:
 def _drug_apply_brief(w: World, ap) -> str:
     ef = w.effects[ap.effect]
     t = "、".join(TRAITS[k](v) for k, v in ef.traits.items())
-    return f"{ef.name}（{t}，{ef.rounds}回合）" if t else ef.name
+    name = f"{ef.name}×{ap.stacks}" if ap.stacks > 1 else ef.name
+    return f"{name}（{t}，{ef.rounds}回合）" if t else name
 
 
 def item_brief(w: World, it: Item) -> str:

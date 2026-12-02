@@ -78,7 +78,7 @@ def perform_text(w: World, pf: Perform) -> str:
         if effects:
             parts.append("对自己使用：" + "、".join(effects))
     else:
-        parts.append(f"连击 {pf.hits} 次" if pf.hits > 1 else f"威力 {pf.mult:g} 倍")
+        parts.append(f"连击 {pf.hits} 次（每次 {pf.mult:g} 倍）" if pf.hits > 1 else f"威力 {pf.mult:g} 倍")
         if pf.scale_effect and pf.scale_mult:
             ef_name = w.effects[pf.scale_effect].name
             verb = "消耗" if pf.consume_effect else "每层"

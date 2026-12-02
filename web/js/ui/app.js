@@ -136,9 +136,13 @@ function bar(value, max, cls) {
   return `<div class="bar ${cls}"><div style="width:${(share * 100).toFixed(1)}%"></div><span>${Math.max(0, value)}/${max}</span></div>`;
 }
 
-function effectsLine(a) {
+function effectTags(a) {
   const w = game.world;
-  const parts = Object.entries(a.effects).map(([e, [n]]) => `<span class="${w.effects[e].buff ? "buff" : "debuff"}">${esc(w.effects[e].name)}×${n}</span>`);
+  return Object.entries(a.effects).map(([e, [n]]) => `<span class="${w.effects[e].buff ? "buff" : "debuff"}">${esc(w.effects[e].name)}×${n}</span>`);
+}
+
+function effectsLine(a) {
+  const parts = effectTags(a);
   return parts.length ? `<div class="effects">状态 ${parts.join(" ")}</div>` : "";
 }
 
@@ -228,6 +232,13 @@ function drawHud() {
   if (game.fighting.length) {
     const m = game.mobs[game.fighting[0]];
     rows.push(`<div class="hud-row foe"><span>${esc(m.name)}</span>${bar(m.hp, m.max_hp, "hp")}</div>`);
+    const pFx = effectTags(p), mFx = effectTags(m);
+    if (pFx.length || mFx.length) {
+      const segs = [];
+      if (pFx.length) segs.push(`<span>自身 ${pFx.join(" ")}</span>`);
+      if (mFx.length) segs.push(`<span>${esc(m.name)} ${mFx.join(" ")}</span>`);
+      rows.push(`<div class="hud-effects">${segs.join(" · ")}</div>`);
+    }
   }
   morph($("#hud"), rows.join(""));
 }

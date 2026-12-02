@@ -55,7 +55,7 @@ function performText(w, pf) {
       pf.heal ? "疗伤" : "", pf.cleanse ? "解除晕眩和一切负面状态" : ""].filter(Boolean);
     if (effects.length) parts.push("对自己使用：" + effects.join("、"));
   } else {
-    parts.push(pf.hits > 1 ? `连击 ${pf.hits} 次` : `威力 ${pf.mult} 倍`);
+    parts.push(pf.hits > 1 ? `连击 ${pf.hits} 次（每次 ${pf.mult} 倍）` : `威力 ${pf.mult} 倍`);
     if (pf.scale_effect && pf.scale_mult) {
       const efName = w.effects[pf.scale_effect].name;
       parts.push(pf.consume_effect ? `消耗「${efName}」每层威力 +${pf.scale_mult} 倍` : `每层「${efName}」威力 +${pf.scale_mult} 倍`);

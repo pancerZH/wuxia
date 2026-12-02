@@ -345,6 +345,10 @@ def learn(g: Game, args: list[str]) -> None:
         g.say(reason, "warn")
 
 
+def _book_title(name: str) -> str:
+    return name if name.startswith("《") else f"《{name}》"
+
+
 @command("read", "study", "研读", "读", help="研读秘籍，例如「研读 刀谱 10」或「研读 刀谱 挂机」")
 def read(g: Game, args: list[str]) -> None:
     p = g.player
@@ -354,15 +358,16 @@ def read(g: Game, args: list[str]) -> None:
     if book is None:
         g.say("你身上没有这样的秘籍。", "warn")
         return
+    title = _book_title(book.name)
     if book.need and not g.check(book.need):
-        g.say(book.need_text or f"你翻开《{book.name}》细看，只觉其中法门艰深晦涩，以眼下的火候还参悟不透。", "warn")
+        g.say(book.need_text or f"你翻开{title}细看，只觉其中法门艰深晦涩，以眼下的火候还参悟不透。", "warn")
         return
     skill = g.world.skills[book.skill]
     if times is None:
-        _start_training(g, "read", book.id, f"研读《{book.name}》")
+        _start_training(g, "read", book.id, f"研读{title}")
         return
     before = p.skills.get(skill.id, 0)
-    done, reason = _study(g, skill, times, book.cap, f"《{book.name}》上的东西你都已经领会了。")
+    done, reason = _study(g, skill, times, book.cap, f"{title}上的东西你都已经领会了。")
     if done:
         g.say(f"你翻开{book.name}研读了 {done} 遍。" + _level_text(p, skill),
               "gain" if p.skills[skill.id] > before else "info")
@@ -605,10 +610,11 @@ def train_tick(g: Game) -> None:
             stop_training(g, "你身上已经没有那本秘籍了。")
             return
         book = w.items[target]
+        title = _book_title(book.name)
         if book.need and not g.check(book.need):
-            stop_training(g, book.need_text or f"《{book.name}》太过艰深，眼下参悟不透。")
+            stop_training(g, book.need_text or f"{title}太过艰深，眼下参悟不透。")
             return
-        _auto_study(g, w.skills[book.skill], book.cap, f"《{book.name}》上的东西你都已经领会了。", 0, "研读")
+        _auto_study(g, w.skills[book.skill], book.cap, f"{title}上的东西你都已经领会了。", 0, "研读")
     elif mode == "practice":
         skill = w.skills[target]
         types = [t for t, s in p.enabled.items() if s == target]
@@ -684,7 +690,7 @@ def training_status(g: Game) -> str:
     if mode == "read":
         book = w.items[target]
         skill = w.skills[book.skill]
-        return f"正在挂机研读《{book.name}》（{p.skills.get(skill.id, 0)}/{book.cap} 级）……"
+        return f"正在挂机研读{_book_title(book.name)}（{p.skills.get(skill.id, 0)}/{book.cap} 级）……"
     skill = w.skills[target]
     lv = p.skills.get(target, 0)
     if mode == "practice" and p.meditating:
