@@ -2,7 +2,7 @@
 // ordinary command string; bodies are HTML, with buttons that run commands in place.
 
 import { usablePerforms } from "../engine/combat.js";
-import { SAVE_SLOTS, itemBrief, stockLeft } from "../engine/game.js";
+import { SAVE_SLOTS, itemBrief, playedLabel, stockLeft } from "../engine/game.js";
 import { get, selfOnly } from "../engine/model.js";
 import { div } from "../engine/py.js";
 import { eff, needFor, trainingSpeed } from "../engine/skills.js";
@@ -295,7 +295,7 @@ export function saveMenu(g, storage) {
       + `<td>${run(`save ${slot}`, "存入")}${info ? leave(`load ${slot}`, "读取")
         + `<button class="link danger" data-ui="delete:${slot}">删除</button>` : ""}</td></tr>`);
   }
-  const body = `<div class="menu-bar"><span>当前：<b>${esc(p.name)}</b> · ${esc(g.room.name)}</span>${run("save", "快速存档")}</div>`
+  const body = `<div class="menu-bar"><span>当前：<b>${esc(p.name)}</b> · ${esc(g.room.name)} · ${playedLabel(p.played)}</span>${run("save", "快速存档")}</div>`
     + "<p class=\"dim\">进度每次行动后都会自动保存在本浏览器里。重要抉择前可先存入手动存档位，随时读取，体验不同路线与结局。</p>"
     + `<table class="rows save-rows">${rows.join("")}</table>`
     + "<p class=\"dim\">存档文件与终端版通用：可以导出备份，或导入终端版的存档接着玩。</p>"

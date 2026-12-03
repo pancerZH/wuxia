@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from wuxia.engine import new_player
-from wuxia.engine.save import save_player
+from wuxia.engine.save import load_player, played_label, save_player, slot_path, slot_summary
 from wuxia.ui import menus
 from wuxia.ui.app import WuxiaApp
 
@@ -50,6 +50,27 @@ class SaveSlotsEngineTest(unittest.TestCase):
             fight_out(g)
             self.assertTrue(g.met("ending_seal"))
             self.assertTrue(g.met("ch4_done"))
+
+
+class PlayedTimeTest(unittest.TestCase):
+    def test_slot_shows_time_played_and_load_restores_it(self):
+        self.assertEqual(played_label(59), "已玩 0分钟")
+        self.assertEqual(played_label(3 * 3600 + 5 * 60), "已玩 3小时05分")
+        with tempfile.TemporaryDirectory() as tmp:
+            g = endgame_hero("heisha", room="bj_inner_hall")
+            g.save_path = Path(tmp) / "duanfu.save.json"
+            start = g.player.played
+            for _ in range(125):
+                g.tick()
+            self.assertEqual(g.player.played, start + 125)
+            g.do("存档 1")
+            self.assertIn(played_label(start + 125), slot_summary(slot_path(g.save_path, 1), g.world))
+            for _ in range(60):
+                g.tick()
+            g.do("读档 1")
+            self.assertEqual(g.player.played, start + 125)
+            save_player(g.player, g.save_path)
+            self.assertEqual(load_player(g.save_path).played, start + 125)
 
 
 class SaveSlotsUITest(unittest.IsolatedAsyncioTestCase):

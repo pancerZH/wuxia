@@ -366,6 +366,7 @@ class Player(Actor):
     traits: dict[str, float] = field(default_factory=dict)  # permanent innate traits from elixirs
     bought: dict[str, int] = field(default_factory=dict)    # "npc_id:item_id" -> count bought from limited stock
     visited: list[str] = field(default_factory=list)        # rooms been to: where 去往 can take you
+    played: int = 0                                         # seconds of play: world ticks so far
 
 
 @dataclass(kw_only=True)

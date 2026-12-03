@@ -54,7 +54,7 @@ export function newActor(fields) {
 export function newPlayerState(fields) {
   return newActor({
     jing: 0, max_jing: 0, exp: 0, pot: 0, money: 0, inventory: {}, points: {},
-    sect: "", master: "", meditating: false, obtained: [], flags: [], vars: {}, traits: {}, bought: {}, visited: [],
+    sect: "", master: "", meditating: false, obtained: [], flags: [], vars: {}, traits: {}, bought: {}, visited: [], played: 0,
     ...fields,
   });
 }

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict, fields
-from datetime import datetime
 from pathlib import Path
 
 from .model import Player, World
@@ -17,14 +16,19 @@ def slot_path(save_path: Path, slot: int) -> Path:
     return save_path.with_suffix(f".slot{slot}.json")
 
 
+def played_label(seconds: int) -> str:
+    """How long a save has been played, e.g. 已玩 2小时05分."""
+    h, m = divmod(seconds // 60, 60)
+    return f"已玩 {h}小时{m:02d}分" if h else f"已玩 {m}分钟"
+
+
 def slot_summary(path: Path, world: World) -> str | None:
     if not path.exists():
         return None
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
         room = world.rooms[data["room"]].name if data.get("room") in world.rooms else data.get("room", "未知")
-        ts = datetime.fromtimestamp(path.stat().st_mtime).strftime("%m-%d %H:%M")
-        return f"{data.get('name', '无名')} · {room} · {ts}"
+        return f"{data.get('name', '无名')} · {room} · {played_label(data.get('played', 0))}"
     except (OSError, ValueError, KeyError):
         return None
 

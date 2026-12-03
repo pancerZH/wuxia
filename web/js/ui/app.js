@@ -2,7 +2,7 @@
 // and widgets.py). The page redraws itself from the game state after every command and tick.
 
 import { usablePerforms } from "../engine/combat.js";
-import { Game, SAVE_SLOTS, newPlayer, playerFromSave, questLog, rollAttrs, savedPlayer } from "../engine/game.js";
+import { Game, SAVE_SLOTS, newPlayer, playedLabel, playerFromSave, questLog, rollAttrs, savedPlayer } from "../engine/game.js";
 import { ATTRS, DIRECTIONS, get, makeWorld } from "../engine/model.js";
 import { Rng } from "../engine/py.js";
 import { attr, needFor, refresh, trainingSpeed, trainingStatus } from "../engine/skills.js";
@@ -52,9 +52,7 @@ function makeStorage(name) {
       if (!data?.player) return null;
       const p = data.player;
       const room = get(w.rooms, p.room, null)?.name ?? p.room;
-      const t = new Date(data.at);
-      const pad = (n) => String(n).padStart(2, "0");
-      return `${p.name || "无名"} · ${room} · ${pad(t.getMonth() + 1)}-${pad(t.getDate())} ${pad(t.getHours())}:${pad(t.getMinutes())}`;
+      return `${p.name || "无名"} · ${room} · ${playedLabel(p.played)}`;
     },
   };
 }

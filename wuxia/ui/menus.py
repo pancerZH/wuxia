@@ -11,7 +11,7 @@ from textual.markup import escape
 from ..engine import Game
 from ..engine.combat import usable_performs
 from ..engine.game import item_brief, stock_left
-from ..engine.save import SAVE_SLOTS, slot_path, slot_summary
+from ..engine.save import SAVE_SLOTS, played_label, slot_path, slot_summary
 from ..engine.loader import TRAITS
 from ..engine.model import Apply, Effect, Perform, World
 from ..engine.skills import eff, need_for, training_speed
@@ -327,7 +327,7 @@ def save_menu(g: Game) -> Menu:
     if g.save_path is None:
         return Menu("存/读档", "没有设置存档位置。")
     lines = [
-        f"当前：[b]{escape(g.player.name)}[/b] · {escape(g.room.name)}  "
+        f"当前：[b]{escape(g.player.name)}[/b] · {escape(g.room.name)} · {played_label(g.player.played)}  "
         f"{run('save', '快速存档')}",
         "[dim]重要抉择前可先存入手动存档位，随时读取体验不同路线与结局。[/]",
         "",

@@ -47,6 +47,12 @@ export function playerFromSave(data) {
 }
 
 /** What a save holds: the player as JSON, with the fight-only state cleared (save.py). */
+/** How long a save has been played, e.g. 已玩 2小时05分. */
+export function playedLabel(seconds) {
+  const mins = Math.floor((seconds || 0) / 60), h = Math.floor(mins / 60), m = mins % 60;
+  return h ? `已玩 ${h}小时${String(m).padStart(2, "0")}分` : `已玩 ${m}分钟`;
+}
+
 export function savedPlayer(p) {
   return { ...structuredClone(p), meditating: false, effects: {}, revived: false, version: 1 };
 }
@@ -131,6 +137,7 @@ export class Game {
   tick() {
     this.out = [];
     const p = this.player;
+    p.played += 1;
     if (this.fighting.length) {
       if (!this.held) combat.runRound(this);
     } else {

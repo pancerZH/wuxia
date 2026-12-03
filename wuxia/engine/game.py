@@ -112,6 +112,7 @@ class Game:
         """Advance the world by one beat (one second in the UI)."""
         self.out = []
         p = self.player
+        p.played += 1
         if self.fighting:
             if not self.held:
                 combat.run_round(self)
