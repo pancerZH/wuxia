@@ -5,6 +5,7 @@ to print the same messages and reach the same states. Skipped where node is not 
 """
 
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -310,6 +311,26 @@ class WebEngineTest(unittest.TestCase):
                   *[monkey_trace(f"kuangdao {name} seed {seed}", KUANGDAO, "kuangdao", start().player, seed, 500)
                     for name, start in starts.items() for seed in (1, 2)]]
         self.replay(traces)
+
+    def test_web_pages_have_required_elements_and_art(self):
+        web_dir = REPLAY.parent.parent
+        app_js = (web_dir / "js" / "ui" / "app.js").read_text(encoding="utf-8")
+        required_ids = set(re.findall(r'\$\("#([a-zA-Z0-9_-]+)"\)', app_js))
+        self.assertTrue(required_ids)
+
+        for name, world in (("duanfu", DUANFU), ("fuxue", FUXUE), ("kuangdao", KUANGDAO)):
+            page_dir = web_dir / name
+            html = (page_dir / "index.html").read_text(encoding="utf-8")
+            present_ids = set(re.findall(r'\bid="([^"]+)"', html))
+            self.assertEqual(required_ids - present_ids, set(), f"{name}/index.html missing required ids")
+
+            m = re.search(r"art:\s*\{(.*?)\}", html, re.S)
+            self.assertIsNotNone(m, f"{name}/index.html missing art map")
+            art = dict(re.findall(r'([\w\u4e00-\u9fff]+):\s*"([^"]+)"', m.group(1)))
+            areas = {r.area for r in world.rooms.values() if r.area}
+            self.assertEqual(areas - set(art), set(), f"{name}/index.html missing art for areas")
+            for img in set(art.values()) | {"cover"}:
+                self.assertTrue((page_dir / "img" / f"{img}.webp").is_file(), f"{name}/img/{img}.webp missing")
 
 
 def _js_randoms(seed: int, n: int) -> list[float]:
