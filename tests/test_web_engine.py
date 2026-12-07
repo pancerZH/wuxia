@@ -25,6 +25,7 @@ from .test_fuxue_ch2_ch3 import ch2_game as fx_ch2_game, ch3_game as fx_ch3_game
 from .test_fuxue_ch4_ch5 import ch4_game as fx_ch4_game, ch5_game as fx_ch5_game
 from .test_fuxue_ch6_finale import ch6_game as fx_ch6_game, finale_game as fx_finale_game
 from .test_fuxue_p0_ch1 import FUXUE, fuxue_game
+from .test_changye import CHANGYE, cy_game
 from .test_kuangdao import KUANGDAO, kd_game
 from .webdiff import Mulberry, Recorder, monkey_trace
 
@@ -38,7 +39,7 @@ class WebEngineTest(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.data = Path(cls.tmp.name)
-        for name in ("duanfu", "yunxiu", "fuxue", "kuangdao"):
+        for name in ("duanfu", "yunxiu", "fuxue", "kuangdao", "changye"):
             export(name, cls.data / f"{name}.json")
 
     @classmethod
@@ -312,13 +313,51 @@ class WebEngineTest(unittest.TestCase):
                     for name, start in starts.items() for seed in (1, 2)]]
         self.replay(traces)
 
+    def test_changye_story_and_random_match_js(self):
+        # 1. Ch1 twists + Ch5 Xie Yun awakening weak spots + Ch8 Yongye triple weak spots
+        p1 = cy_game(
+            room="ch5_chain_gate",
+            flags=["ch4_done", "ch5_xuqing_known", "ch5_xuqing_asked", "ch5_got_xuqing_relics", "ch5_got_plum_tassel"],
+            inventory={"charred_wood_tag": 1, "xuqing_notes": 1, "broken_mirror": 1, "plum_sword_tassel": 1,
+                       "qingping_jian": 1, "snow_cloak": 1, "xumi_dan": 4},
+            weapon="qingping_jian", armor="snow_cloak",
+            skills={"basic_sword": 92, "qingping_sword": 90, "basic_force": 92, "hansui_force": 90,
+                    "basic_dodge": 90, "yedu_step": 88, "basic_parry": 90},
+            enabled={"sword": "qingping_sword", "force": "hansui_force", "dodge": "yedu_step", "parry": "qingping_sword"},
+        ).player
+        p1.hp = p1.max_hp
+        p1.neili = p1.max_neili
+        rec1 = Recorder("changye_xieyun", "changye", p1, 31)
+        g1 = rec1.start(CHANGYE)
+        for cmd in ["南", "杀 谢云", "绝招"]:
+            g1.do(cmd)
+        for _ in range(5):
+            g1.tick()
+
+        # 2. Random exploration across changye stages
+        starts = {
+            "ch1": lambda: cy_game(),
+            "ch2": lambda: cy_game(room="ch2_hill_entry", flags=["ch1_done"],
+                                   inventory={"rusty_sword": 1, "travel_vest": 1}, weapon="rusty_sword", armor="travel_vest",
+                                   skills={"basic_sword": 30, "canfeng_sword": 28, "basic_force": 28},
+                                   enabled={"sword": "canfeng_sword"}),
+            "ch6": lambda: cy_game(room="ch6_stele_bank", flags=["ch5_done"],
+                                   inventory={"wushuang_sword_wp": 1, "snow_cloak": 1}, weapon="wushuang_sword_wp", armor="snow_cloak",
+                                   skills={"basic_sword": 95, "wushuang_sword": 92, "basic_force": 92},
+                                   enabled={"sword": "wushuang_sword"}),
+        }
+        traces = [rec1.finish(),
+                  *[monkey_trace(f"changye {name} seed {seed}", CHANGYE, "changye", start().player, seed, 500)
+                    for name, start in starts.items() for seed in (1, 2)]]
+        self.replay(traces)
+
     def test_web_pages_have_required_elements_and_art(self):
         web_dir = REPLAY.parent.parent
         app_js = (web_dir / "js" / "ui" / "app.js").read_text(encoding="utf-8")
         required_ids = set(re.findall(r'\$\("#([a-zA-Z0-9_-]+)"\)', app_js))
         self.assertTrue(required_ids)
 
-        for name, world in (("duanfu", DUANFU), ("fuxue", FUXUE), ("kuangdao", KUANGDAO)):
+        for name, world in (("duanfu", DUANFU), ("fuxue", FUXUE), ("kuangdao", KUANGDAO), ("changye", CHANGYE)):
             page_dir = web_dir / name
             html = (page_dir / "index.html").read_text(encoding="utf-8")
             present_ids = set(re.findall(r'\bid="([^"]+)"', html))

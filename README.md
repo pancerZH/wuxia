@@ -15,12 +15,12 @@ uv run wuxia check      # 校验世界数据包
 
 ## 网页版
 
-在线试玩《断符行》：https://wenzhe.one/wuxia/duanfu/ ，《千山覆雪》：https://wenzhe.one/wuxia/fuxue/ ，《大漠狂刀》：https://wenzhe.one/wuxia/kuangdao/ （https://wenzhe.one/wuxia/ 是游戏目录）。
+在线试玩《断符行》：https://wenzhe.one/wuxia/duanfu/ ，《千山覆雪》：https://wenzhe.one/wuxia/fuxue/ ，《大漠狂刀》：https://wenzhe.one/wuxia/kuangdao/ ，《长夜歌》：https://wenzhe.one/wuxia/changye/ （https://wenzhe.one/wuxia/ 是游戏目录）。
 
 `web/` 是同一套引擎的 JavaScript 移植，纯静态页面，不需要构建工具。`web/js/` 和 `web/style.css` 由各个游戏共用，每个游戏一个文件夹（如 `web/duanfu/`：游戏页 `index.html`、插图 `img/`、导出的世界数据 `world.json`），`web/index.html` 是游戏目录。本地试玩：
 
 ```bash
-uv run python tools/build_web.py duanfu fuxue kuangdao   # 把世界数据包导出成 web/<世界名>/world.json
+uv run python tools/build_web.py duanfu fuxue kuangdao changye   # 把世界数据包导出成 web/<世界名>/world.json
 python3 -m http.server -d web 8000              # 打开 http://localhost:8000/
 ```
 

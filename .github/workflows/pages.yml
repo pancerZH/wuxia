@@ -32,11 +32,11 @@ jobs:
         run: python -m unittest tests.test_web_engine -v
       # One folder per game (web/<world>/, served at /wuxia/<world>/), sharing web/js and web/style.css.
       - name: Export the games' worlds as JSON
-        run: python tools/build_web.py duanfu fuxue kuangdao
+        run: python tools/build_web.py duanfu fuxue kuangdao changye
       - name: Collect the site
         run: |
           mkdir _site
-          cp -r web/index.html web/style.css web/js web/duanfu web/fuxue web/kuangdao _site/
+          cp -r web/index.html web/style.css web/js web/duanfu web/fuxue web/kuangdao web/changye _site/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

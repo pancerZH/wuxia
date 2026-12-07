@@ -1,0 +1,753 @@
+# ============================================================
+# 《长夜歌》物品配置
+# 全兵器四系（剑/刀/棍/拳脚护手）梯度 + 护甲 + 药丹 + 隐藏稀掉 + 秘籍 + 14人考据旧物
+# ============================================================
+
+# ============================================================
+# 一、全兵器四系成长线（剑 / 刀 / 棍 / 拳脚）
+# ============================================================
+
+# --- 一阶（开局 / 第一章，伤害 13~15）---
+
+[rusty_sword]
+name = "焦柄旧铁剑"
+kind = "weapon"
+skill_type = "sword"
+damage = 14
+value = 40
+desc = "听松草庐里唯一留下的旧铁剑，木柄半边被七年前的大火熏黑，刃口虽钝却笔直不弯。"
+unique = true
+
+[road_blade]
+name = "枯柳环刀"
+kind = "weapon"
+skill_type = "blade"
+damage = 15
+value = 55
+desc = "枯柳渡铁匠铺打制的粗铁单刀，刀背厚实，乱世走夜路最便宜耐用的防身家伙。"
+
+[ash_staff]
+name = "白蜡短棍"
+kind = "weapon"
+skill_type = "staff"
+damage = 15
+value = 50
+desc = "油浸白蜡木削成的齐眉短棍，两头包了熟铁箍，磕碰耐造。"
+
+[leather_gloves]
+name = "牛皮护手"
+kind = "weapon"
+skill_type = "unarmed"
+damage = 14
+value = 50
+desc = "厚牛皮缝制、指节嵌了铜钉的粗陋护手，拳脚交锋能护住指骨。"
+
+# --- 二阶（第二至三章，伤害 24~27）---
+
+[frost_iron_sword]
+name = "寒铁青钢剑"
+kind = "weapon"
+skill_type = "sword"
+damage = 26
+value = 260
+traits = { hit = 0.04 }
+desc = "青钢混寒铁锻出的三尺长剑，剑脊清亮，挥动间带一丝冷意。"
+
+[night_blade]
+name = "夜行雁翎刀"
+kind = "weapon"
+skill_type = "blade"
+damage = 27
+value = 270
+traits = { crit = 0.04 }
+desc = "狭长微弯的夜行单刀，刀身熏成暗青不反月光，出鞘极利。"
+
+[iron_river_staff]
+name = "沉铁横江棍"
+kind = "weapon"
+skill_type = "staff"
+damage = 27
+value = 260
+traits = { guard = 0.04 }
+desc = "熟铁实心打制的长棍，重逾二十斤，横架时稳如铁索。"
+
+[iron_knuckles]
+name = "玄铁指虎"
+kind = "weapon"
+skill_type = "unarmed"
+damage = 26
+value = 250
+traits = { hit = 0.04, crit = 0.03 }
+desc = "乌黑玄铁铸就的拳套指虎，贴合掌骨，近身擒拿点穴皆增杀伤。"
+
+# --- 三阶（第四至五章，伤害 36~40）---
+
+[qingping_jian]
+name = "青萍寒锋剑"
+kind = "weapon"
+skill_type = "sword"
+damage = 38
+value = 780
+traits = { hit = 0.06, crit = 0.04 }
+on_hit = [{ effect = "chill", stacks = 1, chance = 0.28 }]
+desc = "按旧日名门形制重锻的秋水长剑，剑刃映雪生寒，轻灵锋锐。"
+
+[duanhun_blade]
+name = "断魂冷月刀"
+kind = "weapon"
+skill_type = "blade"
+damage = 39
+value = 820
+traits = { crit = 0.06, power = 0.05 }
+on_hit = [{ effect = "bleed", stacks = 1, chance = 0.30 }]
+desc = "刀身窄而沉厚，冷月般的刃口泛着森寒光晕，快刀手得之如虎添翼。"
+
+[xuanmu_staff]
+name = "寒铁盘龙棍"
+kind = "weapon"
+skill_type = "staff"
+damage = 38
+value = 790
+traits = { guard = 0.06, hit = 0.04 }
+desc = "熟铁缠龙纹锻成的三阶重棍，刚柔并济，极合北地长兵路数。"
+
+[baima_spear_staff]
+name = "白马银铁棍"
+kind = "weapon"
+skill_type = "staff"
+damage = 42
+traits = { guard = 0.07, hit = 0.06, power = 0.05 }
+on_hit = [{ effect = "flaw", stacks = 1, chance = 0.35 }]
+desc = "老铁匠胡四以「白马枪」薛寒遗留的玄银枪杆改锻而成的长棍，虽去枪头犹存沙场锐气。"
+unique = true
+
+[luomei_gauntlet]
+name = "寒梅软丝套"
+kind = "weapon"
+skill_type = "unarmed"
+damage = 37
+value = 760
+traits = { evade = 0.05, hit = 0.06 }
+on_hit = [{ effect = "chill", stacks = 1, chance = 0.32 }]
+desc = "天蚕细丝混冷铁丝织就的素色护手，贴肤生凉，丝毫不碍指掌变化。"
+
+# --- 四阶传奇神兵（唯一，伤害 52~55，旧日巨擘遗泽）---
+
+[wushuang_sword_wp]
+name = "无双古剑"
+kind = "weapon"
+skill_type = "sword"
+damage = 54
+traits = { hit = 0.09, crit = 0.08, power = 0.10 }
+on_hit = [{ effect = "sharp", stacks = 1, chance = 0.50, on_self = true }, { effect = "flaw", stacks = 1, chance = 0.35 }]
+desc = "「无双剑」谢云生前佩剑。寒窑一战后经老铁匠胡四洗净血毒重开刃口，剑鸣清越如昔年风华。"
+unique = true
+
+[shibu_blade_wp]
+name = "十步冷刃"
+kind = "weapon"
+skill_type = "blade"
+damage = 54
+traits = { hit = 0.08, crit = 0.10, power = 0.10 }
+on_hit = [{ effect = "bleed", stacks = 1, chance = 0.55 }, { effect = "sharp", stacks = 1, chance = 0.45, on_self = true }]
+desc = "「十步断魂」周不渡封存江底七年的随身宝刀。寒光迫人，十步之内见血封喉。"
+unique = true
+
+[zhaoxue_zen_staff]
+name = "北崖降魔杖"
+kind = "weapon"
+skill_type = "staff"
+damage = 55
+traits = { guard = 0.10, power = 0.11, hit = 0.06 }
+on_hit = [{ effect = "zen_guard", stacks = 1, chance = 0.45, on_self = true }, { effect = "flaw", stacks = 1, chance = 0.35 }]
+desc = "仿北崖禅师无妄插雪七年不锈的玄铁降魔杖，以枯松谷纯阳铁心重铸而成，沉重浩然、百邪辟易。"
+unique = true
+
+[guixu_bracers]
+name = "归墟玄铁护手"
+kind = "weapon"
+skill_type = "unarmed"
+damage = 53
+traits = { guard = 0.08, crit = 0.08, evade = 0.06, power = 0.10 }
+on_hit = [{ effect = "flaw", stacks = 1, chance = 0.40 }, { effect = "chill", stacks = 1, chance = 0.35 }]
+desc = "白眉道人遗物与葛玄度玄铁护腕合铸而成的拳脚神兵，柔韧贴骨，可御刀剑、可碎磐石。"
+unique = true
+
+# --- 隐藏稀掉过渡装备（高于同章商店，严格低于传奇神兵）---
+
+[rare_black_sword]
+name = "玄纹残剑"
+kind = "weapon"
+skill_type = "sword"
+damage = 31
+value = 380
+traits = { hit = 0.05, crit = 0.04 }
+desc = "不知哪位七年前战死剑客遗落的古剑，刃面刻着暗玄云纹，虽略短半寸却削铁如泥。"
+
+[rare_wolf_blade]
+name = "乌金斩马刀"
+kind = "weapon"
+skill_type = "blade"
+damage = 44
+value = 950
+traits = { power = 0.07, crit = 0.06 }
+on_hit = [{ effect = "bleed", stacks = 1, chance = 0.35 }]
+desc = "七年前乱军遗落的乌金重刀，刀背沉厚无比，砍在护甲上火星四溅。"
+
+[rare_iron_staff]
+name = "沉香铁禅棍"
+kind = "weapon"
+skill_type = "staff"
+damage = 44
+value = 950
+traits = { guard = 0.08, power = 0.06 }
+desc = "外包熟铁、内嵌沉香古木的奇异禅棍，入手温沉，极合佛道长兵路数。"
+
+[rare_jade_gloves]
+name = "青玉分筋套"
+kind = "weapon"
+skill_type = "unarmed"
+damage = 43
+value = 920
+traits = { evade = 0.06, crit = 0.07 }
+desc = "指节镶着温润寒玉的江湖异宝护手，点穴错骨之际寒意透脉。"
+
+# ============================================================
+# 二、护甲梯度（防御 6 → 14 → 24 → 35 → 46）
+# ============================================================
+
+[worn_robe]
+name = "粗布旧衣"
+kind = "armor"
+defense = 6
+value = 20
+desc = "洗得发白的厚粗布短打，袖口补着两块细密针脚，耐风沙却挡不住利刃。"
+
+[travel_vest]
+name = "熟牛皮坎肩"
+kind = "armor"
+defense = 14
+value = 180
+desc = "老铁匠胡四用熟牛皮叠缝的护心坎肩，刀劈上去能卸去不少力道。"
+
+[dark_chainmail]
+name = "玄铁锁子甲"
+kind = "armor"
+defense = 24
+value = 560
+traits = { guard = 0.04 }
+desc = "细密乌黑铁环串成的内穿软甲，套在粗布外袍里轻便隐蔽。"
+
+[rare_silk_vest]
+name = "冰蚕残丝内甲"
+kind = "armor"
+defense = 30
+value = 780
+traits = { evade = 0.05, guard = 0.05 }
+desc = "从旧日废墟里偶得的残破宝衣，冰蚕丝韧如金铁，穿在贴身处寒暑不侵。"
+
+[snow_cloak]
+name = "北崖寒貂护心甲"
+kind = "armor"
+defense = 35
+value = 1150
+traits = { guard = 0.06, hp_bonus = 6 }
+desc = "外覆厚雪貂绒、内衬熟铜护心镜的御寒重甲，风雪与暗器皆难近身。"
+
+[ash_battle_armor]
+name = "枯松玄鳞战袍"
+kind = "armor"
+defense = 46
+traits = { guard = 0.10, hp_bonus = 10, evade = 0.04 }
+desc = "枯松谷外老铁匠胡四倾尽余生手艺、熔合旧日遗甲修补而成的黑鳞玄袍，稳重如山。"
+unique = true
+
+# ============================================================
+# 三、补药、食物、永久属性丹与分级钱袋
+# ============================================================
+
+[dry_ration]
+name = "杂粮干饼"
+kind = "drug"
+hp = 65
+value = 10
+desc = "枯柳渡茶棚烤得焦硬的杂粮干饼，顶饿管饱，能恢复少许气血。"
+
+[jinchuang]
+name = "金创药"
+kind = "drug"
+hp = 150
+cures = ["bleed"]
+value = 32
+desc = "行脚郎中常备的外伤止血散，敷上立止刀剑流血。"
+
+[qingdu_pill]
+name = "清毒解瘴散"
+kind = "drug"
+hp = 180
+cures = ["poison", "blood_burn"]
+value = 58
+desc = "葛老头义庄药铺秘配的苦寒解毒散，专克黑山尸毒与燃髓血煞。"
+
+[huiqi_wan]
+name = "回气养神丸"
+kind = "drug"
+neili = 220
+value = 45
+desc = "草药熬制的蜜丸，服下后丹田微暖，可迅速补足损耗内力。"
+
+[huixue_dan]
+name = "玉露还阳丹"
+kind = "drug"
+hp = 380
+neili = 180
+cures = ["bleed", "poison", "chill", "blood_burn"]
+value = 135
+desc = "旧日名门流传下来的珍稀丹丸，伤重垂危时服之可吊住气血、驱除诸毒。"
+
+[xumi_dan]
+name = "雪崖纯阳丹"
+kind = "drug"
+hp = 680
+neili = 360
+cures = ["bleed", "poison", "chill", "blood_burn", "flaw"]
+value = 260
+desc = "按北崖禅师纯阳药方配制的上品灵丹，入口暖流贯通百脉，百毒尽消。"
+
+[dan_str]
+name = "虎骨壮力丸"
+kind = "drug"
+attrs = { str = 1 }
+value = 450
+desc = "罕见的古法锻体药丸，服之筋骨发响，永久增进一分膂力。"
+
+[dan_con]
+name = "雪参固本丹"
+kind = "drug"
+attrs = { con = 1 }
+value = 450
+desc = "百年北崖老雪参配就的固本灵丹，服之气血绵厚，永久增进一分根骨。"
+
+[dan_dex]
+name = "风灵轻身丸"
+kind = "drug"
+attrs = { dex = 1 }
+value = 450
+desc = "轻盈如羽的异草药丸，服之身轻体捷，永久增进一分身法。"
+
+[dan_int]
+name = "明心醒神丹"
+kind = "drug"
+attrs = { int = 1 }
+value = 450
+desc = "清香透脑的古方醒神丸，服之灵台清明，永久增进一分悟性。"
+
+[wolf_pelt]
+name = "黑山狼皮"
+kind = "misc"
+value = 38
+desc = "厚实乌黑的野狼整皮，带回枯柳渡能卖给商贩换些银钱。"
+
+[snow_herb]
+name = "北崖雪莲草"
+kind = "drug"
+hp = 220
+cures = ["chill", "poison"]
+value = 95
+desc = "长在雪崖石缝里的冷香奇草，生嚼可解毒祛寒，也能卖个好价钱。"
+
+[pouch_1]
+name = "粗布钱袋"
+kind = "misc"
+money = 32
+desc = "沉甸甸的小钱袋，装着些碎银与铜板。"
+
+[pouch_2]
+name = "染泥钱囊"
+kind = "misc"
+money = 78
+desc = "沾着山泥的皮钱囊，里头攒着几十两散碎银角子。"
+
+[pouch_3]
+name = "血窑银袋"
+kind = "misc"
+money = 145
+desc = "青石关伪魔打手身上搜出的厚实银袋，装满抢掠来的纹银。"
+
+[pouch_4]
+name = "北崖银匣"
+kind = "misc"
+money = 240
+desc = "雕着暗纹的小铁银匣，里头码着几锭沉甸甸的官银。"
+
+[pouch_5]
+name = "玄铁金囊"
+kind = "misc"
+money = 380
+desc = "枯松谷伪魔精锐随身携带的锦囊，里面尽是碎金与大锭纹银。"
+
+# ============================================================
+# 四、武学秘籍（残篇 → 二流 → 一流 → 绝世，含研读门槛）
+# ============================================================
+
+[book_canfeng]
+name = "焦页无双残谱"
+kind = "book"
+skill = "canfeng_sword"
+cap = 45
+desc = "七年前谢云临行前留下的半本烧焦剑谱，纸边焦黑卷曲，只余几招入门起手式，却字字端方沉静。"
+unique = true
+
+[book_tingxue]
+name = "听雪剑残抄"
+kind = "book"
+skill = "tingxue_sword"
+cap = 70
+need = ["skill:basic_sword>=20"]
+need_text = "剑势清寒刁钻，须得先将基本剑法练至二十级方可领会。"
+desc = "手抄在素白宣纸上的二流剑法，剑招清冷无声，似是听雪夫人早年流传在外的一脉。"
+unique = true
+
+[book_gudeng]
+name = "孤灯夜行刀谱"
+kind = "book"
+skill = "gudeng_blade"
+cap = 70
+need = ["skill:basic_blade>=20"]
+need_text = "刀路孤狠险峻，须得先将基本刀法练至二十级方可研读。"
+desc = "发黄的油纸刀谱，扉页画着一盏暗夜孤灯，专教乱世险地里的快狠刀招。"
+unique = true
+
+[book_hengjiang]
+name = "横江棍图谱"
+kind = "book"
+skill = "hengjiang_staff"
+cap = 70
+need = ["skill:basic_staff>=20"]
+need_text = "棍势沉厚，须得先将基本棍法练至二十级方能拿捏发力。"
+desc = "大江渡口老把式传下的二流重棍图谱，招式厚重沉稳。"
+unique = true
+
+[book_canxing]
+name = "残星手残卷"
+kind = "book"
+skill = "canxing_hand"
+cap = 70
+need = ["skill:basic_unarmed>=20"]
+need_text = "指法刁钻，须得先将基本拳脚练至二十级方可参悟。"
+desc = "自黑山旧洞捡出、剔去毒戾心法后留下的二流擒拿手残卷。"
+unique = true
+
+[book_yinbing]
+name = "饮冰诀抄本"
+kind = "book"
+skill = "yinbing_force"
+cap = 70
+need = ["skill:basic_force>=20"]
+need_text = "以寒镇躁极易走岔，须先将基本内功练至二十级。"
+desc = "听雪夫人随身常备的清心寒气心法抄本，可镇心火、解炎毒。"
+unique = true
+
+[book_shuyu]
+name = "疏雨行步谱"
+kind = "book"
+skill = "shuyu_step"
+cap = 70
+need = ["skill:basic_dodge>=20"]
+need_text = "须先将基本轻功练至二十级，方能体会斜风细雨般的步法。"
+desc = "江南旧门流传的二流轻功图解，字迹清秀。"
+unique = true
+
+# --- 一流秘籍（上限 100 级）---
+
+[book_wushuang]
+name = "无双剑真传"
+kind = "book"
+skill = "wushuang_sword"
+cap = 100
+need = ["skill:basic_sword>=50"]
+need_text = "无双剑意孤绝澄明，须将基本剑法修至五十级方可研读真传。"
+desc = "合焦谱、许青七年诊录与谢云临终一剑补全的一流真传，笔迹新旧交错，犹带寒窑孤灯余温。"
+unique = true
+
+[book_qingping]
+name = "青萍照胆剑谱"
+kind = "book"
+skill = "qingping_sword"
+cap = 100
+need = ["skill:basic_sword>=45"]
+need_text = "青萍剑意细密冷峭，须将基本剑法修至四十五级方可研读。"
+desc = "听雪夫人·宋清商亲笔誊抄的一流剑谱，字如寒梅铁画。"
+unique = true
+
+[book_shibu]
+name = "十步断魂刀谱"
+kind = "book"
+skill = "shibu_blade"
+cap = 100
+need = ["skill:basic_blade>=45"]
+need_text = "十步快刀失之毫厘便伤自身，须将基本刀法修至四十五级。"
+desc = "「十步断魂」周不渡用断了两指的右手勉强绘出的刀意残图，笔锋虽拙，杀气逼人。"
+unique = true
+
+[book_taibai]
+name = "太白入月刀卷"
+kind = "book"
+skill = "taibai_blade"
+cap = 100
+need = ["skill:basic_blade>=45"]
+need_text = "重刀苍凉刚猛，须将基本刀法修至四十五级方可领会。"
+desc = "自青石关范无救残刃上剥离邪气、结合古渡旧诀重订的一流大刀法。"
+unique = true
+
+[book_baima]
+name = "白马银枪诀"
+kind = "book"
+skill = "baima_staff"
+cap = 100
+need = ["skill:basic_staff>=45"]
+need_text = "化沙场大枪入长棍，须先将基本棍法修至四十五级。"
+desc = "「白马枪」薛寒藏于青石关断碑暗格的一流枪棍诀，字迹端凝刚正，满纸少年意气。"
+unique = true
+
+[book_luomei]
+name = "落梅手遗谱"
+kind = "book"
+skill = "luomei_palm"
+cap = 100
+need = ["skill:basic_unarmed>=45"]
+need_text = "掌意冷峭灵动，须先将基本拳脚修至四十五级。"
+desc = "「落梅手」苏沉璧孤冢青石匣中封存的一流掌谱，夹着一瓣干枯七年的白梅。"
+unique = true
+
+[book_guixu]
+name = "归墟掌残壁拓本"
+kind = "book"
+skill = "guixu_palm"
+cap = 100
+need = ["skill:basic_unarmed>=45"]
+need_text = "纳百川劲力于掌中，须先将基本拳脚修至四十五级。"
+desc = "自北崖废观白眉道人与血手婆婆同归石壁拓下的掌法秘义，化毒为正，浑厚无比。"
+unique = true
+
+[book_changyedeng]
+name = "长夜灯心法"
+kind = "book"
+skill = "changyedeng_force"
+cap = 100
+need = ["skill:basic_force>=45"]
+need_text = "行气如长夜孤灯，须先将基本内功修至四十五级。"
+desc = "「活死人」葛玄度于枯柳渡义庄孤灯下重订的一流心法，洗尽一切燃髓偏执，只留澄明长焰。"
+unique = true
+
+[book_hansui]
+name = "寒岁长生经"
+kind = "book"
+skill = "hansui_force"
+cap = 100
+need = ["skill:basic_force>=45"]
+need_text = "道门养气真经最忌急躁，须先将基本内功修至四十五级。"
+desc = "白眉道人临坐化前封入石匣的一流内功真经，中正厚重，最能回气续命。"
+unique = true
+
+[book_yedu]
+name = "夜渡关山图"
+kind = "book"
+skill = "yedu_step"
+cap = 100
+need = ["skill:basic_dodge>=45"]
+need_text = "须先将基本轻功修至四十五级，方能踏出夜渡寒江的身韵。"
+desc = "周不渡藏在船板暗格里的一流轻功身法图，寥寥几笔便勾出踏波之势。"
+unique = true
+
+[book_zhichi]
+name = "咫尺天涯残卷"
+kind = "book"
+skill = "zhichi_step"
+cap = 100
+need = ["skill:basic_dodge>=40"]
+need_text = "步法奇诡迅捷，须先将基本轻功修至四十级方可研读。"
+desc = "自黑山「红罗刹」颜如玉枯骨旁寻得的身法残卷，剔去魔门阴毒口诀后依旧精妙绝伦。"
+unique = true
+
+# --- 绝世秘籍（上限 120 级）---
+
+[book_zhaoxue_staff]
+name = "照雪降魔棍真意"
+kind = "book"
+skill = "zhaoxue_staff"
+cap = 120
+need = ["skill:basic_staff>=75", "skill:basic_force>=70"]
+need_text = "绝世禅棍须以深厚根基驾驭，需基本棍法七十五级、基本内功七十级。"
+desc = "自北崖雪佛断崖石刻与枯松灰坑禅意合参而成的绝世棍谱，一杖既出、大雪生阳。"
+unique = true
+
+[book_zhaoxue_sword]
+name = "照雪无尘剑经"
+kind = "book"
+skill = "zhaoxue_sword"
+cap = 120
+need = ["skill:basic_sword>=75", "skill:basic_force>=70"]
+need_text = "绝世剑道须澄明厚重兼备，需基本剑法七十五级、基本内功七十级。"
+desc = "合谢云《无双剑》与宋清商《青萍照胆剑》遗意在枯松灰坑参悟的绝世剑经。"
+unique = true
+
+[book_zhaohanqing]
+name = "照汗青总纲"
+kind = "book"
+skill = "zhaohanqing"
+cap = 120
+need = ["skill:basic_force>=75"]
+need_text = "万法归一的绝世通学，须先将基本内功修至七十五级方可参透。"
+desc = "集十四位旧日传奇残招遗意于枯松谷焚典灰坑合参而成的绝世外功，刀剑棍掌无所不包。"
+unique = true
+
+[book_shanhe_force]
+name = "山河无尽藏"
+kind = "book"
+skill = "shanhe_force"
+cap = 120
+need = ["skill:basic_force>=75"]
+need_text = "绝世内功深如沧海，须先将基本内功修至七十五级方可研读。"
+desc = "合北崖禅师纯阳禅意与葛玄度毕生经脉药理而成，以山河浩气彻底取代燃髓邪道。"
+unique = true
+
+[book_taixu_step]
+name = "踏雪无尘行图卷"
+kind = "book"
+skill = "taixu_step"
+cap = 120
+need = ["skill:basic_dodge>=75"]
+need_text = "绝世轻功须先将基本轻功修至七十五级方可领悟。"
+desc = "合北崖雪意、夜渡关山与落梅身韵而成的绝世步法，踏雪无痕。"
+unique = true
+
+# ============================================================
+# 五、剧情信物、14 人考据旧物与 Boss 弱点破招道具（全 unique）
+# ============================================================
+
+[blood_vial]
+name = "血灰药瓶"
+kind = "misc"
+desc = "一只漆黑小瓷瓶，瓶口凝着焦腥暗红的药渣，闻之令人太阳穴隐隐发胀。"
+unique = true
+
+[fake_wushuang_page]
+name = "染血无双残页"
+kind = "misc"
+desc = "从赵大胡子赃物包裹里翻出的破纸，上面用暗红墨迹歪斜改写了无双剑的运劲法门，透着一股疯戾。"
+unique = true
+
+[iron_nine_token]
+name = "九字玄铁牌"
+kind = "misc"
+desc = "冰冷粗糙的熟铁腰牌，正面重重砸着一个阴森的「九」字，背面刻着枯枝药炉暗纹。"
+unique = true
+
+[blackhill_letter]
+name = "西山密信"
+kind = "misc"
+desc = "赤眼狼怀里搜出的密信，只写着「西山黑林似有七年前旧魔未死，查清踪迹即刻禀报青石窑」。"
+unique = true
+
+[yanyu_bell]
+name = "红罗刹残破铜铃"
+kind = "misc"
+desc = "自黑山枯藤裂洞「红罗刹」颜如玉枯骨手中取下的旧铜铃，铃身裂了道细缝，内壁刻着「同生共死」四字。轻轻一晃，声响凄厉刺耳。"
+unique = true
+
+[kiln_tally]
+name = "血泥炭符"
+kind = "misc"
+desc = "鬼娘子巢穴角落捡到的青石关砖窑炭符，沾着新鲜的黑红血泥，证明伪魔道正在青石关大规模烧炉炼药。"
+unique = true
+
+[xuehan_tassel]
+name = "白马断枪红缨"
+kind = "misc"
+desc = "「白马枪」薛寒战死青石关校场时断枪上系着的旧红缨，虽经七年风雨褪成暗褐，犹能见昔年孤勇。"
+unique = true
+
+[kiln_roster]
+name = "焦黑试药花名册"
+kind = "misc"
+desc = "从青石关火海里抢出的半本残账，记满被抓来试药的江湖小辈与药奴旧录；扉页赫然批着「铁面九爷·原药奴陈阿九」，末页指向北崖雪寺。"
+unique = true
+
+[snow_rubbing]
+name = "北崖雪佛纯阳拓片"
+kind = "misc"
+desc = "自北崖禅师·无妄坐化断崖拓下的纯阳禅意石刻，字迹温厚刚正，专克永夜阴寒与燃髓邪煞。"
+unique = true
+
+[baimei_note]
+name = "白眉道人冰室手记"
+kind = "misc"
+desc = "北崖废观石室留下的绝笔，记述白眉道人与血手婆婆力竭同归前所见：「决战夜非魔道独胜，乃禁药反噬，正魔半数当场疯魔……」"
+unique = true
+
+[old_blade_shard]
+name = "沉江断刀残片"
+kind = "misc"
+desc = "北崖雪谷石缝里捡到的半截断刀，刀格上刻着一个极细的「渡」字——昔年名震江湖的「十步断魂」周不渡独门记号。"
+unique = true
+
+[broken_mirror]
+name = "荒阁碎铜镜"
+kind = "misc"
+desc = "许青藏在草棚木箱最底层的破铜镜，镜面被一剑劈成两半——七年来，许青再也不敢让昔日风华绝代的师父看见自己如今的模样。"
+unique = true
+
+[charred_wood_tag]
+name = "焦木识字牌"
+kind = "misc"
+desc = "七年前谢云临行前亲手削给扫地小童的桃木识字牌，边缘被火熏黑，上面还留着工整清秀的「明心」二字。"
+unique = true
+
+[xuqing_notes]
+name = "许青七年诊录"
+kind = "misc"
+desc = "许青七年来一笔一画记下的煎药与看守手记，末尾夹着一张含泪画下的草图：师父左眼已盲，发狂出剑时左胁下必露半寸空门。"
+unique = true
+
+[plum_sword_tassel]
+name = "昔年白梅剑穗"
+kind = "misc"
+desc = "听雪夫人·宋清商珍藏七年的素白丝绦剑穗，是当年谢云赠予故人的信物，穗尾犹有淡淡梅香。"
+unique = true
+
+[duan_rubbing]
+name = "段长风石壁血书拓片"
+kind = "misc"
+desc = "自沉碑古渡退潮石壁拓下的魔教左使段长风绝笔：「药是假的，教主疯了——葛玄度与姬无咎同罪！」"
+unique = true
+
+[ge_med_scroll]
+name = "逆脉药理手札"
+kind = "misc"
+desc = "「活死人」葛玄度愧悔七年写就的经脉手札，详载燃髓禁药的致命死穴与行气反噬关窍，正是破陈阿九与姬无咎的关键。"
+unique = true
+
+[valley_seal_key]
+name = "枯松谷密道石钥"
+kind = "misc"
+desc = "葛玄度贴身藏了七年的半块青灰石符，可开启通往七年前决战旧址「枯松谷」的山腹暗门。"
+unique = true
+
+[xiaoman_armor]
+name = "精铁护心甲"
+kind = "misc"
+value = 180
+desc = "老铁匠胡四替石小满量身打制的厚实护心铁甲，针脚粗笨却足够在乱刀下护住少年性命。"
+
+[ash_pit_scroll]
+name = "焚典灰坑合参残卷"
+kind = "misc"
+desc = "自枯松谷焚典灰坑暗匣里拾得的数十页未燃尽残篇，隐约拼出正魔诸家殊途同归的武道总纲。"
+unique = true
+
+[yongye_chain_seal]
+name = "玄铁镇谷锁印"
+kind = "misc"
+desc = "永夜冰窟石门前拾起的沉重玄铁锁印，既是封死谷底的铁钥，亦是孤身守墓人的信物。"
+unique = true

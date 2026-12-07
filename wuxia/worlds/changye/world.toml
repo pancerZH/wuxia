@@ -1,0 +1,411 @@
+name = "长夜歌"
+intro = """
+七年前，正魔两道决战于枯松谷。
+那一夜血流成河，却在黎明前骤然销声匿迹——无数百年神功秘籍就此失传，最震动天下的「三位绝世」与「十一位一流」高手全员不知所踪。
+
+一时之间，偌大的江湖只剩下些招摇撞骗的小鱼小虾。
+然而废墟之下仍暗流涌动：近来魔道踪迹屡显，市井纷纷传言当年一战实为魔道险胜，如今缓过七年元气，即将彻底席卷残破武林。
+
+七年前，你只是「无双剑」谢云门下刚收的扫地小童；师父临行前将你托付山下凡人，只留下一只半焦木匣。
+今秋焦烟漫过山村，有人竟使出了带着诡异黑红血气的扭曲《无双剑》——揣着半本焦页残谱与一块刻着「明心」的旧木牌，你终究不得不走入这场长达七年的无明长夜。
+
+（用鼠标点击出口、人物、景物和物品即可行动，也可以在下方输入命令，输入「帮助」查看全部命令。）
+"""
+start = "ch1_hut"
+respawn = "ch1_tea_shed"
+start_money = 45
+start_pot = 180
+start_items = ["dry_ration", "dry_ration", "jinchuang", "worn_robe"]
+
+area_respawn = { "听松残山" = "ch1_hut", "枯柳渡" = "ch1_tea_shed", "断龙岗" = "ch1_tea_shed", "黑山禁地" = "ch1_tea_shed", "青石古关" = "ch3_temple_ruin", "血炉砖窑" = "ch3_temple_ruin", "北崖雪寺" = "ch4_supply_hut", "荒竹南岭" = "ch5_xuqing_shed", "沉碑古渡" = "ch6_stone_hut", "枯松死谷" = "ch7_camp_ally", "永夜冰窟" = "ch7_camp_ally", "长夜尾声" = "ch8_dawn_cliff" }
+
+grades = [
+  { name = "入门" },
+  { name = "三流", color = "green" },
+  { name = "二流", cost = 1.5, color = "dodgerblue" },
+  { name = "一流", cost = 2.0, color = "gold" },
+  { name = "绝世", cost = 2.4, color = "red" },
+]
+
+[skill_types]
+sword = "剑法"
+blade = "刀法"
+staff = "棍法"
+unarmed = "拳脚"
+force = "内功"
+dodge = "轻功"
+parry = "招架"
+
+[sects]
+
+# 显式双轴：旧录考据（十四位旧日传奇真相拼图）与世间微光（废土凡人与故人担当）
+[vars]
+jiulu = "旧录考据"
+weiguang = "世间微光"
+
+# ============================================================
+# 战斗叠层状态与 Boss 考据弱点状态
+# ============================================================
+
+[effects.bleed]
+name = "流血"
+max = 5
+rounds = 3
+dot = 8
+tick_text = "$N身上的伤口鲜血长流"
+
+[effects.flaw]
+name = "破绽"
+max = 5
+rounds = 3
+traits = { guard = -0.05, evade = -0.02 }
+
+[effects.poison]
+name = "尸毒"
+max = 5
+rounds = 4
+dot = 9
+traits = { hit = -0.03 }
+tick_text = "$N经脉间乌青毒气窜动，一阵眩晕"
+
+[effects.blood_burn]
+name = "燃髓蚀脉"
+max = 5
+rounds = 4
+dot = 11
+traits = { guard = -0.03, power = -0.03 }
+tick_text = "$N受焦腥血煞侵蚀，经脉灼痛难当"
+
+[effects.chill]
+name = "寒霜入骨"
+max = 5
+rounds = 4
+dot = 6
+traits = { evade = -0.04 }
+tick_text = "$N周身寒气砭骨，动作骤然迟滞"
+
+[effects.zen_guard]
+name = "禅心护体"
+max = 4
+rounds = 3
+buff = true
+traits = { guard = 0.05 }
+
+[effects.nimble]
+name = "轻身"
+max = 4
+rounds = 3
+buff = true
+traits = { evade = 0.05 }
+
+[effects.sharp]
+name = "凝锋"
+max = 5
+rounds = 4
+buff = true
+traits = { power = 0.04, crit = 0.02 }
+
+# --- 头目考据弱点专属状态 ---
+
+[effects.weak_guiniang]
+name = "铜铃震魄"
+rounds = 999
+traits = { guard = -0.14, evade = -0.10, power = -0.10 }
+
+[effects.weak_blood_kiln]
+name = "毒窑失火"
+rounds = 999
+dot = 10
+traits = { power = -0.12, guard = -0.10 }
+tick_text = "$N失去毒烟助威，体内残药一阵反冲"
+
+[effects.weak_weixiang]
+name = "血盆既覆"
+rounds = 999
+dot = 12
+traits = { power = -0.12, evade = -0.08, guard = -0.10 }
+tick_text = "$N失去血雾护体，被北崖纯阳雪风冻得气血一滞"
+
+[effects.weak_xieyun]
+name = "盲侧旧念"
+max = 2
+rounds = 999
+traits = { power = -0.10, guard = -0.10, evade = -0.06 }
+
+[effects.weak_chenajiu]
+name = "药理洞穿"
+max = 2
+rounds = 999
+dot = 14
+traits = { power = -0.10, guard = -0.11, evade = -0.06 }
+tick_text = "$N逆脉旧伤并发，周身赤纹裂出血雾"
+
+[effects.weak_yongye_zen]
+name = "纯阳破煞"
+rounds = 999
+traits = { guard = -0.10, power = -0.08 }
+
+[effects.weak_yongye_blood]
+name = "心魔既破"
+rounds = 999
+traits = { evade = -0.10, power = -0.08 }
+
+[effects.weak_yongye_med]
+name = "逆脉针穴"
+rounds = 999
+dot = 18
+traits = { guard = -0.10, power = -0.08 }
+tick_text = "$N体内盘踞七年的燃髓浊毒轰然倒泄"
+
+# ============================================================
+# 剧情事件与战后必得结算
+# ============================================================
+
+[events.ev_ch1_arrive_kuliudu]
+room = "ch1_tea_shed"
+on = "enter"
+title = "枯柳微灯"
+text = "逃离火光未熄的寒溪村，你踏入了残破冷清的「枯柳渡」。冯记茶棚里那盏微弱油灯在秋风中摇曳——往后两三年间，这座半废驿镇便是你在无明长夜中唯一能歇脚回望的微光之地。"
+
+[events.ev_ch1_chiyanlang_won]
+room = "ch1_culvert"
+on = "won"
+need = ["kill:boss_chiyanlang"]
+title = "暗渠血牌"
+text = "屠戮寒溪村的血剑头目「赤眼狼」伏诛暗渠！从他怀里搜出的「九字玄铁牌」与《西山密信》彻底洗清了师父投魔的假象——伪魔道不仅在暗中散播焦腥血药，更正派人潜入西边黑山禁地搜寻七年前的魔道旧人！枯柳渡西口通往黑山的荒道已然明朗。"
+gives = ["iron_nine_token", "blackhill_letter"]
+sets = ["ch1_done"]
+
+[events.ev_ch3_song_ally]
+room = "ch3_drill_ground"
+on = "won"
+need = ["kill:npc_song_ch3"]
+title = "借剑相认"
+text = "听你道出七年前扫地小童的身世、又细看你怀中焦木识字牌，听雪夫人宋清商冷冽如冰的眼眸骤然黯淡下来：「原来谢云临赴枯松谷前把你托付给了山下凡人……是我误会同道了。记住，谢云绝没有投魔！东面血炉砖窑里的畜生正拿活人试药、偷拼残页。先去砖窑北侧风箱房毁其毒烟，再端了主窑！」（已查明十一人之「听雪夫人·宋清商」下落）"
+sets = ["ch3_song_allied"]
+changes = { jiulu = 1 }
+
+[events.ev_ch5_xuqing_ally]
+room = "ch5_stone_bridge"
+on = "won"
+need = ["kill:npc_xuqing_bridge"]
+title = "断桥旧徒"
+text = "两鬓斑白的瘦削剑客抹去眼泪，侧身让开南面桥路，声音颤抖：「我是许青啊，当年外门最笨拙、只会劈柴练粗浅剑架的那个三流弟子……没想到七年后再见同门，竟是在这荒竹深谷。快随我进南边草棚吧，我有天大的事要托付你！」"
+sets = ["ch5_xuqing_known"]
+
+[events.ev_ch4_zhou_won]
+room = "ch1_ferry"
+on = "won"
+need = ["kill:mob_snow_assassins"]
+title = "十步断魂"
+text = "江风呼啸间，来袭的雪夜伪魔死士尽数伏诛！一直赔笑摇桨的瘸腿船夫「周老瘸」抖落竹篙上血珠，缠布滑落露出断去两指的刀茧右手——原来隐在枯柳渡七年的老船夫，竟是昔年十一位一流之一的快刀「十步断魂」周不渡！快向他打听「七年前」的隐秘吧。"
+sets = ["ch4_zhou_revealed"]
+
+[events.ev_ch5_xieyun_won_awake]
+room = "ch5_cold_kiln"
+on = "won"
+need = ["kill:boss_xieyun", "has:xuqing_notes", "has:charred_wood_tag", "has:broken_mirror", "has:plum_sword_tassel", "!ch5_xieyun_settled"]
+title = "清明一瞬"
+text = "长剑拄地，谢云周身肆虐七年的焦红脉纹骤然散尽。望着你掌中焦木识字牌、碎铜镜与昔年白梅剑穗，他浑浊的独眼竟泛起七年前春日般的清澈光华，含笑轻唤出你的名姓、许青与宋清商，将沉碑古渡段长风的退路与枯柳渡老药王的秘密一一托付，随后彻底闭上了双眼。东面竹坡新冢已然敞开。"
+sets = ["ch5_xieyun_awake", "ch5_xieyun_settled"]
+
+[events.ev_ch5_xieyun_won_plain]
+room = "ch5_cold_kiln"
+on = "won"
+need = ["kill:boss_xieyun", "!ch5_xieyun_settled"]
+title = "寒窑解脱"
+text = "谢云发出一声沙哑凄凉的长叹，拄剑缓缓倒地。虽未能凑齐全部旧物彻底唤醒他临终前的清澈神智，他残存的一缕意念仍呢喃出「沉碑古渡……枯柳义庄……」数宇，终究结束了整整七年的毒火煎熬。东面竹坡新冢已然敞开。"
+sets = ["ch5_xieyun_settled"]
+
+[events.ev_ch6_tea_xiaoman_alive]
+room = "ch1_tea_shed"
+on = "won"
+need = ["kill:mob_raid_tea_killer", "ch5_gave_xiaoman_armor", "!ch6_xiaoman_settled"]
+title = "微光不灭"
+text = "杀手倒在茶棚门前！石小满胸前那副你请胡四打制的「精铁护心甲」被砍出三道深白印子，硬生生替他挡下了致命三刀！少年抹了把脸上的血咧嘴大笑：「少侠，冯老伯没事！快去北面义庄后院救葛老头！」"
+sets = ["ch6_xiaoman_alive", "ch6_xiaoman_settled"]
+changes = { weiguang = 2 }
+
+[events.ev_ch6_tea_xiaoman_dead]
+room = "ch1_tea_shed"
+on = "won"
+need = ["kill:mob_raid_tea_killer", "!ch5_gave_xiaoman_armor", "!ch6_xiaoman_settled"]
+title = "残刀映血"
+text = "你斩杀血衣杀手时还是晚了一步——石小满浑身浴血倒在茶棚门槛前，手里仍死死攥着那柄豁口破铁刀，至死没有让杀手跨过茶棚半步。冯掌柜抱住逐渐冰冷的少年老泪纵横，北面义庄后院却已杀声震天！"
+sets = ["ch6_xiaoman_dead", "ch6_xiaoman_settled"]
+
+[events.ev_ch7_enter_valley]
+room = "ch7_valley_entry"
+on = "enter"
+title = "枯松死谷"
+text = "穿过幽深山腹暗道，七年前正魔决战的真正旧址「枯松谷」终于横亘眼前。漫山苍松尽成焦黑死木，枯柳渡故人们已于西侧岩凹扎营替你死守外谷退路。"
+sets = ["ch7_entered"]
+
+[events.ev_ch7_chen_won]
+room = "ch7_iron_gate"
+on = "won"
+need = ["kill:boss_chenajiu"]
+title = "铁闸既崩"
+text = "「铁面九爷」陈阿九满口黑血撞在玄铁封门上，临死前却发出最疯狂怨毒的大笑，将残余百人血药轰然震向门锁——咔嚓巨响中，封死谷底七年的沉重玄铁闸门彻底崩开！你拾起他身旁震落的「玄铁镇谷锁印」，一股冻彻骨髓的永夜寒风正自冰窟深处呼啸而出！"
+gives = ["yongye_chain_seal"]
+sets = ["ch7_chen_dead"]
+
+[events.ev_ch8_ji_won]
+room = "ch8_yongye_throne"
+on = "won"
+need = ["kill:boss_jiwujiu"]
+title = "长夜将尽"
+text = "魔道绝世「永夜魔君」姬无咎沉重的铁链轰然坠地，燃烧了七年的暗红煞气化作漫天冷灰。伴随着那声「天……终于亮了」的沙哑叹息，永夜石台尽头的天然石缝缓缓洒下第一缕破晓天光！往北步上「枯松破晓崖」，为这场七年长夜写下最后的结局吧。（已查明三大绝世最后一位「永夜魔君」姬无咎下落）"
+sets = ["ch8_ji_dead"]
+changes = { jiulu = 1 }
+
+# ============================================================
+# 江湖记事（奖励严格仅在任务全部完成时发放，文案去剧透）
+# ============================================================
+
+[[quests]]
+id = "q_ch1_kuliudu"
+title = "第一章 · 焦谱残山"
+exp = 900
+pot = 620
+money = 120
+end = "暗渠血战洗清了师父投魔的假象，西山黑林里的旧魔踪迹正等着你去揭开。"
+steps = [
+  { text = "在听松草庐打开焦黑木匣，下山查探寒溪村血案的来龙去脉", done = ["ch1_village_seen"] },
+  { text = "逃至南面「枯柳渡」冯记茶棚打听无双剑踪迹，并上东面断龙岗拆穿赵大胡子、翻检赃物包裹", done = ["ch1_zhao_exposed"] },
+  { text = "携「血灰药瓶」向义庄葛老头与渡口周老瘸查证药味来路", done = ["ch1_showed_vial", "ch1_zhou_hint"] },
+  { text = "摸入渡口东侧暗渠，斩杀屠村真凶「赤眼狼」并夺取密信", done = ["ch1_done"] },
+]
+
+[[quests]]
+id = "q_ch2_blackhill"
+title = "第二章 · 黑山鬼雾"
+start = ["ch1_done"]
+exp = 2400
+pot = 1650
+money = 240
+end = "游荡黑山七年的疯魔一流「鬼娘子」终于伏诛，沾血炭符直指东面青石关的炼药砖窑！"
+steps = [
+  { text = "自枯柳渡西口踏入黑山禁地，先访山口猎户荒屋打听山鬼传闻", done = ["ch2_heard_hunter"] },
+  { text = "深入黑山惨死坡搜检伪魔探子横尸，探明深山变故", done = ["ch2_checked_scouts"] },
+  { text = "钻入西北枯藤裂洞深处，查验红衣枯骨寻出克制鬼娘子的旧物", done = ["ch2_checked_yanyu"] },
+  { text = "直捣鬼雾深窟斩杀「鬼娘子」，并拾取窟角残物查明伪魔去向", done = ["ch2_done"] },
+]
+
+[[quests]]
+id = "q_ch3_qingshi"
+title = "第三章 · 破庙孤枪"
+start = ["ch2_done"]
+exp = 4600
+pot = 3200
+money = 380
+end = "青石关血炉砖窑既破，「铁面九爷」陈阿九的药奴身世浮出水面，其下一目标直指北崖雪寺！"
+steps = [
+  { text = "自断龙岗山脚东赴青石古关，在断旗校场与冷峻素衣女侠交手相认、结盟探窑", done = ["ch3_song_allied"] },
+  { text = "查探校场北面「白马断枪碑」与砖窑东侧「乱葬尸坑」，考据旧日一流遗迹", done = ["ch3_checked_xuehan", "ch3_checked_fan"] },
+  { text = "（可选破招）潜入血窑北侧毒烟风箱房砸毁风箱，断去主窑毒雾", done = ["kill:boss_hulie"] },
+  { text = "攻破炼药主窑斩杀「赤臂阎罗」胡烈，自东面焦烟账房铁柜抢出《试药花名册》", done = ["ch3_done"] },
+]
+
+[[quests]]
+id = "q_ch4_northcliff"
+title = "第四章 · 雪崖枯禅"
+start = ["ch3_done"]
+exp = 6800
+pot = 4800
+money = 520
+end = "北崖禅师纯阳拓片到手，「十步断魂」周不渡于枯柳渡显露真身，并为你指明了师父谢云的下落！"
+steps = [
+  { text = "自炼药主窑北赴北崖雪寺，查探半山雪亭真假僧人谜局与西侧冰洞、冰封废观", done = ["ch4_checked_baimei", "ch4_got_blade_shard"] },
+  { text = "登上雪佛断崖击毙伪魔长老「血手判官」魏无常，并在坐化雪龛拓印北崖禅师纯阳拓片", done = ["ch4_cliff_done"] },
+  { text = "带「沉江断刀残片」返回枯柳渡江边渡口质询周老瘸，击退雪夜突袭的伪魔死士", done = ["ch4_zhou_revealed"] },
+  { text = "向显露真身的「十步断魂」周不渡打听「七年前」，开启南渡荒竹岭寻师之路", done = ["ch4_done"] },
+]
+
+[[quests]]
+id = "q_ch5_coldkiln"
+title = "第五章 · 寒窑独眼"
+start = ["ch4_done"]
+exp = 9600
+pot = 6600
+money = 680
+end = "七年毒火煎熬终结，昔日风华绝代的「无双剑」谢云安息竹坡，线索直指沉碑古渡与枯柳渡义庄！"
+steps = [
+  { text = "自枯柳渡口南渡荒竹南岭，在断竹石桥击败拦路剑客并与苦守师父七年的外门同门许青相认", done = ["ch5_xuqing_known"] },
+  { text = "入许青草棚问明师父七年实情，翻检破旧木箱并向听雪夫人取得旧物（集齐旧物可助师父临终清明）", done = ["ch5_xuqing_asked", "ch5_got_xuqing_relics", "ch5_got_plum_tassel"] },
+  { text = "推开南面铁链石门步入寒窑石室，亲手击败彻底疯魔的师父「无双剑」谢云送其解脱", done = ["kill:boss_xieyun"] },
+  { text = "于东面竹坡新冢拜别谢云，接过「无双古剑」与《无双剑真传》", done = ["ch5_done"] },
+]
+
+[[quests]]
+id = "q_ch6_kuliuduraid"
+title = "第六章 · 残灯枯渡"
+start = ["ch5_done"]
+exp = 12800
+pot = 8800
+money = 820
+end = "十一位一流下落全部大白，「活死人」葛玄度现出绝世真身并托付枯松谷密道石钥，终局决战在即！"
+steps = [
+  { text = "自枯柳渡口东南赴沉碑古渡，凭吊「落梅孤冢」并在退潮断碑壁拓下段长风绝笔血书", done = ["ch6_checked_suchenbi", "ch6_checked_duan"] },
+  { text = "查探古渡南侧沉船旧坞，发觉陈阿九正率队血洗枯柳渡", done = ["ch6_raid_alert"] },
+  { text = "火速赶回枯柳渡，击退长街与冯记茶棚的血夜杀手", done = ["kill:mob_raid_vanguard", "kill:mob_raid_tea_killer"] },
+  { text = "冲入义庄北侧后院斩杀「铁骨血魔」雷震，向「活死人」葛玄度问明全部「真相」并取得密道石钥", done = ["ch6_done"] },
+]
+
+[[quests]]
+id = "q_ch7_deadvalley"
+title = "第七章 · 枯松死谷"
+start = ["ch6_done"]
+exp = 16500
+pot = 11500
+money = 1000
+end = "窃火篡尊的「铁面九爷」陈阿九伏诛，却在垂死前震碎了谷底玄铁封门——沉睡七年的永夜梦魇已然苏醒！"
+steps = [
+  { text = "经义庄后院北面山腹暗道踏入七年前决战旧址「枯松谷」，并在西侧故人营整备兵甲", done = ["ch7_entered"] },
+  { text = "查探正道残营、魔道残坛与焚典灰坑，拼齐决战夜全貌并合参绝世武学", done = ["ch7_checked_zheng_camp", "ch7_checked_mo_camp", "ch7_merged_arts"] },
+  { text = "杀穿旧日决战台血亲卫防线，直抵谷底玄铁封门", done = ["kill:mob_altar_guard"] },
+  { text = "在玄铁封门前决战并斩杀幕后黑手「铁面九爷」陈阿九", done = ["ch7_chen_dead"] },
+]
+
+[[quests]]
+id = "q_ch8_finale"
+title = "终章 · 长夜破晓"
+start = ["ch7_chen_dead"]
+exp = 18000
+pot = 12000
+money = 1200
+end = "永夜魔君伏诛，七年长夜终于画上句点！"
+steps = [
+  { text = "穿过寒冰甬道、断兵残冢厅与锁魂铁桥，步上谷底永夜石台", done = ["ch8_ji_dead"] },
+  { text = "北上「枯松破晓崖」，在秘籍玄铁匣与残灯前为这片破败江湖作出你的最终抉择", done = ["ending_done"] },
+]
+
+# --- 两条灵魂支线 ---
+
+[[quests]]
+id = "q_side_xiaoman"
+title = "支线 · 破棚微光"
+start = ["ch1_helped_xiaoman"]
+exp = 3200
+pot = 2200
+money = 260
+end = "那副厚实笨重的精铁护心甲，最终替枯柳渡保住了这点不肯熄灭的少年微光。"
+steps = [
+  { text = "在枯柳渡胡四铁铺花一百八十两买下「精铁护心甲」，回冯记茶棚赠予石小满", done = ["ch5_gave_xiaoman_armor"] },
+  { text = "在第六章枯柳渡血夜激战中保住冯记茶棚与石小满性命", done = ["ch6_xiaoman_alive"] },
+]
+
+[[quests]]
+id = "q_side_fourteen"
+title = "支线 · 十四旧录"
+start = ["ch1_asked_seven_years"]
+exp = 6500
+pot = 4500
+money = 500
+end = "七年前失踪的三位绝世与十一位一流高手，终于尽数重见天日，再无一人埋没荒草。"
+steps = [
+  { text = "查明黑山「红罗刹」颜如玉与「鬼娘子」、青石关「白马枪」薛寒与「笑面阎罗」范无救下落", done = ["ch2_checked_yanyu", "ch2_done", "ch3_checked_xuehan", "ch3_checked_fan"] },
+  { text = "查明北崖白眉道人、血手婆婆、北崖禅师无妄与枯柳渡「十步断魂」周不渡下落", done = ["ch4_checked_baimei", "ch4_cliff_done", "ch4_done"] },
+  { text = "查明南岭「无双剑」谢云、沉碑古渡「落梅手」苏沉璧、段长风及枯柳义庄「活死人」葛玄度真相", done = ["ch5_done", "ch6_checked_suchenbi", "ch6_checked_duan", "ch6_done"] },
+  { text = "于枯松谷底直面并终结「永夜魔君」姬无咎，补全十四旧录最后一页", done = ["ch8_ji_dead"] },
+]
