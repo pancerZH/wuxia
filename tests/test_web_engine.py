@@ -370,6 +370,21 @@ class WebEngineTest(unittest.TestCase):
             self.assertEqual(areas - set(art), set(), f"{name}/index.html missing art for areas")
             for img in set(art.values()) | {"cover"}:
                 self.assertTrue((page_dir / "img" / f"{img}.webp").is_file(), f"{name}/img/{img}.webp missing")
+            # PWA manifest & icons
+            self.assertIn('rel="manifest"', html, f"{name}/index.html missing manifest link")
+            manifest = json.loads((page_dir / "manifest.webmanifest").read_text(encoding="utf-8"))
+            self.assertEqual(manifest.get("display"), "standalone")
+            for icon in manifest.get("icons", []):
+                self.assertTrue((page_dir / icon["src"]).is_file(), f"{name}/{icon['src']} missing")
+
+        # Root PWA files & service worker syntax
+        root_manifest = json.loads((web_dir / "manifest.webmanifest").read_text(encoding="utf-8"))
+        for icon in root_manifest.get("icons", []):
+            self.assertTrue((web_dir / icon["src"]).is_file(), f"web/{icon['src']} missing")
+        sw = web_dir / "sw.js"
+        self.assertTrue(sw.is_file(), "web/sw.js missing")
+        r = subprocess.run([NODE, "--check", str(sw)], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
 
 
 def _js_randoms(seed: int, n: int) -> list[float]:

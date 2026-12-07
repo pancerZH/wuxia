@@ -612,9 +612,31 @@ function create() {
 $("#start").addEventListener("click", create);
 $("#name").addEventListener("keydown", (e) => { if (e.key === "Enter") create(); });
 
+/** Register the shared service worker and precache this game's data and art for offline play. */
+function registerOffline(art) {
+  if (!("serviceWorker" in navigator)) return;
+  const base = location.href;
+  const pics = new Set(["cover", ...Object.values(art)]);
+  const urls = [
+    "./",
+    "index.html",
+    "world.json",
+    "manifest.webmanifest",
+    "img/icon-64.png",
+    "img/icon-192.png",
+    "img/icon-512.png",
+    ...[...pics].map((p) => `img/${p}.webp`),
+  ].map((u) => new URL(u, base).href);
+  navigator.serviceWorker.register("../sw.js", { scope: "../" })
+    .then(() => navigator.serviceWorker.ready)
+    .then((reg) => (reg.active || navigator.serviceWorker.controller)?.postMessage({ type: "PRECACHE", urls }))
+    .catch(() => {});
+}
+
 /** Start the game page: `world` names the pack (and its saves), `art` maps areas to pictures. */
 export async function boot({ world: id, art = {} }) {
   areaArt = art;
+  registerOffline(art);
   try {
     await load(id);
   } catch (e) {

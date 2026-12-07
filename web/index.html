@@ -6,6 +6,10 @@
   <title>文字武侠 · 游戏目录</title>
   <meta name="description" content="原创文字武侠 MUD，用鼠标点着玩。">
   <meta name="theme-color" content="#15120f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="duanfu/img/icon-64.png?wu" sizes="64x64">
   <link rel="apple-touch-icon" href="duanfu/img/icon-192.png?wu">
   <link rel="stylesheet" href="style.css">
@@ -53,5 +57,21 @@
       </div>
     </a>
   </main>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" })
+        .then(() => navigator.serviceWorker.ready)
+        .then((reg) => {
+          const base = location.href;
+          const urls = [
+            "duanfu/img/cover.webp", "fuxue/img/cover.webp",
+            "kuangdao/img/cover.webp", "changye/img/cover.webp",
+            "duanfu/img/icon-64.png", "changye/img/icon-192.png", "changye/img/icon-512.png",
+          ].map((u) => new URL(u, base).href);
+          (reg.active || navigator.serviceWorker.controller)?.postMessage({ type: "PRECACHE", urls });
+        })
+        .catch(() => {});
+    }
+  </script>
 </body>
 </html>
