@@ -23,7 +23,7 @@ name = "枯柳环刀"
 kind = "weapon"
 skill_type = "blade"
 damage = 15
-value = 55
+value = 40
 desc = "枯柳渡铁匠铺打制的粗铁单刀，刀背厚实，乱世走夜路最便宜耐用的防身家伙。"
 
 [ash_staff]
@@ -31,7 +31,7 @@ name = "白蜡短棍"
 kind = "weapon"
 skill_type = "staff"
 damage = 15
-value = 50
+value = 40
 desc = "油浸白蜡木削成的齐眉短棍，两头包了熟铁箍，磕碰耐造。"
 
 [leather_gloves]
@@ -39,7 +39,7 @@ name = "牛皮护手"
 kind = "weapon"
 skill_type = "unarmed"
 damage = 14
-value = 50
+value = 38
 desc = "厚牛皮缝制、指节嵌了铜钉的粗陋护手，拳脚交锋能护住指骨。"
 
 # --- 二阶（第二至三章，伤害 24~27）---
@@ -109,7 +109,7 @@ skill_type = "staff"
 damage = 38
 value = 790
 traits = { guard = 0.06, hit = 0.04 }
-desc = "熟铁缠龙纹锻成的三阶重棍，刚柔并济，极合北地长兵路数。"
+desc = "熟铁缠龙纹锻成的沉重铁棍，刚柔并济，极合北地长兵路数。"
 
 [baima_spear_staff]
 name = "白马银铁棍"
@@ -131,7 +131,17 @@ traits = { evade = 0.05, hit = 0.06 }
 on_hit = [{ effect = "chill", stacks = 1, chance = 0.32 }]
 desc = "天蚕细丝混冷铁丝织就的素色护手，贴肤生凉，丝毫不碍指掌变化。"
 
-# --- 四阶传奇神兵（唯一，伤害 52~55，旧日巨擘遗泽）---
+[luomei_cold_gloves]
+name = "落梅玄丝手套"
+kind = "weapon"
+skill_type = "unarmed"
+damage = 46
+traits = { evade = 0.06, hit = 0.06, crit = 0.06, power = 0.06 }
+on_hit = [{ effect = "chill", stacks = 1, chance = 0.38 }]
+desc = "「落梅手」苏沉璧生前贴身佩带的冰蚕玄丝手套，封于孤冢石匣七载不朽，出掌间寒气清冽透骨。"
+unique = true
+
+# --- 四阶传奇神兵（唯一，伤害 54~55，旧日巨擘遗泽）---
 
 [wushuang_sword_wp]
 name = "无双古剑"
@@ -140,7 +150,7 @@ skill_type = "sword"
 damage = 54
 traits = { hit = 0.09, crit = 0.08, power = 0.10 }
 on_hit = [{ effect = "sharp", stacks = 1, chance = 0.50, on_self = true }, { effect = "flaw", stacks = 1, chance = 0.35 }]
-desc = "「无双剑」谢云生前佩剑。寒窑一战后经老铁匠胡四洗净血毒重开刃口，剑鸣清越如昔年风华。"
+desc = "「无双剑」谢云生前佩剑。寒窑一战后由许青以寒溪清泉洗净血垢重拭刃口，剑鸣清越如昔年风华。"
 unique = true
 
 [shibu_blade_wp]
@@ -158,7 +168,7 @@ name = "北崖降魔杖"
 kind = "weapon"
 skill_type = "staff"
 damage = 55
-traits = { guard = 0.10, power = 0.11, hit = 0.06 }
+traits = { guard = 0.10, power = 0.15, hit = 0.08, crit = 0.07 }
 on_hit = [{ effect = "zen_guard", stacks = 1, chance = 0.45, on_self = true }, { effect = "flaw", stacks = 1, chance = 0.35 }]
 desc = "仿北崖禅师无妄插雪七年不锈的玄铁降魔杖，以枯松谷纯阳铁心重铸而成，沉重浩然、百邪辟易。"
 unique = true
@@ -167,8 +177,8 @@ unique = true
 name = "归墟玄铁护手"
 kind = "weapon"
 skill_type = "unarmed"
-damage = 53
-traits = { guard = 0.08, crit = 0.08, evade = 0.06, power = 0.10 }
+damage = 54
+traits = { guard = 0.08, crit = 0.08, evade = 0.06, power = 0.11 }
 on_hit = [{ effect = "flaw", stacks = 1, chance = 0.40 }, { effect = "chill", stacks = 1, chance = 0.35 }]
 desc = "白眉道人遗物与葛玄度玄铁护腕合铸而成的拳脚神兵，柔韧贴骨，可御刀剑、可碎磐石。"
 unique = true
@@ -183,6 +193,15 @@ damage = 31
 value = 380
 traits = { hit = 0.05, crit = 0.04 }
 desc = "不知哪位七年前战死剑客遗落的古剑，刃面刻着暗玄云纹，虽略短半寸却削铁如泥。"
+
+[rare_mountain_blade]
+name = "黑山玄铁刀"
+kind = "weapon"
+skill_type = "blade"
+damage = 31
+value = 380
+traits = { crit = 0.05, power = 0.04 }
+desc = "自黑山旧林残骸中拾得的精锻玄铁短刀，刃背厚实，削木断石毫不含糊。"
 
 [rare_wolf_blade]
 name = "乌金斩马刀"
@@ -253,6 +272,14 @@ defense = 35
 value = 1150
 traits = { guard = 0.06, hp_bonus = 6 }
 desc = "外覆厚雪貂绒、内衬熟铜护心镜的御寒重甲，风雪与暗器皆难近身。"
+
+[rare_coffin_robe]
+name = "玄漆护身氅"
+kind = "armor"
+defense = 40
+value = 1480
+traits = { guard = 0.08, evade = 0.04, hp_bonus = 8 }
+desc = "背棺黑衣人所穿的乌漆软铁大氅，内嵌薄钢鳞片，刀剑难入却轻便异常。"
 
 [ash_battle_armor]
 name = "枯松玄鳞战袍"
@@ -342,10 +369,41 @@ attrs = { int = 1 }
 value = 450
 desc = "清香透脑的古方醒神丸，服之灵台清明，永久增进一分悟性。"
 
+[ge_detox_pack]
+name = "葛氏清毒药包"
+kind = "drug"
+hp = 220
+cures = ["poison", "blood_burn"]
+desc = "葛老头随手掷出的粗纸药包，包着他亲手配制的苦寒解瘴药粉，足抵两三贴寻常清毒散。"
+unique = true
+
+[captive_elixir]
+name = "玉露续命丸"
+kind = "drug"
+hp = 420
+neili = 220
+cures = ["bleed", "poison", "chill", "blood_burn"]
+desc = "窑底被囚散客贴身藏在鞋底的保命灵丸，入口清凉回甘，可解诸毒续命。"
+unique = true
+
+[cliff_snow_elixir]
+name = "百年雪莲丹"
+kind = "drug"
+attrs = { con = 1 }
+desc = "北崖寒泉旧木箱中封存的百年雪莲精炼丹丸，服之气血浑厚，永久增进一分根骨。"
+unique = true
+
+[cold_stream_pill]
+name = "寒溪清心丹"
+kind = "drug"
+attrs = { int = 1 }
+desc = "寒溪浣剑潭石缝暗匣中留存的清心灵丸，服之灵台澄明，永久增进一分悟性。"
+unique = true
+
 [wolf_pelt]
 name = "黑山狼皮"
 kind = "misc"
-value = 38
+value = 56
 desc = "厚实乌黑的野狼整皮，带回枯柳渡能卖给商贩换些银钱。"
 
 [snow_herb]
@@ -353,7 +411,7 @@ name = "北崖雪莲草"
 kind = "drug"
 hp = 220
 cures = ["chill", "poison"]
-value = 95
+value = 120
 desc = "长在雪崖石缝里的冷香奇草，生嚼可解毒祛寒，也能卖个好价钱。"
 
 [pouch_1]
@@ -372,7 +430,7 @@ desc = "沾着山泥的皮钱囊，里头攒着几十两散碎银角子。"
 name = "血窑银袋"
 kind = "misc"
 money = 145
-desc = "青石关伪魔打手身上搜出的厚实银袋，装满抢掠来的纹银。"
+desc = "青石关血窑打手身上搜出的厚实银袋，装满抢掠来的纹银。"
 
 [pouch_4]
 name = "北崖银匣"
@@ -659,7 +717,7 @@ unique = true
 [kiln_tally]
 name = "血泥炭符"
 kind = "misc"
-desc = "鬼娘子巢穴角落捡到的青石关砖窑炭符，沾着新鲜的黑红血泥，证明伪魔道正在青石关大规模烧炉炼药。"
+desc = "鬼娘子巢穴角落捡到的青石关砖窑炭符，沾着新鲜的黑红血泥，证明那伙黑衣人正在青石关大规模烧炉炼药。"
 unique = true
 
 [xuehan_tassel]

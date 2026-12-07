@@ -1,5 +1,5 @@
 # ============================================================
-# 《长夜歌》房间与箱庭物件配置（共 102 房，分 8 章 + 常驻小火祭场枯柳渡）
+# 《长夜歌》房间与箱庭物件配置（共 101 房，分 8 章 + 常驻小火祭场枯柳渡）
 # 第一至四章（56 房）
 # ============================================================
 
@@ -8,7 +8,7 @@
 [ch1_hut]
 name = "听松草庐"
 area = "听松残山"
-desc = "半山腰一间塌了西角屋檐的破旧草庐。七年前「无双剑」谢云临赴正魔决战前，将年幼的你托付山下老农，只在这间空庐里留下一只烧得半焦的樟木匣子。秋风穿堂，壁上犹有几道早年练剑留下的淡白划痕。"
+desc = "半山腰一间塌了西角屋檐的破旧草庐。七年前「无双剑」谢云临赴正魔决战前，将年幼的你托付山下老农，只留下一片沉寂空庐。秋风穿堂，壁上犹有几道早年练剑留下的淡白划痕。"
 exits = { south = "ch1_mountain_path" }
 [[ch1_hut.objects]]
 id = "charred_box"
@@ -38,17 +38,28 @@ locks = { south = { need = ["ch1_village_seen"], text = "村东坪上似有微�
 [ch1_village_square]
 name = "血染村坪"
 area = "听松残山"
-desc = "昔日晒谷的土坪此刻浸满暗红血渍，几间土屋冒着将熄的黑烟。昔年照顾你长大的老村长正倚在石碾旁喘息，地上还横着半截带血的断剑。"
+desc = "昔日晒谷的土坪此刻浸满暗红血渍，几间土屋冒着将熄的黑烟，石碾旁寒风呜咽，一片死寂惨象。"
 exits = { west = "ch1_village_gate" }
 npcs = ["npc_old_headman"]
 [[ch1_village_square.objects]]
 id = "bloody_broken_sword"
 name = "血泊断剑"
 desc = "半截插在泥血里的粗铁剑，剑脊上竟留着一道极诡异的焦黑剑痕，仿佛被某种极烈极阴的剑劲硬生生震断。"
-[ch1_village_square.objects.actions."查验"]
+[[ch1_village_square.objects.actions."查验"]]
+need = ["!ch1_checked_sword"]
 text = "你俯身细看那道焦黑剑痕：起手斜挑的力道竟与你焦谱里「扫雪起势」有七分神似，可收势处却暴戾扭曲，残留着一股刺鼻的焦腥药味。师父绝不会使出这般邪毒的剑气！"
 sets = ["ch1_checked_sword"]
 changes = { jiulu = 1 }
+[[ch1_village_square.objects.actions."查验"]]
+need = ["ch1_checked_sword"]
+text = "断剑依旧斜插在暗红泥土里，剑脊上那道带着焦腥药味的扭曲剑痕触目惊心。"
+[[ch1_village_square.objects]]
+id = "headman_body"
+name = "石碾旁遗体"
+desc = "老村长已被你合上双眼，静静安卧在石碾背风处，身上盖着一领粗麻旧衣。"
+need = ["ch1_village_seen"]
+[ch1_village_square.objects.actions."默哀"]
+text = "你在老人身前深深一揖。寒溪村这笔血债，以及师父蒙受的污名，你定会一一查个水落石出。"
 
 [ch1_old_road]
 name = "荒草官道"
@@ -90,22 +101,26 @@ name = "枯柳义庄药铺"
 area = "枯柳渡"
 desc = "半间药铺、半间停放无名浮尸的冷清义庄，空气里混着苦艾、陈灰与淡淡尸油味。柜台后常年点着一盏豆大油灯，照着墙上密密麻麻发黄的草药抽屉。"
 exits = { south = "ch1_tea_shed", north = "ch6_clinic_yard" }
-locks = { north = { need = ["ch6_raid_alert"], text = "义庄后院的木门上了铁闩，葛老头平日极厌外人乱闯后院。" } }
+locks = { north = { need = ["ch6_raid_alert", "kill:mob_raid_vanguard", "ch6_xiaoman_settled"], text = "义庄后院的木门上了铁闩，长街与茶棚的血夜危机尚未解除前，绝不能擅闯后院。" } }
 npcs = ["npc_gexuandu"]
 [[ch1_clinic.objects]]
 id = "ge_medicine_ledger"
 name = "泛黄药渣簿"
 desc = "柜角压着一册翻旧了的记账簿，记的却不是银钱，而是七年来江边捞起的无名尸骸身上的毒症。"
 need = ["ch1_showed_vial"]
-[ch1_clinic.objects.actions."翻阅"]
+[[ch1_clinic.objects.actions."翻阅"]]
+need = ["!ch1_read_ge_ledger"]
 text = "你趁葛老头转身煎药时匆匆瞥了几页：七年前那批浮尸多半『经脉焦黑、指甲翻裂、临死无痛容』，字迹竟与如今血灰药瓶上的毒症一模一样！"
 sets = ["ch1_read_ge_ledger"]
 changes = { jiulu = 1 }
+[[ch1_clinic.objects.actions."翻阅"]]
+need = ["ch1_read_ge_ledger"]
+text = "泛黄的药渣簿上密密麻麻记着七年来无名浮尸的毒症，每一页都透着令人心悸的焦黑药痕。"
 
 [ch1_smithy]
 name = "胡四破铁铺"
 area = "枯柳渡"
-desc = "一间黑漆漆的矮瓦房，风箱吱呀作响，红彤彤的炭火把满屋破刀断枪映得发亮。老铁匠胡四虽腿脚不便，却能把废墟里刨出来的旧铁重新打成趁手兵刃。"
+desc = "一间黑漆漆的矮瓦房，风箱倚在砖灶旁，墙角堆满废墟里刨出来的破刀断枪，炉膛暗红炭火映得满屋生暖。"
 exits = { west = "ch1_street", east = "ch1_spar_yard" }
 npcs = ["npc_husi"]
 
@@ -133,10 +148,10 @@ npcs = ["boss_chiyanlang"]
 [[ch1_culvert.objects]]
 id = "culvert_corpse"
 name = "暗渠残迹"
-desc = "青砖墙根留着几道新鲜的血手印与半截断绳，看来有人不久前曾在这里拖行活人。"
-need = ["ch1_zhao_exposed", "!kill:boss_chiyanlang"]
+desc = "青砖墙根留着几道新鲜的血手印与半截断绳，旁边还散落着焦黑药灰与被拖行的布屑。"
+need = ["ch1_zhao_exposed"]
 [ch1_culvert.objects.actions."细察"]
-text = "你摸了摸尚未干透的血印，忽听暗渠深处传来一声森冷嗤笑，一道黑影仗剑扑了出来！"
+text = "你蹲身细看暗渠墙根的血手印与药灰：那股刺鼻的焦腥气味与寒溪村血泊断剑上残留的一模一样，暗渠尽头砖缝里还卡着半块崩裂的黑铁牌角，显是这伙血衣人常用来灭口藏身之处。"
 
 [ch1_ridge_foot]
 name = "断龙岗山脚"
@@ -193,10 +208,15 @@ exits = { south = "ch2_outer_woods" }
 [[ch2_wolf_den.objects]]
 id = "wolf_carcass"
 name = "剥皮狼骸"
-desc = "几具山狼尸骸挂在枯枝上，喉骨处留着五道深可见骨、泛着乌青毒气的指爪印。"
-[ch2_wolf_den.objects.actions."查验"]
-text = "你屏息查验狼骸伤口：五指抓痕刁钻狠毒，竟是极高明的魔道爪功所为，绝非山魅鬼怪——这黑山里藏着一个活生生的旧日魔头！"
+desc = "几具山狼尸骸挂在枯枝上，喉骨处留着五道深可见骨、泛着乌青毒气的指爪印，洞角乱草里还压着一只被撕烂的旧行囊。"
+[[ch2_wolf_den.objects.actions."查验"]]
+need = ["!ch2_checked_wolves"]
+text = "你屏息查验狼骸伤口：五指抓痕刁钻狠毒，竟是极高明的魔道爪功所为，绝非山魅鬼怪——这黑山里藏着一个活生生的旧日魔头！你又从洞角破行囊里翻出一本遇难大江镖师遗落的《横江棍图谱》。"
+gives = ["book_hengjiang"]
 sets = ["ch2_checked_wolves"]
+[[ch2_wolf_den.objects.actions."查验"]]
+need = ["ch2_checked_wolves"]
+text = "剥皮狼骸上的乌青爪痕犹在，越发印证深山里蛰伏着当年未死的魔道旧人。"
 
 [ch2_mist_slope]
 name = "乱石瘴坪"
@@ -223,16 +243,21 @@ sets = ["ch2_got_canxing"]
 [ch2_dead_scouts]
 name = "惨死坡"
 area = "黑山禁地"
-desc = "山坡乱草间横七竖八倒着四五具伪魔道探子的尸首，胸口同样刻着「九」字铁牌，却全都咽喉碎裂、面目狰狞——连陈阿九派进山搜寻旧魔的精锐探子，都在这里全军覆没了。"
+desc = "山坡乱草间横七竖八倒着四五具黑衣探子的尸首，胸口同样佩着「九」字铁牌，却全都咽喉碎裂、面目狰狞——连那位神秘九爷派进山搜寻旧魔的精锐探子，都在这里全军覆没了。"
 exits = { east = "ch2_mist_slope", northwest = "ch2_vine_cleft", west = "ch2_fog_gorge" }
 [[ch2_dead_scouts.objects]]
 id = "scout_corpses"
-name = "伪魔探子横尸"
-desc = "几名伪魔探子死前紧攥着短刀与毒针，显然刚一照面就被某种速度奇快的疯癫怪物撕成了碎片。"
-[ch2_dead_scouts.objects.actions."搜检"]
-text = "你从领头探子僵硬的手指间掰出一张沾血纸条：『山中疯妇似是七年前魔道十一人里的「鬼娘子」，不可力敌，速退回青石窑禀报九爷』——话未写完便溅满了鲜血！"
+name = "黑衣探子横尸"
+desc = "几名佩着「九」字铁牌的探子死前紧攥着短刀与毒针，显然刚一照面就被某种速度奇快的疯癫怪物撕成了碎片。"
+[[ch2_dead_scouts.objects.actions."搜检"]]
+need = ["!ch2_checked_scouts"]
+text = "你从领头探子僵硬的手指间掰出一张沾血纸条：『山中疯妇似是七年前魔道十一人里的「鬼娘子」，不可力敌，速退回青石窑禀报九爷』——话未写完便溅满了鲜血！一旁草丛里还滚落着一册发黄油纸包裹的《孤灯夜行刀谱》。"
+gives = ["book_gudeng"]
 sets = ["ch2_checked_scouts"]
 changes = { jiulu = 1 }
+[[ch2_dead_scouts.objects.actions."搜检"]]
+need = ["ch2_checked_scouts"]
+text = "横七竖八的黑衣探子尸首早已冰凉，纸条上那句「不可力敌」犹让人脊背发寒。"
 
 [ch2_vine_cleft]
 name = "枯藤裂洞"
@@ -243,18 +268,19 @@ exits = { southeast = "ch2_dead_scouts", enter = "ch2_yanyu_cave" }
 [ch2_yanyu_cave]
 name = "裂洞深处"
 area = "黑山禁地"
-desc = "幽暗潮湿的天然石室，一具身着褪色猩红残衣的枯骨靠坐在石壁下。枯骨胸腹满是凌厉抓痕，左手紧握一枚裂了缝的旧铜铃，右手食指在石地上划出几个歪斜绝笔字。"
+desc = "幽暗潮湿的天然石室，寒气自岩缝渗出，石壁下孤影枯寂，隐约可见石地上划出的凌乱刻痕。"
 exits = { out = "ch2_vine_cleft" }
 [[ch2_yanyu_cave.objects]]
 id = "yanyu_skeleton"
 name = "红衣枯骨"
-desc = "七年前魔道一流「红罗刹」颜如玉的残骸。她与鬼娘子同逃黑山，双双毒发疯魔，最终姐妹互噬，死前硬生生扯下了鬼娘子从不离身的铜铃。"
+desc = "一具身着褪色猩红残衣的枯骨靠坐在石壁下，胸腹衣料满是凌厉抓痕，左手紧握一枚裂了缝的旧铜铃，右手枯指在石地上划出几行歪斜刻字。"
 [[ch2_yanyu_cave.objects.actions."查验"]]
 need = ["!ch2_checked_yanyu"]
-text = "你忍着寒意细看石地绝笔：『姐疯了……我也快疯了……铃响她便会想起我……』你缓缓取下枯骨手中刻着「同生共死」的「红罗刹残破铜铃」，又从红衣夹袋中寻得一本《咫尺天涯残卷》。（已查明十一人之一「红罗刹」颜如玉下落）"
+text = "你忍着寒意细看石地绝笔：『姐疯了……我也快疯了……铃响她便会想起我……』从衣襟绣纹与旧物来看，这竟是七年前魔道一流「红罗刹」颜如玉——原来黑山并非两个魔头潜伏联手，而是她们逃入深山后双双毒发疯魔、姐妹互噬！你缓缓取下枯骨手中刻着「同生共死」的「红罗刹残破铜铃」，又从红衣夹袋中寻得一本《咫尺天涯残卷》。"
 gives = ["yanyu_bell", "book_zhichi"]
 sets = ["ch2_checked_yanyu"]
 changes = { jiulu = 1 }
+note = "已查明七年前十一人之一「红罗刹」颜如玉下落。"
 [[ch2_yanyu_cave.objects.actions."查验"]]
 need = ["ch2_checked_yanyu"]
 text = "「红罗刹」颜如玉的枯骨静静靠在暗壁下，当年魔道绝代妖冶的女煞，如今只余一捧残衣白骨。"
@@ -274,42 +300,49 @@ exits = { east = "ch2_fog_gorge", west = "ch2_ghost_lair", north = "ch2_shortcut
 [[ch2_ghost_path.objects]]
 id = "red_cloth_trees"
 name = "残破红布条"
-desc = "树杈上绑着褪色的红绸碎布，每一条下面都堆着几块被啃咬或抓碎的猎户旧柴刀。"
-[ch2_ghost_path.objects.actions."细看"]
-text = "这些红绸布质地考究，竟与裂洞里颜如玉身上的残衣同料——七年来，疯癫的鬼娘子一直在这条古道上把死去的姐妹衣裳撕成碎片挂在树上。"
+desc = "树杈上绑着褪色的红绸碎布，每一条下面都堆着几块被啃咬或抓碎的猎户旧柴刀与破败兵刃。"
+[[ch2_ghost_path.objects.actions."细看"]]
+need = ["!ch2_checked_cloth"]
+text = "这些红绸布质地考究，细看之下竟似旧日女子的猩红衣料——疯癫的鬼娘子七年来反复将故人衣裳撕成碎片挂在树上。你在树根残剑旁还拾得一册蜡纸密封的《听雪剑残抄》，似是早年误闯此地的江湖剑客所遗。"
+gives = ["book_tingxue"]
+sets = ["ch2_checked_cloth"]
+[[ch2_ghost_path.objects.actions."细看"]]
+need = ["ch2_checked_cloth"]
+text = "褪色红绸在山风里无声飘荡，透着一股说不出的凄凉与癫狂。"
 
 [ch2_shortcut_ledge]
 name = "断崖藤梯"
 area = "黑山禁地"
-desc = "一处俯瞰黑山山口的陡峭石台，只要放下一旁缠在老松上的粗麻藤梯，便能直接滑回黑山山口，省去绕行毒林之苦。"
+desc = "一处俯瞰黑山山口的陡峭石台，崖边长着一株盘根错节的老松，山风自脚下深谷呼啸掠过。"
 exits = { south = "ch2_ghost_path", east = "ch2_hill_entry" }
-locks = { east = { need = ["ch2_shortcut_open"], text = "粗麻藤梯还死死盘在老松树根上，须先将其放下才能通往山口。" } }
+locks = { east = { need = ["ch2_shortcut_open"], text = "粗麻藤梯还死死盘在老松树根上，须先将其放下才能顺崖滑回山口。" } }
 [[ch2_shortcut_ledge.objects]]
 id = "vine_ladder"
 name = "粗麻藤梯"
 desc = "一捆浸过桐油的粗麻藤梯，系在崖边古松上。"
 away = ["ch2_shortcut_open"]
 [ch2_shortcut_ledge.objects.actions."放下"]
-text = "你将粗麻藤梯推落崖下，哗啦一声稳稳垂到了黑山山口石坡旁，往返深山从此畅通无阻！"
+text = "你将粗麻藤梯推落崖下，哗啦一声稳稳垂到了黑山山口石坡旁，往后从深山顺崖滑回山口再不用绕行毒林！"
 sets = ["ch2_shortcut_open"]
 
 [ch2_ghost_lair]
 name = "鬼雾深窟"
 area = "黑山禁地"
-desc = "黑山腹地一座阴寒刺骨的天然石窟，洞顶滴水成冰，石地上散落着樵夫斧头、猎户长弓与几只倾覆的血药瓦罐。暗影深处，一道披头散发的诡异身影正咯咯低笑，指甲在石壁上刮出刺耳声响。"
+desc = "黑山腹地一座阴寒刺骨的天然石窟，洞顶滴水成冰，石地上散落着樵夫斧头、猎户长弓与几只倾覆的血药瓦罐，寒风穿洞如呜咽低嚎。"
 exits = { east = "ch2_ghost_path" }
 npcs = ["boss_guiniangzi"]
 [[ch2_ghost_lair.objects]]
 id = "lair_corner_relics"
 name = "窟角残物"
-desc = "鬼娘子伏诛后，洞角乱石堆里露出一只沾着新鲜血泥的青石炭符，旁边压着一册发黄的油纸刀谱。"
+desc = "鬼娘子伏诛后，洞角乱石堆里露出一只沾着新鲜血泥的青石炭符。"
 need = ["kill:boss_guiniangzi"]
 away = ["ch2_done"]
 [ch2_ghost_lair.objects.actions."拾取"]
-text = "你捡起那枚沾血的「血泥炭符」，背面赫然烙着「青石窑」三字——伪魔道正在东边青石关大规模烧炉炼药！一旁还压着一本不知哪位暗夜镖客遗落于此的《孤灯夜行刀谱》。（已查明十一人之一「鬼娘子」下落）"
-gives = ["kiln_tally", "book_gudeng"]
+text = "你捡起那枚沾血的「血泥炭符」，背面赫然烙着「青石窑」三字——这伙黑衣人正在东边青石关大规模烧炉炼药！当年威震江湖的魔道一流，竟落得如此疯癫悲惨的下场。"
+gives = ["kiln_tally"]
 sets = ["ch2_done"]
 changes = { jiulu = 1 }
+note = "已查明七年前十一人之一「鬼娘子」下落。"
 
 # ==================== 第三章：破庙孤枪 · 伪魔血炉 ====================
 
@@ -322,7 +355,7 @@ exits = { west = "ch1_ridge_foot", east = "ch3_gate_ruin", north = "ch3_wild_cam
 [ch3_wild_camp]
 name = "关外荒营"
 area = "青石古关"
-desc = "官道北侧一片废弃的旧军营，残墙断灶间游荡着流窜马匪与伪魔外围哨兵，偶有趁乱逃出来的试药小童躲在草垛边。"
+desc = "官道北侧一片废弃的旧军营，残墙断灶间游荡着流窜马匪与血窑外围哨兵，偶有趁乱逃出来的试药小童躲在草垛边。"
 exits = { south = "ch3_east_road" }
 npcs = ["mob_qingshi_bandit", "mob_kiln_scout", "mob_fleeing_boy_rare"]
 
@@ -338,11 +371,23 @@ area = "青石古关"
 desc = "半堵泥墙勉强挡住山风，断臂神像前生着一小堆篝火。几个胆大的行脚商贩借此歇脚换货，专向进关拾荒的江湖客兜售刀剑伤药。"
 exits = { north = "ch3_gate_ruin" }
 npcs = ["npc_qingshi_merchant"]
+[[ch3_temple_ruin.objects]]
+id = "temple_incense_urn"
+name = "残破石香炉"
+desc = "倒在断臂神像前的青石香炉，炉肚暗裂处似乎塞着半块发黑的旧绑腿布。"
+[[ch3_temple_ruin.objects.actions."查探"]]
+need = ["!ch3_checked_temple"]
+text = "你自香炉裂缝扯出那半块发黑布片，上面用血炭歪斜记着七年前青石关守卒的只言片语：『关破之夜，薛大侠死守校场，可冲进关来的魔道高手自己先发了疯——笑面阎罗竟被同党活活拍碎断刀！这根本不是魔道胜了……』心头疑云更深一层。"
+sets = ["ch3_checked_temple"]
+changes = { weiguang = 1 }
+[[ch3_temple_ruin.objects.actions."查探"]]
+need = ["ch3_checked_temple"]
+text = "残破石香炉里只剩陈年冷灰，当年关破之夜的惨烈与诡异却仿佛仍在眼前。"
 
 [ch3_drill_ground]
 name = "断旗校场"
 area = "青石古关"
-desc = "昔日点兵练武的青石大校场，如今荒草凄凄，正中半截断旗杆斜斜刺向灰天。一道素衣冷冽的身影静静立在残阶阴影下，长剑半出鞘。"
+desc = "昔日点兵练武的青石大校场，如今荒草凄凄，正中半截断旗杆斜斜刺向灰天，残阶阴影下冷风卷叶。"
 exits = { west = "ch3_gate_ruin", north = "ch3_xuehan_stele", east = "ch3_kiln_outer" }
 npcs = ["npc_song_ch3", "npc_song_ch3_ally"]
 
@@ -357,10 +402,11 @@ name = "白马断枪与残碑"
 desc = "碑面刻着一行仓促却刚正的字迹：『青石关破，吾以一枪挡魔道百骑，愿同道焚尽邪药，莫负少年白马——薛寒绝笔』。"
 [[ch3_xuehan_stele.objects.actions."查验"]]
 need = ["!ch3_checked_xuehan"]
-text = "你在残碑后暗格里找到一卷用油布仔细包好的《白马银枪诀》，又轻轻解下断枪上那束暗褐色的「白马断枪红缨」。这位昔日意气风发的正道一流，终究没能活着走出青石关。（已查明十一人之一「白马枪」薛寒下落）"
+text = "你在残碑后暗格里找到一卷用油布仔细包好的《白马银枪诀》，又轻轻解下断枪上那束暗褐色的「白马断枪红缨」。这位昔日意气风发的正道一流，终究没能活着走出青石关。"
 gives = ["xuehan_tassel", "book_baima"]
 sets = ["ch3_checked_xuehan"]
 changes = { jiulu = 1 }
+note = "已查明七年前十一人之一「白马枪」薛寒下落。"
 [[ch3_xuehan_stele.objects.actions."查验"]]
 need = ["ch3_checked_xuehan"]
 text = "半截银枪孤零零插在断碑前，仿佛仍在替死去的关隘守着最后一寸土地。"
@@ -376,7 +422,7 @@ npcs = ["mob_kiln_guard"]
 [ch3_bellows_room]
 name = "毒烟风箱房"
 area = "血炉砖窑"
-desc = "狭小闷热的砖房里架着两座巨大的牛皮鼓风机，正源源不断把刺鼻的焦红药烟鼓入南面炼药主窑，催发窑内死士的血煞凶性。"
+desc = "狭小闷热的砖房里铺满焦红药灰，粗大烟道直通南面炼药主窑，空气里残留着刺鼻腥辣的药烟味。"
 exits = { south = "ch3_kiln_outer" }
 npcs = ["mob_kiln_stoker"]
 [[ch3_bellows_room.objects]]
@@ -386,7 +432,7 @@ desc = "连接炼药主窑的巨大牛皮风箱，旁边堆着成袋刺鼻的赤
 away = ["ch3_bellows_broken"]
 [[ch3_bellows_room.objects.actions."砸毁"]]
 need = ["kill:mob_kiln_stoker"]
-text = "你运劲挥兵砸烂风箱木轴，又将一桶冷水泼进赤灰药槽！浓烟顿时倒灌熄灭，南面炼药主窑里传来一阵惊怒咒骂——窑内靠毒烟助威的伪魔堂主必已元气大损！"
+text = "你运劲挥兵砸烂风箱木轴，又将一桶冷水泼进赤灰药槽！浓烟顿时倒灌熄灭，南面炼药主窑里传来一阵惊怒咒骂——窑内靠毒烟助威的血炉堂主必已元气大损！"
 sets = ["ch3_bellows_broken"]
 [[ch3_bellows_room.objects.actions."砸毁"]]
 need = ["!kill:mob_kiln_stoker"]
@@ -395,18 +441,19 @@ text = "司炉死士正死死守在风箱前，先放倒他才能动手砸毁！
 [ch3_corpse_pit]
 name = "乱葬尸坑"
 area = "血炉砖窑"
-desc = "砖窑东侧一道阴森深坑，填满了试药暴毙的凡人骸骨。坑底乱石缝里，却卡着一截非同寻常的宽背断刀与半幅绣着阎罗暗纹的魔教残袍。"
+desc = "砖窑东侧一道阴森深坑，填满了试药暴毙的凡人骸骨。坑底乱石缝里，卡着一截宽背断刀与半幅绣着暗纹的黑红残袍。"
 exits = { west = "ch3_kiln_outer" }
 [[ch3_corpse_pit.objects]]
 id = "fan_broken_blade"
 name = "阎罗残刃与血布"
-desc = "断刃是被一股恐怖至极的掌力凌空拍碎的，裂纹如蛛网密布，旁侧血布上隐约可见魔道一流「笑面阎罗」范无救的私印。"
+desc = "一截宽背断刀裂纹如蛛网密布，像是被一股恐怖掌力凌空拍碎，旁侧半幅残袍衣角绣着一枚褪色的阎罗私印。"
 [[ch3_corpse_pit.objects.actions."查验"]]
 need = ["!ch3_checked_fan"]
-text = "你从残袍暗袋里摸出一卷沾血刀诀——细辨其招路刚猛苍凉，去其邪戾竟是一流大刀法《太白入月》！从断刃掌印来看，范无救当年根本不是死于正道之手，而是决战夜抢秘籍时被发疯的自己人一掌震碎心脉！（已查明十一人之一「笑面阎罗」范无救下落）"
+text = "你辨出残袍私印竟属七年前魔道一流「笑面阎罗」范无救，又自暗袋里摸出一卷沾血刀诀——细辨其招路刚猛苍凉，去其邪戾竟是一流大刀法《太白入月刀卷》！从断刃掌印来看，范无救当年根本不是死于正道之手，而是决战夜抢秘籍时被发疯的自己人一掌震碎心脉！"
 gives = ["book_taibai"]
 sets = ["ch3_checked_fan"]
 changes = { jiulu = 1 }
+note = "已查明七年前十一人之一「笑面阎罗」范无救下落。"
 [[ch3_corpse_pit.objects.actions."查验"]]
 need = ["ch3_checked_fan"]
 text = "碎裂的阎罗残刃静静躺在白骨之间，无声诉说着七年前魔道内部失控互戮的一幕。"
@@ -414,7 +461,7 @@ text = "碎裂的阎罗残刃静静躺在白骨之间，无声诉说着七年前
 [ch3_kiln_gate]
 name = "血炉窑口"
 area = "血炉砖窑"
-desc = "两扇铁皮大门大敞着，炽热焦腥的气浪扑面而来。两名皮肤隐隐透出诡异赤纹的「燃髓死士」正像木偶般死死盯住入口，眼中毫无活人神采。"
+desc = "两扇铁皮大门大敞着，炽热焦腥的气浪扑面而来，门楣熏得乌黑，砖道上满是凌乱重靴脚印。"
 exits = { north = "ch3_kiln_outer", east = "ch3_kiln_hall" }
 locks = { east = { need = ["kill:mob_ransui_vanguard"], text = "燃髓死士死死堵住窑道，寸步不让！" } }
 npcs = ["mob_ransui_vanguard"]
@@ -422,9 +469,9 @@ npcs = ["mob_ransui_vanguard"]
 [ch3_kiln_hall]
 name = "炼药主窑"
 area = "血炉砖窑"
-desc = "一座阴暗高耸的圆顶大砖窑，中央架着一口丈宽黑铁大药鼎，鼎下烈火熊熊，熬煮着翻滚发黑的粘稠药汁。东面账房忽然窜起冲天火光，北面暗门则通往北崖山道。"
+desc = "一座阴暗高耸的圆顶大砖窑，中央架着一口丈宽黑铁大药鼎，鼎下余烬犹暗红发烫。东面偏门通向账房，北面暗门则连着北崖山道。"
 exits = { west = "ch3_kiln_gate", east = "ch3_account_room", down = "ch3_secret_cellar", north = "ch4_north_trail" }
-locks = { east = { need = ["kill:boss_hulie"], text = "赤臂阎罗胡烈正守在药鼎前，休想绕过他去账房！" }, north = { need = ["ch3_done"], text = "账房里火光冲天，先抢出里面的线索再决定下一步去向。" } }
+locks = { east = { need = ["kill:boss_hulie"], text = "赤臂阎罗胡烈正守在药鼎前，休想绕过他去账房！" }, north = { need = ["ch3_done"], text = "东面账房里焦烟滚滚，先抢出里面的线索再决定下一步去向。" } }
 npcs = ["boss_hulie"]
 
 [ch3_account_room]
@@ -438,7 +485,7 @@ name = "残火铁柜"
 desc = "半边烧红的铁柜，缝隙里露出一角尚未烧透的厚麻纸册与一卷蓝布抄本。"
 away = ["ch3_done"]
 [ch3_account_room.objects.actions."抢救"]
-text = "你裹起衣袖从铁柜里抢出半本《焦黑试药花名册》与一册被搜刮来的《饮冰诀抄本》。翻开花名册扉页，一行批注令你浑身发冷——原来掀起滔天血浪的「铁面九爷」，根本不是七年前的魔道巨擘，而是当年药炉边一个贱籍试药奴，名唤陈阿九！账本末页墨迹犹新：『下批人马直扑北崖雪寺，夺无妄老秃驴遗骨』！"
+text = "你裹起衣袖从铁柜里抢出半本《焦黑试药花名册》与一册被搜刮来的《饮冰诀抄本》。翻开花名册扉页，一行批注令你浑身发冷——江湖盛传的「魔道复辟」全是一场弥天大谎！掀起滔天血浪的「铁面九爷」根本不是七年前的魔道巨擘，而是当年药炉边一个贱籍试药奴，名唤陈阿九！他偷拼了当年失控的残方，靠活人炼药伪造魔道凶威！账本末页墨迹犹新：『下批人马直扑北崖雪寺，夺无妄老秃驴遗骨』！"
 gives = ["kiln_roster", "book_yinbing"]
 sets = ["ch3_done"]
 changes = { jiulu = 1 }
@@ -446,7 +493,7 @@ changes = { jiulu = 1 }
 [ch3_secret_cellar]
 name = "窑底暗囚室"
 area = "血炉砖窑"
-desc = "炼药主窑下方潮湿阴暗的地窖，几根铁链拴着两名尚未被灌药的落魄江湖散客，角落里还散落着被缴去的兵刃杂物。"
+desc = "炼药主窑下方潮湿阴暗的地窖，墙环上垂着几根生锈铁链，角落散落着破碗与杂物，潮气逼人。"
 exits = { up = "ch3_kiln_hall" }
 npcs = ["npc_kiln_captive"]
 
@@ -474,7 +521,7 @@ exits = { south = "ch4_north_trail", east = "ch4_supply_hut", north = "ch4_snow_
 [ch4_supply_hut]
 name = "避雪暖棚"
 area = "北崖雪寺"
-desc = "厚毛毡围成的避风棚，炭火烧得暖融融的。雪地行脚商正搓着手守着几箱兵甲丹药，听雪夫人·宋清商也在此拂去肩头落雪，正筹划上山之路。"
+desc = "厚毛毡围成的避风棚，炭火烧得暖融融的，棚角码着防寒行囊与几箱兵甲丹药，是登北崖前难得的落脚处。"
 exits = { west = "ch4_snow_gate" }
 npcs = ["npc_snow_merchant", "npc_song_ch4"]
 
@@ -499,7 +546,7 @@ text = "老僧的尸首已被你重新掩好在雪下，愿他魂归极乐。"
 [ch4_ice_trap]
 name = "西侧冰洞"
 area = "北崖雪寺"
-desc = "冰柱倒挂如利剑的天然冰窟，寒气逼人。洞壁深处竟卡着半截锈迹斑斑的狭长断刀，往北暗道隐约透出一缕灰白雪光。"
+desc = "冰柱倒挂如利剑的天然冰窟，寒气逼人，万年玄冰折射出幽冷微光，往北暗道隐约透出一缕灰白雪光。"
 exits = { east = "ch4_snow_pavilion", north = "ch4_dao_chamber" }
 npcs = ["mob_ice_ambush"]
 [[ch4_ice_trap.objects]]
@@ -515,18 +562,19 @@ sets = ["ch4_got_blade_shard"]
 [ch4_dao_chamber]
 name = "冰封废观"
 area = "北崖雪寺"
-desc = "北崖西麓一座早年与雪寺比邻的道观残室，寒冰封窗。石室中央两具枯骨至今保持着双掌相抵的姿势：一具道袍素洁须眉皆白，另一具枯爪乌黑毒气犹存，身后石壁上刻满了纵横掌印与绝笔小字。"
+desc = "北崖西麓一座早年与雪寺比邻的道观残室，寒冰封窗，死寂无声。室内寒气凝霜，依稀可见墙面纵横交错的深沉掌印。"
 exits = { south = "ch4_ice_trap", east = "ch4_ruin_hall" }
 [[ch4_dao_chamber.objects]]
 id = "baimei_xueshou_relic"
 name = "同归石室与绝笔"
-desc = "七年前正道一流白眉道人与魔道一流血手婆婆于此惨烈同归。石壁掌印深达半尺，化毒归正的道门掌意历经七载寒雪依然凛然。"
+desc = "石室中央两具枯骨至今保持着双掌相抵的姿势：一具道袍素洁须眉皆白，另一具枯爪乌黑毒气犹存。身后石壁掌印深达半尺，墙角压着一只半启的青石小匣。"
 [[ch4_dao_chamber.objects.actions."查验"]]
 need = ["!ch4_checked_baimei"]
-text = "你细读石壁旁封在石匣里的《白眉道人冰室手记》，白眉道人写得字字泣血：『决战夜非魔道独胜，乃禁药反噬，正魔半数当场疯魔……吾拖住血手婆婆，愿幸存同道速毁诸卷！』你同时拓下石壁上的《归墟掌残壁拓本》，并收好石匣中的道门真经《寒岁长生经》。（已查明十一人之「白眉道人」与「血手婆婆」下落）"
+text = "你细读石匣里的《白眉道人冰室手记》，方知这竟是七年前正道一流白眉道人与魔道一流血手婆婆惨烈同归之所！白眉道人写得字字泣血：『决战夜非魔道独胜，乃禁药反噬，正魔半数当场疯魔……吾拖住血手婆婆，愿幸存同道速毁诸卷！』你同时拓下石壁上的《归墟掌残壁拓本》，并收好石匣中的道门真经《寒岁长生经》。"
 gives = ["baimei_note", "book_guixu", "book_hansui"]
 sets = ["ch4_checked_baimei"]
 changes = { jiulu = 2 }
+note = "已查明七年前十一人之「白眉道人」与「血手婆婆」下落。"
 [[ch4_dao_chamber.objects.actions."查验"]]
 need = ["ch4_checked_baimei"]
 text = "白眉道人与血手婆婆双双静坐于寒冰之中，七年恩怨早已随大雪归于尘土。"
@@ -534,20 +582,20 @@ text = "白眉道人与血手婆婆双双静坐于寒冰之中，七年恩怨早
 [ch4_ruin_hall]
 name = "大雄废殿"
 area = "北崖雪寺"
-desc = "北崖雪寺正殿早已坍塌，断梁半压着斑驳金佛。北侧偏殿透出刺鼻腥红火光，石阶往上则直通风雪呼啸的「雪佛断崖」。"
+desc = "北崖雪寺正殿早已坍塌，断梁半压着斑驳金佛。北侧偏殿透出刺鼻腥气，石阶往上则直通风雪呼啸的「雪佛断崖」。"
 exits = { south = "ch4_snow_pavilion", west = "ch4_dao_chamber", north = "ch4_braziers", up = "ch4_snow_cliff" }
 npcs = ["mob_cliff_cultist"]
 
 [ch4_braziers]
 name = "血祭偏殿"
 area = "北崖雪寺"
-desc = "原本供奉经卷的偏殿已被伪魔道翻得一片狼藉，正中架着三只燃着妖异赤焰的血炉铜盆，正朝山崖上方蒸腾着污秽血雾，意图污损北崖纯阳气场。"
+desc = "原本供奉经卷的偏殿已被翻得一片狼藉，焦黑地砖上凝满暗红油渍，残破经卷散落积雪之间。"
 exits = { south = "ch4_ruin_hall" }
 npcs = ["mob_brazier_guard"]
 [[ch4_braziers.objects]]
 id = "blood_braziers"
 name = "血炉铜盆"
-desc = "三口盛满焦腥血油的铜盆，火苗呈诡异暗红，熏得人头昏脑涨。"
+desc = "三口盛满焦腥血油的铜盆，火苗呈诡异暗红，正朝崖顶蒸腾污秽血雾，熏得人头昏脑涨。"
 away = ["ch4_braziers_broken"]
 [[ch4_braziers.objects.actions."掀翻"]]
 need = ["kill:mob_brazier_guard"]
@@ -560,7 +608,7 @@ text = "血炉守卫正死守铜盆，先解决他再动手！"
 [ch4_snow_cliff]
 name = "雪佛断崖"
 area = "北崖雪寺"
-desc = "北崖绝顶，万丈雪风如刀割面。东侧石龛在暴雪中隐约透出一抹温润金光，一名身披血褐长袍、手持判官铁笔的伪魔长老正冷笑挡在崖台中央，企图抢掠禅师遗骸。"
+desc = "北崖绝顶，万丈雪风如刀割面。东侧石龛在暴雪中隐约透出一抹温润金光，崖台青石上留着新近凌乱的重靴踏雪印。"
 exits = { down = "ch4_ruin_hall", east = "ch4_buddha_niche" }
 locks = { east = { need = ["kill:boss_weiwuchang"], text = "血手判官魏无常横挡崖前，绝不会让你靠近坐化雪龛！" } }
 npcs = ["boss_weiwuchang"]
@@ -576,10 +624,11 @@ name = "无妄坐化金身与禅杖"
 desc = "禅师身后的崖壁上，以无上指力刻着数行纯阳禅意总纲，字迹温厚沛然，读之令周身寒意尽消。"
 [[ch4_buddha_niche.objects.actions."瞻仰拓印"]]
 need = ["!ch4_cliff_done"]
-text = "你肃然行礼，细细拓下崖壁上的「北崖雪佛纯阳拓片」，并在雪光禅意中初悟绝世禅棍法门《照雪降魔棍真意》！崖壁末尾刻着一行极淡的小字：『长夜虽寒，渡口犹有旧友守灰』——回枯柳渡把断刀残片与今日所见告知故人吧！（已查明三大绝世之一「北崖禅师·无妄」下落）"
+text = "你肃然行礼，细细拓下崖壁上的「北崖雪佛纯阳拓片」，并在雪光禅意中初悟绝世禅棍法门《照雪降魔棍真意》！崖壁末尾刻着一行极淡的小字：『长夜虽寒，渡口犹有旧友守灰』——回枯柳渡把断刀残片与今日所见告知故人吧！"
 gives = ["snow_rubbing", "book_zhaoxue_staff"]
 sets = ["ch4_cliff_done"]
 changes = { jiulu = 1 }
+note = "已查明七年前三大绝世之一「北崖禅师·无妄」下落。"
 [[ch4_buddha_niche.objects.actions."瞻仰拓印"]]
 need = ["ch4_cliff_done"]
 text = "北崖禅师无妄静坐雪龛之中，大雪纷飞，禅杖不朽。"
@@ -587,7 +636,7 @@ text = "北崖禅师无妄静坐雪龛之中，大雪纷飞，禅杖不朽。"
 [ch4_cliff_cave]
 name = "雪崖寒泉"
 area = "北崖雪寺"
-desc = "雪龛北侧一处隐蔽的崖缝石洞，一泓不冻寒泉叮咚流淌，石缝间生长着几株冷香沁鼻的北崖雪莲草，角落还藏着早年僧众遗落的木箱。"
+desc = "雪龛北侧一处隐蔽的崖缝石洞，一泓不冻寒泉叮咚流淌，石缝间生长着几簇冷香沁鼻的北崖雪莲草。"
 exits = { south = "ch4_buddha_niche" }
 [[ch4_cliff_cave.objects]]
 id = "cliff_herb_box"
@@ -595,8 +644,8 @@ name = "寒泉旧木箱"
 desc = "半浸在碎雪里的旧柏木箱，锁头早已锈断。"
 away = ["ch4_got_cave_loot"]
 [ch4_cliff_cave.objects.actions."开启"]
-text = "你打开旧木箱，里头整齐封存着一本江南旧门遗留于此的《疏雨行步谱》，箱盖内侧还留着前人替后来探险者画下的崖壁避风小记！"
-gives = ["book_shuyu"]
+text = "你打开旧木箱，里头封存着一只寒玉小瓶，装有一颗香气清冽的「百年雪莲丹」，箱盖内侧还留着前人替后来探险者画下的崖壁避风小记！"
+gives = ["cliff_snow_elixir"]
 sets = ["ch4_got_cave_loot"]
 changes = { weiguang = 1 }
 
@@ -624,7 +673,7 @@ npcs = ["mob_bamboo_bandit", "mob_bamboo_scout", "mob_old_swordsman_rare"]
 [ch5_stone_bridge]
 name = "断竹石桥"
 area = "荒竹南岭"
-desc = "一道仅容两人并行的青苔石桥横跨寒溪，溪水冰凉清澈。桥南竹影深处，一名衣衫洗得发白、两鬓斑白的瘦削剑客正死死握着铁剑挡在桥头，眼中满是惊恐与绝不退让的决绝。"
+desc = "一道仅容两人并行的青苔石桥横跨寒溪，溪水冰凉清澈。桥南翠竹森森，竹影深处隐约可见一座矮小茅棚。"
 exits = { north = "ch5_bamboo_road", south = "ch5_xuqing_shed", east = "ch5_quiet_stream" }
 locks = { south = { need = ["ch5_xuqing_known"], text = "桥头那名两鬓斑白的剑客死死横剑拦路，不先弄清他的来历根本过不去。" } }
 npcs = ["npc_xuqing_bridge"]
@@ -632,17 +681,17 @@ npcs = ["npc_xuqing_bridge"]
 [ch5_quiet_stream]
 name = "寒溪浣剑潭"
 area = "荒竹南岭"
-desc = "石桥东侧一弯僻静溪潭，水底沉着几块磨得光滑的青石板。早年这里曾有人日复一日洗剑擦血，岸边石缝里还压着一册油布包裹的旧抄本。"
+desc = "石桥东侧一弯僻静溪潭，水底沉着几块磨得光滑的青石板，早年似有人日复一日在此临水静坐、濯洗锋刃。"
 exits = { west = "ch5_stone_bridge" }
 [[ch5_quiet_stream.objects]]
 id = "stream_book_stone"
 name = "潭边青石缝"
-desc = "青石缝里塞着一卷用蜡纸封得严严实实的素白剑抄，似是当年有人特意留下的。"
-away = ["ch5_got_tingxue"]
+desc = "青石缝里塞着一只蜡封严实的素白小瓷瓶，似是当年有人特意留在此处的。"
+away = ["ch5_got_stream_pill"]
 [ch5_quiet_stream.objects.actions."取出"]
-text = "你自石缝取出蜡纸包，里头竟是一册字迹清秀的《听雪剑残抄》——想来是当年听雪夫人与谢云论剑时留下的旧本。"
-gives = ["book_tingxue"]
-sets = ["ch5_got_tingxue"]
+text = "你自石缝取出蜡封瓷瓶，里头竟是一颗清香透脑的「寒溪清心丹」，瓶身系着半截褪色白梅笺——想来是当年听雪夫人与谢云论剑时留下的旧物。"
+gives = ["cold_stream_pill"]
+sets = ["ch5_got_stream_pill"]
 
 [ch5_xuqing_shed]
 name = "许青草棚"
@@ -655,7 +704,7 @@ npcs = ["npc_xuqing_shed", "npc_song_ch5"]
 id = "xuqing_chest"
 name = "破旧木箱"
 desc = "草棚最阴暗的角落压着一只上了锈锁的小木箱，许青说里头收着他七年来不敢丢、也不敢让师父看见的东西。"
-need = ["ch5_xuqing_asked"]
+need = ["ch5_xuqing_asked", "!ch5_done"]
 away = ["ch5_got_xuqing_relics"]
 [ch5_xuqing_shed.objects.actions."打开"]
 text = "你掀开箱盖，最上面是一册翻得卷边的《许青七年诊录》，末页含泪画着一张草图：师父左眼已盲，发狂出剑时左胁下必露半寸空门；箱底则压着一面被一剑劈成两半的「荒阁碎铜镜」——七年来，许青再也不敢让昔日风华绝代的师父照见自己如今的模样。"
@@ -692,7 +741,7 @@ sets = ["ch5_seen_portrait"]
 [ch5_old_well]
 name = "枯井石台"
 area = "荒竹南岭"
-desc = "荒阁北侧一口早已干涸的青石古井，井沿苔藓斑驳。井壁一处凹槽里，隐约藏着一只防水油布包。"
+desc = "荒阁北侧一口早已干涸的青石古井，井沿苔藓斑驳，砖砌井壁在风霜侵蚀下露出一道道深隙。"
 exits = { south = "ch5_ruin_pavilion" }
 [[ch5_old_well.objects]]
 id = "well_cache"
@@ -721,7 +770,7 @@ locks = { south = { need = ["ch5_xuqing_asked"], text = "沉重铁链死死锁�
 [ch5_cold_kiln]
 name = "寒窑石室"
 area = "荒竹南岭"
-desc = "暗无天日的深冷石室，角落摆着几只早已凉透的粗陶饭碗。石台阴影中，一道瘦得只剩皮包骨、左眼蒙着渗血黑布的身影缓缓直起腰来——昔日风华绝代的「无双剑」谢云，如今形销骨立不复人形，手中那柄古剑却依然发出令人胆寒的低鸣。"
+desc = "暗无天日的深冷石室，角落摆着几只粗陶饭碗，青石墙壁上布满纵横交错的深沉剑痕，空气里弥漫着经年不散的苦药与血腥味。"
 exits = { north = "ch5_chain_gate", east = "ch5_tomb_slope" }
 locks = { east = { need = ["kill:boss_xieyun"], text = "彻底疯魔的师父正仗剑守在窑中，唯有先替他了结这七年苦痛。" } }
 npcs = ["boss_xieyun"]
@@ -737,10 +786,11 @@ name = "谢云之墓"
 desc = "昔日「无双剑」谢云终于得以安息的竹坡新冢。碑前放着半壶清酒与一枝折下的早春白梅。"
 [[ch5_tomb_slope.objects.actions."拜别"]]
 need = ["!ch5_done"]
-text = "你与许青、听雪夫人一同在墓前深深叩首。师父临终前吐露的最后线索历历在耳：当年沉碑古渡留着魔教左使的退路，而牵头焚典、知晓枯松谷一切秘密的药王绝世，竟一直隐在枯柳渡！许青轻轻擦干眼泪，将那柄洗净血毒的「无双古剑」与补全的《无双剑真传》郑重交到了你手上。（已查明十一人之「无双剑」谢云下落）"
+text = "你与许青、听雪夫人一同在墓前深深叩首。师父临终前吐露的最后线索历历在耳：当年沉碑古渡留着魔教左使的退路，而牵头焚典、知晓枯松谷一切秘密的药王绝世，竟一直隐在枯柳渡！许青轻轻擦干眼泪，将那柄以寒溪清泉洗净血垢的「无双古剑」与补全的《无双剑真传》郑重交到了你手上。"
 gives = ["wushuang_sword_wp", "book_wushuang"]
 sets = ["ch5_done"]
 changes = { jiulu = 1 }
+note = "已查明七年前十一人之「无双剑」谢云下落。"
 [[ch5_tomb_slope.objects.actions."拜别"]]
 need = ["ch5_done"]
 text = "清风吹过竹坡新冢，再也没有焦腥毒火与铁链声。师父，安息吧。"
@@ -762,7 +812,7 @@ exits = { south = "ch6_stele_bank", east = "ch6_stone_hut" }
 [ch6_stone_hut]
 name = "守渡石屋"
 area = "沉碑古渡"
-desc = "古渡荒废的石砌渡丁屋，屋里满地碎瓦，一位躲避战火的江湖行商借此暂避江风，向过往高手买卖珍稀丹药与三阶兵甲。"
+desc = "古渡荒废的石砌渡丁屋，屋里满地碎瓦，一位躲避战火的江湖行商借此暂避江风，向过往高手买卖珍稀丹药与上等兵甲。"
 exits = { west = "ch6_ferry_ruin", south = "ch6_reed_marsh" }
 npcs = ["npc_stele_merchant"]
 
@@ -777,10 +827,11 @@ name = "苏沉璧孤冢石匣"
 desc = "碑座旁嵌着一只青石小匣，乃是听雪夫人当年含泪替师妹安葬后封存遗物之所。"
 [[ch6_plum_tomb.objects.actions."凭吊查验"]]
 need = ["!ch6_checked_suchenbi"]
-text = "你恭敬叩拜，启开青石小匣，里头是一册夹着干枯白梅的《落梅手遗谱》，旁侧附着宋清商七年前刻下的小字：『沉璧断后护我渡江，敌我皆狂，天道何在』。（已查明十一人之「落梅手」苏沉璧下落）"
-gives = ["book_luomei"]
+text = "你恭敬叩拜，启开青石小匣，里头是一册夹着干枯白梅的《落梅手遗谱》与一副冰凉柔韧的「落梅玄丝手套」，旁侧附着宋清商七年前刻下的小字：『沉璧断后护我渡江，敌我皆狂，天道何在』。"
+gives = ["book_luomei", "luomei_cold_gloves"]
 sets = ["ch6_checked_suchenbi"]
 changes = { jiulu = 1 }
+note = "已查明七年前十一人之「落梅手」苏沉璧下落。"
 [[ch6_plum_tomb.objects.actions."凭吊查验"]]
 need = ["ch6_checked_suchenbi"]
 text = "老梅树影婆娑，落梅手苏沉璧长眠于大江之畔。"
@@ -810,18 +861,19 @@ changes = { jiulu = 1 }
 [ch6_tide_wall]
 name = "退潮断碑壁"
 area = "沉碑古渡"
-desc = "江水退落十余丈，露出一面被江浪冲刷七年依然清晰可辨的青灰石壁。石壁下靠坐着一具黑袍早烂成絮的枯骨，枯骨右手五指尽断，墙面上却留着两行以断指鲜血与绝顶内力刻入石心三分的惊天血书！"
+desc = "江水退落十余丈，露出一面被江浪冲刷七年依然清晰可辨的青灰石壁。石壁下靠坐着一具黑袍早烂成絮的枯骨，墙面隐约留着两行深嵌石心的暗红刻字。"
 exits = { west = "ch6_reed_marsh", south = "ch6_sunken_dock" }
 [[ch6_tide_wall.objects]]
 id = "duan_blood_wall"
 name = "段长风绝笔血壁"
-desc = "魔教左使·段长风临死前用断指刻进岩石的绝笔：『药是假的，教主疯了——葛玄度与姬无咎同罪！后人见此，莫启枯松！』"
+desc = "枯骨右手五指尽断，身前青灰石壁上留着两行以血与绝顶内力刻入石心三分的字迹，历经七载江潮仍未磨灭。"
 [[ch6_tide_wall.objects.actions."拓印血书"]]
 need = ["!ch6_checked_duan"]
-text = "你心神剧震，连忙用宣纸细细拓下「段长风石壁血书拓片」。至此，七年前十一位失踪一流高手的下落终于全部大白于天下！而石壁上赫然写着「葛玄度」三字——枯柳渡义庄那位驼背收尸的怪老头，正是三大绝世之一的「活死人」葛玄度！（已查明十一人最后一位「魔教左使·段长风」下落）"
+text = "你心神剧震，细辨石壁刻字竟是七年前魔教左使段长风的绝笔：『药是假的，教主疯了——葛玄度与姬无咎同罪！后人见此，莫启枯松！』你连忙用宣纸细细拓下「段长风石壁血书拓片」。石壁上赫然写着「葛玄度」三字——枯柳渡义庄那位驼背收尸的怪老头，竟是三大绝世之一的「活死人」葛玄度！"
 gives = ["duan_rubbing"]
 sets = ["ch6_checked_duan"]
 changes = { jiulu = 1 }
+note = "已查明七年前十一人之一「魔教左使·段长风」下落。"
 [[ch6_tide_wall.objects.actions."拓印血书"]]
 need = ["ch6_checked_duan"]
 text = "「药是假的，教主疯了」八个深嵌石心的血字，在烈日下依然令人背脊生寒。"
@@ -846,7 +898,7 @@ text = "船队早已拔锚北上，速回枯柳渡！"
 [ch6_clinic_yard]
 name = "枯柳义庄后院"
 area = "枯柳渡"
-desc = "枯柳义庄后方一座偏僻阴森的青砖小院，堆满未漆的薄木棺材与晾晒苦药的竹匾。北面砖墙暗处竟藏着一道刻满奇门符纹的青灰石门，门前火光摇曳，杀气冲天。"
+desc = "枯柳义庄后方一座偏僻阴森的青砖小院，堆满未漆的薄木棺材与晾晒苦药的竹匾。北面砖墙暗处藏着一道刻满奇门符纹的青灰石门。"
 exits = { south = "ch1_clinic", east = "ch6_back_shrine", north = "ch7_secret_tunnel" }
 locks = { north = { need = ["ch6_done"], text = "青灰石门紧闭如铁，非得葛玄度亲授的「枯松谷密道石钥」无法开启。" } }
 npcs = ["boss_leizhen", "npc_ge_yard", "npc_chenajiu_yard"]
@@ -887,7 +939,7 @@ exits = { south = "ch7_secret_tunnel", west = "ch7_camp_ally", north = "ch7_blac
 [ch7_camp_ally]
 name = "谷口故人营"
 area = "枯松死谷"
-desc = "枯松谷口背风的岩凹，听雪夫人·宋清商、周不渡、许青与老铁匠胡四（还有活下来的石小满）齐聚于此，替你死守外谷退路、整备兵甲丹药，送你独闯谷底死地。"
+desc = "枯松谷口背风的岩凹，石壁下支着几顶简易行营与炭火炉，枯柳渡的故人们在此替你守住外谷退路、整备兵甲丹药。"
 exits = { east = "ch7_valley_entry" }
 npcs = ["npc_song_ch7", "npc_zhou_ch7", "npc_xuqing_ch7", "npc_husi_ch7", "npc_xiaoman_ch7"]
 
@@ -935,6 +987,18 @@ name = "断戟枯骨丘"
 area = "枯松死谷"
 desc = "正道残营北侧一座乱石垒成的合葬枯骨丘，当年葛玄度来不及运回枯柳渡的数百名正魔无名武者皆草草掩埋于此，风过石隙如千人低吟。"
 exits = { south = "ch7_zheng_camp" }
+[[ch7_bone_mound.objects]]
+id = "nameless_bone_mound"
+name = "无名合葬碑丘"
+desc = "乱石堆前斜插着半截断戟，石缝间竟顽强钻出一小撮迎风摇曳的野菊。"
+[[ch7_bone_mound.objects.actions."凭吊"]]
+need = ["!ch7_mourned_mound"]
+text = "你摘下几朵野菊轻轻搁在断戟旁。七年前那一夜，死在这里的绝大多数人连名字都没能留下来——他们既不是绝世，也不是一流，只是被卷进野心与血药狂潮里的普通武人。"
+sets = ["ch7_mourned_mound"]
+changes = { weiguang = 1 }
+[[ch7_bone_mound.objects.actions."凭吊"]]
+need = ["ch7_mourned_mound"]
+text = "几朵野菊在枯骨丘前静静迎风，风过石隙似有微弱叹息。"
 
 [ch7_mo_camp]
 name = "魔道残坛"
@@ -976,7 +1040,7 @@ text = "焦黑灰坑早无余温，唯有曾燃烧于此的百年武学荣光化
 [ch7_hidden_niche]
 name = "灰崖暗龛"
 area = "枯松死谷"
-desc = "焚典灰坑东侧一处隐蔽岩缝，石台干爽洁净，葛玄度早年将一件合白眉道人遗物重铸的拳脚神兵锁于此处，以防落入贼手。"
+desc = "焚典灰坑东侧一处隐蔽岩缝，石台干爽洁净，未曾被当年焚典大火波及，似乎曾被有心人用作藏物之所。"
 exits = { west = "ch7_ash_pit" }
 [[ch7_hidden_niche.objects]]
 id = "niche_bracers"
@@ -991,7 +1055,7 @@ sets = ["ch7_got_bracers"]
 [ch7_valley_altar]
 name = "旧日决战台"
 area = "枯松死谷"
-desc = "七年前正魔三绝十一英最终生死相搏的百丈青石高台，如今石面龟裂如蛛网，处处都是当年惊世掌剑轰出的深坑。陈阿九最精锐的燃髓亲卫死士正严阵以待，东侧高岩可俯瞰整座死谷。"
+desc = "七年前正魔三绝十一英最终生死相搏的百丈青石高台，如今石面龟裂如蛛网，处处都是当年惊世掌剑轰出的深坑，东侧高岩可俯瞰整座死谷。"
 exits = { south = "ch7_ash_pit", east = "ch7_cliff_watch", north = "ch7_iron_gate" }
 locks = { north = { need = ["kill:mob_altar_guard"], text = "决战台上的燃髓亲卫死死截住北口，唯有杀穿此阵方能直面铁面九爷！" } }
 npcs = ["mob_altar_guard"]
@@ -1001,11 +1065,18 @@ name = "死谷观崖"
 area = "枯松死谷"
 desc = "决战台东侧一处突出的冷峭岩崖。极目四望，枯松谷惨烈苍凉的残貌尽收眼底，冷风吹得人衣袂猎猎作响。"
 exits = { west = "ch7_valley_altar" }
+[[ch7_cliff_watch.objects]]
+id = "valley_overlook_stone"
+name = "观谷残石"
+desc = "崖畔一块被剑气削平半面的青石，站在其上可俯瞰整座焦黑枯松谷与远方大江。"
+[ch7_cliff_watch.objects.actions."极目远眺"]
+text = "你立于残石之上回望来路：远方大江如一痕淡墨，枯柳渡那盏微弱茶灯早已隐没在群山雾霭之后。身后焦黑死松绵延十里，而前方绝壁之下，便是七年长夜最后的封门。"
+sets = ["ch7_viewed_valley"]
 
 [ch7_iron_gate]
 name = "谷底玄铁封门"
 area = "枯松死谷"
-desc = "山谷最北端一面百丈绝壁，绝壁下嵌着一扇重逾万斤、缠满生锈铁链的玄铁巨门。半张铁面染血的陈阿九正站在巨门之前，浑身皮肤因强吞百人血丹而龟裂赤红，眼中闪烁着既疯狂又悲哀的篡位野火。"
+desc = "山谷最北端一面百丈绝壁，绝壁下嵌着一扇重逾万斤、缠满生锈铁链的玄铁巨门，森冷寒气正自门缝间丝丝渗出。"
 exits = { south = "ch7_valley_altar", enter = "ch8_ice_corridor" }
 locks = { enter = { need = ["ch7_chen_dead"], text = "陈阿九死守谷底玄铁巨门，且铁闸尚未开启。" } }
 npcs = ["boss_chenajiu"]
@@ -1015,7 +1086,7 @@ npcs = ["boss_chenajiu"]
 [ch8_ice_corridor]
 name = "寒冰甬道"
 area = "永夜冰窟"
-desc = "第九年寒冬，踏过被陈阿九垂死以血肉震碎的玄铁封门，一条万年寒冰封壁的深邃甬道伸向山腹最深处。冰冷刺骨的煞气扑面而来，每走一步都能听见深处沉重的铁链拖地声。"
+desc = "踏过被陈阿九垂死以血肉震碎的玄铁封门，深秋冷雾骤然化作刺骨冰寒——一条万年坚冰封壁的深邃甬道伸向山腹最深处，每走一步都能听见深处沉重的铁链拖地声。"
 exits = { out = "ch7_iron_gate", west = "ch8_rest_alcove", north = "ch8_weapon_hall" }
 
 [ch8_rest_alcove]
@@ -1033,27 +1104,45 @@ text = "你在残灯前长吐一口白雾，一路从听松草庐、枯柳渡、
 [ch8_weapon_hall]
 name = "断兵残冢厅"
 area = "永夜冰窟"
-desc = "一座空旷宏大的冰岩大厅，满地插满当年被封进谷底的各派残兵断剑。几名早被阴寒与残药侵蚀神智的守窟旧奴在厅中麻木游荡，东侧石室隐隐露出七口沉重玄铁匣。"
+desc = "一座空旷宏大的冰岩大厅，满地插满当年被封进谷底的各派残兵断剑。几名早被阴寒与残药侵蚀神智的守窟旧奴在厅中麻木游荡，东侧石室则是存放旧日秘匣的寒冰石库。"
 exits = { south = "ch8_ice_corridor", east = "ch8_scroll_vault", north = "ch8_chain_bridge" }
-npcs = ["mob_crypt_husk"]
+npcs = ["mob_crypt_husk", "mob_crypt_warden_rare"]
 
 [ch8_scroll_vault]
 name = "玄铁秘匣库"
 area = "永夜冰窟"
-desc = "寒冰石室里整整齐齐码着七口巨大的玄铁秘匣——当年葛玄度与幸存者来不及烧尽、又不忍彻底毁绝的正魔百年绝学原谱，全都封死在这里。"
+desc = "寒冰凿成的幽深石库，七座低矮青石台整齐排开——当年葛玄度与幸存者来不及烧尽、又不忍彻底毁绝的正魔百年绝学原谱，便曾封死于此。"
 exits = { west = "ch8_weapon_hall" }
 [[ch8_scroll_vault.objects]]
 id = "seven_iron_chests"
 name = "七口玄铁秘匣"
-desc = "匣面贴满褪色封条，隐约可见「无上剑宗」「大觉禅经」「玄冥魔典」等足以令如今小鱼小虾的江湖再度血流成河的字样。"
-[ch8_scroll_vault.objects.actions."凝视"]
+desc = "七口沉重玄铁秘匣整整齐齐码在石台上，匣面贴着褪色封条，隐约可见「无上剑宗」「大觉禅经」「玄冥魔典」等旧日字样。"
+away = ["ending_extinguish"]
+[[ch8_scroll_vault.objects.actions."凝视"]]
+need = ["!ending_done"]
 text = "仅仅看着这七口玄铁匣，你便明白了葛玄度七年来的挣扎：放出去，江湖会重拾辉煌，也会重燃血劫；一把火烧了，太平归于凡俗，可那些死去英魂的名字也将随之灰飞烟灭。"
 sets = ["ch8_seen_vault"]
+[[ch8_scroll_vault.objects.actions."凝视"]]
+need = ["ending_rekindle"]
+text = "七口玄铁秘匣的封条已被你亲手揭开，部分百年原谱正待重见天日。石库里寒气犹存，重燃的薪火将把江湖引向何方，尚无人知晓。"
+[[ch8_scroll_vault.objects.actions."凝视"]]
+need = ["ending_keeper"]
+text = "七口玄铁秘匣依旧紧锁如铁，纹丝未动。寒冰石库重归死寂，往后数十年间，唯有你掌中那盏孤灯替它们看守长夜。"
+[[ch8_scroll_vault.objects.actions."凝视"]]
+need = ["ending_true_dawn"]
+text = "造神秘匣与燃髓禁方皆已付之一炬，唯余几卷洗净邪戾的平正武道抄本已带回人间。空荡荡的玄铁匣架静立冰室，再不会勾起谁的疯狂执念。"
+[[ch8_scroll_vault.objects]]
+id = "burned_iron_chests"
+name = "焦黑铁匣残骸"
+desc = "七口玄铁秘匣已在冲天烈火中烧得扭曲发黑，匣内百年秘籍与燃髓残方尽数化作冷灰。"
+need = ["ending_extinguish"]
+[ch8_scroll_vault.objects.actions."凝视"]
+text = "指尖触及冰凉的铁灰，百年神魔绝学与七年前所有恩怨旧账，都已随这场大火永远沉入枯松谷底。"
 
 [ch8_chain_bridge]
 name = "锁魂铁桥"
 area = "永夜冰窟"
-desc = "一道孤悬于深不见底冰渊之上的铁索石桥，两侧石栏垂满粗大冰凌。北端永夜石台的风雪声中，隐隐传来一道沙哑破碎、反复循环的低语：「天……怎么……还不亮……」"
+desc = "一道孤悬于深不见底冰渊之上的铁索石桥，两侧石栏垂满粗大冰凌。北端永夜石台的风雪声中，透出令人心悸的苍凉死寂。"
 exits = { south = "ch8_weapon_hall", west = "ch8_frozen_gallery", north = "ch8_yongye_throne" }
 
 [ch8_frozen_gallery]
@@ -1061,11 +1150,23 @@ name = "冰封长廊"
 area = "永夜冰窟"
 desc = "铁桥西侧一道静谧冰廊，冰壁中封存着七年前决战夜最后一刻冻僵的正魔遗骸，有人手握断剑，有人怀抱经卷，全都面向谷口方向。"
 exits = { east = "ch8_chain_bridge" }
+[[ch8_frozen_gallery.objects]]
+id = "frozen_heroes_wall"
+name = "冰壁遗骸"
+desc = "透过厚重寒冰，可见一名正道年轻剑客与一名魔教少年刀手临死前竟相互搀扶着爬向谷口，冻结在半步之外。"
+[[ch8_frozen_gallery.objects.actions."驻足细观"]]
+need = ["!ch8_mourned_gallery"]
+text = "你在冰壁前久久伫立。到了禁药反噬、大雪封谷的最后一刻，所谓正魔高墙早已坍塌，留下的只有同样想活着走出长夜的凡人。"
+sets = ["ch8_mourned_gallery"]
+changes = { weiguang = 1 }
+[[ch8_frozen_gallery.objects.actions."驻足细观"]]
+need = ["ch8_mourned_gallery"]
+text = "寒冰静静封存着七年前那一夜的悲剧，提醒着后来者切莫再让江湖重蹈覆辙。"
 
 [ch8_yongye_throne]
 name = "永夜石台"
 area = "永夜冰窟"
-desc = "冰窟最深处的巨大孤台，四根巨柱垂下碗口粗的玄铁锁链。锁链尽头，昔日威震天下的魔道绝世「永夜魔君」姬无咎黑发枯白、周身暗红脉纹如老树根般盘踞皮肉，缓缓拖着铁链站起身来——这具燃烧了七年的残破躯壳，正等着有人替他斩断这场无尽长夜。"
+desc = "冰窟最深处的巨大孤台，四根巨柱垂下碗口粗的玄铁锁链，寒霜沿着铁环凝结成狰狞尖刺，压抑得令人窒息。"
 exits = { south = "ch8_chain_bridge", north = "ch8_dawn_cliff" }
 locks = { north = { need = ["ch8_ji_dead"], text = "「永夜魔君」姬无咎横亘石台之上，不终结这场七年梦魇，绝无破晓可言！" } }
 npcs = ["boss_jiwujiu"]
@@ -1073,7 +1174,7 @@ npcs = ["boss_jiwujiu"]
 [ch8_dawn_cliff]
 name = "枯松破晓崖"
 area = "长夜尾声"
-desc = "穿过永夜石台后的天然裂谷，七年来笼罩枯松谷的阴霾竟在此刻微微裂开一线天光！崖畔摆着当年来不及焚尽的秘籍铁匣总钥与葛玄度留下的那盏破旧铁灯，西面是十四英魂无字残碑，东面燃着一簇故人点起的破晓篝火。"
+desc = "穿过永夜石台后的天然裂谷，七年来笼罩枯松谷的阴霾竟在此刻微微裂开一线天光！西面立着无字残碑，东面燃着一簇故人点起的温暖篝火。"
 exits = { south = "ch8_yongye_throne", west = "ch8_memorial_stele", east = "ch8_ash_hearth" }
 npcs = ["npc_song_ending", "npc_zhou_ending", "npc_xuqing_ending", "npc_xiaoman_ending"]
 [[ch8_dawn_cliff.objects]]
@@ -1118,8 +1219,14 @@ desc = "一块面向枯松死谷的青灰巨碑，碑前落满细碎残雪。"
 need = ["ending_true_dawn"]
 text = "巨碑之上已深深刻满十四位传奇与无名逝者的姓名与功过：北崖禅师无妄、无双剑谢云、白马枪薛寒、落梅手苏沉璧、白眉道人……乃至坠入永夜的姬无咎与愧悔守谷的葛玄度。天光破云，碑前野草悄然抽出一点新绿。"
 [[ch8_memorial_stele.objects.actions."凭吊"]]
-need = ["ending_done", "!ending_true_dawn"]
-text = "寒风拂过寂静石碑。七年长夜终于画上句点，无论后世如何评说，你都已走完了属于自己的这一程。"
+need = ["ending_rekindle"]
+text = "石碑上已粗粗刻下七年前的旧事与诸位名宿的名号，昭告着重燃的江湖薪火。只是晨风吹过碑面，你仍隐隐听见山下再度涌起的喧嚣与野心。"
+[[ch8_memorial_stele.objects.actions."凭吊"]]
+need = ["ending_extinguish"]
+text = "石碑依旧一字未刻。随着冲天大火烧尽旧账、巨石封死谷口，谢云、薛寒、北崖禅师与十四位英魂的姓名也永远沉进了无人知晓的长夜，唯留山外凡俗的安宁。"
+[[ch8_memorial_stele.objects.actions."凭吊"]]
+need = ["ending_keeper"]
+text = "无字青碑在寒风中孤寂矗立，正如你接过葛玄度那盏铁灯后漫长的余生——不昭告、不焚毁，只替这片死去的旧时代静静守墓。"
 [[ch8_memorial_stele.objects.actions."凭吊"]]
 need = ["!ending_done"]
 text = "石碑尚无一字，崖东的秘籍铁匣与残灯仍在等着你的最终抉择。"

@@ -330,7 +330,7 @@ command(["read", "study", "研读", "读"], (g, args) => {
   const before = get(p.skills, skill.id, 0);
   const [done, reason] = study(g, skill, times, book.cap, `${title}上的东西你都已经领会了。`);
   if (done) {
-    g.say(`你翻开${book.name}研读了 ${done} 遍。` + levelText(p, skill), p.skills[skill.id] > before ? "gain" : "info");
+    g.say(`你翻开${title}研读了 ${done} 遍。` + levelText(p, skill), p.skills[skill.id] > before ? "gain" : "info");
   }
   if (reason) g.say(reason, "warn");
 }, { help: "研读秘籍，例如「研读 刀谱 10」或「研读 刀谱 挂机」" });

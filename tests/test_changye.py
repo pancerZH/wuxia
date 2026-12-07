@@ -37,6 +37,12 @@ def cy_game(room: str | None = None, *, seed: int = 7, **kw) -> Game:
         setattr(p, k, v)
     g = Game(w, p, rng=random.Random(seed))
     skills.refresh(w, p)
+    if p.skills:
+        cap = skills.neili_cap(w, p)
+        if cap > p.max_neili:
+            p.max_neili = int(cap * 0.85)
+            p.neili = p.max_neili
+    p.jing = p.max_jing
     return g
 
 
@@ -54,7 +60,21 @@ def fight_to_win(g: Game, target_name: str, max_rounds: int = 120) -> str:
                 if any(g.world.items[k].name == pill and n > 0 for k, n in g.player.inventory.items()):
                     logs += [m.text for m in g.do(f"吃 {pill}")]
                     break
-        logs += [m.text for m in g.tick()]
+        if g.fighting:
+            fsk = g.player.enabled.get("force")
+            if (fsk and g.player.hp < g.player.max_hp * 0.60
+                    and not g.player.cooldowns.get(fsk)
+                    and g.world.skills[fsk].perform
+                    and g.player.neili >= g.world.skills[fsk].perform.cost):
+                logs += [m.text for m in g.do(f"绝招 {g.world.skills[fsk].name}")]
+        if g.fighting:
+            wsk = g.player.enabled.get(g.world.items[g.player.weapon].skill_type if g.player.weapon else "unarmed")
+            if (wsk and not g.player.cooldowns.get(wsk)
+                    and g.world.skills[wsk].perform
+                    and g.player.neili >= g.world.skills[wsk].perform.cost):
+                logs += [m.text for m in g.do(f"绝招 {g.world.skills[wsk].name}")]
+        if g.fighting:
+            logs += [m.text for m in g.tick()]
     raise AssertionError(f"fight with {target_name} did not finish in {max_rounds} rounds")
 
 
@@ -84,17 +104,52 @@ class ChangyeWorldTests(unittest.TestCase):
         for r in w.rooms.values():
             aggro = [nid for nid in r.npcs if w.npcs[nid].aggressive]
             self.assertLessEqual(len(aggro), 1, f"{r.id} has multiple aggressive NPCs: {aggro}")
+            self.assertFalse(re.search(r"[（(].*[）)]", r.desc), f"meta tag in room desc {r.id}")
             for pr in r.objects:
                 self.assertLessEqual(len(pr.away), 1, f"{r.id}:{pr.id} multi-away")
                 for t in prop_topics(pr):
                     if t.label:
                         self.assertFalse(re.search(r"[（(].*[）)]", t.label), f"meta tag in label: {t.label}")
+                    self.assertNotIn("已查明", t.text, f"meta notice leaked into prop text {r.id}:{pr.id}")
         for n in w.npcs.values():
             self.assertNotIn(" ", n.name, f"NPC {n.id} name has space")
             self.assertLessEqual(len(n.away), 1, f"NPC {n.id} multi-away: {n.away}")
+            if n.teaches:
+                self.assertEqual(n.price, 0, f"teacher {n.id} should be free (price=0)")
             for t in all_topics(n):
                 if t.label:
                     self.assertFalse(re.search(r"[（(].*[）)]", t.label), f"meta tag in label: {t.label}")
+                if t.text.startswith("（") and "）" in t.text:
+                    act = t.text[1:].split("）", 1)[0]
+                    self.assertFalse(re.search(r"(道|开口)$", act), f"said() double verb on {n.id}: {act}")
+                self.assertNotIn("已查明", t.text, f"meta notice leaked into NPC text {n.id}")
+                self.assertNotIn("好汉", t.text, f"gendered term in {n.id}")
+            if n.defeat:
+                self.assertNotIn("好汉", n.defeat, f"gendered term in {n.id} defeat")
+
+        # Unique stage names across all skills
+        seen_stages: dict[str, str] = {}
+        for sid, s in w.skills.items():
+            for st in s.stages:
+                self.assertNotIn(st.name, seen_stages, f"duplicate stage {st.name} in {sid} and {seen_stages.get(st.name)}")
+                seen_stages[st.name] = sid
+
+        # No 4th-wall or major identity spoilers in quest step text
+        for q in w.quests:
+            for st in q.steps:
+                self.assertNotIn("第六章", st.text)
+                self.assertFalse(re.search(r"[（(]", st.text), f"meta bracket in quest {q.id}: {st.text}")
+                for forbidden in ("周不渡", "葛玄度", "真假僧", "许青"):
+                    self.assertNotIn(forbidden, st.text, f"spoiler {forbidden} in quest {q.id}")
+
+        # Key bosses Ch1-Ch8 have neili > 0 so their performs fire
+        for bid in ("boss_zhao_fake", "boss_chiyanlang", "boss_guiniangzi", "npc_song_ch3",
+                    "boss_hulie", "boss_weiwuchang", "boss_xieyun", "boss_leizhen",
+                    "boss_chenajiu", "boss_jiwujiu"):
+            self.assertGreater(w.npcs[bid].neili, 0, f"{bid} missing neili")
+
+        # Safe Kuliudu respawn point
+        self.assertEqual(w.area_respawn["枯柳渡"], "ch1_kuliudu_gate")
 
     def test_ch1_to_ch4_twisting_progression_and_weaks(self):
         g = cy_game(
@@ -126,14 +181,20 @@ class ChangyeWorldTests(unittest.TestCase):
         for cmd in ("下", "西", "南", "西", "北", "问 葛老头 血灰药瓶", "调查 泛黄药渣簿 翻阅",
                     "南", "东", "南", "问 周老瘸 血灰药瓶", "东"):
             g.do(cmd)
+        self.assertIn("ge_detox_pack", g.player.inventory)
         fight_to_win(g, "赤眼狼")
         self.assertIn("ch1_done", g.player.flags)
         self.assertIn("iron_nine_token", g.player.inventory)
 
-        # Ch2: Black Hill -> Hunter -> Scouts -> Yanyu skeleton (bell weak) -> Guiniangzi
-        for cmd in ("西", "北", "北", "西", "西", "问 老猎户 山鬼", "东", "西北", "西", "西", "调查 伪魔探子横尸 搜检",
-                    "西北", "里", "调查 红衣枯骨 查验", "外", "东南", "西", "西"):
+        # Ch2: Black Hill -> Hunter -> Wolf den -> Scouts -> Yanyu skeleton (bell weak) -> Red cloth -> Guiniangzi
+        for cmd in ("西", "北", "北", "西", "西", "问 老猎户 山鬼", "东", "西北", "北", "调查 剥皮狼骸 查验", "南",
+                    "西", "西", "调查 黑衣探子横尸 搜检",
+                    "西北", "里", "调查 红衣枯骨 查验", "外", "东南", "西", "西", "调查 残破红布条 细看"):
             g.do(cmd)
+        self.assertIn("book_shuyu", g.player.inventory)
+        self.assertIn("book_hengjiang", g.player.inventory)
+        self.assertIn("book_gudeng", g.player.inventory)
+        self.assertIn("book_tingxue", g.player.inventory)
         self.assertIn("yanyu_bell", g.player.inventory)
         g.player.hp = g.player.max_hp
         enter_out = "\n".join(m.text for m in g.do("西"))
@@ -172,7 +233,8 @@ class ChangyeWorldTests(unittest.TestCase):
         g.do("西")
         g.do("下")
         g.do("问 被囚散客 解救")
-        self.assertIn("book_hengjiang", g.player.inventory)
+        self.assertIn("captive_elixir", g.player.inventory)
+        self.assertNotIn("npc_kiln_captive", [m.npc.id for m in g.mobs_here()])
 
         # Ch4: North Cliff -> Expose fake monk -> Ice cave blade shard -> Baimei/Xueshou -> Break braziers -> Wei Wuchang -> Wuwang relic
         for cmd in ("上", "北", "北", "北", "调查 亭后新雪堆 扒开", "问 慧明和尚 真僧"):
@@ -247,7 +309,7 @@ class ChangyeWorldTests(unittest.TestCase):
         g2 = cy_game(
             room="ch5_chain_gate",
             flags=["ch4_done", "ch5_xuqing_known", "ch5_xuqing_asked"],
-            inventory={"qingping_jian": 1, "ash_battle_armor": 1},
+            inventory={"qingping_jian": 1, "ash_battle_armor": 1, "xumi_dan": 4},
             weapon="qingping_jian",
             armor="ash_battle_armor",
             skills={"basic_sword": 100, "qingping_sword": 98, "basic_force": 100, "hansui_force": 98,
@@ -267,7 +329,7 @@ class ChangyeWorldTests(unittest.TestCase):
             room="ch1_smithy",
             money=300,
             flags=["ch5_done"],
-            inventory={"wushuang_sword_wp": 1, "snow_cloak": 1},
+            inventory={"wushuang_sword_wp": 1, "snow_cloak": 1, "xumi_dan": 4},
             weapon="wushuang_sword_wp",
             armor="snow_cloak",
             skills={"basic_sword": 100, "wushuang_sword": 98, "basic_force": 100, "hansui_force": 98,
@@ -303,11 +365,11 @@ class ChangyeWorldTests(unittest.TestCase):
         self.assertIn("ge_med_scroll", g_alive.player.inventory)
         self.assertIn("valley_seal_key", g_alive.player.inventory)
 
-        # Dead branch: player never gave Xiaoman armor
+        # Dead branch: player never gave Xiaoman armor (must defeat street vanguard first)
         g_dead = cy_game(
             room="ch1_street",
-            flags=["ch5_done", "ch6_raid_alert"],
-            inventory={"wushuang_sword_wp": 1, "snow_cloak": 1},
+            flags=["ch5_done", "ch6_raid_alert", "kill:mob_raid_vanguard"],
+            inventory={"wushuang_sword_wp": 1, "snow_cloak": 1, "xumi_dan": 4},
             weapon="wushuang_sword_wp",
             armor="snow_cloak",
             skills={"basic_sword": 100, "wushuang_sword": 98, "basic_force": 100, "hansui_force": 98,
@@ -402,6 +464,100 @@ class ChangyeWorldTests(unittest.TestCase):
             self.assertIn(flag, gx.player.flags)
             talk = "\n".join(m.text for m in gx.do("聊 听雪夫人"))
             self.assertIn(kw, talk)
+
+    def test_p0_p1_regressions(self):
+        # 1. Starter economy: blade/staff/unarmed can buy weapon and learn skills cleanly at Lv0
+        for wtype, wp_name, bskill, sskill in [
+            ("blade", "枯柳环刀", "基本刀法", "行路刀"),
+            ("staff", "白蜡短棍", "基本棍法", "齐眉短棍"),
+            ("unarmed", "牛皮护手", "基本拳脚", "通背拳"),
+        ]:
+            g = cy_game(room="ch1_smithy")
+            g.player.hp, g.player.jing, g.player.neili = g.player.max_hp, g.player.max_jing, g.player.max_neili
+            g.do(f"买 {wp_name}")
+            self.assertIn(wtype, CHANGYE.items[next(k for k in g.player.inventory if CHANGYE.items[k].name == wp_name)].skill_type)
+            g.do(f"学 {bskill} 10")
+            g.do(f"学 {sskill} 10")
+            self.assertGreaterEqual(g.player.skills.get(f"basic_{wtype}", 0), 8)
+
+        # 2. Three Props cannot infinitely farm jiulu
+        g1 = cy_game(room="ch1_village_square")
+        g1.do("调查 血泊断剑 查验")
+        g1.do("调查 血泊断剑 查验")
+        g1.do("调查 血泊断剑 查验")
+        self.assertEqual(g1.player.vars.get("jiulu", 0), 1)
+
+        g2 = cy_game(room="ch1_clinic", flags=["ch1_showed_vial"])
+        g2.do("调查 泛黄药渣簿 翻阅")
+        g2.do("调查 泛黄药渣簿 翻阅")
+        self.assertEqual(g2.player.vars.get("jiulu", 0), 1)
+
+        g3 = cy_game(room="ch2_dead_scouts")
+        g3.do("调查 黑衣探子横尸 搜检")
+        g3.do("调查 黑衣探子横尸 搜检")
+        self.assertEqual(g3.player.vars.get("jiulu", 0), 1)
+
+        # 3. Ch6 clinic north lock blocks skipping tea shed even after ch6_raid_alert
+        g_raid = cy_game(room="ch1_clinic", flags=["ch5_done", "ch6_raid_alert"])
+        g_raid.do("北")
+        self.assertEqual(g_raid.player.room, "ch1_clinic")
+        g_raid.player.flags.extend(["kill:mob_raid_vanguard", "ch6_xiaoman_settled"])
+        g_raid.do("北")
+        self.assertEqual(g_raid.player.room, "ch6_clinic_yard")
+
+        # 4. q_side_fourteen must NOT complete if any of the 14 masters is missing
+        all_fourteen_flags = [
+            "ch1_asked_seven_years",
+            "ch2_checked_yanyu", "ch2_done", "ch3_song_allied", "ch3_checked_xuehan", "ch3_checked_fan",
+            "ch4_checked_baimei", "ch4_cliff_done", "ch4_done",
+            "ch5_done", "ch6_checked_suchenbi", "ch6_checked_duan", "ch6_done", "ch8_ji_dead",
+        ]
+        q14 = next(q for q in CHANGYE.quests if q.id == "q_side_fourteen")
+        g_miss = cy_game(room="ch8_dawn_cliff", flags=[f for f in all_fourteen_flags if f != "ch6_checked_suchenbi"])
+        self.assertLess(g_miss.quest_progress()["q_side_fourteen"], len(q14.steps))
+        g_full = cy_game(room="ch8_dawn_cliff", flags=list(all_fourteen_flags))
+        self.assertEqual(g_full.quest_progress()["q_side_fourteen"], len(q14.steps))
+
+        # 5. Zhou Laoque blade shard transition branch & Ch7 shibu_blade_wp availability & basic_staff teaching
+        g_zhou = cy_game(room="ch1_ferry", inventory={"old_blade_shard": 1})
+        out = "\n".join(m.text for m in g_zhou.do("问 周老瘸 断刀残片"))
+        self.assertIn("无妄禅师", out)
+        self.assertIn("basic_staff", CHANGYE.npcs["npc_zhoubudu"].teaches)
+
+        g_ch7_blade = cy_game(room="ch7_camp_ally", flags=["ch5_done", "ch6_done", "ch7_entered"])
+        g_ch7_blade.do("问 周不渡 宝刀")
+        self.assertIn("shibu_blade_wp", g_ch7_blade.player.inventory)
+
+        # 6. xiaoman_armor can be rebought if dropped (no stock=1 softlock)
+        g_armor = cy_game(room="ch1_smithy", money=500)
+        g_armor.do("买 精铁护心甲")
+        g_armor.do("丢 精铁护心甲")
+        g_armor.do("买 精铁护心甲")
+        self.assertEqual(g_armor.player.inventory.get("xiaoman_armor", 0), 1)
+
+        # 7. Zero clones in Ch7 camp after ch8_ji_dead & no zombie headman after ch1_village_seen
+        g_head = cy_game(room="ch1_village_square")
+        g_head.do("问 老村长 凶手")
+        self.assertNotIn("npc_old_headman", [m.npc.id for m in g_head.mobs_here()])
+
+        g_camp = cy_game(room="ch7_camp_ally", flags=["ch6_xiaoman_alive", "ch8_ji_dead"])
+        camp_ids = {m.npc.id for m in g_camp.mobs_here()}
+        for gone in ("npc_song_ch7", "npc_zhou_ch7", "npc_xuqing_ch7", "npc_xiaoman_ch7"):
+            self.assertNotIn(gone, camp_ids)
+
+        # 8. Post-ending vault / stele / Ge Xuandu / Hu Si reactions across endings
+        g_ext = cy_game(room="ch8_scroll_vault", flags=["ch8_ji_dead", "ending_done", "ending_extinguish"])
+        vault_ids = {pr.id for pr in g_ext.props_here()}
+        self.assertIn("burned_iron_chests", vault_ids)
+        self.assertNotIn("seven_iron_chests", vault_ids)
+
+        g_ge = cy_game(room="ch6_clinic_yard", flags=["ch6_raid_alert", "kill:boss_leizhen", "ch6_done", "ending_done", "ending_true_dawn"])
+        ge_talk = "\n".join(m.text for m in g_ge.do("聊 葛玄度"))
+        self.assertIn("焚尽禁药", ge_talk)
+
+        g_husi = cy_game(room="ch7_camp_ally", flags=["ch8_ji_dead", "ending_done", "ending_keeper"])
+        husi_talk = "\n".join(m.text for m in g_husi.do("聊 胡四"))
+        self.assertIn("孤身守在这死谷口", husi_talk)
 
 
 if __name__ == "__main__":

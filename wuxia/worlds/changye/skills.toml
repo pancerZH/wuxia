@@ -240,7 +240,7 @@ grade = 2
 types = ["force"]
 desc = "以寒气镇压躁血的二流内功，行气如寒泉过脉，最擅抵御炎毒与心神动荡。"
 traits = { hp_bonus = 12, neili_bonus = 14, guard = 0.03 }
-perform = { name = "饮冰清心", text = "$N默运「饮冰诀」，一股清冽寒气贯通百脉，浊毒与伤痛顿时消退不少。", cost = 45, cooldown = 5, heal = 110, heal_pct = 12, cleanse = true }
+perform = { name = "饮冰清心", text = "$N默运「饮冰诀」，一股清冽寒气贯通百脉，浊毒与伤痛顿时消退几分。", cost = 55, cooldown = 6, heal = 80, heal_pct = 8, cleanse = true }
 stages = [
   { level = 35, name = "寒泉", desc = "真气清冽澄澈，回气愈快。", traits = { hp_bonus = 8, neili_regen = 3 } },
   { level = 65, name = "冰心", desc = "内息如坚冰护体，能卸去不少刚猛劲力。", traits = { guard = 0.06, absorb = 0.06 } },
@@ -415,7 +415,7 @@ grade = 3
 types = ["force"]
 desc = "「活死人」葛玄度于枯柳渡孤灯下删繁就简、摒弃一切偏执血气所留的一流心法。如长夜一盏微灯，不求照亮天下，只求经脉澄明不熄。"
 traits = { hp_bonus = 18, neili_bonus = 22, neili_regen = 4 }
-perform = { name = "孤灯续焰", text = "$N默运「长夜灯」，胸口如有一点温润微火缓缓散开，伤痛与浊毒尽皆平息！", cost = 65, cooldown = 5, heal = 200, heal_pct = 18, neili_pct = 15, cleanse = true }
+perform = { name = "孤灯续焰", text = "$N默运「长夜灯」，胸口如有一点温润微火缓缓散开，伤痛与浊毒尽皆平息！", cost = 95, cooldown = 7, heal = 110, heal_pct = 9, cleanse = true }
 stages = [
   { level = 25, name = "微焰", desc = "真气温润绵长，行气不疾不徐。", traits = { hp_bonus = 8, neili_regen = 3 } },
   { level = 50, name = "守夜", desc = "心神澄静，抵御剧毒与外力俱佳。", traits = { guard = 0.06, absorb = 0.08 } },
@@ -429,7 +429,7 @@ grade = 3
 types = ["force"]
 desc = "北崖废观白眉道人遗留的道门一流养气真经，讲究寒岁松柏、生机暗藏，护体与续航皆为一绝。"
 traits = { hp_bonus = 20, neili_bonus = 20, guard = 0.05 }
-perform = { name = "松柏回春", text = "$N运转「寒岁长生经」，寒岁生机自丹田沛然涌出，气血迅速恢复！", cost = 68, cooldown = 5, heal = 220, heal_pct = 20, cleanse = true }
+perform = { name = "松柏回春", text = "$N运转「寒岁长生经」，寒岁生机自丹田沛然涌出，气血迅速恢复！", cost = 95, cooldown = 7, heal = 110, heal_pct = 9, cleanse = true }
 stages = [
   { level = 25, name = "藏锋", desc = "经脉沉凝，气血更显厚实。", traits = { hp_bonus = 10 } },
   { level = 50, name = "岁寒", desc = "松柏耐寒，内力护体更稳。", traits = { guard = 0.07, absorb = 0.08 } },
@@ -477,13 +477,13 @@ desc = "正道绝世·北崖禅师无妄坐化雪崖前留下的绝世禅棍。�
 parry_text = "$N单臂横杖，纯阳佛劲如雪光骤亮，「照雪降魔棍」稳稳震飞了来招"
 on_hit = [{ effect = "zen_guard", stacks = 1, chance = 0.50, on_self = true }, { effect = "flaw", stacks = 1, chance = 0.35 }]
 moves = [
-  { name = "雪照须弥", text = "$N沉眉低诵，一招「雪照须弥」，$w挟纯阳暖风横扫$n的$l", power = 56 },
-  { name = "当头棒喝", text = "$N双手扬杖，一招「当头棒喝」，$w势若雷霆劈落$n的$l", power = 61 },
-  { name = "渡尽长夜", text = "$N滑步前递，一招「渡尽长夜」，$w如烈日破雪直捣$n的$l", power = 66 },
-  { name = "枯禅降魔", text = "$N宝相庄严，一招「枯禅降魔」，$w连点带砸重重轰向$n的$l", power = 70 },
-  { name = "照雪无妄", text = "$N禅心澄澈、万魔不侵，一招「照雪无妄」，$w携漫天雪光镇压$n的$l", power = 75 },
+  { name = "雪照须弥", text = "$N沉眉低诵，一招「雪照须弥」，$w挟纯阳暖风横扫$n的$l", power = 58 },
+  { name = "当头棒喝", text = "$N双手扬杖，一招「当头棒喝」，$w势若雷霆劈落$n的$l", power = 63 },
+  { name = "渡尽长夜", text = "$N滑步前递，一招「渡尽长夜」，$w如烈日破雪直捣$n的$l", power = 68 },
+  { name = "枯禅降魔", text = "$N宝相庄严，一招「枯禅降魔」，$w连点带砸重重轰向$n的$l", power = 72 },
+  { name = "照雪无妄", text = "$N禅心澄澈、万魔不侵，一招「照雪无妄」，$w携漫天雪光镇压$n的$l", power = 77 },
 ]
-perform = { name = "大日照雪", text = "$N长啸振杖，纯阳禅劲如雪后初阳倾泻，一式「大日照雪」连击三杖直撼$n！", cost = 95, cooldown = 4, hits = 3, mult = 1.24, stun = 1, apply = [{ effect = "flaw", stacks = 2, chance = 0.95 }, { effect = "zen_guard", stacks = 2, chance = 1.0, on_self = true }] }
+perform = { name = "大日照雪", text = "$N长啸振杖，纯阳禅劲如雪后初阳倾泻，一式「大日照雪」连击三杖直撼$n！", cost = 95, cooldown = 4, hits = 3, mult = 1.32, stun = 1, apply = [{ effect = "flaw", stacks = 2, chance = 0.95 }, { effect = "zen_guard", stacks = 2, chance = 1.0, on_self = true }] }
 stages = [
   { level = 25, name = "初雪", desc = "纯阳棍意初生，招架沉稳如岳。", traits = { guard = 0.06, hit = 0.05 } },
   { level = 50, name = "棒喝", desc = "震慑邪煞，出手更易击出破绽。", traits = { power = 0.08, crit = 0.06 } },
@@ -508,10 +508,10 @@ moves = [
 ]
 perform = { name = "照雪破夜", text = "$N清啸出剑，剑意澄澈无尘，一式「照雪破夜」连刺四剑，如破晓清光斩碎长夜直取$n！", cost = 96, cooldown = 4, hits = 4, mult = 1.02, apply = [{ effect = "chill", stacks = 2, chance = 0.95 }, { effect = "flaw", stacks = 2, chance = 0.9 }] }
 stages = [
-  { level = 25, name = "无尘", desc = "剑路澄净，出剑命中极高。", traits = { hit = 0.07 } },
+  { level = 25, name = "净雪", desc = "剑路澄净，出剑命中极高。", traits = { hit = 0.07 } },
   { level = 50, name = "映寒", desc = "剑气生霜，连绵破敌。", traits = { power = 0.08, crit = 0.07 } },
-  { level = 75, name = "风华", desc = "人剑相合，进退皆有余韵。", traits = { power = 0.10, evade = 0.06 } },
-  { level = 100, name = "破夜", desc = "剑出如破晓惊虹，暴击大增。", traits = { power = 0.12, crit = 0.08, hit = 0.06 } },
+  { level = 75, name = "澄风", desc = "人剑相合，进退皆有余韵。", traits = { power = 0.10, evade = 0.06 } },
+  { level = 100, name = "拂晓", desc = "剑出如破晓惊虹，暴击大增。", traits = { power = 0.12, crit = 0.08, hit = 0.06 } },
   { level = 120, name = "开霁", desc = "七年血尘一剑洗净，已臻绝世剑道巅峰。", traits = { power = 0.15, crit = 0.09, evade = 0.06 } },
 ]
 
@@ -547,7 +547,7 @@ grade = 4
 types = ["force"]
 desc = "合北崖禅师纯阳禅意与葛玄度毕生经脉药理之大成的绝世心法。摒弃燃髓透支之邪道，以山河厚德养一口浩然生机，生生不息。"
 traits = { hp_bonus = 26, neili_bonus = 30, neili_regen = 6, guard = 0.06 }
-perform = { name = "山河归元", text = "$N默运「山河无尽藏」，浩瀚纯阳真气贯通周身奇经八脉，伤势与诸般邪毒尽数化解！", cost = 85, cooldown = 5, heal = 360, heal_pct = 26, neili_pct = 22, cleanse = true }
+perform = { name = "山河归元", text = "$N默运「山河无尽藏」，浩瀚纯阳真气贯通周身奇经八脉，伤势与诸般邪毒尽数化解！", cost = 140, cooldown = 8, heal = 160, heal_pct = 10, cleanse = true }
 stages = [
   { level = 25, name = "厚土", desc = "真气深厚如大地载物，气血大增。", traits = { hp_bonus = 10, guard = 0.04 } },
   { level = 50, name = "清川", desc = "行气畅通无阻，内力源源不绝。", traits = { neili_bonus = 14, neili_regen = 4 } },
@@ -603,11 +603,11 @@ desc = "陈阿九自残方拼凑出的禁忌血功，以奇药逆催气血，招
 parry_text = "$N周身赤纹暴起，硬生生以皮肉之躯抗下并震开了来招"
 on_hit = [{ effect = "blood_burn", stacks = 1, chance = 0.55 }]
 moves = [
-  { name = "逆血崩脉", text = "$N双目赤红，一招「逆血崩脉」，裹着焦腥血气猛击$n的$l", power = 44 },
-  { name = "抽髓裂骨", text = "$N不管不顾欺身扑上，一招「抽髓裂骨」狠辣砸向$n的$l", power = 48 },
-  { name = "焦灰残锋", text = "$N招势扭曲如鬼魅，一招「焦灰残锋」直袭$n的$l", power = 52 },
+  { name = "逆血崩脉", text = "$N双目赤红，一招「逆血崩脉」，裹着焦腥血气猛击$n的$l", power = 50 },
+  { name = "抽髓裂骨", text = "$N不管不顾欺身扑上，一招「抽髓裂骨」狠辣砸向$n的$l", power = 55 },
+  { name = "焦灰残锋", text = "$N招势扭曲如鬼魅，一招「焦灰残锋」直袭$n的$l", power = 60 },
 ]
-perform = { name = "燃髓爆血", text = "$N皮肤裂开道道赤纹，不顾死活催动一式「燃髓爆血」，焦热血煞席卷$n！", cost = 68, cooldown = 4, hits = 2, mult = 1.35, apply = [{ effect = "blood_burn", stacks = 2, chance = 0.95 }] }
+perform = { name = "燃髓爆血", text = "$N皮肤裂开道道赤纹，不顾死活催动一式「燃髓爆血」，焦热血煞席卷$n！", cost = 68, cooldown = 4, hits = 2, mult = 1.48, apply = [{ effect = "blood_burn", stacks = 2, chance = 0.95 }] }
 stages = [
   { level = 25, name = "蚀骨", desc = "气血灼热暴戾。", traits = { power = 0.05 } },
   { level = 50, name = "忘痛", desc = "不知痛楚，硬抗伤势。", traits = { guard = 0.05 } },
@@ -621,14 +621,15 @@ grade = 4
 types = ["unarmed", "force", "parry"]
 desc = "魔道绝世「永夜魔君」姬无咎昔年镇压天下的绝世魔功。受燃髓禁药反噬困守谷底七年后，已化作既冷如冰渊、又烈如残灰的无尽长夜。"
 parry_text = "$N拖曳铁链随手一挥，森寒永夜煞气便将攻势硬生生压偏"
-on_hit = [{ effect = "blood_burn", stacks = 1, chance = 0.60 }, { effect = "chill", stacks = 1, chance = 0.50 }]
+traits = { power = 0.18, crit = 0.10, guard = 0.08, hit = 0.08 }
+on_hit = [{ effect = "blood_burn", stacks = 1, chance = 0.65 }, { effect = "chill", stacks = 1, chance = 0.55 }]
 moves = [
-  { name = "长夜无明", text = "$N白发狂舞，一招「长夜无明」，阴寒赤煞翻涌拍向$n的$l", power = 58 },
-  { name = "枯根锁魂", text = "$N枯槁双臂如铁链横甩，一招「枯根锁魂」扫向$n的$l", power = 63 },
-  { name = "天不复明", text = "$N喉中发出一声沙哑悲鸣，一招「天不复明」，黑红掌风吞噬般压向$n的$l", power = 68 },
-  { name = "永夜倾覆", text = "$N周身赤纹骤亮如将熄残火，一招「永夜倾覆」轰然砸落$n的$l", power = 74 },
+  { name = "长夜无明", text = "$N白发狂舞，一招「长夜无明」，阴寒赤煞翻涌拍向$n的$l", power = 68 },
+  { name = "枯根锁魂", text = "$N枯槁双臂如铁链横甩，一招「枯根锁魂」扫向$n的$l", power = 74 },
+  { name = "天不复明", text = "$N喉中发出一声沙哑悲鸣，一招「天不复明」，黑红掌风吞噬般压向$n的$l", power = 80 },
+  { name = "永夜倾覆", text = "$N周身赤纹骤亮如将熄残火，一招「永夜倾覆」轰然砸落$n的$l", power = 86 },
 ]
-perform = { name = "永夜终焉", text = "$N低喃「天怎么还不亮」，铁链轰鸣间一式「永夜终焉」裹挟七年绝望煞气连击三掌压向$n！", cost = 95, cooldown = 4, hits = 3, mult = 1.25, apply = [{ effect = "blood_burn", stacks = 2, chance = 1.0 }, { effect = "chill", stacks = 2, chance = 0.9 }] }
+perform = { name = "永夜终焉", text = "$N低喃「天怎么还不亮」，铁链轰鸣间一式「永夜终焉」裹挟七年绝望煞气连击三掌压向$n！", cost = 95, cooldown = 4, hits = 3, mult = 1.48, apply = [{ effect = "blood_burn", stacks = 2, chance = 1.0 }, { effect = "chill", stacks = 2, chance = 0.9 }] }
 stages = [
   { level = 25, name = "暮色", desc = "煞气沉重阴冷。", traits = { hp_bonus = 10 } },
   { level = 50, name = "黑渊", desc = "举手投足皆带透骨寒焰。", traits = { power = 0.08, guard = 0.05 } },

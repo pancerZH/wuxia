@@ -369,7 +369,7 @@ def read(g: Game, args: list[str]) -> None:
     before = p.skills.get(skill.id, 0)
     done, reason = _study(g, skill, times, book.cap, f"{title}上的东西你都已经领会了。")
     if done:
-        g.say(f"你翻开{book.name}研读了 {done} 遍。" + _level_text(p, skill),
+        g.say(f"你翻开{title}研读了 {done} 遍。" + _level_text(p, skill),
               "gain" if p.skills[skill.id] > before else "info")
     if reason:
         g.say(reason, "warn")

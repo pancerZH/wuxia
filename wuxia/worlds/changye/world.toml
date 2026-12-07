@@ -7,17 +7,17 @@ intro = """
 然而废墟之下仍暗流涌动：近来魔道踪迹屡显，市井纷纷传言当年一战实为魔道险胜，如今缓过七年元气，即将彻底席卷残破武林。
 
 七年前，你只是「无双剑」谢云门下刚收的扫地小童；师父临行前将你托付山下凡人，只留下一只半焦木匣。
-今秋焦烟漫过山村，有人竟使出了带着诡异黑红血气的扭曲《无双剑》——揣着半本焦页残谱与一块刻着「明心」的旧木牌，你终究不得不走入这场长达七年的无明长夜。
+今秋焦烟漫过山村，有人竟使出了带着诡异黑红血气的扭曲《无双剑》——守着师父留下的那只半焦木匣，你终究不得不走入这场长达七年的无明长夜。
 
 （用鼠标点击出口、人物、景物和物品即可行动，也可以在下方输入命令，输入「帮助」查看全部命令。）
 """
 start = "ch1_hut"
-respawn = "ch1_tea_shed"
-start_money = 45
+respawn = "ch1_kuliudu_gate"
+start_money = 60
 start_pot = 180
 start_items = ["dry_ration", "dry_ration", "jinchuang", "worn_robe"]
 
-area_respawn = { "听松残山" = "ch1_hut", "枯柳渡" = "ch1_tea_shed", "断龙岗" = "ch1_tea_shed", "黑山禁地" = "ch1_tea_shed", "青石古关" = "ch3_temple_ruin", "血炉砖窑" = "ch3_temple_ruin", "北崖雪寺" = "ch4_supply_hut", "荒竹南岭" = "ch5_xuqing_shed", "沉碑古渡" = "ch6_stone_hut", "枯松死谷" = "ch7_camp_ally", "永夜冰窟" = "ch7_camp_ally", "长夜尾声" = "ch8_dawn_cliff" }
+area_respawn = { "听松残山" = "ch1_hut", "枯柳渡" = "ch1_kuliudu_gate", "断龙岗" = "ch1_kuliudu_gate", "黑山禁地" = "ch1_kuliudu_gate", "青石古关" = "ch3_temple_ruin", "血炉砖窑" = "ch3_temple_ruin", "北崖雪寺" = "ch4_supply_hut", "荒竹南岭" = "ch5_xuqing_shed", "沉碑古渡" = "ch6_stone_hut", "枯松死谷" = "ch7_camp_ally", "永夜冰窟" = "ch7_camp_ally", "长夜尾声" = "ch8_dawn_cliff" }
 
 grades = [
   { name = "入门" },
@@ -172,7 +172,7 @@ room = "ch1_culvert"
 on = "won"
 need = ["kill:boss_chiyanlang"]
 title = "暗渠血牌"
-text = "屠戮寒溪村的血剑头目「赤眼狼」伏诛暗渠！从他怀里搜出的「九字玄铁牌」与《西山密信》彻底洗清了师父投魔的假象——伪魔道不仅在暗中散播焦腥血药，更正派人潜入西边黑山禁地搜寻七年前的魔道旧人！枯柳渡西口通往黑山的荒道已然明朗。"
+text = "屠戮寒溪村的血剑头目「赤眼狼」伏诛暗渠！从他怀里搜出的「九字玄铁牌」与《西山密信》彻底洗清了师父投魔的假象——这伙打着魔道旗号的黑衣人不仅在暗中散播焦腥血药，更正派人潜入西边黑山禁地搜寻七年前的魔道旧人！枯柳渡西口通往黑山的荒道已然明朗。"
 gives = ["iron_nine_token", "blackhill_letter"]
 sets = ["ch1_done"]
 
@@ -180,8 +180,8 @@ sets = ["ch1_done"]
 room = "ch3_drill_ground"
 on = "won"
 need = ["kill:npc_song_ch3"]
-title = "借剑相认"
-text = "听你道出七年前扫地小童的身世、又细看你怀中焦木识字牌，听雪夫人宋清商冷冽如冰的眼眸骤然黯淡下来：「原来谢云临赴枯松谷前把你托付给了山下凡人……是我误会同道了。记住，谢云绝没有投魔！东面血炉砖窑里的畜生正拿活人试药、偷拼残页。先去砖窑北侧风箱房毁其毒烟，再端了主窑！」（已查明十一人之「听雪夫人·宋清商」下落）"
+title = "旧韵相认"
+text = "听你道出七年前扫地小童的身世、又细看你怀中焦木识字牌，听雪夫人宋清商冷冽如冰的眼眸骤然黯淡下来：「原来谢云临赴枯松谷前把你托付给了山下凡人……是我误会同道了。记住，谢云绝没有投魔！东面血炉砖窑里的畜生正拿活人试药、偷拼残页。先去砖窑北侧风箱房毁其毒烟，再端了主窑！」——七年前失踪十一人之一的听雪夫人，原来一直孤身追查至此。"
 sets = ["ch3_song_allied"]
 changes = { jiulu = 1 }
 
@@ -190,7 +190,7 @@ room = "ch5_stone_bridge"
 on = "won"
 need = ["kill:npc_xuqing_bridge"]
 title = "断桥旧徒"
-text = "两鬓斑白的瘦削剑客抹去眼泪，侧身让开南面桥路，声音颤抖：「我是许青啊，当年外门最笨拙、只会劈柴练粗浅剑架的那个三流弟子……没想到七年后再见同门，竟是在这荒竹深谷。快随我进南边草棚吧，我有天大的事要托付你！」"
+text = "两鬓斑白的瘦削剑客抹去眼泪，侧身让开南面桥路，声音颤抖：「我是许青啊，当年外门最笨拙、只会劈柴练粗浅架势的那个三流弟子……没想到七年后再见同门，竟是在这荒竹深谷。快随我进南边草棚吧，我有天大的事要托付你！」"
 sets = ["ch5_xuqing_known"]
 
 [events.ev_ch4_zhou_won]
@@ -206,7 +206,7 @@ room = "ch5_cold_kiln"
 on = "won"
 need = ["kill:boss_xieyun", "has:xuqing_notes", "has:charred_wood_tag", "has:broken_mirror", "has:plum_sword_tassel", "!ch5_xieyun_settled"]
 title = "清明一瞬"
-text = "长剑拄地，谢云周身肆虐七年的焦红脉纹骤然散尽。望着你掌中焦木识字牌、碎铜镜与昔年白梅剑穗，他浑浊的独眼竟泛起七年前春日般的清澈光华，含笑轻唤出你的名姓、许青与宋清商，将沉碑古渡段长风的退路与枯柳渡老药王的秘密一一托付，随后彻底闭上了双眼。东面竹坡新冢已然敞开。"
+text = "长剑拄地，谢云周身肆虐七年的焦红脉纹骤然散尽。望着你掌中焦木识字牌、碎铜镜与昔年白梅剑穗，他浑浊的独眼竟泛起七年前春日般的清朗微笑，轻声唤出你的名姓：「好孩子……功夫练成了……去沉碑古渡找段长风的字……再去枯柳渡问那位收尸的老药王……」话音落下，他含笑闭上了双眼。东面竹坡新冢已然敞开。"
 sets = ["ch5_xieyun_awake", "ch5_xieyun_settled"]
 
 [events.ev_ch5_xieyun_won_plain]
@@ -214,7 +214,7 @@ room = "ch5_cold_kiln"
 on = "won"
 need = ["kill:boss_xieyun", "!ch5_xieyun_settled"]
 title = "寒窑解脱"
-text = "谢云发出一声沙哑凄凉的长叹，拄剑缓缓倒地。虽未能凑齐全部旧物彻底唤醒他临终前的清澈神智，他残存的一缕意念仍呢喃出「沉碑古渡……枯柳义庄……」数宇，终究结束了整整七年的毒火煎熬。东面竹坡新冢已然敞开。"
+text = "谢云发出一声沙哑凄凉的长叹，拄剑缓缓倒地。虽未能凑齐全部旧物彻底唤醒他临终前的清澈神智，他残存的一缕意念仍呢喃出「沉碑古渡……枯柳义庄……」数字，终究结束了整整七年的毒火煎熬。东面竹坡新冢已然敞开。"
 sets = ["ch5_xieyun_settled"]
 
 [events.ev_ch6_tea_xiaoman_alive]
@@ -255,7 +255,7 @@ room = "ch8_yongye_throne"
 on = "won"
 need = ["kill:boss_jiwujiu"]
 title = "长夜将尽"
-text = "魔道绝世「永夜魔君」姬无咎沉重的铁链轰然坠地，燃烧了七年的暗红煞气化作漫天冷灰。伴随着那声「天……终于亮了」的沙哑叹息，永夜石台尽头的天然石缝缓缓洒下第一缕破晓天光！往北步上「枯松破晓崖」，为这场七年长夜写下最后的结局吧。（已查明三大绝世最后一位「永夜魔君」姬无咎下落）"
+text = "魔道绝世「永夜魔君」姬无咎沉重的铁链轰然坠地，燃烧了七年的暗红煞气化作漫天冷灰。伴随着那声「天……终于亮了」的沙哑叹息，永夜石台尽头的天然石缝缓缓洒下第一缕破晓天光——七年前失踪的三位绝世，至此最后一人亦终获安息。往北步上「枯松破晓崖」，为这场七年长夜写下最后的结局吧。"
 sets = ["ch8_ji_dead"]
 changes = { jiulu = 1 }
 
@@ -266,118 +266,118 @@ changes = { jiulu = 1 }
 [[quests]]
 id = "q_ch1_kuliudu"
 title = "第一章 · 焦谱残山"
-exp = 900
+exp = 1500
 pot = 620
 money = 120
-end = "暗渠血战洗清了师父投魔的假象，西山黑林里的旧魔踪迹正等着你去揭开。"
+end = "暗渠血战洗清了师父投魔的假象，西山黑林里的七年旧影正等着你去揭开。"
 steps = [
-  { text = "在听松草庐打开焦黑木匣，下山查探寒溪村血案的来龙去脉", done = ["ch1_village_seen"] },
-  { text = "逃至南面「枯柳渡」冯记茶棚打听无双剑踪迹，并上东面断龙岗拆穿赵大胡子、翻检赃物包裹", done = ["ch1_zhao_exposed"] },
-  { text = "携「血灰药瓶」向义庄葛老头与渡口周老瘸查证药味来路", done = ["ch1_showed_vial", "ch1_zhou_hint"] },
-  { text = "摸入渡口东侧暗渠，斩杀屠村真凶「赤眼狼」并夺取密信", done = ["ch1_done"] },
+  { text = "在听松草庐打开焦黑木匣，下山查探山下村落的焦烟异变", done = ["ch1_village_seen"] },
+  { text = "南赴「枯柳渡」冯记茶棚打听无双剑传闻，再上东面断龙岗查明究竟", done = ["ch1_zhao_exposed"] },
+  { text = "携所获药瓶向义庄葛老头与渡口周老瘸打听焦腥药味的来路", done = ["ch1_showed_vial", "ch1_zhou_hint"] },
+  { text = "循线索摸入渡口东侧暗渠，揪出屠村真凶并查明幕后去向", done = ["ch1_done"] },
 ]
 
 [[quests]]
 id = "q_ch2_blackhill"
 title = "第二章 · 黑山鬼雾"
 start = ["ch1_done"]
-exp = 2400
+exp = 3800
 pot = 1650
 money = 240
 end = "游荡黑山七年的疯魔一流「鬼娘子」终于伏诛，沾血炭符直指东面青石关的炼药砖窑！"
 steps = [
-  { text = "自枯柳渡西口踏入黑山禁地，先访山口猎户荒屋打听山鬼传闻", done = ["ch2_heard_hunter"] },
-  { text = "深入黑山惨死坡搜检伪魔探子横尸，探明深山变故", done = ["ch2_checked_scouts"] },
-  { text = "钻入西北枯藤裂洞深处，查验红衣枯骨寻出克制鬼娘子的旧物", done = ["ch2_checked_yanyu"] },
-  { text = "直捣鬼雾深窟斩杀「鬼娘子」，并拾取窟角残物查明伪魔去向", done = ["ch2_done"] },
+  { text = "自枯柳渡西口踏入黑山禁地，先访山口猎户荒屋打听山中异闻", done = ["ch2_heard_hunter"] },
+  { text = "深入黑山荒林与惨死坡，查探先一步入山之人的变故", done = ["ch2_checked_scouts"] },
+  { text = "寻访西北枯藤裂洞深处，查清黑山怪声背后的七年旧事", done = ["ch2_checked_yanyu"] },
+  { text = "直捣鬼雾深窟了结山中疯影，并拾取窟角残物查明黑衣人去向", done = ["ch2_done"] },
 ]
 
 [[quests]]
 id = "q_ch3_qingshi"
 title = "第三章 · 破庙孤枪"
 start = ["ch2_done"]
-exp = 4600
+exp = 6800
 pot = 3200
 money = 380
 end = "青石关血炉砖窑既破，「铁面九爷」陈阿九的药奴身世浮出水面，其下一目标直指北崖雪寺！"
 steps = [
-  { text = "自断龙岗山脚东赴青石古关，在断旗校场与冷峻素衣女侠交手相认、结盟探窑", done = ["ch3_song_allied"] },
-  { text = "查探校场北面「白马断枪碑」与砖窑东侧「乱葬尸坑」，考据旧日一流遗迹", done = ["ch3_checked_xuehan", "ch3_checked_fan"] },
-  { text = "（可选破招）潜入血窑北侧毒烟风箱房砸毁风箱，断去主窑毒雾", done = ["kill:boss_hulie"] },
-  { text = "攻破炼药主窑斩杀「赤臂阎罗」胡烈，自东面焦烟账房铁柜抢出《试药花名册》", done = ["ch3_done"] },
+  { text = "自断龙岗山脚东赴青石古关，探查破败关帝庙与断旗校场的动静", done = ["ch3_song_allied"] },
+  { text = "查探校场北面残碑与砖窑东侧尸坑，考据七年前关隘旧事", done = ["ch3_checked_xuehan", "ch3_checked_fan"] },
+  { text = "潜入血窑北侧毒烟风箱房毁去风箱，断去主窑毒雾", done = ["ch3_bellows_broken"] },
+  { text = "攻破炼药主窑，自东面焦烟账房抢出残存账册查明幕后之人", done = ["ch3_done"] },
 ]
 
 [[quests]]
 id = "q_ch4_northcliff"
 title = "第四章 · 雪崖枯禅"
 start = ["ch3_done"]
-exp = 6800
+exp = 9800
 pot = 4800
 money = 520
 end = "北崖禅师纯阳拓片到手，「十步断魂」周不渡于枯柳渡显露真身，并为你指明了师父谢云的下落！"
 steps = [
-  { text = "自炼药主窑北赴北崖雪寺，查探半山雪亭真假僧人谜局与西侧冰洞、冰封废观", done = ["ch4_checked_baimei", "ch4_got_blade_shard"] },
-  { text = "登上雪佛断崖击毙伪魔长老「血手判官」魏无常，并在坐化雪龛拓印北崖禅师纯阳拓片", done = ["ch4_cliff_done"] },
-  { text = "带「沉江断刀残片」返回枯柳渡江边渡口质询周老瘸，击退雪夜突袭的伪魔死士", done = ["ch4_zhou_revealed"] },
-  { text = "向显露真身的「十步断魂」周不渡打听「七年前」，开启南渡荒竹岭寻师之路", done = ["ch4_done"] },
+  { text = "自炼药主窑北赴北崖雪寺，循迹探访半山雪亭、西侧冰洞与冰封废观", done = ["ch4_checked_baimei", "ch4_got_blade_shard"] },
+  { text = "登上雪佛断崖击退劫掠遗骨的恶徒，并在坐化雪龛查探北崖禅师遗泽", done = ["ch4_cliff_done"] },
+  { text = "携冰缝所得的「沉江断刀残片」返回枯柳渡江边渡口打听来历", done = ["ch4_zhou_revealed"] },
+  { text = "向显露真身的渡口故人打听「七年前」隐秘，开启南渡寻师之路", done = ["ch4_done"] },
 ]
 
 [[quests]]
 id = "q_ch5_coldkiln"
 title = "第五章 · 寒窑独眼"
 start = ["ch4_done"]
-exp = 9600
+exp = 13500
 pot = 6600
 money = 680
 end = "七年毒火煎熬终结，昔日风华绝代的「无双剑」谢云安息竹坡，线索直指沉碑古渡与枯柳渡义庄！"
 steps = [
-  { text = "自枯柳渡口南渡荒竹南岭，在断竹石桥击败拦路剑客并与苦守师父七年的外门同门许青相认", done = ["ch5_xuqing_known"] },
-  { text = "入许青草棚问明师父七年实情，翻检破旧木箱并向听雪夫人取得旧物（集齐旧物可助师父临终清明）", done = ["ch5_xuqing_asked", "ch5_got_xuqing_relics", "ch5_got_plum_tassel"] },
-  { text = "推开南面铁链石门步入寒窑石室，亲手击败彻底疯魔的师父「无双剑」谢云送其解脱", done = ["kill:boss_xieyun"] },
-  { text = "于东面竹坡新冢拜别谢云，接过「无双古剑」与《无双剑真传》", done = ["ch5_done"] },
+  { text = "自枯柳渡口南渡荒竹南岭，查探断竹石桥前的异动", done = ["ch5_xuqing_known"] },
+  { text = "入南岸草棚听明七年实情，并收齐棚中旧物与故人所托之物", done = ["ch5_xuqing_asked", "ch5_got_xuqing_relics", "ch5_got_plum_tassel"] },
+  { text = "推开南面铁链石门步入寒窑石室，直面被毒火折磨七年的故人", done = ["kill:boss_xieyun"] },
+  { text = "于东面竹坡新冢拜别师父，承接无双遗志", done = ["ch5_done"] },
 ]
 
 [[quests]]
 id = "q_ch6_kuliuduraid"
 title = "第六章 · 残灯枯渡"
 start = ["ch5_done"]
-exp = 12800
+exp = 18000
 pot = 8800
 money = 820
-end = "十一位一流下落全部大白，「活死人」葛玄度现出绝世真身并托付枯松谷密道石钥，终局决战在即！"
+end = "「活死人」葛玄度现出绝世真身并托付枯松谷密道石钥，终局决战在即！"
 steps = [
-  { text = "自枯柳渡口东南赴沉碑古渡，凭吊「落梅孤冢」并在退潮断碑壁拓下段长风绝笔血书", done = ["ch6_checked_suchenbi", "ch6_checked_duan"] },
-  { text = "查探古渡南侧沉船旧坞，发觉陈阿九正率队血洗枯柳渡", done = ["ch6_raid_alert"] },
-  { text = "火速赶回枯柳渡，击退长街与冯记茶棚的血夜杀手", done = ["kill:mob_raid_vanguard", "kill:mob_raid_tea_killer"] },
-  { text = "冲入义庄北侧后院斩杀「铁骨血魔」雷震，向「活死人」葛玄度问明全部「真相」并取得密道石钥", done = ["ch6_done"] },
+  { text = "自枯柳渡口东南赴沉碑古渡，探访孤冢与退潮断碑壁的七年旧迹", done = ["ch6_checked_suchenbi", "ch6_checked_duan"] },
+  { text = "继续查探古渡南侧沉船旧坞，追踪黑帆船队的动向", done = ["ch6_raid_alert"] },
+  { text = "火速赶回枯柳渡，击退闯入长街与冯记茶棚的血夜杀手", done = ["kill:mob_raid_vanguard", "kill:mob_raid_tea_killer"] },
+  { text = "冲入义庄北侧后院击退来敌，问明七年前的最终隐秘并取得石钥", done = ["ch6_done"] },
 ]
 
 [[quests]]
 id = "q_ch7_deadvalley"
 title = "第七章 · 枯松死谷"
 start = ["ch6_done"]
-exp = 16500
+exp = 23000
 pot = 11500
 money = 1000
 end = "窃火篡尊的「铁面九爷」陈阿九伏诛，却在垂死前震碎了谷底玄铁封门——沉睡七年的永夜梦魇已然苏醒！"
 steps = [
-  { text = "经义庄后院北面山腹暗道踏入七年前决战旧址「枯松谷」，并在西侧故人营整备兵甲", done = ["ch7_entered"] },
-  { text = "查探正道残营、魔道残坛与焚典灰坑，拼齐决战夜全貌并合参绝世武学", done = ["ch7_checked_zheng_camp", "ch7_checked_mo_camp", "ch7_merged_arts"] },
-  { text = "杀穿旧日决战台血亲卫防线，直抵谷底玄铁封门", done = ["kill:mob_altar_guard"] },
-  { text = "在玄铁封门前决战并斩杀幕后黑手「铁面九爷」陈阿九", done = ["ch7_chen_dead"] },
+  { text = "经义庄后院北面山腹暗道踏入枯松死谷，与西侧谷口故人汇合整备", done = ["ch7_entered"] },
+  { text = "查探正道残营、魔道残坛与焚典灰坑，拼齐决战夜全貌", done = ["ch7_checked_zheng_camp", "ch7_checked_mo_camp", "ch7_merged_arts"] },
+  { text = "杀穿旧日决战台防线，直抵谷底玄铁封门", done = ["kill:mob_altar_guard"] },
+  { text = "在玄铁封门前了结与「铁面九爷」陈阿九的宿怨", done = ["ch7_chen_dead"] },
 ]
 
 [[quests]]
 id = "q_ch8_finale"
 title = "终章 · 长夜破晓"
 start = ["ch7_chen_dead"]
-exp = 18000
+exp = 24000
 pot = 12000
 money = 1200
 end = "永夜魔君伏诛，七年长夜终于画上句点！"
 steps = [
-  { text = "穿过寒冰甬道、断兵残冢厅与锁魂铁桥，步上谷底永夜石台", done = ["ch8_ji_dead"] },
-  { text = "北上「枯松破晓崖」，在秘籍玄铁匣与残灯前为这片破败江湖作出你的最终抉择", done = ["ending_done"] },
+  { text = "穿过寒冰甬道、断兵残冢厅与锁魂铁桥，步上谷底永夜石台直面七年梦魇", done = ["ch8_ji_dead"] },
+  { text = "北上「枯松破晓崖」，为这场长达七年的江湖长夜作出最终抉择", done = ["ending_done"] },
 ]
 
 # --- 两条灵魂支线 ---
@@ -391,8 +391,8 @@ pot = 2200
 money = 260
 end = "那副厚实笨重的精铁护心甲，最终替枯柳渡保住了这点不肯熄灭的少年微光。"
 steps = [
-  { text = "在枯柳渡胡四铁铺花一百八十两买下「精铁护心甲」，回冯记茶棚赠予石小满", done = ["ch5_gave_xiaoman_armor"] },
-  { text = "在第六章枯柳渡血夜激战中保住冯记茶棚与石小满性命", done = ["ch6_xiaoman_alive"] },
+  { text = "若有余力，可在胡四铁铺替石小满买下「精铁护心甲」，回冯记茶棚赠予少年", done = ["ch5_gave_xiaoman_armor"] },
+  { text = "常回冯记茶棚照看石小满与冯老伯，待风云突变时守住这点微光", done = ["ch6_xiaoman_alive"] },
 ]
 
 [[quests]]
@@ -404,8 +404,8 @@ pot = 4500
 money = 500
 end = "七年前失踪的三位绝世与十一位一流高手，终于尽数重见天日，再无一人埋没荒草。"
 steps = [
-  { text = "查明黑山「红罗刹」颜如玉与「鬼娘子」、青石关「白马枪」薛寒与「笑面阎罗」范无救下落", done = ["ch2_checked_yanyu", "ch2_done", "ch3_checked_xuehan", "ch3_checked_fan"] },
-  { text = "查明北崖白眉道人、血手婆婆、北崖禅师无妄与枯柳渡「十步断魂」周不渡下落", done = ["ch4_checked_baimei", "ch4_cliff_done", "ch4_done"] },
-  { text = "查明南岭「无双剑」谢云、沉碑古渡「落梅手」苏沉璧、段长风及枯柳义庄「活死人」葛玄度真相", done = ["ch5_done", "ch6_checked_suchenbi", "ch6_checked_duan", "ch6_done"] },
-  { text = "于枯松谷底直面并终结「永夜魔君」姬无咎，补全十四旧录最后一页", done = ["ch8_ji_dead"] },
+  { text = "循着西山与青石古关的蛛丝马迹，查清早年卷入乱局的五位旧日一流下落", done = ["ch2_checked_yanyu", "ch2_done", "ch3_song_allied", "ch3_checked_xuehan", "ch3_checked_fan"] },
+  { text = "踏访北崖风雪与渡口旧尘，查明雪寺残观与隐世故人的真实来历", done = ["ch4_checked_baimei", "ch4_cliff_done", "ch4_done"] },
+  { text = "追查南岭寒窑、沉碑古渡与枯柳旧地的隐秘，补齐其余失踪高手的下落", done = ["ch5_done", "ch6_checked_suchenbi", "ch6_checked_duan", "ch6_done"] },
+  { text = "直面枯松谷底最后一位七年旧人，将三位绝世与十一位一流的真相尽数拼齐", done = ["ch2_checked_yanyu", "ch2_done", "ch3_song_allied", "ch3_checked_xuehan", "ch3_checked_fan", "ch4_checked_baimei", "ch4_cliff_done", "ch4_done", "ch5_done", "ch6_checked_suchenbi", "ch6_checked_duan", "ch6_done", "ch8_ji_dead"] },
 ]
