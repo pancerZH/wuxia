@@ -403,8 +403,20 @@ unique = true
 [wolf_pelt]
 name = "黑山狼皮"
 kind = "misc"
-value = 56
+value = 80
 desc = "厚实乌黑的野狼整皮，带回枯柳渡能卖给商贩换些银钱。"
+
+[boar_tusk]
+name = "毒林彘牙"
+kind = "misc"
+value = 84
+desc = "黑山毒林野彘的弯长乌黑獠牙，质地坚硬，药铺与皮货商颇肯出价收购。"
+
+[snow_wolf_pelt]
+name = "雪原白狼皮"
+kind = "misc"
+value = 160
+desc = "北崖冰狼厚密雪白的整张皮毛，御寒极佳，在北地集市颇值银钱。"
 
 [snow_herb]
 name = "北崖雪莲草"

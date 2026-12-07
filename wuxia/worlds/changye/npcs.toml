@@ -256,7 +256,7 @@ looks = [
 talk = [
   { need = ["!ch1_showed_vial"], text = "（磕磕烟灰赔笑）江风大，过客少，老汉守着这两条破船混口稀饭吃罢了。" },
   { need = ["ch1_showed_vial", "!ch1_done"], text = "（眯眼望了眼东边暗渠方向，看似随口嘀咕）昨儿半夜听见东边旧暗渠里有铁器碰响，味儿腥得很，像是少侠刚拿的那个黑瓷瓶里的味儿……小友胆大就去瞧瞧，胆小就离远点。" },
-  { need = ["ch1_done", "!ch2_done"], text = "（依旧赔笑摇桨）听说少侠要往西边黑山去？山里瘴雾重、邪门事多，多备几贴解毒散再进林子咯。" },
+  { need = ["ch1_done", "!ch2_done"], text = "（依旧赔笑摇桨）听说少侠要往西边黑山去？往北回枯柳渡镇口、打西口出去便是黑山山口。山里瘴雾重、邪门事多，多备几贴解毒散再进林子咯。" },
   { need = ["ch2_done", "!ch3_done"], text = "（磕了磕烟锅）黑山里竟真藏着七年前的旧人……眼下东边青石关那边焦烟阵阵，少侠去探砖窑千万当心。" },
   { need = ["ch3_done", "!ch4_zhou_revealed"], text = "（依旧赔笑摇桨）少侠跑完西山、闯了青石关又爬北崖大雪，真是年轻有劲啊。老汉这把老骨头，只能在渡口替人看船咯。" },
   { need = ["ch4_zhou_revealed", "!ch4_done"], text = "（抖落竹篙上血珠，神色沉凝）江风冷，暗桩既已除掉，你若想问「七年前」的旧事与南岸隐秘，老夫一并说给你听。" },
@@ -517,8 +517,7 @@ moves = [
   { name = "利爪撕扯", text = "$N前爪疾挥，狠狠挠向$n的$l", power = 24 },
 ]
 loot = [
-  { item = "wolf_pelt", chance = 0.80 },
-  { item = "pouch_1", chance = 0.35 },
+  { item = "wolf_pelt", chance = 0.85 },
 ]
 
 [mob_hill_boar]
@@ -536,9 +535,7 @@ moves = [
   { name = "铁蹄践踏", text = "$N沉重身躯压进，乱蹄踏向$n的$l", power = 25 },
 ]
 loot = [
-  { item = "wolf_pelt", chance = 0.65 },
-  { item = "pouch_1", chance = 0.35 },
-  { item = "dan_con", chance = 0.05 },
+  { item = "boar_tusk", chance = 0.80 },
 ]
 
 [mob_herb_poacher_rare]
@@ -577,6 +574,7 @@ enabled = { blade = "xinglu_blade", parry = "xinglu_blade" }
 loot = [
   { item = "pouch_2", chance = 0.75 },
   { item = "jinchuang", chance = 0.30 },
+  { item = "dan_con", chance = 0.05 },
 ]
 
 [mob_grave_robber]
@@ -848,9 +846,7 @@ moves = [
   { name = "冰原撕咬", text = "$N借势旋扑，利爪猛拍$n的$l", power = 38 },
 ]
 loot = [
-  { item = "snow_herb", chance = 0.65 },
-  { item = "pouch_2", chance = 0.35 },
-  { item = "dan_dex", chance = 0.05 },
+  { item = "snow_wolf_pelt", chance = 0.80 },
 ]
 
 [mob_snow_bandit]
@@ -868,7 +864,9 @@ skills = { basic_blade = 56, gudeng_blade = 52, basic_dodge = 52, basic_parry = 
 enabled = { blade = "gudeng_blade", parry = "gudeng_blade" }
 loot = [
   { item = "pouch_4", chance = 0.75 },
+  { item = "snow_herb", chance = 0.45 },
   { item = "huixue_dan", chance = 0.25 },
+  { item = "dan_dex", chance = 0.05 },
 ]
 
 [mob_snow_swordsman_rare]
