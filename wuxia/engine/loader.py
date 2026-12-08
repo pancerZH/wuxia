@@ -304,6 +304,11 @@ def check_world(w: World) -> list[str]:
                 if not any(c == f"has:{iid}" or c.startswith(f"has:{iid}>") or c.startswith(f"has:{iid}==")
                            for c in v.need):
                     p.append(f"{where}: takes '{iid}' without needing 'has:{iid}'")
+            if v.cost < 0:
+                p.append(f"{where}: negative cost {v.cost}")
+            elif v.cost > 0:
+                if not any(c.startswith(("money>=", "money>", "money==")) for c in v.need):
+                    p.append(f"{where}: cost {v.cost} without needing 'money>={v.cost}'")
             for sid in v.grants:
                 need(w.skills, sid, where, "skill")
 

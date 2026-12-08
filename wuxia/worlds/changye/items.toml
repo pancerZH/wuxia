@@ -620,6 +620,16 @@ need_text = "道门养气真经最忌急躁，须先将基本内功修至四十�
 desc = "白眉道人临坐化前封入石匣的一流内功真经，中正厚重，最能回气续命。"
 unique = true
 
+[book_jiuyou_force]
+name = "九幽玄阴经孤本"
+kind = "book"
+skill = "jiuyou_force"
+cap = 100
+value = 2600
+need = ["skill:basic_force>=45"]
+need_text = "此经行气阴寒霸道，须先将基本内功修至四十五级，否则立遭寒煞反噬。"
+desc = "江渡老商当年大潮退去后在沉船暗舱里捡得的油布孤本，封面浸水焦损，内页却完整载着一门魔道一流阴寒内功。虽非那类透支性命的燃髓邪药，运功时仍杀意森然，与正道养气法门大相径庭。"
+
 [book_yedu]
 name = "夜渡关山图"
 kind = "book"

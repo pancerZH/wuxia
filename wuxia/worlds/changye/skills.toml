@@ -1,6 +1,6 @@
 # ============================================================
 # 《长夜歌》武学配置
-# 7 门基本功 + 6 三流 + 6 二流 + 11 一流 + 5 绝世 + 3 敌派专属 = 38 门
+# 7 门基本功 + 6 三流 + 6 二流 + 12 一流 + 5 绝世 + 3 敌派专属 = 39 门
 # 境界标准：三流 1 境 / 二流 2 境 / 一流 4 境（25/50/75/100）/ 绝世 5 境（25/50/75/100/120）
 # ============================================================
 
@@ -435,6 +435,21 @@ stages = [
   { level = 50, name = "岁寒", desc = "松柏耐寒，内力护体更稳。", traits = { guard = 0.07, absorb = 0.08 } },
   { level = 75, name = "长春", desc = "回气生生不息，愈战愈韧。", traits = { neili_regen = 5, hp_bonus = 10 } },
   { level = 100, name = "长生", desc = "死中求生，危急之际可凭一口先天真气强续生机。", traits = { revive = 0.35, absorb = 0.08 } },
+]
+
+[jiuyou_force]
+name = "九幽玄阴经"
+grade = 3
+types = ["force"]
+desc = "七年前魔道一流高手失传的阴寒内功孤本，虽非透支命元的燃髓邪药，行气却森冷霸道，重攻杀煞气、以寒劲蚀敌破防。"
+traits = { hp_bonus = 14, neili_bonus = 24, power = 0.08, crit = 0.05 }
+on_hit = [{ effect = "chill", stacks = 1, chance = 0.30 }]
+perform = { name = "玄阴煞涌", text = "$N逆催「九幽玄阴经」，一式「玄阴煞涌」令阴寒煞气自丹田轰然暴涨，护住心脉之余更添森然杀意！", cost = 85, cooldown = 6, heal = 70, heal_pct = 6, apply = [{ effect = "sharp", stacks = 2, chance = 1.0, on_self = true }] }
+stages = [
+  { level = 25, name = "阴脉", desc = "玄阴煞气贯通经脉，出手更添凌厉。", traits = { neili_bonus = 8, power = 0.05 } },
+  { level = 50, name = "蚀寒", desc = "寒煞透骨，专寻敌手招架破绽。", traits = { crit = 0.05, hit = 0.05 }, on_hit = [{ effect = "flaw", stacks = 1, chance = 0.25 }] },
+  { level = 75, name = "煞涌", desc = "九幽煞气奔涌不息，久战愈烈。", traits = { power = 0.08, neili_regen = 5, hp_bonus = 8 } },
+  { level = 100, name = "幽渊", desc = "渊寒护身、煞气大成，纵受重创亦能以浑厚阴元硬扛。", traits = { power = 0.10, crit = 0.06, absorb = 0.10 } },
 ]
 
 [yedu_step]

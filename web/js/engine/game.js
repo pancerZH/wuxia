@@ -372,6 +372,10 @@ export class Game {
 
   /** m says answer t; whatever it hands over, takes or sets happens. */
   answer(m, t) {
+    if (t.cost > 0 && this.player.money >= t.cost) {
+      this.player.money -= t.cost;
+      this.say(`你付给${m.name} ${t.cost} 两银子。`, "dim");
+    }
     for (const iid of t.takes) {
       if (get(this.player.inventory, iid, 0)) {
         this.removeItem(iid);
@@ -385,6 +389,10 @@ export class Game {
 
   /** Act on room object pr with outcome t. */
   interact(pr, t) {
+    if (t.cost > 0 && this.player.money >= t.cost) {
+      this.player.money -= t.cost;
+      this.say(`你花去了 ${t.cost} 两银子。`, "dim");
+    }
     for (const iid of t.takes) {
       if (get(this.player.inventory, iid, 0)) {
         this.removeItem(iid);

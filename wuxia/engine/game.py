@@ -331,6 +331,9 @@ class Game:
     def answer(self, m: Mob, t: Topic) -> None:
         """m says answer t; whatever it hands over, takes or sets happens, and its replies
         become what the player can say back."""
+        if t.cost > 0 and self.player.money >= t.cost:
+            self.player.money -= t.cost
+            self.say(f"你付给{m.name} {t.cost} 两银子。", "dim")
         for iid in t.takes:
             if self.player.inventory.get(iid):
                 self.remove_item(iid)
@@ -342,6 +345,9 @@ class Game:
 
     def interact(self, pr: Prop, t: Topic) -> None:
         """Act on room object pr with outcome t."""
+        if t.cost > 0 and self.player.money >= t.cost:
+            self.player.money -= t.cost
+            self.say(f"你花去了 {t.cost} 两银子。", "dim")
         for iid in t.takes:
             if self.player.inventory.get(iid):
                 self.remove_item(iid)

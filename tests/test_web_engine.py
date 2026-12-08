@@ -334,7 +334,22 @@ class WebEngineTest(unittest.TestCase):
         for _ in range(5):
             g1.tick()
 
-        # 2. Random exploration across changye stages
+        # 2. Ch6 demonic manual stock=1 + Ch7 Hu Si paid forging (Topic.cost)
+        p2 = cy_game(room="ch6_stone_hut", flags=["ch5_done"], money=6000, pot=400,
+                     skills={"basic_force": 50}).player
+        rec2 = Recorder("changye_ch6_manual", "changye", p2, 37)
+        g2 = rec2.start(CHANGYE)
+        for cmd in ["问 江渡老商 孤本", "买 九幽玄阴经孤本", "研读 九幽玄阴经孤本", "买 九幽玄阴经孤本"]:
+            g2.do(cmd)
+
+        p3 = cy_game(room="ch7_camp_ally", flags=["ch6_done", "ch7_entered"],
+                     inventory={"snow_rubbing": 1}, money=3000).player
+        rec3 = Recorder("changye_husi_fees", "changye", p3, 41)
+        g3 = rec3.start(CHANGYE)
+        for cmd in ["问 胡四 战袍", "问 胡四 降魔杖", "问 胡四 战袍"]:
+            g3.do(cmd)
+
+        # 3. Random exploration across changye stages
         starts = {
             "ch1": lambda: cy_game(),
             "ch2": lambda: cy_game(room="ch2_hill_entry", flags=["ch1_done"],
@@ -346,7 +361,7 @@ class WebEngineTest(unittest.TestCase):
                                    skills={"basic_sword": 95, "wushuang_sword": 92, "basic_force": 92},
                                    enabled={"sword": "wushuang_sword"}),
         }
-        traces = [rec1.finish(),
+        traces = [rec1.finish(), rec2.finish(), rec3.finish(),
                   *[monkey_trace(f"changye {name} seed {seed}", CHANGYE, "changye", start().player, seed, 500)
                     for name, start in starts.items() for seed in (1, 2)]]
         self.replay(traces)

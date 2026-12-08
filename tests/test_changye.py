@@ -559,6 +559,73 @@ class ChangyeWorldTests(unittest.TestCase):
         husi_talk = "\n".join(m.text for m in g_husi.do("聊 胡四"))
         self.assertIn("孤身守在这死谷口", husi_talk)
 
+    def test_husi_forging_fees_and_ch6_demonic_force(self):
+        # 1. Ch1 Hu Si forging Baima staff costs 480 silver; poor player keeps tassel
+        g_poor = cy_game(room="ch1_smithy", inventory={"xuehan_tassel": 1}, money=300)
+        out = "\n".join(m.text for m in g_poor.do("问 胡四 修兵"))
+        self.assertIn("四百八十两", out)
+        self.assertIn("xuehan_tassel", g_poor.player.inventory)
+        self.assertNotIn("baima_spear_staff", g_poor.player.inventory)
+        self.assertEqual(g_poor.player.money, 300)
+
+        g_poor.player.money = 500
+        out2 = "\n".join(m.text for m in g_poor.do("问 胡四 修兵"))
+        self.assertIn("480 两银子", out2)
+        self.assertNotIn("xuehan_tassel", g_poor.player.inventory)
+        self.assertIn("baima_spear_staff", g_poor.player.inventory)
+        self.assertEqual(g_poor.player.money, 20)
+
+        # 2. Ch7 Hu Si forging Ash Battle Armor (1600) and Zen Staff (1200)
+        g_ch7 = cy_game(room="ch7_camp_ally", flags=["ch6_done", "ch7_entered"],
+                        inventory={"snow_rubbing": 1}, money=1000)
+        out_a_fail = "\n".join(m.text for m in g_ch7.do("问 胡四 战袍"))
+        self.assertIn("一千六百两", out_a_fail)
+        self.assertNotIn("ash_battle_armor", g_ch7.player.inventory)
+        self.assertEqual(g_ch7.player.money, 1000)
+
+        out_s_fail = "\n".join(m.text for m in g_ch7.do("问 胡四 降魔杖"))
+        self.assertIn("一千二百两", out_s_fail)
+        self.assertNotIn("zhaoxue_zen_staff", g_ch7.player.inventory)
+        self.assertEqual(g_ch7.player.money, 1000)
+
+        g_ch7.player.money = 3000
+        g_ch7.do("问 胡四 战袍")
+        self.assertIn("ash_battle_armor", g_ch7.player.inventory)
+        self.assertEqual(g_ch7.player.money, 1400)
+        g_ch7.do("问 胡四 降魔杖")
+        self.assertIn("zhaoxue_zen_staff", g_ch7.player.inventory)
+        self.assertEqual(g_ch7.player.money, 200)
+
+        # 3. Ch6 Stele Merchant sells one-of-a-kind Grade-3 demonic force manual (2600 silver)
+        g_ch6 = cy_game(room="ch6_stone_hut", flags=["ch5_done"], money=6000, pot=500,
+                        skills={"basic_force": 50})
+        ask_out = "\n".join(m.text for m in g_ch6.do("问 江渡老商 孤本"))
+        self.assertIn("九幽玄阴经", ask_out)
+        self.assertIn("沉船", ask_out)
+        buy_out = "\n".join(m.text for m in g_ch6.do("买 九幽玄阴经孤本"))
+        self.assertIn("2600 两银子", buy_out)
+        self.assertEqual(g_ch6.player.money, 3400)
+        self.assertEqual(g_ch6.player.inventory.get("book_jiuyou_force"), 1)
+        # Limited to 1 copy even if dropped
+        g_ch6.do("丢 九幽玄阴经孤本")
+        sold_out = "\n".join(m.text for m in g_ch6.do("买 九幽玄阴经孤本"))
+        self.assertIn("卖光了", sold_out)
+        g_ch6.do("捡 九幽玄阴经孤本")
+        g_ch6.do("研读 九幽玄阴经孤本")
+        self.assertIn("jiuyou_force", g_ch6.player.skills)
+
+        # 4. Perform 玄阴煞涌 heals and grants 2 stacks of sharp on self
+        g_perf = cy_game(room="ch6_stone_hut",
+                         skills={"basic_force": 80, "jiuyou_force": 80},
+                         enabled={"force": "jiuyou_force"})
+        g_perf.player.hp = g_perf.player.max_hp - 300
+        g_perf.player.neili = g_perf.player.max_neili
+        hp_before = g_perf.player.hp
+        perf_out = "\n".join(m.text for m in g_perf.do("绝招 九幽玄阴经"))
+        self.assertIn("玄阴煞涌", perf_out)
+        self.assertGreater(g_perf.player.hp, hp_before)
+        self.assertEqual(g_perf.player.effects.get("sharp", [0])[0], 2)
+
 
 if __name__ == "__main__":
     unittest.main()

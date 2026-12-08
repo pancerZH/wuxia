@@ -185,12 +185,16 @@ text = "（拍拍炉台哈哈一笑）那副护心甲穿在小满身上严丝合
 need = ["ch6_xiaoman_dead"]
 text = "（长叹一声，别过脸擦了擦眼角）人都不在了……再厚实的铁甲，也护不住那傻小子了。"
 [[npc_husi.ask."修兵"]]
-need = ["has:xuehan_tassel", "!ch4_forged_baima"]
+need = ["has:xuehan_tassel", "!ch4_forged_baima", "money>=480"]
 takes = ["xuehan_tassel"]
-text = "（接过褪色的白马断枪红缨，粗糙手指微微发颤）这是当年「白马枪」薛大侠的旧物！老子这铁铺里还藏着半截当年捡来的玄银旧枪杆，今日便不要银子，连夜替少侠改锻成一杆「白马银铁棍」，别辱没了薛大侠英名！"
+cost = 480
+text = "（接过褪色的白马断枪红缨，粗糙手指微微发颤）这是当年「白马枪」薛大侠的旧物！老子铁铺里正巧存着半截当年捡来的玄银旧枪杆，只收你四百八十两工料炭火钱，连夜替少侠改锻成一杆「白马银铁棍」，绝不辱没薛大侠英名！"
 gives = ["baima_spear_staff"]
 sets = ["ch4_forged_baima"]
 changes = { weiguang = 1 }
+[[npc_husi.ask."修兵"]]
+need = ["has:xuehan_tassel", "!ch4_forged_baima", "!money>=480"]
+text = "（接过红缨仔细端详，神色肃然）这是当年「白马枪」薛大侠的旧物！老子铺子里存着半截玄银旧枪杆，可改锻成一杆「白马银铁棍」，不过玄铁淬火极费炭火工料，得收四百八十两本钱。少侠凑够银子再来，旧物你先收好！"
 [[npc_husi.ask."修兵"]]
 need = ["ch4_forged_baima"]
 text = "（抹了把烟灰）那杆「白马银铁棍」用着还顺手吧？薛大侠泉下有知，见它重回正道手里，定会欣慰。"
@@ -1234,14 +1238,18 @@ loot = [
 [npc_stele_merchant]
 name = "江渡老商"
 title = "守渡石屋"
-desc = "躲在石屋里避风的精明老货商，手头存着不少从沉船和古渡收来的上等兵甲与灵丹。"
+desc = "躲在石屋里避风的精明老货商，手头存着不少从沉船和古渡收来的上等兵甲与灵丹，箱底还压着一册当年退潮捡来的旧武谱孤本。"
 can_fight = false
-sells = ["qingping_jian", "duanhun_blade", "xuanmu_staff", "luomei_gauntlet", "snow_cloak", "qingdu_pill", "huixue_dan", "xumi_dan", "huiqi_wan"]
+sells = ["qingping_jian", "duanhun_blade", "xuanmu_staff", "luomei_gauntlet", "snow_cloak", "qingdu_pill", "huixue_dan", "xumi_dan", "huiqi_wan", "book_jiuyou_force"]
+stock = { book_jiuyou_force = 1 }
 talk = [
-  { need = ["!ch6_raid_alert"], text = "（压低嗓子）沉碑古渡刚退了大潮，这两日江面上老有挂黑帆的快船在东头沉船坞一带鬼祟出没，少侠往东探查千万留神！" },
+  { need = ["!ch6_raid_alert"], text = "（压低嗓子）沉碑古渡刚退了大潮，这两日江面上老有挂黑帆的快船在东头沉船坞一带鬼祟出没，少侠往东探查千万留神！对了，老朽货架最里头还摆着一本当年捡来的孤本秘籍，少侠若有闲钱不妨瞧瞧。" },
   { need = ["ch6_raid_alert", "!ch6_done"], text = "（脸色发白，连连摆手）刚才东头沉船坞忽然开走了十来条黑帆快船，方向直扑上游枯柳渡！少侠赶紧往回赶吧！" },
-  { need = ["ch6_done"], text = "（擦着汗长舒一口气）听说枯柳渡那一仗硬生生打退了陈阿九的死士！少侠若要去枯松死谷，灵丹可要备足。" },
+  { need = ["ch6_done"], text = "（擦着汗长舒一口气）听说枯柳渡那一仗硬生生打退了陈阿九的死士！少侠若要去枯松死谷，灵丹可要备足，老朽这册压箱底的孤本内功若合用也别错过。" },
 ]
+[[npc_stele_merchant.ask."孤本"]]
+need = []
+text = "（左右张望一眼，压低声音）前些年江水退大潮，老朽在沉船暗舱里捡着一本油布死死裹着的旧书，叫《九幽玄阴经》。老朽翻了两页只觉寒气逼人，看着像是当年魔道一流高手的压箱底内功。咱一个做买卖的哪敢乱练，一直压在箱底，天底下也就这一册孤品——摆在铺子里明码标价二千六百两，少侠识货便买去吧！"
 
 [mob_marsh_cultist]
 name = "巡江血死士"
@@ -1458,8 +1466,8 @@ can_fight = false
 sells = ["qingping_jian", "duanhun_blade", "xuanmu_staff", "luomei_gauntlet", "snow_cloak", "huixue_dan", "xumi_dan", "huiqi_wan", "dan_str", "dan_con", "dan_dex", "dan_int"]
 stock = { dan_str = 2, dan_con = 2, dan_dex = 2, dan_int = 2 }
 talk = [
-  { need = ["!ch7_got_ash_armor", "!ch8_ji_dead"], text = "（敲着刚淬好火的玄鳞黑甲大笑）老子把这辈子打铁的本事全押在这件「枯松玄鳞战袍」上了！专替少侠打的，不要你一文钱，快收下披上吧！" },
-  { need = ["ch7_got_ash_armor", "!ch7_got_zen_staff", "!ch8_ji_dead"], text = "（擦去额角铁灰，指了指炭炉旁一截黝黑铁胚）兵甲丹药都在这儿摆着！连北崖禅师那杆降魔禅杖的仿制重铁胚老子也打好了，若带着雪崖拓片作样，随时替你锻成神兵。" },
+  { need = ["!ch7_got_ash_armor", "!ch8_ji_dead"], text = "（敲着刚淬好火的玄鳞黑甲大笑）老子把这辈子打铁的本事全押在这件「枯松玄鳞战袍」上了！玄铁鳞片和药炭花销极重，只收少侠一千六百两工本钱，银子带够便来取吧！" },
+  { need = ["ch7_got_ash_armor", "!ch7_got_zen_staff", "!ch8_ji_dead"], text = "（擦去额角铁灰，指了指炭炉旁一截黝黑铁胚）兵甲丹药都在这儿摆着！连北崖禅师那杆降魔禅杖的仿制重铁胚老子也打好了，若带着雪崖拓片作样、再付一千二百两玄铁炭火钱，随时替你锻成神兵。" },
   { need = ["ch7_got_ash_armor", "ch7_got_zen_staff", "!ch8_ji_dead"], text = "（举起酒葫芦灌了一大口）玄鳞战袍配降魔杖，老子这辈子打铁没白活！老子在谷口架好酒炉等你活着出来！" },
   { need = ["ch8_ji_dead", "!ending_done"], text = "（抹了把眼眶，把炉火拨得更旺）谷底冻人的寒气散了……真叫你斩了那头老怪物！快去破晓崖替这七年长夜收个尾吧！" },
   { need = ["ending_rekindle"], text = "（掂着铁锤哈哈大笑）旧江湖又要热闹起来了！少侠放心，老子这就回枯柳渡扩宽铁铺，专打正派趁手兵刃！" },
@@ -1468,18 +1476,26 @@ talk = [
   { need = ["ending_true_dawn"], text = "（拍着炉台放声大笑）不造神、只护民！等回了枯柳渡，老子给全镇想学武防身的半大小子都打趁手家伙！" },
 ]
 [[npc_husi_ch7.ask."战袍"]]
-need = ["!ch7_got_ash_armor"]
-text = "（将沉重黑亮的玄鳞战袍塞进你怀里）穿着它去劈了那帮吃人的怪物！老子在谷口架好酒炉等你活着出来！"
+need = ["!ch7_got_ash_armor", "money>=1600"]
+cost = 1600
+text = "（接过银锭往怀里一揣，将沉重黑亮的玄鳞战袍塞进你怀里）好！工料钱两清，穿着它去劈了那帮吃人的怪物！老子在谷口架好酒炉等你活着出来！"
 gives = ["ash_battle_armor"]
 sets = ["ch7_got_ash_armor"]
+[[npc_husi_ch7.ask."战袍"]]
+need = ["!ch7_got_ash_armor", "!money>=1600"]
+text = "（摸着黑亮的玄铁鳞甲直咂嘴）这件「枯松玄鳞战袍」耗了我半车寒铁和十来袋上等药炭，光工料本钱就得一千六百两。少侠手头还差些银子，凑够了再来取！"
 [[npc_husi_ch7.ask."战袍"]]
 need = ["ch7_got_ash_armor"]
 text = "（哈哈大笑）战袍已经在你身上了，好好穿着！"
 [[npc_husi_ch7.ask."降魔杖"]]
-need = ["has:snow_rubbing", "!ch7_got_zen_staff"]
-text = "（接过北崖纯阳拓片端详片刻，眼神发亮，转身自炭火旁扛出一杆沉重黝黑的玄铁禅杖）照着无妄禅师插雪七年不锈的形制，老子用谷口捡来的玄铁心重铸了这根「北崖降魔杖」，少侠拿去降魔！"
+need = ["has:snow_rubbing", "!ch7_got_zen_staff", "money>=1200"]
+cost = 1200
+text = "（收下工钱，接过北崖纯阳拓片端详片刻，转身自炭火旁扛出一杆沉重黝黑的玄铁禅杖）照着无妄禅师插雪七年不锈的形制，老子用谷口捡来的玄铁心重铸了这根「北崖降魔杖」，少侠拿去降魔！"
 gives = ["zhaoxue_zen_staff"]
 sets = ["ch7_got_zen_staff"]
+[[npc_husi_ch7.ask."降魔杖"]]
+need = ["has:snow_rubbing", "!ch7_got_zen_staff", "!money>=1200"]
+text = "（看着你手里的雪崖拓片点点头）拓片样貌齐了，不过重铸玄铁禅杖得添不少精钢与猛火药炭，工本费要一千二百两。少侠凑够银子再来找老子开炉！"
 [[npc_husi_ch7.ask."降魔杖"]]
 need = ["!has:snow_rubbing", "!ch7_got_zen_staff"]
 text = "（挠头）没有北崖雪佛拓片作样，老子怕打不出那股纯阳镇邪的分量。"
